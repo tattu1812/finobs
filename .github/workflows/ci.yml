@@ -67,6 +67,18 @@ jobs:
       - name: Test observability (collector, lịch giao dịch, pipeline health)
         run: make test-observability PY=python
 
+      - name: Test reconcile (gap detection, đối soát D+1)
+        run: make test-reconcile PY=python
+
+      - name: Test Sprint 4 (sketch profiling, SLO engine, gộp sự cố, evaluation v2)
+        run: make test-sprint4 PY=python
+
+      - name: Validate SLO definitions
+        run: make validate-slo PY=python
+
+      - name: Test Sprint 5 (detector, ReAct agent, tool chỉ-đọc, backfill, replay, baseline)
+        run: make test-sprint5 PY=python
+
       - name: Prepare environment
         run: cp .env.example .env
 

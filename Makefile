@@ -21,7 +21,7 @@ TRINO = docker exec finobs-trino trino --output-format ALIGNED --execute
 
 .PHONY: help check build up down stop restart ps logs venv clock-check record analyze \
 	validate-contracts validate-scenarios test test-agent test-observability test-platform test-reconcile \
-	lineage bronze-check official-check load-official up-core timesync reprocess gold-check \
+	test-sprint4 test-sprint5 validate-slo lineage bronze-check official-check load-official up-core timesync reprocess gold-check \
 	completeness-check bench test-spark reconcile replay
 
 help:
@@ -60,6 +60,9 @@ help:
 	@echo "  make test-platform      - Producer (Kafka writer) + bộ nạp file chính thức"
 	@echo "  make test-observability - Collector trade_count, freshness, vòng chạy liên tục"
 	@echo "  make test-agent         - 5 tool agent, RCA heuristic"
+	@echo "  make test-reconcile     - Gap detection, đối soát D+1"
+	@echo "  make test-sprint4       - Sketch profiling, SLO engine, gộp sự cố, evaluation v2"
+	@echo "  make test-sprint5       - Detector, ReAct agent, tool chỉ-đọc, backfill, replay, baseline"
 	@echo "  make test-spark         - Logic silver/gold trên Spark local (trong image finobs-spark)"
 	@echo "  make lineage            - In đồ thị lineage (MARQUEZ_URL=http://localhost:5000 để dùng Marquez thật)"
 
@@ -114,7 +117,7 @@ validate-contracts: $(PY_DEP)
 	$(PY) platform/contracts/validate.py --in tests/fixtures/invalid --expect-invalid --show 0
 	$(PY) -c "import yaml, pathlib; [yaml.safe_load(p.read_text(encoding='utf-8')) for p in sorted(pathlib.Path('config/contracts').glob('*.contract.yaml'))]"
 
-test: test-platform test-observability test-agent test-reconcile test-sprint4
+test: test-platform test-observability test-agent test-reconcile test-sprint4 test-sprint5
 
 test-platform: $(PY_DEP)
 	$(PY) -m unittest tests.test_producer_sinks tests.test_kraken_adapter tests.test_binance_official \
@@ -137,6 +140,10 @@ test-reconcile: $(PY_DEP)
 
 test-sprint4: $(PY_DEP)
 	$(PY) -m unittest tests.test_sketch_profiler tests.test_slo_engine tests.test_rca_incidents tests.test_eval_v2 -v
+
+test-sprint5: $(PY_DEP)
+	$(PY) -m unittest tests.test_detectors tests.test_react_agent tests.test_readonly_tools \
+	  tests.test_reconcile_backfill tests.test_replay tests.test_sprint5_baseline -v
 
 validate-slo: $(PY_DEP)
 	$(PY) -c "from observability.slo.slo_engine import validate_slo_file; validate_slo_file(); print('SLO YAML OK')"

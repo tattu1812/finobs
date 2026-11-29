@@ -73,6 +73,8 @@ Chưa có: detector C1 chạy trên dữ liệu thật liên tục, benchmark �
 | **Evaluation** | **Injector v1 & v2**, **MTTD harness** (`mttd_harness.py`), `benchmark_split.yaml`, scenario v1/v2; **22 kịch bản** (11 tuning / 11 eval), **baseline sơ bộ M2–M6**, `run_sprint5_baseline.py`, `volatile_days.yaml` | Benchmark ≥ 100 kịch bản |
 | **API / Dashboard nghiệp vụ** | — | Chưa bắt đầu |
 
+**Sprint 6** (đang làm): đánh giá trên 14 ngày dữ liệu thật, detector C1, agent với LLM thật, benchmark ≥ 100 kịch bản. Xem [docs/sprint6/plan.md](docs/sprint6/plan.md).
+
 **Sprint 5**: xem [docs/sprint5/detectors-baseline.md](docs/sprint5/detectors-baseline.md), [docs/sprint5/agent-v1.md](docs/sprint5/agent-v1.md), [docs/sprint5/stream-completeness.md](docs/sprint5/stream-completeness.md), [docs/sprint5/targets-m2-m6.md](docs/sprint5/targets-m2-m6.md), [docs/replay.md](docs/replay.md).
 
 **Sprint 4**: xem [docs/sprint4/reconciliation.md](docs/sprint4/reconciliation.md), [docs/sprint4/evaluation-v2.md](docs/sprint4/evaluation-v2.md) và [docs/sprint4-de-handoff.md](docs/sprint4-de-handoff.md).
