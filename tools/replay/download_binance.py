@@ -12,7 +12,7 @@ sys.path.insert(
     0, str(ROOT / "platform" / "batch")
 )
 
-from binance_official import (
+from binance_official import (  # noqa: E402
     fetch_verified,
     file_name,
     file_url,
