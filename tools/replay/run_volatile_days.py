@@ -12,12 +12,12 @@ from contextlib import ExitStack
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from infra.replay.historical import (
+from infra.replay.historical import (  # noqa: E402
     iter_raw_file,
     merge_sources,
     replay_stream,
 )
-from infra.replay.replayer import (
+from infra.replay.replayer import (  # noqa: E402
     iter_official_csv_records,
     JsonlSink,
     _parse_speed,
