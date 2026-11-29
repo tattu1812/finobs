@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import shutil
 import signal
 import statistics
 import sys
@@ -82,7 +83,22 @@ async def clock_loop(ops: OpsLog, metrics: Metrics, every: float, stop: asyncio.
             pass
 
 
-async def heartbeat(writers: dict, stop: asyncio.Event) -> None:
+def update_disk_metrics(path, metrics: Metrics) -> tuple[int, int] | None:
+    """Đo dung lượng ổ chứa file raw. Trên Docker Desktop đây là đĩa của máy ảo Docker, không phải
+    ổ của Windows/macOS: ổ host đầy (sự cố 28/11) phải kiểm riêng ở host (docs/runbook-infra.md)."""
+    if not path:
+        return None
+    try:
+        usage = shutil.disk_usage(path)
+    except OSError:
+        return None
+    metrics.raw_volume_free.set(usage.free)
+    metrics.raw_volume_size.set(usage.total)
+    return usage.free, usage.total
+
+
+async def heartbeat(writers: dict, stop: asyncio.Event, metrics: Metrics | None = None,
+                    raw_path: str = "") -> None:
     previous = {name: 0 for name in writers}
     while not stop.is_set():
         try:
@@ -96,6 +112,8 @@ async def heartbeat(writers: dict, stop: asyncio.Event) -> None:
             previous[name] = writer.count
             parts.append(f"{name}={writer.count} ({delta / HEARTBEAT_SECONDS:.1f}/s)")
         print("[tick] " + "  ".join(parts), flush=True)
+        if metrics is not None:
+            update_disk_metrics(raw_path, metrics)
 
 
 async def main() -> None:
@@ -142,7 +160,8 @@ async def main() -> None:
         ops = MetricsOpsLog(ops_root, name, metrics)
         tasks.append(asyncio.create_task(RUNNERS[name](config[name], writer, ops, stop)))
 
-    tasks.append(asyncio.create_task(heartbeat(writers, stop)))
+    update_disk_metrics(args.raw_out, metrics)
+    tasks.append(asyncio.create_task(heartbeat(writers, stop, metrics, args.raw_out)))
     if args.clock_every > 0:
         tasks.append(asyncio.create_task(
             clock_loop(OpsLog(ops_root, "producer"), metrics, args.clock_every, stop)))
