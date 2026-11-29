@@ -1,0 +1,66 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S241_kraken_late_xrp
+title: 'kraken XRP/USD: FT05_late_out_of_order (nặng, 10 phút) trên dữ liệu thật'
+fault_type: FT05_late_out_of_order
+severity: high
+description: Sinh tự động (Sprint 6). Bản ghi XRP/USD đến trễ vài giây và đảo thứ tự. Tiêm vào gói ngày thật 2026-11-25,
+  cường độ 1.0.
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- kraken
+- late
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - kraken
+  symbols:
+  - XRP/USD
+  window:
+    start: '2026-11-25T18:58:00.000Z'
+    end: '2026-11-25T19:28:00.000Z'
+  seed: 241
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.kraken.trade
+    source: kraken
+    symbols:
+    - XRP/USD
+  start_offset_s: 600
+  duration_s: 600
+  params:
+    fault_type: FT05_late_out_of_order
+    intensity: 1.0
+ground_truth:
+  is_incident: true
+  fault_type: FT05_late_out_of_order
+  start_offset_s: 600
+  end_offset_s: 1200
+  root_cause:
+    asset: finobs:raw.kraken.trade
+    component: mạng / hàng đợi kraken
+    explanation: Bản ghi XRP/USD đến trễ vài giây và đảo thứ tự.
+  affected_assets:
+  - finobs:raw.kraken.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: ingest_delay_p95_ms
+    group:
+      source: kraken
+    direction: up
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

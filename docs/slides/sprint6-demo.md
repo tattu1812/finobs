@@ -1,0 +1,10 @@
+# Đề cương Slide Demo Cuối Sprint 6 — FinObs
+
+1. **Bối cảnh**: mục tiêu Sprint 6 là "chạy trên dữ liệu thật, có số liệu chính thức". Thực tế: đợt thu 25–28/11 chỉ được ~30 giờ. Slide nói thẳng: số liệu là **sơ bộ trên 1 ngày thật**, chưa phải 14 ngày.
+2. **Sự cố 26/11 và cách sửa (PL)**: sơ đồ "Docker Desktop khởi động trước WSL -> mount file đơn lẻ lỗi `not a directory` -> Spark/Trino/Prometheus thoát 127 -> pipeline đứng 52 giờ, không ai biết". Sửa: cấu hình nằm trong image, test chặn tái phát, heartbeat ngoài, alert đĩa/đồng hồ. Demo: `make test-sprint6` (test_infra_robustness).
+3. **Gói ngày dữ liệu thật (DE)**: `make export-day`, manifest (thứ tự đến, bản trùng Coinbase, file gzip cụt, đồng hồ lệch ±3 s lúc 15:01–16:12 ngày 25/11), SHA-256.
+4. **Detector C1 (OB)**: bắt đầu tiên 20/20 ca giá x1000 / lệch sàn, 0 báo giả trên 132 kịch bản. Hình 3 đường giá BTC của 3 sàn; Binance x1000 -> chỉ Binance bị cờ; cả thị trường nhảy 3 % -> không cờ. Kể chuyện lỗi thiết kế "trung vị bỏ một ra = trung bình" đã sửa. Demo `detector-runner` ghi bảng `alerts`; dashboard *Pipeline Health*.
+5. **"Đẹp giả" của Sprint 5 (EV)**: stub nhìn trộm `fault_type` -> 100 %; bỏ stub -> 22 %. Bài học: detector không được thấy ground truth; tách tuning/eval theo thời gian.
+6. **FinObs-Bench 132 kịch bản trên dữ liệu thật** ([results.md](../sprint6/results.md)): tập eval, tham số đóng băng — recall **43/44 (97,7 %)**, MTTD trung vị **60 s** (p90 120 s), độ chính xác cảnh báo **91 %**. Tuning: kịch bản có báo giả **74/74 -> 15/74**. Chưa đạt: báo giả ~27 phút/ngày (mục tiêu <= 1). Kể 4 lỗi phương pháp mà chỉ dữ liệu thật mới lộ (lô Coinbase mới nhất trước, MTTD = 0 giả, khử trùng che báo giả, đồng hồ nhảy).
+7. **RCA (AI)**: heuristic AC@1 83,7 % nhưng chỉ **22 % ở 9 ca khó** (sàn khác cũng báo); AC@3 = 100 % là tầm thường (3 ứng viên). Agent: đã sửa lỗi giao thức tool call chặn chạy LLM thật, có chi phí/token; số đo LLM thật **chưa có** (thiếu API key).
+8. **Kế hoạch tiếp**: đợt thu 14 ngày với hạ tầng đã sửa; chạy lại `make tune-s6 / bench-s6 / rca-s6` theo ngày 1–7 / 8–14; đo agent với LLM thật; P2 (Helm, contract silver/gold).

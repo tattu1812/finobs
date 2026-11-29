@@ -41,3 +41,12 @@ groups:
         labels: {severity: high, service: airflow}
         annotations:
           summary: "Không gọi được REST API của Airflow"
+
+      # Sprint 6 (OB-2): detector-runner ngừng chạy = list_alerts của agent cũ dần, không ai biết.
+      - alert: DetectorRunnerStalled
+        expr: time() - finobs_detector_last_run_timestamp_seconds > 300
+        for: 5m
+        labels: {severity: high, service: detector-runner, source: infra, symbol: all}
+        annotations:
+          summary: "detector-runner không chạy thành công quá 5 phút"
+          description: "Bảng alerts không được cập nhật; kiểm log finobs-detector-runner và metric store."

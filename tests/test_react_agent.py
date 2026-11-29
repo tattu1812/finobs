@@ -15,7 +15,7 @@ class ReActAgentTest(unittest.TestCase):
         agent = ReActAgent(toolkit=ReadOnlyToolkit(), llm=ScriptedFakeLLM())
         res = agent.diagnose({"incident_id": "INC-S002", "source": "binance"})
         self.assertEqual(res["status"], "completed")
-        self.assertEqual(res["prompt_version"], "v1.0.0")
+        self.assertEqual(res["prompt_version"], "v1.1.0")
         self.assertEqual(len(res["hypotheses"]), 1)
         hyp = res["hypotheses"][0]
         self.assertEqual(hyp["suspected_asset"], "finobs:raw.binance.trade")

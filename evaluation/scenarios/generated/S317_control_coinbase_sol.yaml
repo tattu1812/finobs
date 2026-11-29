@@ -1,0 +1,36 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S317_control_coinbase_sol
+title: Đối chứng coinbase SOL-USD lúc 2026-11-25 17:49 (không tiêm lỗi)
+fault_type: FT09_value_anomaly
+severity: low
+description: 'Sinh tự động (Sprint 6). Cửa sổ dữ liệu thật không tiêm lỗi: giờ giao dịch bình thường'
+tags:
+- sprint6
+- generated
+- real_data
+- control
+- tuning
+- coinbase
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - coinbase
+  symbols:
+  - SOL-USD
+  window:
+    start: '2026-11-25T17:49:00.000Z'
+    end: '2026-11-25T18:19:00.000Z'
+  seed: 317
+injection: null
+ground_truth:
+  is_incident: false
+  must_not_alert:
+  - metric: close_price
+    group:
+      source: coinbase
+    note: Biến động thị trường hợp lệ không được báo động
+evaluation:
+  metrics:
+  - false_positive_count

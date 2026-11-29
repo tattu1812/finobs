@@ -1,0 +1,36 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S321_control_binance_ada
+title: Đối chứng binance ADAUSDT lúc 2026-11-25 21:09 (không tiêm lỗi)
+fault_type: FT09_value_anomaly
+severity: low
+description: 'Sinh tự động (Sprint 6). Cửa sổ dữ liệu thật không tiêm lỗi: giờ giao dịch bình thường'
+tags:
+- sprint6
+- generated
+- real_data
+- control
+- eval
+- binance
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - binance
+  symbols:
+  - ADAUSDT
+  window:
+    start: '2026-11-25T21:09:00.000Z'
+    end: '2026-11-25T21:39:00.000Z'
+  seed: 321
+injection: null
+ground_truth:
+  is_incident: false
+  must_not_alert:
+  - metric: close_price
+    group:
+      source: binance
+    note: Biến động thị trường hợp lệ không được báo động
+evaluation:
+  metrics:
+  - false_positive_count

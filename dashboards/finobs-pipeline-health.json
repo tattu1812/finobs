@@ -1,0 +1,589 @@
+{
+  "uid": "finobs-pipeline-health",
+  "title": "FinObs - Pipeline Health",
+  "tags": [
+    "finobs",
+    "pipeline",
+    "health",
+    "sprint6"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "editable": true,
+  "graphTooltip": 1,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Target đang lên",
+      "description": "Số target Prometheus scrape được (up == 1) trên tổng.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 6
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "sum(up)",
+          "legendFormat": "up"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Job streaming đứng (giây)",
+      "description": "Lâu nhất kể từ micro-batch cuối của bronze-stream / silver-gold (alert StreamStalled > 300 s).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 120
+              },
+              {
+                "color": "red",
+                "value": 300
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "max(time() - finobs_stream_last_progress_timestamp_seconds)",
+          "legendFormat": "giây"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Gold cũ (giây)",
+      "description": "Tuổi phút gold mới nhất (alert GoldStale > 600 s).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 300
+              },
+              {
+                "color": "red",
+                "value": 600
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "time() - finobs_gold_last_minute_timestamp_seconds",
+          "legendFormat": "giây"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "detector-runner chạy cách đây",
+      "description": "Lần chạy detector thành công gần nhất (alert DetectorRunnerStalled > 300 s).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 120
+              },
+              {
+                "color": "red",
+                "value": 300
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "time() - finobs_detector_last_run_timestamp_seconds",
+          "legendFormat": "giây"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Kafka lag của job Spark",
+      "description": "Offset chưa đọc lớn nhất theo query (alert KafkaConsumerLagHigh > 50 000).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "max by (query) (finobs_stream_offsets_behind_latest{stat=\"max\"})",
+          "legendFormat": "{{query}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Thời gian micro-batch",
+      "description": "Micro-batch gần nhất của từng job (trigger 60 s).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "finobs_stream_batch_duration_ms",
+          "legendFormat": "{{query}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Bản ghi producer theo kết quả",
+      "description": "valid / invalid (vi phạm contract -> raw.dlq) mỗi phút theo nguồn.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "sum by (source, result) (rate(finobs_producer_records_total[5m])) * 60",
+          "legendFormat": "{{source}} {{result}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Feed cũ theo nguồn",
+      "description": "Giây kể từ bản ghi gần nhất (alert SourceStale > 120 s).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "time() - finobs_producer_last_ingest_timestamp_seconds",
+          "legendFormat": "{{source}}"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Lệch đồng hồ máy thu",
+      "description": "ms so với NTP (alert ClockSkew > 250 ms trong 15 phút).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "finobs_producer_clock_offset_ms",
+          "legendFormat": "offset"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Ổ chứa file raw: % còn trống",
+      "description": "finobs_producer_raw_volume_free_bytes / size (alert RawVolumeAlmostFull < 10 %).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 21,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "finobs_producer_raw_volume_free_bytes / finobs_producer_raw_volume_size_bytes",
+          "legendFormat": "trống"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Cảnh báo detector mới mỗi giờ",
+      "description": "Cảnh báo detector-runner ghi vào bảng alerts.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 29,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "increase(finobs_detector_alerts_inserted_total[1h])",
+          "legendFormat": "alerts/h"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Alert Prometheus đang bắn",
+      "description": "Theo tên alert, trừ Watchdog.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "finobs-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 29,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "finobs-prometheus"
+          },
+          "refId": "A",
+          "expr": "count by (alertname) (ALERTS{alertstate=\"firing\", alertname!=\"Watchdog\"})",
+          "legendFormat": "{{alertname}}"
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": []
+  }
+}

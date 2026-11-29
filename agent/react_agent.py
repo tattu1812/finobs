@@ -1,4 +1,5 @@
-"""ReAct Agent v1 với Evidence Verifier & giới hạn tài nguyên (AI, Sprint 5)."""
+"""ReAct Agent v1 với Evidence Verifier & giới hạn tài nguyên (AI, Sprint 5; Sprint 6: giao thức tool
+call đúng chuẩn OpenAI để chạy được với LLM thật, prompt v1.1, ghi token/độ trễ/chi phí)."""
 
 from __future__ import annotations
 
@@ -11,15 +12,15 @@ from typing import Any
 from agent.llm.provider import LLMProvider, ScriptedFakeLLM
 from agent.tools.readonly_tools import ReadOnlyToolkit
 
-PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "react_v1.md"
-PROMPT_VERSION = "v1.0.0"
+PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "react_v1_1.md"
+PROMPT_VERSION = "v1.1.0"
 
 
 @dataclass
 class AgentConfig:
     max_steps: int = 8
     timeout_s: float = 30.0
-    max_tokens: int = 8000
+    max_tokens: int = 8000  # tổng token qua mọi lượt; LLM thật cần nâng (run_agent.py --max-tokens)
     require_verified_evidence: bool = True
 
 
@@ -31,7 +32,14 @@ def _extract_json_block(text: str) -> dict[str, Any]:
             raw = "\n".join(lines[1:-1]).strip()
             if raw.startswith("json"):
                 raw = raw[4:].strip()
-    return json.loads(raw)
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        # LLM thật hay viết thêm câu trước/sau JSON: lấy từ '{' đầu tiên tới '}' cuối cùng.
+        start, end = raw.find("{"), raw.rfind("}")
+        if start == -1 or end <= start:
+            raise
+        return json.loads(raw[start : end + 1])
 
 
 def verify_evidence(
@@ -100,6 +108,7 @@ class ReActAgent:
         tool_observations: dict[str, str] = {}
         call_counter = 0
         total_tokens = 0
+        llm_calls: list[dict[str, Any]] = []
         final_hypotheses: list[dict[str, Any]] = []
         status = "completed"
         verification_errors: list[str] = []
@@ -114,12 +123,28 @@ class ReActAgent:
 
             resp = self.llm.complete(messages, tools)
             total_tokens += resp.tokens_used
+            llm_calls.append({"step": step, "tokens": resp.tokens_used, "prompt_tokens": resp.prompt_tokens,
+                              "completion_tokens": resp.completion_tokens, "latency_s": resp.latency_s})
 
             if resp.tool_calls:
                 step_calls = []
+                ids = []
                 for tc in resp.tool_calls:
                     call_counter += 1
-                    cid = f"call_{call_counter:03d}"
+                    ids.append((f"call_{call_counter:03d}", tc.get("id") or f"call_{call_counter:03d}"))
+                # Chuẩn OpenAI: message assistant chứa tool_calls phải đứng trước các message tool,
+                # và mỗi message tool mang đúng tool_call_id. call_NNN là id NỘI BỘ để trích bằng chứng.
+                messages.append({
+                    "role": "assistant",
+                    "content": resp.content or None,
+                    "tool_calls": [
+                        {"id": api_id, "type": "function",
+                         "function": {"name": str(tc.get("name", "")),
+                                      "arguments": json.dumps(tc.get("args") or {}, ensure_ascii=False)}}
+                        for (_cid, api_id), tc in zip(ids, resp.tool_calls)
+                    ],
+                })
+                for (cid, api_id), tc in zip(ids, resp.tool_calls):
                     tname = str(tc.get("name", ""))
                     targs = tc.get("args") or {}
                     result = self.toolkit.call(tname, targs)
@@ -128,6 +153,7 @@ class ReActAgent:
                     step_calls.append({"call_id": cid, "tool": tname, "args": targs, "result": result})
                     messages.append({
                         "role": "tool",
+                        "tool_call_id": api_id,
                         "name": tname,
                         "content": json.dumps({"call_id": cid, "result": result}, ensure_ascii=False),
                     })
@@ -157,6 +183,9 @@ class ReActAgent:
             status = "max_steps_exceeded"
 
         elapsed_s = round(time.perf_counter() - started, 4)
+        cost_fn = getattr(self.llm, "cost_usd", None)
+        cost = (cost_fn(sum(c["prompt_tokens"] for c in llm_calls), sum(c["completion_tokens"] for c in llm_calls))
+                if callable(cost_fn) else None)
         return {
             "incident_id": incident_context.get("incident_id", "INC-UNKNOWN"),
             "prompt_version": PROMPT_VERSION,
@@ -164,6 +193,9 @@ class ReActAgent:
             "steps_taken": len(trace),
             "total_tokens": total_tokens,
             "elapsed_seconds": elapsed_s,
+            "llm_model": getattr(self.llm, "model", type(self.llm).__name__),
+            "llm_calls": llm_calls,
+            "cost_usd": cost,
             "hypotheses": final_hypotheses,
             "verification_errors": verification_errors,
             "trace": trace,

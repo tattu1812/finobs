@@ -1,0 +1,66 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S221_binance_dup_eth
+title: 'binance ETHUSDT: FT03_duplicate_events (nặng, 5 phút) trên dữ liệu thật'
+fault_type: FT03_duplicate_events
+severity: high
+description: Sinh tự động (Sprint 6). Bản ghi ETHUSDT bị gửi lặp (retry không idempotent). Tiêm vào gói ngày thật
+  2026-11-25, cường độ 0.6.
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- binance
+- dup
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - binance
+  symbols:
+  - ETHUSDT
+  window:
+    start: '2026-11-25T18:52:00.000Z'
+    end: '2026-11-25T19:22:00.000Z'
+  seed: 221
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.binance.trade
+    source: binance
+    symbols:
+    - ETHUSDT
+  start_offset_s: 600
+  duration_s: 300
+  params:
+    fault_type: FT03_duplicate_events
+    intensity: 0.6
+ground_truth:
+  is_incident: true
+  fault_type: FT03_duplicate_events
+  start_offset_s: 600
+  end_offset_s: 900
+  root_cause:
+    asset: finobs:raw.binance.trade
+    component: producer binance
+    explanation: Bản ghi ETHUSDT bị gửi lặp (retry không idempotent).
+  affected_assets:
+  - finobs:raw.binance.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: trade_id_duplicate_count_1m
+    group:
+      source: binance
+    direction: up
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

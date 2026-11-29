@@ -27,4 +27,6 @@ temp/
 data/
 
 # Đầu ra injector (make bench)
-bench/
+/bench/
+# reports/bench/: kết quả baseline Sprint 5 sinh lại được
+/reports/bench/

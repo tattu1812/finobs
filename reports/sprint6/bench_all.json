@@ -1,0 +1,4373 @@
+{
+  "label": "bench_all",
+  "is_preliminary": true,
+  "data_source": "real_capture_replayed",
+  "data_period": "2026-11-25 15:00–24:00 UTC (+ đối chứng 2026-11-26); chưa đủ 14 ngày",
+  "config_frozen": true,
+  "config_frozen_at": "2026-11-29T09:25:14Z",
+  "splits": {
+    "tuning": {
+      "scenarios": 74,
+      "incidents": 66,
+      "controls": 8,
+      "detected": 62,
+      "recall": 0.9394,
+      "mttd_mean_s": 91.9,
+      "mttd_median_s": 60.0,
+      "mttd_p90_s": 180.0,
+      "alert_precision": 0.9315,
+      "scenarios_with_false_alert": 15,
+      "false_alert_minutes_per_hour": 0.757,
+      "control_false_alert_minutes_per_hour": 1.75,
+      "controls_with_false_alert": 3,
+      "false_alert_detectors": {
+        "rule_threshold": 16,
+        "historical_bounds": 12
+      },
+      "by_fault_type": {
+        "FT01_stale_feed": {
+          "n": 6,
+          "detected": 6,
+          "recall": 1.0,
+          "mttd_median_s": 180.0,
+          "first_detectors": {
+            "rule_threshold": 6
+          }
+        },
+        "FT02_volume_loss": {
+          "n": 6,
+          "detected": 6,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 6
+          }
+        },
+        "FT03_duplicate_events": {
+          "n": 6,
+          "detected": 5,
+          "recall": 0.833,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 5
+          }
+        },
+        "FT04_history_replay": {
+          "n": 6,
+          "detected": 6,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 6
+          }
+        },
+        "FT05_late_out_of_order": {
+          "n": 6,
+          "detected": 5,
+          "recall": 0.833,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "historical_bounds": 2,
+            "rule_threshold": 3
+          }
+        },
+        "FT06_clock_skew": {
+          "n": 6,
+          "detected": 4,
+          "recall": 0.667,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "historical_bounds": 4
+          }
+        },
+        "FT07_schema_drift": {
+          "n": 6,
+          "detected": 6,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 6
+          }
+        },
+        "FT08_type_precision": {
+          "n": 6,
+          "detected": 6,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 5,
+            "cross_source_c1": 1
+          }
+        },
+        "FT09_value_anomaly": {
+          "n": 6,
+          "detected": 6,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "cross_source_c1": 6
+          }
+        },
+        "FT10_cross_source_mismatch": {
+          "n": 6,
+          "detected": 6,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "cross_source_c1": 6
+          }
+        },
+        "FT12_null_spike": {
+          "n": 6,
+          "detected": 6,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 6
+          }
+        }
+      }
+    },
+    "eval": {
+      "scenarios": 58,
+      "incidents": 44,
+      "controls": 14,
+      "detected": 43,
+      "recall": 0.9773,
+      "mttd_mean_s": 75.3,
+      "mttd_median_s": 60.0,
+      "mttd_p90_s": 120.0,
+      "alert_precision": 0.91,
+      "scenarios_with_false_alert": 16,
+      "false_alert_minutes_per_hour": 0.931,
+      "control_false_alert_minutes_per_hour": 1.143,
+      "controls_with_false_alert": 4,
+      "false_alert_detectors": {
+        "historical_bounds": 20,
+        "rule_threshold": 7
+      },
+      "by_fault_type": {
+        "FT01_stale_feed": {
+          "n": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mttd_median_s": 180.0,
+          "first_detectors": {
+            "rule_threshold": 4
+          }
+        },
+        "FT02_volume_loss": {
+          "n": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 4
+          }
+        },
+        "FT03_duplicate_events": {
+          "n": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mttd_median_s": 90.0,
+          "first_detectors": {
+            "rule_threshold": 4
+          }
+        },
+        "FT04_history_replay": {
+          "n": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 4
+          }
+        },
+        "FT05_late_out_of_order": {
+          "n": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "historical_bounds": 4
+          }
+        },
+        "FT06_clock_skew": {
+          "n": 4,
+          "detected": 3,
+          "recall": 0.75,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "historical_bounds": 3
+          }
+        },
+        "FT07_schema_drift": {
+          "n": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 4
+          }
+        },
+        "FT08_type_precision": {
+          "n": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 3,
+            "cross_source_c1": 1
+          }
+        },
+        "FT09_value_anomaly": {
+          "n": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "cross_source_c1": 4
+          }
+        },
+        "FT10_cross_source_mismatch": {
+          "n": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "cross_source_c1": 4
+          }
+        },
+        "FT12_null_spike": {
+          "n": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mttd_median_s": 60.0,
+          "first_detectors": {
+            "rule_threshold": 4
+          }
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "scenario_id": "S200_binance_stale_btc",
+      "fault_type": "FT01_stale_feed",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "cross_source_c1",
+        "rule_threshold"
+      ],
+      "affected_records": 19793,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "stale"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S201_coinbase_stale_doge",
+      "fault_type": "FT01_stale_feed",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "alerts": 7,
+      "matched_alerts": 7,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "cross_source_c1",
+        "historical_bounds",
+        "rule_threshold"
+      ],
+      "affected_records": 51,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "stale"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S202_kraken_stale_ada",
+      "fault_type": "FT01_stale_feed",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ADA/USD",
+      "alerts": 4,
+      "matched_alerts": 4,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 23,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "stale"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S203_binance_stale_xrp",
+      "fault_type": "FT01_stale_feed",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "XRPUSDT",
+      "alerts": 4,
+      "matched_alerts": 4,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2308,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "stale"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S204_coinbase_stale_sol",
+      "fault_type": "FT01_stale_feed",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "cross_source_c1",
+        "rule_threshold"
+      ],
+      "affected_records": 850,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "stale"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S205_kraken_stale_eth",
+      "fault_type": "FT01_stale_feed",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ETH/USD",
+      "alerts": 4,
+      "matched_alerts": 4,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 140,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "stale"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S206_binance_stale_btc",
+      "fault_type": "FT01_stale_feed",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "alerts": 4,
+      "matched_alerts": 4,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 19078,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "stale"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S207_coinbase_stale_doge",
+      "fault_type": "FT01_stale_feed",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "alerts": 4,
+      "matched_alerts": 4,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 466,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "stale"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S208_kraken_stale_ada",
+      "fault_type": "FT01_stale_feed",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 3,
+      "early_alerts": 1,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ADA/USD",
+      "alerts": 7,
+      "matched_alerts": 4,
+      "false_alert_minutes": 3,
+      "false_alert_detectors": {
+        "historical_bounds": 3
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 19,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "stale"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S209_binance_stale_xrp",
+      "fault_type": "FT01_stale_feed",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "XRPUSDT",
+      "alerts": 4,
+      "matched_alerts": 4,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 1332,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "stale"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S210_coinbase_volloss_eth",
+      "fault_type": "FT02_volume_loss",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2202,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "volloss"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S211_kraken_volloss_btc",
+      "fault_type": "FT02_volume_loss",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "BTC/USD",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 1912,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "volloss"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S212_binance_volloss_doge",
+      "fault_type": "FT02_volume_loss",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "DOGEUSDT",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2885,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "volloss"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S213_coinbase_volloss_ada",
+      "fault_type": "FT02_volume_loss",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "alerts": 11,
+      "matched_alerts": 11,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 362,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "volloss"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S214_kraken_volloss_xrp",
+      "fault_type": "FT02_volume_loss",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "XRP/USD",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 604,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "volloss"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S215_binance_volloss_sol",
+      "fault_type": "FT02_volume_loss",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "SOLUSDT",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 8881,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "volloss"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S216_coinbase_volloss_eth",
+      "fault_type": "FT02_volume_loss",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2060,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "volloss"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S217_kraken_volloss_btc",
+      "fault_type": "FT02_volume_loss",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "BTC/USD",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 1425,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "volloss"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S218_binance_volloss_doge",
+      "fault_type": "FT02_volume_loss",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "DOGEUSDT",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2722,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "volloss"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S219_coinbase_volloss_ada",
+      "fault_type": "FT02_volume_loss",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "alerts": 12,
+      "matched_alerts": 11,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "historical_bounds": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 467,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "volloss"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S220_kraken_dup_sol",
+      "fault_type": "FT03_duplicate_events",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "SOL/USD",
+      "alerts": 1,
+      "matched_alerts": 1,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 169,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "dup"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S221_binance_dup_eth",
+      "fault_type": "FT03_duplicate_events",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 11065,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "dup"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S222_coinbase_dup_btc",
+      "fault_type": "FT03_duplicate_events",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 1,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "BTC-USD",
+      "alerts": 7,
+      "matched_alerts": 6,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 10947,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "dup"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S223_kraken_dup_doge",
+      "fault_type": "FT03_duplicate_events",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 1,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "DOGE/USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 16,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "dup"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S224_binance_dup_ada",
+      "fault_type": "FT03_duplicate_events",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "ADAUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 715,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "dup"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S225_coinbase_dup_xrp",
+      "fault_type": "FT03_duplicate_events",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "XRP-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 544,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "dup"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S226_kraken_dup_sol",
+      "fault_type": "FT03_duplicate_events",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "SOL/USD",
+      "alerts": 2,
+      "matched_alerts": 2,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 136,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "dup"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S227_binance_dup_eth",
+      "fault_type": "FT03_duplicate_events",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2917,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "dup"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S228_coinbase_dup_btc",
+      "fault_type": "FT03_duplicate_events",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "BTC-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 6265,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "dup"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S229_kraken_dup_doge",
+      "fault_type": "FT03_duplicate_events",
+      "detected": true,
+      "mttd_seconds": 120.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "DOGE/USD",
+      "alerts": 2,
+      "matched_alerts": 1,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "historical_bounds": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 25,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "dup"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S230_binance_replay_xrp",
+      "fault_type": "FT04_history_replay",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "XRPUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2714,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "replay"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S231_coinbase_replay_sol",
+      "fault_type": "FT04_history_replay",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 834,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "replay"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S232_kraken_replay_eth",
+      "fault_type": "FT04_history_replay",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ETH/USD",
+      "alerts": 4,
+      "matched_alerts": 4,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 138,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "replay"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S233_binance_replay_btc",
+      "fault_type": "FT04_history_replay",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 18486,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "replay"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S234_coinbase_replay_doge",
+      "fault_type": "FT04_history_replay",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "alerts": 3,
+      "matched_alerts": 3,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 225,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "replay"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S235_kraken_replay_ada",
+      "fault_type": "FT04_history_replay",
+      "detected": true,
+      "mttd_seconds": 120.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ADA/USD",
+      "alerts": 3,
+      "matched_alerts": 3,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 77,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "replay"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S236_binance_replay_xrp",
+      "fault_type": "FT04_history_replay",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "XRPUSDT",
+      "alerts": 6,
+      "matched_alerts": 5,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 728,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "replay"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S237_coinbase_replay_sol",
+      "fault_type": "FT04_history_replay",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 597,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "replay"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S238_kraken_replay_eth",
+      "fault_type": "FT04_history_replay",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ETH/USD",
+      "alerts": 6,
+      "matched_alerts": 5,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "historical_bounds": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 198,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "replay"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S239_binance_replay_btc",
+      "fault_type": "FT04_history_replay",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 4381,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "replay"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S240_coinbase_late_ada",
+      "fault_type": "FT05_late_out_of_order",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 1,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 290,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "late"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S241_kraken_late_xrp",
+      "fault_type": "FT05_late_out_of_order",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "XRP/USD",
+      "alerts": 11,
+      "matched_alerts": 11,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 985,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "late"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S242_binance_late_sol",
+      "fault_type": "FT05_late_out_of_order",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "SOLUSDT",
+      "alerts": 11,
+      "matched_alerts": 11,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 11569,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "late"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S243_coinbase_late_eth",
+      "fault_type": "FT05_late_out_of_order",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "alerts": 2,
+      "matched_alerts": 2,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2674,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "late"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S244_kraken_late_btc",
+      "fault_type": "FT05_late_out_of_order",
+      "detected": true,
+      "mttd_seconds": 660.0,
+      "false_positives": 2,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "BTC/USD",
+      "alerts": 3,
+      "matched_alerts": 1,
+      "false_alert_minutes": 2,
+      "false_alert_detectors": {
+        "rule_threshold": 2
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2835,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "late"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S245_binance_late_doge",
+      "fault_type": "FT05_late_out_of_order",
+      "detected": true,
+      "mttd_seconds": 660.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "DOGEUSDT",
+      "alerts": 1,
+      "matched_alerts": 1,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2283,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "late"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S246_coinbase_late_ada",
+      "fault_type": "FT05_late_out_of_order",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 190,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "late"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S247_kraken_late_xrp",
+      "fault_type": "FT05_late_out_of_order",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "XRP/USD",
+      "alerts": 11,
+      "matched_alerts": 11,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 539,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "late"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S248_binance_late_sol",
+      "fault_type": "FT05_late_out_of_order",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "SOLUSDT",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 3651,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "late"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S249_coinbase_late_eth",
+      "fault_type": "FT05_late_out_of_order",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "alerts": 11,
+      "matched_alerts": 11,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds",
+        "rule_threshold"
+      ],
+      "affected_records": 2387,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "late"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S250_kraken_skew_doge",
+      "fault_type": "FT06_clock_skew",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "DOGE/USD",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 67,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "skew"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S251_binance_skew_ada",
+      "fault_type": "FT06_clock_skew",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "ADAUSDT",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 564,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "skew"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S252_coinbase_skew_xrp",
+      "fault_type": "FT06_clock_skew",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 1,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "XRP-USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 1995,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "skew"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S253_kraken_skew_sol",
+      "fault_type": "FT06_clock_skew",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "SOL/USD",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 351,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "skew"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S254_binance_skew_eth",
+      "fault_type": "FT06_clock_skew",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 2,
+      "early_alerts": 0,
+      "misses": 1,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "alerts": 2,
+      "matched_alerts": 0,
+      "false_alert_minutes": 2,
+      "false_alert_detectors": {
+        "rule_threshold": 2
+      },
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 26004,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "skew"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S255_coinbase_skew_btc",
+      "fault_type": "FT06_clock_skew",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "BTC-USD",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 11032,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "skew"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S256_kraken_skew_doge",
+      "fault_type": "FT06_clock_skew",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 2,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "DOGE/USD",
+      "alerts": 12,
+      "matched_alerts": 10,
+      "false_alert_minutes": 2,
+      "false_alert_detectors": {
+        "historical_bounds": 2
+      },
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 45,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "skew"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S257_binance_skew_ada",
+      "fault_type": "FT06_clock_skew",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "ADAUSDT",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 824,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "skew"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S258_coinbase_skew_xrp",
+      "fault_type": "FT06_clock_skew",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "XRP-USD",
+      "alerts": 11,
+      "matched_alerts": 10,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "historical_bounds": 1
+      },
+      "first_detector": "historical_bounds",
+      "detectors_matched": [
+        "historical_bounds"
+      ],
+      "affected_records": 2061,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "skew"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S259_kraken_skew_sol",
+      "fault_type": "FT06_clock_skew",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 1,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "SOL/USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 328,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "skew"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S260_binance_schema_btc",
+      "fault_type": "FT07_schema_drift",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 6,
+      "early_alerts": 2,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "alerts": 11,
+      "matched_alerts": 5,
+      "false_alert_minutes": 6,
+      "false_alert_detectors": {
+        "historical_bounds": 5,
+        "rule_threshold": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 27923,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "schema"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S261_coinbase_schema_doge",
+      "fault_type": "FT07_schema_drift",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "alerts": 6,
+      "matched_alerts": 6,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 80,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "schema"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S262_kraken_schema_ada",
+      "fault_type": "FT07_schema_drift",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ADA/USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 47,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "schema"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S263_binance_schema_xrp",
+      "fault_type": "FT07_schema_drift",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "XRPUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 3527,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "schema"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S264_coinbase_schema_sol",
+      "fault_type": "FT07_schema_drift",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 653,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "schema"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S265_kraken_schema_eth",
+      "fault_type": "FT07_schema_drift",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ETH/USD",
+      "alerts": 6,
+      "matched_alerts": 5,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 196,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "schema"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S266_binance_schema_btc",
+      "fault_type": "FT07_schema_drift",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 7651,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "schema"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S267_coinbase_schema_doge",
+      "fault_type": "FT07_schema_drift",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "alerts": 6,
+      "matched_alerts": 5,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "historical_bounds": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 58,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "schema"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S268_kraken_schema_ada",
+      "fault_type": "FT07_schema_drift",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 2,
+      "early_alerts": 1,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ADA/USD",
+      "alerts": 7,
+      "matched_alerts": 5,
+      "false_alert_minutes": 2,
+      "false_alert_detectors": {
+        "rule_threshold": 2
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 110,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "schema"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S269_binance_schema_xrp",
+      "fault_type": "FT07_schema_drift",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "XRPUSDT",
+      "alerts": 6,
+      "matched_alerts": 5,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "historical_bounds": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 895,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "schema"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S270_coinbase_precision_eth",
+      "fault_type": "FT08_type_precision",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 1,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "alerts": 6,
+      "matched_alerts": 5,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 901,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "precision"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S271_kraken_precision_btc",
+      "fault_type": "FT08_type_precision",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "BTC/USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 864,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "precision"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S272_binance_precision_doge",
+      "fault_type": "FT08_type_precision",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "DOGEUSDT",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1",
+        "rule_threshold"
+      ],
+      "affected_records": 1526,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "precision"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S273_coinbase_precision_ada",
+      "fault_type": "FT08_type_precision",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 114,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "precision"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S274_kraken_precision_xrp",
+      "fault_type": "FT08_type_precision",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 3,
+      "early_alerts": 1,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "XRP/USD",
+      "alerts": 8,
+      "matched_alerts": 5,
+      "false_alert_minutes": 3,
+      "false_alert_detectors": {
+        "historical_bounds": 3
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 238,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "precision"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S275_binance_precision_sol",
+      "fault_type": "FT08_type_precision",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "SOLUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2900,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "precision"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S276_coinbase_precision_eth",
+      "fault_type": "FT08_type_precision",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 599,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "precision"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S277_kraken_precision_btc",
+      "fault_type": "FT08_type_precision",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "BTC/USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 1193,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "precision"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S278_binance_precision_doge",
+      "fault_type": "FT08_type_precision",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "DOGEUSDT",
+      "alerts": 10,
+      "matched_alerts": 10,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1",
+        "rule_threshold"
+      ],
+      "affected_records": 863,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "precision"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S279_coinbase_precision_ada",
+      "fault_type": "FT08_type_precision",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 129,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "precision"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S280_kraken_x1000_sol",
+      "fault_type": "FT09_value_anomaly",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "SOL/USD",
+      "alerts": 3,
+      "matched_alerts": 3,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 78,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "x1000"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S281_binance_x1000_eth",
+      "fault_type": "FT09_value_anomaly",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "alerts": 4,
+      "matched_alerts": 3,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 7314,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "x1000"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S282_coinbase_x1000_btc",
+      "fault_type": "FT09_value_anomaly",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "BTC-USD",
+      "alerts": 3,
+      "matched_alerts": 3,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 4216,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "x1000"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S283_kraken_x1000_doge",
+      "fault_type": "FT09_value_anomaly",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "DOGE/USD",
+      "alerts": 3,
+      "matched_alerts": 3,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 33,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "x1000"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S284_binance_x1000_ada",
+      "fault_type": "FT09_value_anomaly",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "ADAUSDT",
+      "alerts": 3,
+      "matched_alerts": 3,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 376,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "x1000"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S285_coinbase_x1000_xrp",
+      "fault_type": "FT09_value_anomaly",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "XRP-USD",
+      "alerts": 3,
+      "matched_alerts": 3,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 268,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "x1000"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S286_kraken_x1000_sol",
+      "fault_type": "FT09_value_anomaly",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "SOL/USD",
+      "alerts": 3,
+      "matched_alerts": 3,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 73,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "x1000"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S287_binance_x1000_eth",
+      "fault_type": "FT09_value_anomaly",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "alerts": 3,
+      "matched_alerts": 3,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 1929,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "x1000"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S288_coinbase_x1000_btc",
+      "fault_type": "FT09_value_anomaly",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 3,
+      "early_alerts": 1,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "BTC-USD",
+      "alerts": 6,
+      "matched_alerts": 3,
+      "false_alert_minutes": 3,
+      "false_alert_detectors": {
+        "historical_bounds": 3
+      },
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 4654,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "x1000"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S289_kraken_x1000_doge",
+      "fault_type": "FT09_value_anomaly",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "DOGE/USD",
+      "alerts": 3,
+      "matched_alerts": 3,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 7,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "x1000"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S290_binance_mismatch_xrp",
+      "fault_type": "FT10_cross_source_mismatch",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "XRPUSDT",
+      "alerts": 2,
+      "matched_alerts": 2,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 4424,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "mismatch"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S291_coinbase_mismatch_sol",
+      "fault_type": "FT10_cross_source_mismatch",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "alerts": 15,
+      "matched_alerts": 15,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 2106,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "mismatch"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S292_kraken_mismatch_eth",
+      "fault_type": "FT10_cross_source_mismatch",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ETH/USD",
+      "alerts": 3,
+      "matched_alerts": 2,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 733,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "mismatch"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S293_binance_mismatch_btc",
+      "fault_type": "FT10_cross_source_mismatch",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "alerts": 16,
+      "matched_alerts": 15,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 71361,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "mismatch"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S294_coinbase_mismatch_doge",
+      "fault_type": "FT10_cross_source_mismatch",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 1,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "alerts": 17,
+      "matched_alerts": 16,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 359,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "mismatch"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S295_kraken_mismatch_ada",
+      "fault_type": "FT10_cross_source_mismatch",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ADA/USD",
+      "alerts": 14,
+      "matched_alerts": 14,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 169,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "mismatch"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S296_binance_mismatch_xrp",
+      "fault_type": "FT10_cross_source_mismatch",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "XRPUSDT",
+      "alerts": 2,
+      "matched_alerts": 2,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 3805,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "mismatch"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S297_coinbase_mismatch_sol",
+      "fault_type": "FT10_cross_source_mismatch",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "alerts": 15,
+      "matched_alerts": 15,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 1230,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "mismatch"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S298_kraken_mismatch_eth",
+      "fault_type": "FT10_cross_source_mismatch",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "ETH/USD",
+      "alerts": 2,
+      "matched_alerts": 2,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 595,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "mismatch"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S299_binance_mismatch_btc",
+      "fault_type": "FT10_cross_source_mismatch",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "alerts": 15,
+      "matched_alerts": 15,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "cross_source_c1",
+      "detectors_matched": [
+        "cross_source_c1"
+      ],
+      "affected_records": 41613,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "mismatch"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S300_coinbase_null_ada",
+      "fault_type": "FT12_null_spike",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 105,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "null"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S301_kraken_null_xrp",
+      "fault_type": "FT12_null_spike",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "XRP/USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 191,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "null"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S302_binance_null_sol",
+      "fault_type": "FT12_null_spike",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "SOLUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 3002,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "null"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S303_coinbase_null_eth",
+      "fault_type": "FT12_null_spike",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 1118,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "coinbase",
+        "null"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S304_kraken_null_btc",
+      "fault_type": "FT12_null_spike",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "BTC/USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 864,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "kraken",
+        "null"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S305_binance_null_doge",
+      "fault_type": "FT12_null_spike",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "DOGEUSDT",
+      "alerts": 6,
+      "matched_alerts": 5,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 1305,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "tuning",
+        "binance",
+        "null"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S306_coinbase_null_ada",
+      "fault_type": "FT12_null_spike",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 85,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "null"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S307_kraken_null_xrp",
+      "fault_type": "FT12_null_spike",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 2,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "kraken",
+      "symbol": "XRP/USD",
+      "alerts": 7,
+      "matched_alerts": 5,
+      "false_alert_minutes": 2,
+      "false_alert_detectors": {
+        "historical_bounds": 2
+      },
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 208,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "kraken",
+        "null"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S308_binance_null_sol",
+      "fault_type": "FT12_null_spike",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "binance",
+      "symbol": "SOLUSDT",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 2518,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "binance",
+        "null"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S309_coinbase_null_eth",
+      "fault_type": "FT12_null_spike",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": true,
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "alerts": 5,
+      "matched_alerts": 5,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": "rule_threshold",
+      "detectors_matched": [
+        "rule_threshold"
+      ],
+      "affected_records": 715,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "eval",
+        "coinbase",
+        "null"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S310_control_binance_eth",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 5,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "alerts": 5,
+      "matched_alerts": 0,
+      "false_alert_minutes": 5,
+      "false_alert_detectors": {
+        "historical_bounds": 4,
+        "rule_threshold": 1
+      },
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "tuning",
+        "binance"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S311_control_coinbase_sol",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "tuning",
+        "coinbase"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S312_control_kraken_xrp",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "kraken",
+      "symbol": "XRP/USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "tuning",
+        "kraken"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S313_control_binance_ada",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "binance",
+      "symbol": "ADAUSDT",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "tuning",
+        "binance"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S314_control_coinbase_doge",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "alerts": 1,
+      "matched_alerts": 0,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "tuning",
+        "coinbase"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S315_control_kraken_btc",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "kraken",
+      "symbol": "BTC/USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "tuning",
+        "kraken"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S316_control_binance_eth",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "alerts": 1,
+      "matched_alerts": 0,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "tuning",
+        "binance"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S317_control_coinbase_sol",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "tuning",
+        "coinbase"
+      ],
+      "split": "tuning"
+    },
+    {
+      "scenario_id": "S318_control_binance_eth",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "binance"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S319_control_coinbase_sol",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "coinbase"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S320_control_kraken_xrp",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "kraken",
+      "symbol": "XRP/USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "kraken"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S321_control_binance_ada",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "binance",
+      "symbol": "ADAUSDT",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "binance"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S322_control_coinbase_doge",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 3,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "alerts": 3,
+      "matched_alerts": 0,
+      "false_alert_minutes": 3,
+      "false_alert_detectors": {
+        "historical_bounds": 2,
+        "rule_threshold": 1
+      },
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "coinbase"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S323_control_kraken_btc",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "kraken",
+      "symbol": "BTC/USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "kraken"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S324_control_binance_eth",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "binance"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S325_control_coinbase_sol",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "coinbase"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S326_control_binance_btc",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "binance",
+        "clock_skewed_day"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S327_control_coinbase_eth",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "coinbase",
+        "clock_skewed_day"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S328_control_kraken_sol",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 2,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "kraken",
+      "symbol": "SOL/USD",
+      "alerts": 2,
+      "matched_alerts": 0,
+      "false_alert_minutes": 2,
+      "false_alert_detectors": {
+        "historical_bounds": 1,
+        "rule_threshold": 1
+      },
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "kraken",
+        "clock_skewed_day"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S329_control_binance_xrp",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 2,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "binance",
+      "symbol": "XRPUSDT",
+      "alerts": 2,
+      "matched_alerts": 0,
+      "false_alert_minutes": 2,
+      "false_alert_detectors": {
+        "historical_bounds": 1,
+        "rule_threshold": 1
+      },
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "binance",
+        "clock_skewed_day"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S330_control_coinbase_ada",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 1,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "alerts": 1,
+      "matched_alerts": 0,
+      "false_alert_minutes": 1,
+      "false_alert_detectors": {
+        "rule_threshold": 1
+      },
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "coinbase",
+        "clock_skewed_day"
+      ],
+      "split": "eval"
+    },
+    {
+      "scenario_id": "S331_control_kraken_doge",
+      "fault_type": "control",
+      "detected": false,
+      "mttd_seconds": null,
+      "false_positives": 0,
+      "early_alerts": 0,
+      "misses": 0,
+      "is_incident": false,
+      "source": "kraken",
+      "symbol": "DOGE/USD",
+      "alerts": 0,
+      "matched_alerts": 0,
+      "false_alert_minutes": 0,
+      "false_alert_detectors": {},
+      "first_detector": null,
+      "detectors_matched": [],
+      "affected_records": 0,
+      "window_hours": 0.5,
+      "tags": [
+        "sprint6",
+        "generated",
+        "real_data",
+        "control",
+        "eval",
+        "kraken",
+        "clock_skewed_day"
+      ],
+      "split": "eval"
+    }
+  ]
+}

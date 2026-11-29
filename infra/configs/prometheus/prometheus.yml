@@ -48,6 +48,12 @@ scrape_configs:
       - targets:
           - pipeline-exporter:8001
 
+  # Sprint 6: detector chạy liên tục trên metric store (alert DetectorRunnerStalled).
+  - job_name: detector-runner
+    static_configs:
+      - targets:
+          - detector-runner:8002
+
   - job_name: alertmanager
     static_configs:
       - targets:

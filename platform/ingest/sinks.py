@@ -90,6 +90,14 @@ class Metrics:
             "finobs_producer_clock_offset_ms",
             "Lệch đồng hồ máy producer so với NTP (dương = máy chậm)", registry=reg,
         )
+        self.raw_volume_free = Gauge(
+            "finobs_producer_raw_volume_free_bytes",
+            "Dung lượng trống của ổ chứa file raw (volume raw_data)", registry=reg,
+        )
+        self.raw_volume_size = Gauge(
+            "finobs_producer_raw_volume_size_bytes",
+            "Tổng dung lượng ổ chứa file raw (volume raw_data)", registry=reg,
+        )
 
 
 # --------------------------------------------------------------------------
