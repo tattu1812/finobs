@@ -38,7 +38,12 @@ class ZScoreSingleSourceDetector(BaseDetector):
         min_samples: int = 10,
         robust_mad: bool = True,
         min_scale: float = 1e-6,
+        directions: dict[str, str] | None = None,
+        metrics: list[str] | None = None,
     ) -> None:
+        """directions: {metric: "up" | "down" | "both"} (Sprint 6). Ví dụ trade_count_1m chỉ
+        báo khi GIẢM: số trade tăng vọt thường là thị trường sôi động (S100), không phải lỗi.
+        metrics: chỉ xét các metric này (None = mọi metric)."""
         if window < 2:
             raise ValueError("window phải >= 2")
         if min_samples < 2:
@@ -50,6 +55,11 @@ class ZScoreSingleSourceDetector(BaseDetector):
         self.min_samples = min_samples
         self.robust_mad = robust_mad
         self.min_scale = min_scale
+        self.directions = dict(directions or {})
+        for metric, direction in self.directions.items():
+            if direction not in ("up", "down", "both"):
+                raise ValueError(f"direction của {metric} phải là up/down/both")
+        self.metrics = set(metrics) if metrics else None
 
     def _compute_score(self, hist: list[float], value: float) -> tuple[float, float, float]:
         """Trả về (abs_z_score, center, scale)."""
@@ -97,6 +107,8 @@ class ZScoreSingleSourceDetector(BaseDetector):
             source = str(obs.get("source", "unknown"))
             symbol = str(obs.get("symbol", "unknown"))
             metric = str(obs.get("metric", "value"))
+            if self.metrics is not None and metric not in self.metrics:
+                continue
             ts = str(obs.get("ts", ""))
             asset = str(obs.get("asset") or f"finobs:raw.{source}.trade")
 
@@ -105,7 +117,9 @@ class ZScoreSingleSourceDetector(BaseDetector):
 
             if len(hist_buf) >= self.min_samples:
                 score, center, scale = self._compute_score(list(hist_buf), val)
-                if score > self.threshold:
+                direction = self.directions.get(metric, "both")
+                wrong_way = (direction == "up" and val < center) or (direction == "down" and val > center)
+                if score > self.threshold and not wrong_way:
                     capped_score = 999.0 if math.isinf(score) else round(score, 4)
                     alerts.append(
                         DetectorAlert(
@@ -125,6 +139,7 @@ class ZScoreSingleSourceDetector(BaseDetector):
                                 "threshold": self.threshold,
                                 "window_samples": len(hist_buf),
                                 "robust_mad": self.robust_mad,
+                                "direction": direction,
                             },
                         )
                     )
