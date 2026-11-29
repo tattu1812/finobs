@@ -1,0 +1,24 @@
+Sun Nov 29 10:55:14 UTC 2026
+docker compose --env-file .env -f infra/docker-compose.yml --profile ops --profile timesync ps
+NAME                       IMAGE                                        COMMAND                  SERVICE             CREATED             STATUS                       PORTS
+finobs-airflow-postgres    postgres:16                                  "docker-entrypoint.s…"   airflow-postgres    About an hour ago   Up About an hour (healthy)   5432/tcp
+finobs-airflow-scheduler   finobs-airflow:local                         "/usr/bin/dumb-init …"   airflow-scheduler   42 minutes ago      Up 42 minutes                8080/tcp
+finobs-airflow-webserver   finobs-airflow:local                         "/usr/bin/dumb-init …"   airflow-webserver   42 minutes ago      Up 42 minutes                0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+finobs-alertmanager        prom/alertmanager:v0.28.1                    "/bin/sh /etc/alertm…"   alertmanager        About an hour ago   Up About an hour (healthy)   0.0.0.0:9093->9093/tcp, [::]:9093->9093/tcp
+finobs-bronze-stream       finobs-spark:local                           "/opt/entrypoint.sh …"   bronze-stream       2 days ago          Up About an hour
+finobs-grafana             grafana/grafana:11.6.0                       "/run.sh"                grafana             2 days ago          Up 2 hours                   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+finobs-iceberg-rest        tabulario/iceberg-rest:1.6.0                 "java -jar iceberg-r…"   iceberg-rest        2 days ago          Up 2 hours                   0.0.0.0:8181->8181/tcp, [::]:8181->8181/tcp
+finobs-kafka               apache/kafka:3.9.1                           "/__cacert_entrypoin…"   kafka               2 days ago          Up 2 hours (healthy)         0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+finobs-marquez-api         marquezproject/marquez:0.50.0                "/usr/src/app/entryp…"   marquez-api         2 days ago          Up About an hour             0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp
+finobs-marquez-postgres    postgres:16                                  "docker-entrypoint.s…"   marquez-postgres    2 days ago          Up 2 hours (healthy)         5432/tcp
+finobs-metrics-collector   finobs-app:local                             "python observabilit…"   metrics-collector   2 days ago          Up 2 hours                   8000/tcp
+finobs-metrics-postgres    postgres:16                                  "docker-entrypoint.s…"   metrics-postgres    2 days ago          Up 2 hours (healthy)         0.0.0.0:5435->5432/tcp, [::]:5435->5432/tcp
+finobs-minio               dappros/minio:RELEASE.2025-09-07T16-13-09Z   "/usr/bin/docker-ent…"   minio               2 days ago          Up 2 hours (healthy)         0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+finobs-pipeline-exporter   finobs-app:local                             "python observabilit…"   pipeline-exporter   2 days ago          Up 2 hours                   8000/tcp
+finobs-producer            finobs-app:local                             "python platform/ing…"   producer            2 days ago          Up 2 hours (healthy)         8000/tcp
+finobs-prometheus          prom/prometheus:v3.5.0                       "/bin/prometheus --c…"   prometheus          2 days ago          Up About an hour             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+finobs-silver-gold         finobs-spark:local                           "/opt/entrypoint.sh …"   silver-gold         2 days ago          Up About an hour
+finobs-spark-master        finobs-spark:local                           "/opt/entrypoint.sh …"   spark-master        2 days ago          Up About an hour             0.0.0.0:7077->7077/tcp, [::]:7077->7077/tcp, 0.0.0.0:8082->8080/tcp, [::]:8082->8080/tcp
+finobs-spark-worker        finobs-spark:local                           "/opt/entrypoint.sh …"   spark-worker        2 days ago          Up About an hour
+finobs-timesync            alpine:3.20                                  "ntpd -d -n -p time.…"   timesync            2 days ago          Up 2 hours
+finobs-trino               trinodb/trino:477                            "/usr/lib/trino/bin/…"   trino               2 days ago          Up About an hour (healthy)   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp

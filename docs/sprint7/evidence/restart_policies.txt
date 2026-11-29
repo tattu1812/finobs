@@ -1,0 +1,22 @@
+Sun Nov 29 10:55:10 UTC 2026
+/finobs-airflow-postgres | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-airflow-scheduler | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-airflow-webserver | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-alertmanager | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-bronze-stream | Policy=unless-stopped | Status=running | Restarts=23
+/finobs-grafana | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-iceberg-rest | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-kafka | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-marquez-api | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-marquez-postgres | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-metrics-collector | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-metrics-postgres | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-minio | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-pipeline-exporter | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-producer | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-prometheus | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-silver-gold | Policy=unless-stopped | Status=running | Restarts=23
+/finobs-spark-master | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-spark-worker | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-timesync | Policy=unless-stopped | Status=running | Restarts=0
+/finobs-trino | Policy=unless-stopped | Status=running | Restarts=0

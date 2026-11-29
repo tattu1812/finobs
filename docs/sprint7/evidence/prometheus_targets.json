@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-11-29T10:55:20.362405+00:00",
+  "total": 8,
+  "up": 8,
+  "targets": [
+    {
+      "job": "airflow",
+      "health": "up"
+    },
+    {
+      "job": "alertmanager",
+      "health": "up"
+    },
+    {
+      "job": "producer",
+      "health": "up"
+    },
+    {
+      "job": "prometheus",
+      "health": "up"
+    },
+    {
+      "job": "spark-master",
+      "health": "up"
+    },
+    {
+      "job": "spark-streaming",
+      "health": "up"
+    },
+    {
+      "job": "spark-streaming",
+      "health": "up"
+    },
+    {
+      "job": "spark-worker",
+      "health": "up"
+    }
+  ]
+}

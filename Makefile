@@ -22,7 +22,7 @@ TRINO = docker exec finobs-trino trino --output-format ALIGNED --execute
 .PHONY: help check build up down stop restart ps logs venv clock-check record analyze \
 	validate-contracts validate-scenarios test test-agent test-observability test-platform test-reconcile \
 	lineage bronze-check official-check load-official up-core timesync reprocess gold-check \
-	completeness-check bench test-spark reconcile replay
+	completeness-check bench test-spark reconcile replay test-airflow
 
 help:
 	@echo "FinObs commands:"
@@ -60,6 +60,7 @@ help:
 	@echo "  make test-platform      - Producer (Kafka writer) + bộ nạp file chính thức"
 	@echo "  make test-observability - Collector trade_count, freshness, vòng chạy liên tục"
 	@echo "  make test-agent         - 5 tool agent, RCA heuristic"
+	@echo "  make test-airflow       - Reconciliation regression and Airflow integration tests"
 	@echo "  make test-spark         - Logic silver/gold trên Spark local (trong image finobs-spark)"
 	@echo "  make lineage            - In đồ thị lineage (MARQUEZ_URL=http://localhost:5000 để dùng Marquez thật)"
 
@@ -85,7 +86,7 @@ stop:
 	$(COMPOSE_ALL) stop
 
 restart:
-	$(COMPOSE) restart
+	$(COMPOSE_ALL) restart
 
 ps:
 	$(COMPOSE_ALL) ps
@@ -131,6 +132,17 @@ test-observability: $(PY_DEP)
 test-spark:
 	docker run --rm -v "$(CURDIR):/repo:ro" -w /repo -e PYTHONDONTWRITEBYTECODE=1 finobs-spark:local \
 	  sh -c 'PYTHONPATH=/opt/spark/python:$$(ls /opt/spark/python/lib/py4j-*.zip) python3 -m unittest tests.test_silver_gold -v'
+
+# Reconciliation regression and Airflow integration tests.
+# Isolated container: no network, read-only repository.
+test-airflow:
+	docker run --rm --network none \
+	  -v "$(CURDIR):/workspace:ro" -w /workspace \
+	  -e PYTHONDONTWRITEBYTECODE=1 \
+	  --entrypoint python finobs-airflow:local \
+	  -m unittest tests.test_reconcile tests.test_gap_detection \
+	  tests.test_reconcile_backfill tests.test_binance_official \
+	  tests.test_airflow_reconcile -v
 
 test-reconcile: $(PY_DEP)
 	$(PY) -m unittest tests.test_gap_detection tests.test_reconcile -v

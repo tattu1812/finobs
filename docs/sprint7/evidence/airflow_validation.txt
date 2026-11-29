@@ -1,0 +1,21 @@
+Sun Nov 29 10:55:24 UTC 2026
+===== AIRFLOW HEALTH =====
+{"dag_processor": {"latest_dag_processor_heartbeat": null, "status": null}, "metadatabase": {"status": "healthy"}, "scheduler": {"latest_scheduler_heartbeat": "2026-11-29T10:55:19.598492+00:00", "status": "healthy"}, "triggerer": {"latest_triggerer_heartbeat": null, "status": null}}
+===== DAG STATUS =====
+dag_id                  | fileloc                                      | owners | is_paused
+========================+==============================================+========+==========
+binance_official_daily  | /opt/airflow/dags/binance_official_daily.py  | DE     | True
+binance_reconcile_daily | /opt/airflow/dags/binance_reconcile_daily.py | DE     | True
+iceberg_maintenance     | /opt/airflow/dags/iceberg_maintenance.py     | PL     | True
+
+===== DAG IMPORT ERRORS =====
+No data found
+===== ENVIRONMENT =====
+METRIC DSN: PRESENT
+TRINO URL: PRESENT
+===== REPORT VOLUME =====
+Name=finobs_airflow_reports | Driver=local
+===== SCHEDULER REPORT =====
+FinObs Sprint 7 persistence test
+===== WEBSERVER REPORT =====
+FinObs Sprint 7 persistence test

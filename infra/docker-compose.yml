@@ -44,11 +44,13 @@ x-airflow-common: &airflow-common
     ICEBERG_REST_URI: http://iceberg-rest:8181
     S3_ENDPOINT: http://minio:9000
     TRINO_URL: http://trino:8080
+    FINOBS_METRIC_DSN: postgresql://finobs:${METRICS_DB_PASSWORD}@metrics-postgres:5432/finobs_metrics
     MARQUEZ_URL: http://marquez-api:5000
     # REST API cho pipeline-exporter (trạng thái DAG run).
     AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
   volumes:
     - ./airflow/dags:/opt/airflow/dags
+    - airflow_reports:/opt/finobs/reports
   networks:
     - finobs-network
 
@@ -110,6 +112,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    restart: unless-stopped
     networks:
       - finobs-network
 
@@ -522,6 +525,9 @@ services:
       timeout: 5s
       retries: 3
     mem_limit: 128m
+    restart: unless-stopped
+    networks:
+      - finobs-network
 
   # Trạng thái DAG run của Airflow cho Prometheus (pipeline health).
   pipeline-exporter:
@@ -580,6 +586,7 @@ volumes:
   minio_data:
   iceberg_catalog_data:
   airflow_postgres_data:
+  airflow_reports:
   marquez_postgres_data:
   metrics_postgres_data:
   prometheus_data:

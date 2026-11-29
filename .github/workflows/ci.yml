@@ -79,6 +79,9 @@ jobs:
       - name: Build Docker images
         run: docker compose --env-file .env -f infra/docker-compose.yml --profile ops build
 
+      - name: Test reconciliation and Airflow integration
+        run: make test-airflow
+
       - name: Test silver/gold on Spark (trong image finobs-spark)
         run: make test-spark
 
