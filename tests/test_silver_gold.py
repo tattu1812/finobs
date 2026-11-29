@@ -82,6 +82,21 @@ class SilverGoldTest(unittest.TestCase):
         self.assertEqual({(r["source"], r["_drop"]): r["count"] for r in stats.collect()}, {("kraken", "late"): 1})
         self.assertEqual(keep.first()["ingest_ts"], ts(base["ingest_time"]))  # giữ bản nhận sớm nhất
 
+    def test_coinbase_reconnect_resend_is_deduplicated(self):
+        """DE-4 (Sprint 6): mỗi lần kết nối lại, Coinbase gửi lại các trade gần nhất (thấy ~15 000 bản
+        trùng trong raw 25–26/11). Silver phải còn đúng một dòng mỗi event_id, giữ bản nhận đầu."""
+        first = fixture("coinbase")[:5]
+        resent = []
+        for env in first:
+            again = json.loads(json.dumps(env))
+            again["ingest_time"] = (ts(env["ingest_time"]) + timedelta(seconds=2)).isoformat()[:23] + "Z"
+            again["transport"]["is_snapshot"] = True
+            resent.append(again)
+        keep, _ = sg.clean(sg.parse_bronze(self.bronze(first + resent)))
+        self.assertEqual(keep.count(), len({e["event_id"] for e in first}))
+        kept = {r["event_id"]: r["ingest_ts"] for r in keep.collect()}
+        self.assertEqual(kept, {e["event_id"]: ts(e["ingest_time"]) for e in first})
+
     def test_ohlcv_and_vwap(self):
         minute = datetime(2026, 11, 25, 10, 0)
         rows = [("kraken", "BTC/USD", "BTC-USD", minute + timedelta(seconds=s), tid, Decimal(p), Decimal(q))
