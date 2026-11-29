@@ -151,3 +151,37 @@ Tài liệu này là hợp đồng giao tiếp chính thức cho Sprint 4 giữa
 - **Phân tách kịch bản (`evaluation/bench/benchmark_split.yaml`)**: 11 kịch bản `tuning` và 11 kịch bản `eval` (tổng 22 kịch bản phủ 8 loại lỗi `FT01`–`FT12` + đối chứng).
 - **Ngày biến động (`evaluation/volatile_days.yaml`)**: danh sách ngày mô phỏng/lịch sử và tiêu chí chọn ngày kiểm thử cảnh báo giả.
 - **Mục tiêu M2–M6 sơ bộ**: [`docs/sprint5/targets-m2-m6.md`](sprint5/targets-m2-m6.md), quy trình thí nghiệm [`docs/sprint5/experiment-protocol.md`](sprint5/experiment-protocol.md), slide demo [`docs/sprint5/demo-slides-outline.md`](sprint5/demo-slides-outline.md).
+
+# Hợp đồng Giao tiếp — Sprint 6
+
+## PL (Sprint 6) — Độ bền hạ tầng
+- **Không bind mount file đơn lẻ từ host** (sự cố 26/11): cấu hình Spark, Trino, Prometheus, Alertmanager, Marquez nằm trong image (`infra/<service>/Dockerfile`). Sửa rule Prometheus rồi `make up` (có `--build`). CI chặn bằng `tests/test_infra_robustness.py`.
+- **Dead man's switch**: `HEARTBEAT_URL` (`.env`) -> Alertmanager gửi alert `Watchdog` mỗi 5 phút (receiver `heartbeat`, `url_file`, không lộ URL trong config).
+- **Metric mới của producer**: `finobs_producer_raw_volume_free_bytes`, `finobs_producer_raw_volume_size_bytes`; alert `RawVolumeAlmostFull`, `RawVolumeFillingUp`; `ClockSkew` nâng lên high (`for: 15m`). Bỏ `HostLowMemory`/`HostDiskAlmostFull` (dựa trên node_exporter không có trong stack).
+- **Thử mở rộng**: `infra/replay/scalability.py` (`make scalability`), chỉ chạy trên máy không thu.
+
+## DE (Sprint 6) — Gói ngày dữ liệu thật
+- `platform/batch/export_day.py` (`make export-day DATE=...`): `data/real/<ngày>/<nguồn>.jsonl.gz` (raw_event đúng như producer nhận: **giữ thứ tự đến và bản trùng tự nhiên**; `--dedupe` để bỏ) + `manifest.json` (`records`, `duplicates`, `duplicates_removed`, `minutes_covered`, `gaps` > 5 phút, `truncated_files`, `is_partial_day`, `clock.latency_trustworthy`, `sha256`). Kiểm lại: `--verify`.
+- File gzip cụt (producer bị tắt cứng) được đọc tới lần flush cuối, ghi trong `truncated_files`.
+
+## OB (Sprint 6) — Detector C1, luật ngưỡng, detector-runner
+- `observability/detectors/cross_source.py` (`cross_source_c1`): so mức giá và lợi suất phút của mỗi sàn với **trung vị mọi sàn** cho cùng tài sản (`base_asset`: BTCUSDT / BTC-USD / BTC/USD -> BTC). Evidence có `attribution`: `cross_sectional_median` (>= 3 sàn) hoặc `ambiguous_2_sources`.
+- `observability/detectors/rules.py` (`rule_threshold`): luật `metric op threshold` trên metric cấu trúc (vi phạm contract, trùng/hở/đảo trade ID, feed im).
+- `observability/detectors/features.py`: bản ghi raw (theo thứ tự đến) -> metric phút, `ts` = **cuối phút**.
+- `observability/detectors/suite.py`: `run_suite(observations, config, history=...)` — một cấu hình (`config/detectors.yaml`) cho cả service lẫn bench. `zscore_single` có thêm `metrics` và `directions` (`trade_count_1m: down`).
+- **Bảng `alerts`** (`observability/store/005_alerts.sql`): `alert_id` (băm detector|metric|source|symbol|ts, idempotent), `detector, metric, source, symbol, asset, ts, detected_at, severity, score, observed, baseline, evidence (jsonb), status, incident_id`.
+- **Service `detector-runner`** (`observability/detectors/runner.py`, compose): mỗi 60 s đọc 180 phút metric store, cửa sổ phát hiện 10 phút; metric `finobs_detector_last_run_timestamp_seconds` (alert `DetectorRunnerStalled`).
+- Collector thêm `close_price_1m` `{source, symbol_std}` từ `gold.ohlcv_1m` (đầu vào C1).
+
+## AI (Sprint 6) — Bộ tool hợp nhất, LLM thật
+- `ReadOnlyToolkit` là bộ tool duy nhất của agent; `Toolbox` chỉ là backend. Dựng: `ReadOnlyToolkit()` (giả), `.live(dsn, marquez_url, trino_url)` (thật: `list_alerts` đọc bảng `alerts`, `query_table` qua Trino/PostgreSQL), `.from_world(world, jobs=..., violation_store=...)` (kịch bản bench).
+- Giao thức tool call chuẩn OpenAI: message `assistant` có `tool_calls[].id` đứng trước các message `tool` có `tool_call_id`. `call_NNN` là id nội bộ để trích bằng chứng.
+- Kết quả `diagnose()` thêm `llm_model`, `llm_calls[]` (`prompt_tokens`, `completion_tokens`, `latency_s`), `cost_usd` (cần `FINOBS_LLM_PRICE_IN_PER_MTOK`, `FINOBS_LLM_PRICE_OUT_PER_MTOK`). Prompt `agent/prompts/react_v1_1.md` (`v1.1.0`).
+
+## EV (Sprint 6) — FinObs-Bench trên dữ liệu thật
+- `evaluation/bench/generate_scenarios.py` -> `evaluation/scenarios/generated/` (132 kịch bản: 110 sự cố, 11 loại lỗi; 22 đối chứng) + `evaluation/bench/benchmark_split_s6.yaml` (tách **theo thời gian**, eval 44 %). Schema v2 thêm `kraken` vào enum nguồn (thay đổi bổ sung, kịch bản cũ vẫn hợp lệ).
+- Injector thêm `FT04_history_replay`, `FT08_type_precision`, `FT10_cross_source_mismatch` và `inject_fault_window` (tiêm theo khoảng thời gian).
+- Runner `evaluation/bench/run_sprint6_eval.py` -> `reports/sprint6/bench_<split>.{json,csv}`; tuning `tune_detectors.py` (chỉ tập tuning, đóng băng `config/detectors.yaml`); RCA `run_rca_eval.py` -> `reports/sprint6/rca_<split>.json`.
+- `run_sprint5_baseline.py` bỏ fallback stub (stub cũ đọc `fault_type` của kịch bản).
+- `mttd_harness.evaluate_mttd(..., strict_after_start=True)` (Sprint 6 dùng): cảnh báo có `detected_at` đúng bằng `start_ts` là báo sớm, vì metric gắn `ts` = cuối phút nên phút đó chỉ chứa dữ liệu trước lỗi.
+- Định nghĩa trade ID trong `features.py`: hở tính trên tập ID đã sắp; "đến muộn" = tới sau > 2 s so với lần đầu có ID lớn hơn (Coinbase gửi theo lô, mới nhất trước).

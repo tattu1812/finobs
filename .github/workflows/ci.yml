@@ -55,7 +55,7 @@ jobs:
       - name: Validate data contracts (fixtures)
         run: make validate-contracts PY=python VALIDATE_IN=tests/fixtures/raw
 
-      - name: Validate evaluation scenarios (v2, v1 cũ, ca lỗi, unit test)
+      - name: Validate evaluation scenarios (v2, 132 kịch bản sinh tự động, v1 cũ, ca lỗi, unit test)
         run: make validate-scenarios PY=python
 
       - name: Test platform (producer, adapter Kraken, nạp file chính thức, injector)
@@ -78,6 +78,9 @@ jobs:
 
       - name: Test Sprint 5 (detector, ReAct agent, tool chỉ-đọc, backfill, replay, baseline)
         run: make test-sprint5 PY=python
+
+      - name: Test Sprint 6 (C1, luật ngưỡng, detector-runner, bench dữ liệu thật, agent LLM, hạ tầng)
+        run: make test-sprint6 PY=python
 
       - name: Prepare environment
         run: cp .env.example .env

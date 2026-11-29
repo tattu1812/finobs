@@ -70,3 +70,16 @@ rm -rf bench/replay_*.jsonl bench/replay.ckpt
 # Nếu đã tạo topic Kafka replay.* trên môi trường test cục bộ:
 docker exec finobs-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --delete --topic "replay\..*"
 ```
+
+## 6. Gói ngày dữ liệu thật và thử mở rộng (Sprint 6)
+
+```bash
+make export-day DATE=2026-11-25          # volume raw_data -> data/real/2026-11-25 (+ manifest.json)
+python platform/batch/export_day.py --verify --date 2026-11-25 --out data/real   # kiểm SHA-256
+make scalability DATE=2026-11-25 START=2026-11-25T20:00:00.000Z   # replay 10/100/500 mã + thời gian detector -> reports/sprint6/scalability.md
+```
+
+Gói ngày giữ **thứ tự đến** (thứ tự file rồi dòng của producer) và **bản trùng tự nhiên** (Coinbase gửi lại khi kết nối lại; `--dedupe` để bỏ), đọc được cả file
+gzip bị cụt. Bench Sprint 6 (`make bench-s6`) và RCA (`make rca-s6`) đọc gói này, không bao giờ chạm máy
+đang thu.
+

@@ -1,0 +1,66 @@
+% DRAFT Experimental design (Sprint 6). Scripts: evaluation/bench/generate_scenarios.py,
+% run_sprint6_eval.py, tune_detectors.py, run_rca_eval.py. Numbers about the data come from
+% data/real/<day>/manifest.json (platform/batch/export_day.py).
+
+\section{Experimental Design}
+\label{sec:experiments}
+
+\subsection{Data}
+
+The evaluation uses trades captured live by the FinObs producer, not synthetic
+streams. The planned 14-day capture was cut short: between 25 and 28 November 2026 the
+capture produced about 30 hours of data because the streaming cluster failed to
+restart after a host reboot (Section~\ref{sec:limitations}). We therefore evaluate on
+the longest continuous segment, 25 November 14:15--24:00 UTC (6.6 million trades from
+the three crypto exchanges; Kraken from 14:36), and use 26 November 07:30--11:00 UTC,
+a day on which the collector's clock was off by about two seconds, only for control
+windows. Each day is exported to a self-contained package that keeps the stream
+exactly as the producer received it: original arrival order and natural duplicates
+(Coinbase re-sends recent trades after every reconnect; removing them would hide the
+false alerts they cause). Truncated gzip files are salvaged up to the last flush, and
+a SHA-256 digest lets every experiment be re-run on identical bytes.
+
+\subsection{Benchmark}
+
+FinObs-Bench (Sprint 6) contains 132 scenarios generated deterministically from a
+seed: 110 incidents covering 11 fault types of our taxonomy (stale feed, volume loss,
+duplicates, history replay, late and out-of-order arrival, clock skew, schema drift,
+type and precision errors, value anomaly, cross-source mismatch, null spike) times
+10 variants of exchange, asset (BTC, ETH, SOL, XRP, ADA, DOGE), intensity and start
+time, plus 22 fault-free control windows. Each scenario is a 30-minute window; the
+fault is injected into a copy of the real records for one exchange and asset, starting
+10 minutes into the window and lasting 3 to 15 minutes depending on the fault type.
+Detectors also receive the 45 minutes before the window for warm-up, and the other two
+exchanges for the same asset. A metric is time-stamped at the end of its minute, so an
+alert stamped exactly at the fault start was computed from pre-fault data; the scorer
+counts it as early, not as a detection.
+
+\paragraph{No leakage.} Detectors receive only metrics computed from records; the
+fault type and the injection window are used solely by the scorer. This replaces a
+Sprint-5 runner whose fallback detector read the scenario's fault type and emitted a
+structural alert for it; without that fallback the Sprint-5 baseline detection rate
+on its own evaluation set falls from 100\,\% to 22\,\%.
+
+\paragraph{Split by time.} Tuning windows start between 17:10 and 19:00 UTC and end
+by 19:30 (between 15:01 and 16:12 the collector's NTP offset jumped between
+\(-0.5\) and \(+3.0\)\,s, so that period and its 45-minute warm-up are excluded); evaluation windows start at or after 19:30, plus the six control windows of
+26 November. The evaluation split holds 58 of the 132 scenarios (44\,\%). Detector
+parameters are chosen by coordinate descent on the tuning split only, maximising
+\(J = \#\text{detected incidents} - \#\text{scenarios with a false alert}\), and are
+frozen before the evaluation split is run.
+
+\subsection{Metrics}
+
+\begin{itemize}
+  \item \textbf{Recall} (M2): share of incidents with at least one alert on the faulty
+  exchange between the fault start and 300\,s after its end.
+  \item \textbf{False alerts} (M2): alerts on another exchange or outside that interval,
+  counted as distinct (exchange, minute) pairs and normalised per hour of data.
+  \item \textbf{MTTD} (M4): time from the fault start to the first matching alert.
+  \item \textbf{AC@\(k\)} (M5): share of detected incidents whose true root-cause
+  dataset is among the top \(k\) candidates; the diagnoser sees every alert in
+  \([t-15\,\text{min}, t+5\,\text{min}]\) around the first alert \(t\), including false
+  ones on other exchanges.
+  \item \textbf{Evidence grounding} (M6): share of agent conclusions accepted by the
+  evidence verifier.
+\end{itemize}

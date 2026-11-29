@@ -1,0 +1,35 @@
+% DRAFT Limitations and threats to validity (Sprint 6).
+
+\section{Limitations and Threats to Validity}
+\label{sec:limitations}
+
+\paragraph{Short capture.} The design called for 14 days of continuous data. The
+first capture produced about 30 hours: after a host reboot on 26 November, every
+container that bind-mounted a single configuration file from the WSL filesystem
+(Spark, Trino, Prometheus, Marquez) failed with ``not a directory'' and was not
+retried, so the streaming pipeline stopped for 52 hours; the monitoring stack failed
+with it, so no alert was sent. Configuration is now baked into the images, a
+regression test forbids single-file mounts, and an external heartbeat reports a dead
+monitoring stack. All results are therefore from one trading day (plus control
+windows from a second) and are labelled preliminary. A day of crypto trading does
+not cover weekly patterns, exchange maintenance windows or major market events.
+
+\paragraph{Injected faults.} Faults are injected into real records, but their shape
+follows our taxonomy and our injector; real incidents may be subtler (partial
+corruption, slow drift over days). Faults are injected at the source layer, so the
+root-cause benchmark mostly tests attribution to the right exchange rather than
+localisation deep in the pipeline.
+
+\paragraph{Clock skew.} On 26 November the collector's clock was about two seconds
+off for the whole day; latency measurements from that day are not trustworthy and
+are used only to test whether the detectors raise false alerts under a wrong clock.
+
+\paragraph{LLM agent.} The agent loop, tools, evidence verifier and cost accounting
+are implemented and tested against a scripted model, and the harness runs the agent
+three times per incident when an API key is available. At the time of writing no key
+was configured, so AC@\(k\) is reported for the lineage heuristic only; agent results
+are future work and must not be inferred from the heuristic.
+
+\paragraph{Two-exchange assets.} Cross-source attribution needs at least three
+exchanges. For assets quoted on two exchanges the deviation is symmetric and C1 can
+only guess which side is wrong.
