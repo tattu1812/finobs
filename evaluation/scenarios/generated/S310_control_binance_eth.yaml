@@ -1,0 +1,36 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S310_control_binance_eth
+title: Đối chứng binance ETHUSDT lúc 2026-11-25 17:12 (không tiêm lỗi)
+fault_type: FT09_value_anomaly
+severity: low
+description: 'Sinh tự động (Sprint 6). Cửa sổ dữ liệu thật không tiêm lỗi: giờ giao dịch bình thường'
+tags:
+- sprint6
+- generated
+- real_data
+- control
+- tuning
+- binance
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - binance
+  symbols:
+  - ETHUSDT
+  window:
+    start: '2026-11-25T17:12:00.000Z'
+    end: '2026-11-25T17:42:00.000Z'
+  seed: 310
+injection: null
+ground_truth:
+  is_incident: false
+  must_not_alert:
+  - metric: close_price
+    group:
+      source: binance
+    note: Biến động thị trường hợp lệ không được báo động
+evaluation:
+  metrics:
+  - false_positive_count

@@ -1,0 +1,38 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S328_control_kraken_sol
+title: Đối chứng kraken SOL/USD lúc 2026-11-26 10:08 (không tiêm lỗi)
+fault_type: FT09_value_anomaly
+severity: low
+description: 'Sinh tự động (Sprint 6). Cửa sổ dữ liệu thật không tiêm lỗi: ngày 26/11, đồng hồ máy thu lệch ~2 s
+  (kiểm báo giả do đồng hồ)'
+tags:
+- sprint6
+- generated
+- real_data
+- control
+- eval
+- kraken
+- clock_skewed_day
+input:
+  mode: replay
+  dataset: data/real/2026-11-26
+  sources:
+  - kraken
+  symbols:
+  - SOL/USD
+  window:
+    start: '2026-11-26T10:08:00.000Z'
+    end: '2026-11-26T10:38:00.000Z'
+  seed: 328
+injection: null
+ground_truth:
+  is_incident: false
+  must_not_alert:
+  - metric: close_price
+    group:
+      source: kraken
+    note: Biến động thị trường hợp lệ không được báo động
+evaluation:
+  metrics:
+  - false_positive_count

@@ -118,3 +118,66 @@ class MarquezRuns:
             "first_failure_at": min(failures, default=None),
             "runs": runs[:limit],
         }
+
+
+def alert_to_tool_format(alert: dict) -> dict:
+    """Cảnh báo detector (DetectorAlert.as_dict hoặc dòng bảng alerts) -> định dạng tool list_alerts."""
+    evidence = alert.get("evidence") or {}
+    observed = alert.get("observed")
+    baseline = alert.get("baseline")
+    if observed is None:
+        observed = evidence.get("value", alert.get("score", 0.0))
+    if baseline is None:
+        baseline = evidence.get("center", evidence.get("baseline_bps", 0.0))
+    detected = alert["detected_at"]
+    detected = _iso(detected) if isinstance(detected, datetime) else str(detected)
+    group = {"source": str(alert.get("source", "")), "symbol": str(alert.get("symbol", ""))}
+    message = f"{alert.get('detector')}: {alert.get('metric')} bất thường ở {group['source']} {group['symbol']}"
+    if isinstance(evidence.get("rule"), str):
+        message += f" (luật {evidence['rule']})"
+    if evidence.get("attribution"):
+        message += f" (so chéo các sàn: {evidence['attribution']})"
+    return {
+        "alert_id": str(alert.get("alert_id") or f"{alert.get('detector')}-{detected}"),
+        "metric": str(alert.get("metric", "")), "group": group, "asset": str(alert.get("asset", "")),
+        "detected_at": detected, "severity": str(alert.get("severity", "medium")),
+        "observed": float(observed if isinstance(observed, (int, float)) else 0.0),
+        "baseline": float(baseline if isinstance(baseline, (int, float)) else 0.0),
+        "status": str(alert.get("status", "open")), "message": message,
+    }
+
+
+class AlertStore:
+    """list_alerts thật: đọc bảng alerts (observability/store/005_alerts.sql) do detector-runner ghi."""
+
+    def __init__(self, dsn: str | None = None, connect=None):
+        if connect is None:
+            import psycopg
+
+            def connect():
+                return psycopg.connect(dsn, connect_timeout=5)
+
+        self._connect = connect
+
+    def alerts(self, start: datetime, end: datetime, severities: list[str], asset: str | None = None,
+               limit: int = 200) -> list[dict]:
+        sql = """
+            SELECT alert_id, detector, metric, source, symbol, asset, detected_at, severity, observed,
+                   baseline, evidence, status
+            FROM alerts
+            WHERE detected_at >= %s AND detected_at < %s AND severity = ANY(%s)"""
+        params: list = [start, end, list(severities)]
+        if asset:
+            sql += " AND asset = %s"
+            params.append(asset)
+        sql += " ORDER BY detected_at LIMIT %s"
+        params.append(limit)
+        with self._connect() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(sql, params)
+                cols = [d[0] for d in cursor.description]
+                rows = [dict(zip(cols, r)) for r in cursor.fetchall()]
+        for row in rows:
+            if isinstance(row.get("evidence"), str):
+                row["evidence"] = json.loads(row["evidence"])
+        return [alert_to_tool_format(r) for r in rows]

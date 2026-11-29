@@ -1,0 +1,773 @@
+{
+  "incidents": 44,
+  "detected": 43,
+  "heuristic": {
+    "ac1_on_detected": 0.8372,
+    "ac3_on_detected": 1.0,
+    "ac1_end_to_end": 0.8182,
+    "single_candidate_incidents": 34,
+    "multi_candidate_incidents": 9,
+    "ac1_multi_candidate": 0.2222,
+    "max_candidates": 3,
+    "mttdiag_median_s": 0.0009,
+    "evidence_grounded_rate": null
+  },
+  "agent": {
+    "status": "not_run",
+    "reason": "Không có FINOBS_LLM_API_KEY: kết quả agent LLM thật chưa đo (không thay bằng LLM giả)."
+  },
+  "rows": [
+    {
+      "scenario_id": "S206_binance_stale_btc",
+      "split": "eval",
+      "fault_type": "FT01_stale_feed",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0011,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S207_coinbase_stale_doge",
+      "split": "eval",
+      "fault_type": "FT01_stale_feed",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0006,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S208_kraken_stale_ada",
+      "split": "eval",
+      "fault_type": "FT01_stale_feed",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade",
+          "finobs:raw.coinbase.trade",
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0011,
+        "verified": true,
+        "ac1": false,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S209_binance_stale_xrp",
+      "split": "eval",
+      "fault_type": "FT01_stale_feed",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0005,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S216_coinbase_volloss_eth",
+      "split": "eval",
+      "fault_type": "FT02_volume_loss",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0005,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S217_kraken_volloss_btc",
+      "split": "eval",
+      "fault_type": "FT02_volume_loss",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0005,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S218_binance_volloss_doge",
+      "split": "eval",
+      "fault_type": "FT02_volume_loss",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0006,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S219_coinbase_volloss_ada",
+      "split": "eval",
+      "fault_type": "FT02_volume_loss",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade",
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0011,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S226_kraken_dup_sol",
+      "split": "eval",
+      "fault_type": "FT03_duplicate_events",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 180.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0007,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S227_binance_dup_eth",
+      "split": "eval",
+      "fault_type": "FT03_duplicate_events",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0007,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S228_coinbase_dup_btc",
+      "split": "eval",
+      "fault_type": "FT03_duplicate_events",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0006,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S229_kraken_dup_doge",
+      "split": "eval",
+      "fault_type": "FT03_duplicate_events",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 120.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade",
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0008,
+        "verified": true,
+        "ac1": false,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S236_binance_replay_xrp",
+      "split": "eval",
+      "fault_type": "FT04_history_replay",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0007,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S237_coinbase_replay_sol",
+      "split": "eval",
+      "fault_type": "FT04_history_replay",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0008,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S238_kraken_replay_eth",
+      "split": "eval",
+      "fault_type": "FT04_history_replay",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.kraken.trade",
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0009,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S239_binance_replay_btc",
+      "split": "eval",
+      "fault_type": "FT04_history_replay",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0008,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S246_coinbase_late_ada",
+      "split": "eval",
+      "fault_type": "FT05_late_out_of_order",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0007,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S247_kraken_late_xrp",
+      "split": "eval",
+      "fault_type": "FT05_late_out_of_order",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0006,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S248_binance_late_sol",
+      "split": "eval",
+      "fault_type": "FT05_late_out_of_order",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0006,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S249_coinbase_late_eth",
+      "split": "eval",
+      "fault_type": "FT05_late_out_of_order",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0007,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S256_kraken_skew_doge",
+      "split": "eval",
+      "fault_type": "FT06_clock_skew",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade",
+          "finobs:raw.coinbase.trade",
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.001,
+        "verified": true,
+        "ac1": false,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S257_binance_skew_ada",
+      "split": "eval",
+      "fault_type": "FT06_clock_skew",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0006,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S258_coinbase_skew_xrp",
+      "split": "eval",
+      "fault_type": "FT06_clock_skew",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.kraken.trade",
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0008,
+        "verified": true,
+        "ac1": false,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S259_kraken_skew_sol",
+      "split": "eval",
+      "fault_type": "FT06_clock_skew",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": false,
+      "mttd_seconds": null
+    },
+    {
+      "scenario_id": "S266_binance_schema_btc",
+      "split": "eval",
+      "fault_type": "FT07_schema_drift",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0007,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S267_coinbase_schema_doge",
+      "split": "eval",
+      "fault_type": "FT07_schema_drift",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade",
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0015,
+        "verified": true,
+        "ac1": false,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S268_kraken_schema_ada",
+      "split": "eval",
+      "fault_type": "FT07_schema_drift",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0007,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S269_binance_schema_xrp",
+      "split": "eval",
+      "fault_type": "FT07_schema_drift",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0008,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S276_coinbase_precision_eth",
+      "split": "eval",
+      "fault_type": "FT08_type_precision",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0015,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S277_kraken_precision_btc",
+      "split": "eval",
+      "fault_type": "FT08_type_precision",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0017,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S278_binance_precision_doge",
+      "split": "eval",
+      "fault_type": "FT08_type_precision",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0125,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S279_coinbase_precision_ada",
+      "split": "eval",
+      "fault_type": "FT08_type_precision",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0016,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S286_kraken_x1000_sol",
+      "split": "eval",
+      "fault_type": "FT09_value_anomaly",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0015,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S287_binance_x1000_eth",
+      "split": "eval",
+      "fault_type": "FT09_value_anomaly",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0012,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S288_coinbase_x1000_btc",
+      "split": "eval",
+      "fault_type": "FT09_value_anomaly",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade",
+          "finobs:raw.coinbase.trade",
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0028,
+        "verified": true,
+        "ac1": false,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S289_kraken_x1000_doge",
+      "split": "eval",
+      "fault_type": "FT09_value_anomaly",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0023,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S296_binance_mismatch_xrp",
+      "split": "eval",
+      "fault_type": "FT10_cross_source_mismatch",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0017,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S297_coinbase_mismatch_sol",
+      "split": "eval",
+      "fault_type": "FT10_cross_source_mismatch",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0019,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S298_kraken_mismatch_eth",
+      "split": "eval",
+      "fault_type": "FT10_cross_source_mismatch",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0028,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S299_binance_mismatch_btc",
+      "split": "eval",
+      "fault_type": "FT10_cross_source_mismatch",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0018,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S306_coinbase_null_ada",
+      "split": "eval",
+      "fault_type": "FT12_null_spike",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0012,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S307_kraken_null_xrp",
+      "split": "eval",
+      "fault_type": "FT12_null_spike",
+      "truth": "finobs:raw.kraken.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade",
+          "finobs:raw.coinbase.trade",
+          "finobs:raw.kraken.trade"
+        ],
+        "elapsed_s": 0.0022,
+        "verified": true,
+        "ac1": false,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S308_binance_null_sol",
+      "split": "eval",
+      "fault_type": "FT12_null_spike",
+      "truth": "finobs:raw.binance.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.binance.trade"
+        ],
+        "elapsed_s": 0.0201,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    },
+    {
+      "scenario_id": "S309_coinbase_null_eth",
+      "split": "eval",
+      "fault_type": "FT12_null_spike",
+      "truth": "finobs:raw.coinbase.trade",
+      "detected": true,
+      "mttd_seconds": 60.0,
+      "heuristic": {
+        "candidates": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "elapsed_s": 0.0018,
+        "verified": true,
+        "ac1": true,
+        "ac3": true
+      }
+    }
+  ]
+}

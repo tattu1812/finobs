@@ -1,5 +1,5 @@
-# Image finobs-app: producer (platform/ingest/produce.py) và collector metric
-# (observability/collectors/run_loop.py). Build context: gốc repo.
+# Image finobs-app: producer (platform/ingest/produce.py), collector metric
+# (observability/collectors/run_loop.py) và detector-runner (observability/detectors/runner.py). Build context: gốc repo.
 FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
@@ -13,6 +13,7 @@ COPY platform/contracts/ platform/contracts/
 COPY platform/ingest/ platform/ingest/
 COPY platform/lineage.py platform/lineage.py
 COPY observability/collectors/ observability/collectors/
+COPY observability/detectors/ observability/detectors/
 COPY observability/slo/ observability/slo/
 COPY observability/store/ observability/store/
 COPY observability/metric_catalog.yaml observability/

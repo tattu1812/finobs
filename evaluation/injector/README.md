@@ -44,3 +44,19 @@ python evaluation/injector/inject.py S005.yaml --kafka localhost:9092 \
 
 Injector v2 (≥ 8 loại: thêm FT04 phát lại lịch sử, FT05 trễ/sai thứ tự, FT11 job lỗi, FT12 null), harness
 chạy pipeline trên namespace `bench` và đo MTTD / MTTDiag theo `bench.scenarios`.
+
+## Injector v2 (Sprint 4) và tiêm theo thời gian (Sprint 6)
+
+`evaluation/injector/injector_v2.py` (dùng trong bench, không ghi Kafka/Iceberg thật): 11 loại lỗi
+`FT01, FT02, FT03, FT04, FT05, FT06, FT07, FT08, FT09, FT10, FT12`. Sprint 6 thêm:
+
+| Mã | Cách tiêm | Ai phải bắt |
+|---|---|---|
+| FT04 phát lại lịch sử | gửi lại bản ghi ngay trước cửa sổ, giữ `event_id` và `event_time` cũ | luật trùng trade ID, độ trễ ingest |
+| FT08 sai kiểu / độ chính xác | Binance 2 chữ số thập phân, Coinbase dạng mũ, Kraken số thay vì chuỗi | data contract |
+| FT10 lệch giữa các sàn | giá một sàn trượt đều `+intensity × 5 %` (vẫn đúng kiểu) | detector C1 |
+
+`inject_fault_window(records, fault_type, source, symbol, start_ts, end_ts, intensity, seed)` tiêm mọi bản
+ghi của (nguồn, mã) có `ingest_time` trong khoảng; ground truth dùng đúng khoảng khai báo và ghi
+`affected_records`.
+

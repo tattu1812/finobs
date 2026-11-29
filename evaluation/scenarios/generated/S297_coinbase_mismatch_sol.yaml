@@ -1,0 +1,66 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S297_coinbase_mismatch_sol
+title: 'coinbase SOL-USD: FT10_cross_source_mismatch (nặng, 15 phút) trên dữ liệu thật'
+fault_type: FT10_cross_source_mismatch
+severity: high
+description: Sinh tự động (Sprint 6). Giá SOL-USD trượt đều vài phần trăm so với các sàn khác. Tiêm vào gói ngày
+  thật 2026-11-25, cường độ 0.4.
+tags:
+- sprint6
+- generated
+- real_data
+- eval
+- coinbase
+- mismatch
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - coinbase
+  symbols:
+  - SOL-USD
+  window:
+    start: '2026-11-25T21:33:00.000Z'
+    end: '2026-11-25T22:03:00.000Z'
+  seed: 297
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.coinbase.trade
+    source: coinbase
+    symbols:
+    - SOL-USD
+  start_offset_s: 600
+  duration_s: 900
+  params:
+    fault_type: FT10_cross_source_mismatch
+    intensity: 0.4
+ground_truth:
+  is_incident: true
+  fault_type: FT10_cross_source_mismatch
+  start_offset_s: 600
+  end_offset_s: 1500
+  root_cause:
+    asset: finobs:raw.coinbase.trade
+    component: ánh xạ tỷ giá coinbase
+    explanation: Giá SOL-USD trượt đều vài phần trăm so với các sàn khác.
+  affected_assets:
+  - finobs:raw.coinbase.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: close_price
+    group:
+      source: coinbase
+    direction: shift
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

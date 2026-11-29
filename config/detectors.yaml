@@ -1,16 +1,60 @@
-# Cấu hình mặc định cho các detector baseline (OB, Sprint 5)
-# Tham số dùng chung, không tinh chỉnh quá khớp (overfit) vào tập eval.
-
+# Cấu hình detector (OB). Sprint 5: hai baseline. Sprint 6: thêm C1 đối chứng chéo, luật ngưỡng,
+# chiều cảnh báo theo metric. Dùng chung cho service detector-runner và bench offline
+# (observability/detectors/suite.py).
+#
+# ĐÃ ĐÓNG BĂNG bởi evaluation/bench/tune_detectors.py: tham số chỉ được chọn trên tập TUNING
+# (evaluation/bench/benchmark_split_s6.yaml). Mọi thay đổi sau ngày đóng băng phải ghi lý do trong
+# docs/sprint6/summary.md và chạy lại toàn bộ eval. Báo cáo tuning: reports/sprint6/tuning.md.
+frozen: true
+frozen_at: '2026-11-29T09:25:14Z'
+tuned_on: 'benchmark_split_s6.yaml: tuning (74 kịch bản), J = phát hiện - 1 x kịch
+  bản có báo giả'
 zscore_single:
-  window: 30
-  threshold: 3.5
+  enabled: true
+  metrics:
+  - trade_count_1m
+  directions:
+    trade_count_1m: down
+    ingest_delay_p95_ms: both
+  window: 60
+  threshold: 12.0
   min_samples: 10
   robust_mad: true
-  min_scale: 1.0e-6
-
+  min_scale: 1.0e-06
 historical_bounds:
+  enabled: true
+  metrics:
+  - ingest_delay_p95_ms
   lower_quantile: 0.01
   upper_quantile: 0.99
-  margin_factor: 0.25
+  margin_factor: 1.0
   min_fit_samples: 10
   kll_k: 200
+cross_source_c1:
+  enabled: true
+  level_threshold_bps: 150.0
+  return_threshold_bps: 40.0
+  k_mad: 8.0
+  window: 120
+  min_samples: 10
+rules:
+- metric: contract_violation_count_1m
+  op: '>'
+  threshold: 0
+  severity: high
+- metric: trade_id_duplicate_count_1m
+  op: '>'
+  threshold: 5
+  severity: medium
+- metric: trade_id_out_of_order_count_1m
+  op: '>'
+  threshold: 0
+  severity: medium
+- metric: trade_id_gap_missing_1m
+  op: '>'
+  threshold: 0
+  severity: medium
+- metric: last_live_trade_age_seconds
+  op: '>'
+  threshold: 180
+  severity: high

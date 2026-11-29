@@ -1,0 +1,66 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S300_coinbase_null_ada
+title: 'coinbase ADA-USD: FT12_null_spike (nhẹ, 5 phút) trên dữ liệu thật'
+fault_type: FT12_null_spike
+severity: medium
+description: Sinh tự động (Sprint 6). Giá ADA-USD rỗng (null) hàng loạt. Tiêm vào gói ngày thật 2026-11-25, cường
+  độ 1.0.
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- coinbase
+- 'null'
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - coinbase
+  symbols:
+  - ADA-USD
+  window:
+    start: '2026-11-25T18:26:00.000Z'
+    end: '2026-11-25T18:56:00.000Z'
+  seed: 300
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.coinbase.trade
+    source: coinbase
+    symbols:
+    - ADA-USD
+  start_offset_s: 600
+  duration_s: 300
+  params:
+    fault_type: FT12_null_spike
+    intensity: 1.0
+ground_truth:
+  is_incident: true
+  fault_type: FT12_null_spike
+  start_offset_s: 600
+  end_offset_s: 900
+  root_cause:
+    asset: finobs:raw.coinbase.trade
+    component: adapter coinbase
+    explanation: Giá ADA-USD rỗng (null) hàng loạt.
+  affected_assets:
+  - finobs:raw.coinbase.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: null_price_count_1m
+    group:
+      source: coinbase
+    direction: up
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

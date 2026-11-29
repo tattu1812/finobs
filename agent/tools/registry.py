@@ -75,6 +75,7 @@ class Toolbox:
         self.marquez = marquez
         self.metric_store = metric_store
         self.violation_store = None   # live_backends.ViolationStore
+        self.alert_store = None       # live_backends.AlertStore (bảng alerts của detector-runner, Sprint 6)
         self.job_runs_backend = None  # live_backends.MarquezRuns
         self.specs = {name: load_spec(name) for name in TOOL_NAMES}
         self._in = {n: Draft202012Validator(s["input_schema"]) for n, s in self.specs.items()}
@@ -96,12 +97,13 @@ class Toolbox:
 
     @classmethod
     def live(cls, dsn: str, marquez_url: str) -> Toolbox:
-        """Mọi backend thật đang có: metric store (query_metric, get_contract_violations),
-        Marquez (get_lineage, get_job_runs). list_alerts vẫn đọc dữ liệu giả tới khi có detector."""
-        from agent.tools.live_backends import MarquezRuns, ViolationStore
+        """Mọi backend thật: metric store (query_metric, get_contract_violations), bảng alerts
+        (list_alerts, Sprint 6), Marquez (get_lineage, get_job_runs)."""
+        from agent.tools.live_backends import AlertStore, MarquezRuns, ViolationStore
 
         tb = cls.with_metric_store(dsn, marquez_url)
         tb.violation_store = ViolationStore(dsn)
+        tb.alert_store = AlertStore(dsn)
         tb.job_runs_backend = MarquezRuns(HttpTransport(marquez_url))
         return tb
 
@@ -130,6 +132,12 @@ class Toolbox:
     def _list_alerts(self, args: dict) -> dict:
         start, end = _window(args)
         floor = SEVERITY.index(args.get("min_severity", "low"))
+        if self.alert_store is not None:
+            try:
+                alerts = self.alert_store.alerts(start, end, SEVERITY[floor:], args.get("asset"))
+            except Exception as exc:  # noqa: BLE001
+                raise ToolError("backend_unavailable", f"Bảng alerts lỗi: {exc}") from exc
+            return {"count": len(alerts), "alerts": alerts}
         alerts = [
             a for a in self.world.alerts
             if start <= parse_iso(a["detected_at"]) < end

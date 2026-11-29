@@ -5,7 +5,7 @@ nhiều nguồn (Binance, Coinbase, VN30 qua vnstock), kiểm tra dữ liệu th
 (độ tươi, khối lượng, phân phối...) và dùng một agent LLM để chẩn đoán nguyên nhân gốc khi dữ liệu hỏng âm thầm
 (*silent data failures*): trùng lặp, đổi schema, lệch đồng hồ, dữ liệu cũ...
 
-> Trạng thái: đang phát triển, đã xong **Sprint 5** (replay tool, z-score & historical-bounds detectors, ReAct agent v1, stream-completeness dashboard, 22 kịch bản evaluation, baseline sơ bộ). Xem [Trạng thái dự án](#trạng-thái-dự-án).
+> Trạng thái: đang phát triển, đã xong **Sprint 6** (detector C1 đối chứng chéo và detector-runner chạy liên tục, FinObs-Bench 132 kịch bản trên dữ liệu thật, agent dùng được LLM thật, sửa độ bền hạ tầng sau sự cố 26/11). Số liệu vẫn **sơ bộ**: mới có ~1 ngày dữ liệu thật, chưa đủ 14 ngày. Xem [Trạng thái dự án](#trạng-thái-dự-án).
 
 ---
 
@@ -53,25 +53,27 @@ flowchart LR
     INJ[Injector<br/>bench.*] -. tiêm lỗi .-> P
 ```
 
-Đã hoàn thiện (Sprint 5): 3 sàn crypto + vnstock → Kafka → bronze → silver → gold, DAG nạp & đối soát D+1 file chính thức,
+Đã hoàn thiện (tới Sprint 6): 3 sàn crypto + vnstock → Kafka → bronze → silver → gold, DAG nạp & đối soát D+1 file chính thức,
 metric 5 trụ cột + completeness/reconciliation + sketch profiling + SLO burn rate, OpenLineage từ mọi job, gộp sự cố & xếp hạng RCA, injector v2 + MTTD harness, backup/restore,
-**replay tool** (phát lại dữ liệu lịch sử tốc độ cao, namespace cách ly), **z-score & historical-bounds detectors** (baseline C2), **ReAct agent v1** (5 tools + LLM loop), **stream-completeness dashboard & backfill**, **22 evaluation scenarios** (tuning/eval split), baseline sơ bộ M2–M6.
-Chưa có: detector C1 chạy trên dữ liệu thật liên tục, benchmark ≥ 100 kịch bản, API/dashboard nghiệp vụ.
+**replay tool** (phát lại dữ liệu lịch sử tốc độ cao, namespace cách ly), **z-score & historical-bounds detectors** (baseline C2), **ReAct agent v1** (5 tools + LLM loop), **stream-completeness dashboard & backfill**, **detector C1** (đối chứng chéo 3 sàn) + luật ngưỡng chạy liên tục (`detector-runner` → bảng `alerts`), **FinObs-Bench 132 kịch bản trên dữ liệu thật** (11 loại lỗi, tách tuning/eval theo thời gian), agent ReAct gọi được LLM thật (OpenAI-compatible).
+Chưa có: đợt thu 14 ngày liên tục, số đo agent với LLM thật (chưa có API key), API/dashboard nghiệp vụ.
 
 ## Trạng thái dự án
 
 | Mảng | Đã có | Chưa có |
 |---|---|---|
-| **Hạ tầng** | Compose 25 service chia profile (lõi / `ops` / `timesync`), `mem_limit` từng service; init tự động; Alertmanager → Telegram; DAG bảo trì Iceberg & đối soát D+1; script backup/restore & runbook; Helm phác thảo; CI build image + chạy test Spark; **replay tool** (`make replay`, namespace `replay.`, 1×–max speed, pause/resume, seed cố định) | Template Helm cho các thành phần còn lại, cấu hình production |
-| **Ingest** | Producer 24/7: Binance, Coinbase, **Kraken** (WS) và vnstock (poll trong phiên HOSE); kiểm contract từng bản ghi (vi phạm → `raw.dlq`); đo NTP | Schema riêng cho vnstock |
+| **Hạ tầng** | Compose 25 service chia profile (lõi / `ops` / `timesync`), `mem_limit` từng service; init tự động; Alertmanager → Telegram + **heartbeat ngoài** (`HEARTBEAT_URL`); cấu hình nằm trong image (không bind mount file đơn lẻ, sự cố 26/11); DAG bảo trì Iceberg & đối soát D+1; script backup/restore & runbook; Helm phác thảo; CI build image + chạy test Spark; **replay tool** (`make replay`, namespace `replay.`, 1×–max speed, pause/resume, seed cố định); thử mở rộng 10/100/500 mã (`make scalability`) | Template Helm cho các thành phần còn lại, cấu hình production |
+| **Ingest** | Producer 24/7: Binance, Coinbase, **Kraken** (WS) và vnstock (poll trong phiên HOSE); kiểm contract từng bản ghi (vi phạm → `raw.dlq`); đo NTP; đo dung lượng ổ raw; **gói ngày dữ liệu thật** (`make export-day`) | Schema riêng cho vnstock |
 | **Data contract** | Contract 1.1.0 + contract Sprint 4 (`gap_detection`, `reconciliation`, `sketch_profiling`); **bronze bị khóa** trong đợt thu ([quy định](docs/conventions/bronze-freeze.md), CI chặn) | Contract cho bảng silver/gold |
 | **Xử lý dữ liệu** | Bronze (trigger 60 s); **silver** (DECIMAL, taker side, `symbol_std`, khử trùng, bỏ bản ghi trễ > 10 phút); **gold** OHLCV 1 phút, VWAP, spread 3 sàn; `make reprocess` tính lại từ đầu bronze | vnstock silver (`vn_quotes`), dbt |
 | **Lineage** | Mọi job phát OpenLineage về Marquez theo [quy ước tên](docs/conventions/lineage-naming.md) | Facet chi tiết (schema, số dòng) |
-| **Giám sát** | Pipeline health (Kafka lag, thời gian micro-batch, job đứng, gold cũ, DAG lỗi); alert hạ tầng (`infra-alerts`) & **SLO burn rate** (`slo-burn-rate-alerts`) | Dashboard pipeline health trên Grafana |
-| **Observability dữ liệu** | 5 trụ cột + **gap detection** & **đối soát D+1 Binance**, **sketch profiling**, **SLO engine** (`slos.yaml`), **gộp sự cố** (`incident_grouper`); **z-score & historical-bounds detectors** (baseline C2, warmup, MAD fallback); **stream-completeness dashboard** & **backfill** | Detector chạy liên tục trên dữ liệu thật |
-| **Agent / RCA** | **RCA heuristic** theo lineage (đúng top-1 trên S002); `impact_bfs`, `priority_ranker`; `query_metric`, `get_contract_violations`, `get_job_runs`, `get_lineage` đọc dữ liệu thật; **ReAct agent v1** (5 tools + LLM loop, `run_agent.py`) | `list_alerts` thật (cần detector chạy liên tục) |
-| **Evaluation** | **Injector v1 & v2**, **MTTD harness** (`mttd_harness.py`), `benchmark_split.yaml`, scenario v1/v2; **22 kịch bản** (11 tuning / 11 eval), **baseline sơ bộ M2–M6**, `run_sprint5_baseline.py`, `volatile_days.yaml` | Benchmark ≥ 100 kịch bản |
+| **Giám sát** | Pipeline health (Kafka lag, thời gian micro-batch, job đứng, gold cũ, DAG lỗi); alert hạ tầng (`infra-alerts`: đĩa raw, lệch đồng hồ, Watchdog) & **SLO burn rate**; dashboard Grafana **pipeline health** | — |
+| **Observability dữ liệu** | 5 trụ cột + **gap detection** & **đối soát D+1 Binance**, **sketch profiling**, **SLO engine** (`slos.yaml`), **gộp sự cố** (`incident_grouper`); **z-score & historical-bounds detectors** (baseline C2, warmup, MAD fallback); **stream-completeness dashboard** & **backfill**; **detector C1** (`cross_source_c1`), **luật ngưỡng** (`rule_threshold`), service **`detector-runner`** ghi bảng `alerts` | Tham số chốt trên 14 ngày thật |
+| **Agent / RCA** | **RCA heuristic** theo lineage (đúng top-1 trên S002); `impact_bfs`, `priority_ranker`; `query_metric`, `get_contract_violations`, `get_job_runs`, `get_lineage` đọc dữ liệu thật; **ReAct agent** (prompt v1.1, giao thức tool call chuẩn OpenAI, ghi token/chi phí); bộ tool hợp nhất `ReadOnlyToolkit` (giả / live / kịch bản), `list_alerts` đọc bảng `alerts` | Đo agent với LLM thật (cần `FINOBS_LLM_API_KEY`) |
+| **Evaluation** | **Injector v1 & v2**, **MTTD harness** (`mttd_harness.py`), `benchmark_split.yaml`, scenario v1/v2; **FinObs-Bench Sprint 6: 132 kịch bản trên dữ liệu thật** (`make bench-s6`), tuning đóng băng (`make tune-s6`), RCA AC@k (`make rca-s6`); injector 11 loại lỗi; baseline Sprint 5 bỏ stub nhìn trộm đáp án | Đánh giá trên 14 ngày |
 | **API / Dashboard nghiệp vụ** | — | Chưa bắt đầu |
+
+**Sprint 6**: xem [docs/sprint6/summary.md](docs/sprint6/summary.md) (tóm tắt, việc còn lại) và [docs/sprint6/results.md](docs/sprint6/results.md) (số liệu sơ bộ trên dữ liệu thật).
 
 **Sprint 5**: xem [docs/sprint5/detectors-baseline.md](docs/sprint5/detectors-baseline.md), [docs/sprint5/agent-v1.md](docs/sprint5/agent-v1.md), [docs/sprint5/stream-completeness.md](docs/sprint5/stream-completeness.md), [docs/sprint5/targets-m2-m6.md](docs/sprint5/targets-m2-m6.md), [docs/replay.md](docs/replay.md).
 
@@ -242,6 +244,19 @@ make load-official DATE=2026-11-24       # nạp tay một ngày (backfill)
 make reprocess FROM=2026-11-27           # tính lại silver/gold từ bronze (bỏ FROM/TO = toàn bộ)
 make completeness-check DATE=2026-11-27  # stream có đủ không: gold Binance so với file chính thức (C2)
 make bench                               # chạy injector trên mọi scenario, kết quả vào bench/
+```
+
+### Đánh giá trên dữ liệu thật (Sprint 6)
+
+Chạy trên máy **không** thu dữ liệu (quy tắc vàng): đóng gói ngày thật rồi đánh giá offline.
+
+```bash
+make export-day DATE=2026-11-25          # volume raw_data -> data/real/2026-11-25 (+ manifest, SHA-256)
+make bench-s6 SPLIT=all                  # 132 kịch bản -> reports/sprint6/bench_all.{json,csv}
+make tune-s6                             # chọn tham số trên tập tuning, đóng băng config/detectors.yaml
+make bench-s6 SPLIT=eval                 # số liệu báo cáo (tập eval, tham số đã đóng băng)
+make rca-s6                              # AC@1/AC@3 (heuristic; agent nếu có FINOBS_LLM_API_KEY)
+python agent/run_agent.py --live --use-live-llm --start ... --end ...   # agent trên hệ thống thật
 ```
 
 ### Thu file để đo đạc (Sprint 1)

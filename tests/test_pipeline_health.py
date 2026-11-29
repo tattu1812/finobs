@@ -98,7 +98,10 @@ class TableMetricsTest(unittest.TestCase):
         trino = FakeTrino({
             '"trades_raw$snapshots"': [{"last": T0.timestamp() - 30}],
             "approx_percentile": [{"source": "binance", "symbol_canonical": "BTC-USDT", "p95": 0.5, "n": 900}],
-            "JOIN iceberg.gold.ohlcv_1m": [{"source": "coinbase", "symbol_std": "BTC/USD", "bps": 12.5, "n": 40}],
+            "JOIN iceberg.gold.ohlcv_1m": [{"source": "coinbase", "symbol_std": "BTC/USD", "bps": 12.5, "n": 40,
+                                            "close": 58123.4},
+                                           {"source": "kraken", "symbol_std": "BTC/USD", "bps": 1.0, "n": 9,
+                                            "close": None}],
             "spread_bps, n_sources": [{"symbol_std": "BTC/USD", "spread_bps": 4.2, "n_sources": 3}],
         })
         rows = table_metrics.collect(trino, T0)
@@ -107,6 +110,9 @@ class TableMetricsTest(unittest.TestCase):
         self.assertEqual(by[("table_freshness_seconds", '{"asset": "finobs:silver.trades"}')]["status"], "no_data")
         self.assertEqual(by[("cross_source_spread_bps", '{"symbol_std": "BTC/USD"}')]["value"], 4.2)
         self.assertEqual(by[("trade_size_p95_5m", '{"source": "binance", "symbol_canonical": "BTC-USDT"}')]["sample_count"], 900)
+        # Sprint 6: giá đóng cửa cho detector C1; dòng thiếu giá thì không ghi
+        self.assertEqual(by[("close_price_1m", '{"source": "coinbase", "symbol_std": "BTC/USD"}')]["value"], 58123.4)
+        self.assertNotIn(("close_price_1m", '{"source": "kraken", "symbol_std": "BTC/USD"}'), by)
 
 
 class Cursor:

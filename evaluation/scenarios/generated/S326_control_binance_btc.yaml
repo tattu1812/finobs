@@ -1,0 +1,38 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S326_control_binance_btc
+title: Đối chứng binance BTCUSDT lúc 2026-11-26 08:33 (không tiêm lỗi)
+fault_type: FT09_value_anomaly
+severity: low
+description: 'Sinh tự động (Sprint 6). Cửa sổ dữ liệu thật không tiêm lỗi: ngày 26/11, đồng hồ máy thu lệch ~2 s
+  (kiểm báo giả do đồng hồ)'
+tags:
+- sprint6
+- generated
+- real_data
+- control
+- eval
+- binance
+- clock_skewed_day
+input:
+  mode: replay
+  dataset: data/real/2026-11-26
+  sources:
+  - binance
+  symbols:
+  - BTCUSDT
+  window:
+    start: '2026-11-26T08:33:00.000Z'
+    end: '2026-11-26T09:03:00.000Z'
+  seed: 326
+injection: null
+ground_truth:
+  is_incident: false
+  must_not_alert:
+  - metric: close_price
+    group:
+      source: binance
+    note: Biến động thị trường hợp lệ không được báo động
+evaluation:
+  metrics:
+  - false_positive_count

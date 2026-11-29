@@ -24,29 +24,32 @@ groups:
           summary: "Target {{ $labels.job }} ({{ $labels.instance }}) ngừng phản hồi"
           description: "Prometheus không scrape được target quá 2 phút."
 
-      - alert: HostLowMemory
-        expr: (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) < 0.15
-        for: 3m
-        labels:
-          severity: critical
-          service: host
-          source: infra
-          symbol: all
-        annotations:
-          summary: "RAM khả dụng dưới 15% (máy 8 GB không swap)"
-          description: "RAM trống còn {{ $value | humanizePercentage }}."
-
-      - alert: HostDiskAlmostFull
-        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) < 0.15
+      # Sprint 6: thay HostLowMemory/HostDiskAlmostFull (dựa trên node_exporter, nhưng stack không có
+      # node_exporter nên hai rule đó không bao giờ bắn). Producer tự đo ổ chứa volume raw_data.
+      # Trên Docker Desktop đây là đĩa máy ảo Docker; ổ host (C:) phải kiểm riêng, xem runbook-infra.md.
+      - alert: RawVolumeAlmostFull
+        expr: (finobs_producer_raw_volume_free_bytes / finobs_producer_raw_volume_size_bytes) < 0.10
         for: 5m
         labels:
-          severity: high
-          service: host
+          severity: critical
+          service: producer
           source: infra
           symbol: all
         annotations:
-          summary: "Ổ đĩa còn dưới 15% dung lượng trống"
-          description: "Dung lượng trống còn {{ $value | humanizePercentage }}."
+          summary: "Ổ chứa file raw còn dưới 10% dung lượng trống"
+          description: "Dung lượng trống còn {{ $value | humanizePercentage }}. Đĩa đầy làm hỏng Kafka, PostgreSQL và file raw."
+
+      - alert: RawVolumeFillingUp
+        expr: predict_linear(finobs_producer_raw_volume_free_bytes[6h], 24 * 3600) < 0
+        for: 30m
+        labels:
+          severity: high
+          service: producer
+          source: infra
+          symbol: all
+        annotations:
+          summary: "Theo tốc độ ghi 6 giờ qua, ổ chứa file raw sẽ đầy trong vòng 24 giờ"
+          description: "Dọn hoặc mở rộng ổ trước khi đầy; đợt thu 14 ngày cần dung lượng ổn định."
 
       - alert: KafkaConsumerLagGrowing
         expr: deriv(kafka_consumergroup_lag{consumergroup=~".*bronze.*"}[5m]) > 0

@@ -32,9 +32,14 @@ groups:
 
       - alert: ClockSkew
         expr: abs(finobs_producer_clock_offset_ms) > 250
+        # Đo NTP mỗi 10 phút: 15 phút = hai lần đo liên tiếp cùng lệch. Ngày 26/11 lệch ~2 s cả ngày
+        # làm hỏng mọi số đo độ trễ của ngày đó, nên nâng lên high (Sprint 6).
+        for: 15m
         labels:
-          severity: medium
+          severity: high
           service: producer
+          source: infra
+          symbol: all
         annotations:
           summary: "Đồng hồ máy producer lệch {{ $value }} ms so với NTP"
           description: "Lệch quá 250 ms làm số đo độ trễ ingest không còn đúng (phát hiện 1 của Sprint 1)."
