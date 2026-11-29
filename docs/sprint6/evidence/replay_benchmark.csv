@@ -1,0 +1,5 @@
+test,source,events,wall_seconds,throughput_eps,peak_rss_kib,swap,mode
+sample_100k,binance,100000,0.77,129870.13,17840,0,dry_run
+full_day,binance,4169777,27.77,150154.02,17796,0,dry_run
+orchestrator,binance,4169777,29.7973,139938.3,,,dry_run
+orchestrator_verified,binance,4169777,29.5287,141210.78,,,dry_run

@@ -1,0 +1,12 @@
+[
+  {
+    "source": "binance",
+    "symbol": "BTCUSDT",
+    "date": "2026-11-26",
+    "path": "data/historical/binance/2026-11-26/BTCUSDT-trades-2026-11-26.zip",
+    "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-11-26.zip",
+    "sha256": "1017f82eedfdf200eb898cd9c1bc3c451951bfeda82b674cc2b571dca4ded32a",
+    "size_bytes": 26202351,
+    "checksum_verified": true
+  }
+]

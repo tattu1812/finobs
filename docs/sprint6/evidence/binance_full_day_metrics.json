@@ -1,0 +1,16 @@
+{
+  "namespace": "replay_s6",
+  "target_topics": [
+    "replay_s6.binance.trade"
+  ],
+  "speed": "max",
+  "emitted_events": 4169777,
+  "source_counts": {
+    "binance": 4169777
+  },
+  "first_event": "2026-11-26T00:00:00.077Z",
+  "last_event": "2026-11-26T23:59:56.858Z",
+  "elapsed_seconds": 27.714,
+  "throughput_eps": 150457.29,
+  "cpu_seconds": 27.7126
+}

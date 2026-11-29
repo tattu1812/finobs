@@ -232,6 +232,17 @@ replay: $(PY_DEP)
 	  $(if $(FROM),--from $(FROM)) $(if $(TO),--to $(TO)) \
 	  $(if $(SEED),--seed $(SEED)) $(if $(OUT),--out $(OUT))
 
+# Sprint 6: Multi-day historical replay
+.PHONY: replay-volatile
+
+replay-volatile:
+	$(PY) tools/replay/run_volatile_days.py \
+	  --dates "$(DATES)" \
+	  --symbols "$(or $(SYMBOLS),BTCUSDT)" \
+	  --speed "$(or $(SPEED),max)" \
+	  --namespace "$(or $(NAMESPACE),replay_s6)" \
+	  $(if $(filter 1,$(BINANCE_ONLY)),--binance-only) \
+	  $(if $(filter 1,$(WRITE_EVENTS)),--write-events)
 # ------------------------------------------------------------------ Sprint 6: dữ liệu thật
 REAL_DIR ?= data/real
 

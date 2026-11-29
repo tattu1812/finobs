@@ -1,0 +1,39 @@
+{
+  "dates": [
+    "2026-11-26"
+  ],
+  "days_completed": 1,
+  "total_events": 4169777,
+  "acceptance_verified": false,
+  "results": [
+    {
+      "namespace": "replay_s6",
+      "target_topics": [
+        "replay_s6.binance.trade"
+      ],
+      "speed": "max",
+      "emitted_events": 4169777,
+      "source_counts": {
+        "binance": 4169777
+      },
+      "first_event": "2026-11-26T00:00:00.077Z",
+      "last_event": "2026-11-26T23:59:56.858Z",
+      "elapsed_seconds": 29.5287,
+      "throughput_eps": 141210.78,
+      "cpu_seconds": 29.5272,
+      "binance_checksums": {
+        "data/historical/binance/2026-11-26/BTCUSDT-trades-2026-11-26.zip": "1017f82eedfdf200eb898cd9c1bc3c451951bfeda82b674cc2b571dca4ded32a"
+      },
+      "checksum_verified": true,
+      "date": "2026-11-26",
+      "dry_run": true,
+      "binance_only_mode": true,
+      "binance_files": [
+        "data/historical/binance/2026-11-26/BTCUSDT-trades-2026-11-26.zip"
+      ],
+      "coinbase_files": [],
+      "volatile_day_verified": false,
+      "binance_metadata_reconstructed": true
+    }
+  ]
+}
