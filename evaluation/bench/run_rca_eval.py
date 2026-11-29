@@ -124,8 +124,15 @@ def run(split: str, data_root: Path, agent_runs: int) -> dict[str, Any]:
             rows.append(row)
             continue
         gt = prepared["ground_truths"][0]
-        first = min((a for a in out["alerts"] if a["source"] == gt["source"] and a["detected_at"] > gt["start_ts"]),
-                    key=lambda a: a["detected_at"])
+        grace = prepared["detect_within_s"]
+        cutoff = parse_ts(gt["end_ts"]) + timedelta(seconds=grace)
+        matching = [a for a in out["alerts"]
+                    if a.get("source") == gt["source"]
+                    and (not a.get("asset") or a["asset"] == gt["affected_asset"])
+                    and parse_ts(gt["start_ts"]) < parse_ts(a["detected_at"]) <= cutoff]
+        if not matching:
+            raise ValueError(f"Detector reported success without a matching alert: {doc['id']}")
+        first = min(matching, key=lambda a: a["detected_at"])
         t = parse_ts(first["detected_at"])
         start, end = iso_ms(t - timedelta(minutes=15)), iso_ms(t + timedelta(minutes=5))
         world, violations = build_world(prepared, out["alerts"])

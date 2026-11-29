@@ -1,0 +1,163 @@
+"""Read-only readiness check for the Sprint 6 benchmark.
+
+Checks the scenario inventory and the *presence* of required captured-day files.
+It never indexes capture files, starts services, or changes the repository.
+
+    python -m evaluation.bench.preflight_s6
+    python -m evaluation.bench.preflight_s6 --data /path/to/real --json
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+import yaml
+
+from evaluation.bench import generate_scenarios as gen
+
+
+def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: bool = False) -> dict:
+    errors: list[str] = []
+    warnings: list[str] = []
+    docs: dict[str, dict] = {}
+    for path in sorted(scenario_dir.glob("S*.yaml")):
+        try:
+            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            sid = doc["id"]
+            if sid in docs:
+                errors.append(f"duplicate scenario id: {sid}")
+            if path.stem != sid:
+                errors.append(f"filename/id mismatch: {path.name} != {sid}")
+            docs[sid] = doc
+        except (OSError, ValueError, KeyError, yaml.YAMLError, TypeError) as exc:
+            errors.append(f"invalid scenario {path.name}: {exc}")
+
+    try:
+        splits = yaml.safe_load(split_path.read_text(encoding="utf-8"))
+        tuning, evaluation = splits["tuning"], splits["eval"]
+        for name, ids in (("tuning", tuning), ("eval", evaluation)):
+            if len(ids) != len(set(ids)):
+                errors.append(f"duplicate ids in {name} split")
+        overlap = set(tuning) & set(evaluation)
+        if overlap:
+            errors.append(f"tuning/eval overlap: {sorted(overlap)}")
+        assigned = set(tuning) | set(evaluation)
+        if assigned != set(docs):
+            errors.append(f"split mismatch: missing={sorted(set(docs) - assigned)}, unknown={sorted(assigned - set(docs))}")
+        if tuning and evaluation and assigned == set(docs):
+            tune_end = max(docs[s]["input"]["window"]["end"] for s in tuning)
+            eval_start = min(docs[s]["input"]["window"]["start"] for s in evaluation)
+            if tune_end > eval_start:
+                errors.append(f"time leakage: tuning ends {tune_end} after eval starts {eval_start}")
+    except (OSError, ValueError, KeyError, yaml.YAMLError, TypeError) as exc:
+        errors.append(f"invalid split file: {exc}")
+        tuning, evaluation = [], []
+
+    incidents = [d for d in docs.values() if d.get("ground_truth", {}).get("is_incident")]
+    controls = len(docs) - len(incidents)
+    faults = Counter(d.get("fault_type", "unknown") for d in incidents)
+    if len(docs) < 100:
+        errors.append(f"at least 100 scenarios required; found {len(docs)}")
+    if len(faults) < 8:
+        errors.append(f"at least 8 incident fault types required; found {len(faults)}")
+    if not controls:
+        errors.append("no control scenarios")
+
+    required: dict[str, set[str]] = {}
+    for doc in docs.values():
+        try:
+            day = Path(doc["input"]["dataset"]).name
+            if not (len(day) == 10 and day[4] == "-" and day[7] == "-"):
+                errors.append(f"invalid dataset day in {doc['id']}: {day}")
+                continue
+            # prepare() uses *all three exchanges* for a matching base asset.
+            required.setdefault(day, set()).update(gen.SOURCES)
+        except (KeyError, TypeError) as exc:
+            errors.append(f"missing dataset in scenario {doc.get('id')}: {exc}")
+
+    missing_data: list[str] = []
+    verified_files = 0
+    unverified_files = 0
+    for day, sources in sorted(required.items()):
+        day_dir = data_root / day
+        manifest_path = day_dir / "manifest.json"
+        if not manifest_path.is_file():
+            missing_data.append(str(manifest_path))
+            continue
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for source in sorted(sources):
+                entry = manifest.get("sources", {}).get(source, {})
+                filename = entry.get("file", f"{source}.jsonl.gz")
+                # Don't allow a crafted manifest to escape the day folder.
+                if Path(filename).name != filename:
+                    errors.append(f"unsafe manifest file name for {day}/{source}: {filename}")
+                elif not (day_dir / filename).is_file() or (day_dir / filename).stat().st_size == 0:
+                    missing_data.append(str(day_dir / filename))
+                elif verify_sha256:
+                    expected = entry.get("sha256")
+                    if not isinstance(expected, str) or len(expected) != 64:
+                        unverified_files += 1
+                        errors.append(f"missing SHA-256 for {day}/{source}")
+                    else:
+                        digest = hashlib.sha256()
+                        with (day_dir / filename).open("rb") as stream:
+                            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                                digest.update(chunk)
+                        if digest.hexdigest() != expected:
+                            errors.append(f"SHA-256 mismatch for {day}/{source}")
+                        else:
+                            verified_files += 1
+                else:
+                    unverified_files += 1
+        except (OSError, ValueError, TypeError, AttributeError) as exc:
+            errors.append(f"invalid manifest {manifest_path}: {exc}")
+
+    if missing_data:
+        warnings.append("captured-day files are missing; end-to-end benchmark cannot run here")
+    return {
+        # This is only input presence, NOT validation of record coverage or an E2E pass.
+        "inputs_present": not errors and not missing_data,
+        "scenario_contract_ok": not errors,
+        "scenario_count": len(docs),
+        "incident_count": len(incidents),
+        "control_count": controls,
+        "fault_type_count": len(faults),
+        "split_counts": {"tuning": len(tuning), "eval": len(evaluation)},
+        "required_days": sorted(required),
+        "sha256_checked": verify_sha256,
+        "sha256_verified_files": verified_files,
+        "sha256_unverified_files": unverified_files,
+        "missing_data": missing_data,
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scenarios", type=Path, default=gen.OUT_DIR)
+    parser.add_argument("--split-file", type=Path, default=gen.SPLIT_PATH)
+    parser.add_argument("--data", type=Path, default=gen.ROOT / "data" / "real")
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--verify-sha256", action="store_true", help="stream and verify every capture checksum")
+    args = parser.parse_args()
+    result = check(args.scenarios, args.split_file, args.data, verify_sha256=args.verify_sha256)
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        print(f"Scenarios: {result['scenario_count']} ({result['incident_count']} incidents, "
+              f"{result['control_count']} controls); fault types: {result['fault_type_count']}")
+        print(f"Scenario contract: {'PASS' if result['scenario_contract_ok'] else 'FAIL'}")
+        print(f"Capture files present (not E2E validation): {'YES' if result['inputs_present'] else 'NO'}")
+        for message in result["errors"] + result["missing_data"]:
+            print(f"  - {message}")
+    return 0 if result["inputs_present"] else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

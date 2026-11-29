@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import re
 import statistics
@@ -219,6 +220,15 @@ def evaluate(prepared: dict, config: dict) -> dict[str, Any]:
 def summarize(rows: list[dict]) -> dict[str, Any]:
     inc = [r for r in rows if r["is_incident"]]
     ctl = [r for r in rows if not r["is_incident"]]
+    # Binary *scenario-level* decision: any unmatched alert in a control is a false alarm.
+    # Keep separate from alert_precision (which counts individual detector alerts).
+    tp = sum(bool(r["detected"]) for r in inc)
+    fn = len(inc) - tp
+    fp = sum(bool(r["false_alert_minutes"]) for r in ctl)
+    tn = len(ctl) - fp
+    scenario_precision = tp / (tp + fp) if tp + fp else None
+    scenario_recall = tp / (tp + fn) if tp + fn else None
+    scenario_f1 = (2 * tp / (2 * tp + fp + fn)) if 2 * tp + fp + fn else None
     mttds = [r["mttd_seconds"] for r in inc if r["mttd_seconds"] is not None]
     hours = sum(r["window_hours"] for r in rows)
     ctl_hours = sum(r["window_hours"] for r in ctl)
@@ -233,6 +243,10 @@ def summarize(rows: list[dict]) -> dict[str, Any]:
                         "first_detectors": dict(Counter(r["first_detector"] for r in sub if r["first_detector"]))}
     return {
         "scenarios": len(rows), "incidents": len(inc), "controls": len(ctl),
+        "scenario_confusion": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+        "scenario_precision": round(scenario_precision, 4) if scenario_precision is not None else None,
+        "scenario_recall": round(scenario_recall, 4) if scenario_recall is not None else None,
+        "scenario_f1": round(scenario_f1, 4) if scenario_f1 is not None else None,
         "detected": sum(r["detected"] for r in inc),
         "recall": round(sum(r["detected"] for r in inc) / len(inc), 4) if inc else None,
         "mttd_mean_s": round(statistics.fmean(mttds), 1) if mttds else None,
@@ -262,7 +276,24 @@ def load_scenarios(split: str, scenario_dir: Path = SCENARIO_DIR, split_path: Pa
 
 
 def prepared_cached(doc: dict, data_root: Path, checker: ContractChecker, cache_dir: Path) -> dict:
-    path = cache_dir / f"{doc['id']}.json.gz"
+    # Cache depends on scenario contents, captured-day manifest and capture file
+    # metadata. A fixed scenario ID is not a safe cache key after regenerating
+    # scenarios or replacing a day pack. Bump version when feature logic changes.
+    day_dir = data_root / Path(doc["input"]["dataset"]).name
+    manifest_path = day_dir / "manifest.json"
+    manifest_bytes = manifest_path.read_bytes()  # also fail if capture data is missing
+    manifest = json.loads(manifest_bytes)
+    captures = []
+    for src, entry in sorted(manifest.get("sources", {}).items()):
+        filename = entry.get("file", f"{src}.jsonl.gz")
+        capture = day_dir / filename
+        stat = capture.stat()
+        captures.append((src, filename, stat.st_size, stat.st_mtime_ns))
+    payload = json.dumps({"version": 2, "doc": doc, "data_root": str(data_root.resolve()),
+                          "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+                          "captures": captures}, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    digest = hashlib.sha256(payload).hexdigest()[:20]
+    path = cache_dir / f"{doc['id']}-{digest}.json.gz"
     if path.is_file():
         with gzip.open(path, "rt", encoding="utf-8") as fh:
             return json.load(fh)
