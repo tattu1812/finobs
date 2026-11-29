@@ -1,0 +1,36 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S315_control_kraken_btc
+title: Đối chứng kraken BTC/USD lúc 2026-11-25 18:29 (không tiêm lỗi)
+fault_type: FT09_value_anomaly
+severity: low
+description: 'Sinh tự động (Sprint 6). Cửa sổ dữ liệu thật không tiêm lỗi: giờ giao dịch bình thường'
+tags:
+- sprint6
+- generated
+- real_data
+- control
+- tuning
+- kraken
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - kraken
+  symbols:
+  - BTC/USD
+  window:
+    start: '2026-11-25T18:29:00.000Z'
+    end: '2026-11-25T18:59:00.000Z'
+  seed: 315
+injection: null
+ground_truth:
+  is_incident: false
+  must_not_alert:
+  - metric: close_price
+    group:
+      source: kraken
+    note: Biến động thị trường hợp lệ không được báo động
+evaluation:
+  metrics:
+  - false_positive_count

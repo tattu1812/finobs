@@ -183,24 +183,39 @@ def load_raw_records(input_path: Path) -> list[dict]:
     return records
 
 
-def load_official_csv_records(csv_or_zip_path: Path, symbol: str = "BTCUSDT") -> list[dict]:
-    """Chuyển đổi CSV/ZIP chính thức của Binance sang envelope `raw_event` 1.0.0."""
+def iter_official_csv_rows(csv_or_zip_path: Path):
+    """Read Binance CSV/ZIP incrementally."""
     path = Path(csv_or_zip_path)
-    rows: list[list[str]] = []
+
     if path.suffix == ".zip":
         with zipfile.ZipFile(path, "r") as zf:
-            csv_names = [n for n in zf.namelist() if n.endswith(".csv")]
+            csv_names = [
+                name for name in zf.namelist()
+                if name.endswith(".csv")
+            ]
+
+            if not csv_names:
+                raise ValueError(f"No CSV files in {path}")
+
             for name in csv_names:
                 with zf.open(name) as raw_f:
-                    reader = csv.reader(io.TextIOWrapper(raw_f, encoding="utf-8"))
-                    rows.extend(reader)
+                    with io.TextIOWrapper(
+                        raw_f, encoding="utf-8"
+                    ) as fh:
+                        yield from csv.reader(fh)
     else:
         with path.open("rt", encoding="utf-8") as fh:
-            rows.extend(csv.reader(fh))
+            yield from csv.reader(fh)
 
+
+def iter_official_csv_records(
+    csv_or_zip_path: Path,
+    symbol: str = "BTCUSDT",
+) -> Iterable[dict]:
+    """Stream Binance trades without loading the full file."""
+    rows = iter_official_csv_rows(csv_or_zip_path)
     sym_upper = symbol.upper()
     canonical = f"{sym_upper[:-4]}-{sym_upper[-4:]}" if sym_upper.endswith("USDT") else sym_upper
-    records: list[dict] = []
     for row in rows:
         if not row or not row[0].isdigit():
             continue
@@ -213,7 +228,7 @@ def load_official_csv_records(csv_or_zip_path: Path, symbol: str = "BTCUSDT") ->
         ts_iso = _iso_ms(dt)
         is_buyer_maker = row[5].strip().lower() == "true"
         is_best_match = row[6].strip().lower() == "true" if len(row) > 6 else True
-        records.append({
+        yield {
             "schema_version": "1.0.0",
             "event_id": f"binance:{sym_upper}:{trade_id}",
             "source": "binance",
@@ -235,8 +250,19 @@ def load_official_csv_records(csv_or_zip_path: Path, symbol: str = "BTCUSDT") ->
                 "m": is_buyer_maker,
                 "M": is_best_match,
             },
-        })
-    return records
+        }
+
+
+
+
+def load_official_csv_records(
+    csv_or_zip_path: Path,
+    symbol: str = "BTCUSDT",
+) -> list[dict]:
+    """Backward-compatible loader for Sprint 5."""
+    return list(
+        iter_official_csv_records(csv_or_zip_path, symbol)
+    )
 
 
 def _expand_symbols(
@@ -389,10 +415,10 @@ def replay_records(
 
 
 def _parse_speed(raw: str) -> float:
-    val = raw.strip().lower().rstrip("x")
+    val = raw.strip().lower()
     if val == "max":
         return 0.0
-    return float(val)
+    return float(val.removesuffix("x"))
 
 
 def main(argv: list[str] | None = None) -> int:

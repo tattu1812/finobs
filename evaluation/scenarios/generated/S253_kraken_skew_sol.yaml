@@ -1,0 +1,66 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S253_kraken_skew_sol
+title: 'kraken SOL/USD: FT06_clock_skew (nặng, 10 phút) trên dữ liệu thật'
+fault_type: FT06_clock_skew
+severity: high
+description: 'Sinh tự động (Sprint 6). Đồng hồ máy thu lùi 3 s khi nhận SOL/USD: độ trễ âm. Tiêm vào gói ngày thật
+  2026-11-25, cường độ 1.0.'
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- kraken
+- skew
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - kraken
+  symbols:
+  - SOL/USD
+  window:
+    start: '2026-11-25T18:46:00.000Z'
+    end: '2026-11-25T19:16:00.000Z'
+  seed: 253
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.kraken.trade
+    source: kraken
+    symbols:
+    - SOL/USD
+  start_offset_s: 600
+  duration_s: 600
+  params:
+    fault_type: FT06_clock_skew
+    intensity: 1.0
+ground_truth:
+  is_incident: true
+  fault_type: FT06_clock_skew
+  start_offset_s: 600
+  end_offset_s: 1200
+  root_cause:
+    asset: finobs:raw.kraken.trade
+    component: đồng hồ máy thu kraken
+    explanation: 'Đồng hồ máy thu lùi 3 s khi nhận SOL/USD: độ trễ âm.'
+  affected_assets:
+  - finobs:raw.kraken.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: ingest_delay_p95_ms
+    group:
+      source: kraken
+    direction: down
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

@@ -1,0 +1,91 @@
+% DRAFT Methodology (Sprint 6). Describes what is implemented in the repository at the end of
+% Sprint 6; file paths are given so every claim can be checked. No result numbers here
+% (see 04_results.tex).
+
+\section{System and Methods}
+\label{sec:method}
+
+\subsection{Pipeline under observation}
+
+FinObs ingests trade ticks from three cryptocurrency exchanges (Binance, Coinbase,
+Kraken) over WebSocket and from the Ho Chi Minh Stock Exchange through the vnstock
+API. A producer validates every record against a per-source data contract (JSON
+Schema plus three cross-field checks) before publishing it to a Kafka topic
+\texttt{raw.<source>.trade}; violating records go to a dead-letter topic. Spark
+Structured Streaming writes an append-only Iceberg table \texttt{bronze.trades\_raw},
+a second job deduplicates on \((\textit{source}, \textit{symbol}, \textit{trade\_id})\)
+into \texttt{silver.trades} and recomputes one-minute OHLCV bars and a three-exchange
+spread in the gold layer. Every job emits OpenLineage events to Marquez, which gives
+the dataset graph used for root-cause analysis.
+
+\subsection{Data-quality signals}
+
+Collectors compute per-minute metrics for each \((\textit{source}, \textit{symbol})\)
+series and store them in PostgreSQL. The detectors in this paper use nine of them:
+trade count, 95th-percentile ingest delay
+(\(\textit{ingest\_time} - \textit{event\_time}\)), contract violations, null prices,
+duplicate, out-of-order and missing trade identifiers, seconds since the last trade,
+and the closing price of the minute. Two definitions matter for honest evaluation.
+First, a minute's metric is time-stamped at the \emph{end} of the minute, when it can
+first be computed, so a detector can never appear to fire before the fault starts.
+Second, records are processed in \emph{arrival} order (the producer's file order), not
+sorted by \textit{ingest\_time}: when the collector's clock steps backwards, sorting
+would manufacture out-of-order identifiers that do not exist on the wire. Third,
+identifier checks must tolerate batching: Coinbase delivers trades in batches with the
+newest first, so a per-record comparison counted thousands of ``out-of-order'' and
+``missing'' identifiers per minute on real data. Missing identifiers are therefore
+computed on the sorted set of identifiers, and a trade counts as late only if it
+arrives more than two seconds after the first trade with a larger identifier.
+
+\subsection{Detectors}
+
+\paragraph{Single-source robust z-score.} For each series and metric a rolling window
+of \(w\) minutes gives a median and a scaled median absolute deviation; a point is
+anomalous when \(|x - \tilde{x}| / (1.4826\,\mathrm{MAD}) > \tau\). Flagged points are
+not added to the window, so a long fault does not become the new baseline. The
+detector is configured per metric with a direction: a \emph{drop} in trade count
+indicates data loss, whereas a surge is usually a genuine market event.
+
+\paragraph{Historical bounds.} Quantiles \([q_{0.01}, q_{0.99}]\) fitted with a KLL
+sketch on data before the evaluation window, widened by a margin factor.
+
+\paragraph{Structural rules.} Fixed thresholds on signals that need no statistics:
+any contract violation, duplicate or out-of-order identifiers, a jump in trade
+identifiers above a threshold, and a feed silent for longer than a threshold. These
+mirror the Prometheus rules that run in production.
+
+\paragraph{Cross-source detector (C1).} The same asset trades on all three exchanges
+(Binance quotes USDT, the others USD). A data fault usually affects one exchange; a
+market event moves all of them. For every minute and asset C1 computes, for each
+exchange \(s\), the level deviation
+\(d_s = |p_s / \mathrm{ref} - 1| \cdot 10^4\) basis points and the return deviation
+\(r_s - \mathrm{ref}_r\). With three or more exchanges the reference is the
+cross-sectional \emph{median of all exchanges including \(s\)}: the median is
+unaffected by a single outlier, so only the faulty exchange crosses the threshold.
+(The leave-one-out alternative, the median of the two remaining exchanges, is their
+mean and is dragged by the faulty one, flagging a healthy exchange; we found this
+while implementing C1.) The normal level deviation (stablecoin basis, exchange
+spread) is learned as a rolling median per exchange, and an alert requires the excess
+over that baseline to exceed \(\max(\theta, k\,\mathrm{MAD})\). With only two
+exchanges the deviation is symmetric; C1 then attributes the alert to the exchange
+whose own return is more unusual and marks the attribution as ambiguous.
+
+All detectors share one configuration file and one entry point
+(\texttt{observability/detectors/suite.py}); the same code runs offline on the
+benchmark and online in the \texttt{detector-runner} service, which reads the metric
+store every minute and writes idempotent alerts to an \texttt{alerts} table.
+
+\subsection{Root-cause analysis}
+
+\paragraph{Lineage heuristic.} Given the alerts of an incident window and the
+dataset graph from Marquez, the heuristic ranks alerted datasets by four keys: all
+children are also alerted, no alerted ancestor, number of alerted descendants
+explained, and earliest alert time (\texttt{observability/rca/heuristic.py}).
+
+\paragraph{ReAct agent.} An LLM agent alternates reasoning and calls to five read-only
+tools: incident and alerts, metric series, lineage, a single allow-listed
+\texttt{SELECT} with at most 100 rows, and configuration files (secrets and path
+traversal are rejected). Every hypothesis must cite evidence as
+\((\textit{call\_id}, \textit{excerpt})\); a verifier rejects any hypothesis whose
+excerpt does not appear verbatim in the cited tool result
+(\texttt{agent/react\_agent.py}). Budgets cap steps, tokens and wall-clock time.

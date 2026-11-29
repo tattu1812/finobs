@@ -165,3 +165,10 @@ Không tự nhận một tên `injector` mới hoặc một metric `proposed` l�
 - Metric `proposed` chưa được mặc nhiên tính vào metric đã triển khai; hướng thay đổi của tín hiệu là dự kiến thiết kế.
 - S100 chỉ kiểm tra false positive theo phạm vi đã khai báo, không phải đối chứng sạch cho toàn bộ FT01–FT12.
 - Số bản ghi thực sự bị sửa, thời điểm thực thi, trạng thái injector và kết quả Detector/RCA là **runtime evidence**; không được suy diễn từ việc scenario được validate thành công.
+
+## 8. FinObs-Bench Sprint 6: 132 kịch bản trên dữ liệu thật
+
+- `generated/` (đừng sửa tay): sinh bởi `python evaluation/bench/generate_scenarios.py`. 110 sự cố (11 loại lỗi FT01–FT10, FT12 × 10 biến thể nguồn / tài sản / cường độ / thời điểm) và 22 đối chứng, tiêm vào gói ngày thật `data/real/<ngày>` (`platform/batch/export_day.py`) bằng `inject_fault_window`.
+- Tách tuning/eval **theo thời gian** trong `evaluation/bench/benchmark_split_s6.yaml`: tuning = 25/11 17:10–19:30 UTC (đồng hồ máy thu nhảy ±3 s trong 15:01–16:12 nên tránh), eval = 25/11 19:30–23:30 UTC + 6 đối chứng ngày 26/11 (đồng hồ máy thu lệch ~2 s). Eval chiếm 44 %. `tests/test_sprint6_eval.py` kiểm file trên đĩa khớp bộ sinh và tuning nằm hoàn toàn trước eval.
+- Schema v2 thêm `kraken` vào enum nguồn (thay đổi bổ sung: mọi kịch bản cũ vẫn hợp lệ).
+- Chạy: `make bench-s6 SPLIT=eval` (cần gói ngày trong `data/real/`, không có trong repository).

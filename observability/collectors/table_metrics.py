@@ -3,6 +3,7 @@
   table_freshness_seconds      lineage/freshness  tuổi snapshot mới nhất của mỗi bảng trong pipeline
   trade_size_p95_5m            distribution       p95 khối lượng trade trong 5 phút (silver)
   return_1m_bps                distribution       lợi suất giá đóng cửa so với phút trước (gold)
+  close_price_1m               cross_source       giá đóng cửa phút theo nguồn (gold, đầu vào C1)
   cross_source_spread_bps      distribution       độ lệch giá đóng cửa giữa các sàn (gold, đầu vào C1)
 
 Metric theo phút được tính cho phút kết thúc SETTLE_MINUTES trước mốc hiện tại: gold của một phút
@@ -73,7 +74,8 @@ def distribution(trino: TrinoClient, now: datetime) -> list[dict]:
 
     returns = _safe(trino, f"""
         SELECT c.source, c.symbol_std,
-               (CAST(c.close AS double) / CAST(p.close AS double) - 1) * 10000 AS bps, c.trade_count AS n
+               (CAST(c.close AS double) / CAST(p.close AS double) - 1) * 10000 AS bps, c.trade_count AS n,
+               CAST(c.close AS double) AS close
         FROM iceberg.gold.ohlcv_1m c
         JOIN iceberg.gold.ohlcv_1m p
           ON p.source = c.source AND p.symbol_std = c.symbol_std AND p.minute = c.minute - INTERVAL '1' MINUTE
@@ -81,6 +83,10 @@ def distribution(trino: TrinoClient, now: datetime) -> list[dict]:
     for r in returns:
         rows.append(_row("return_1m_bps", {"source": r["source"], "symbol_std": r["symbol_std"]},
                          end, minute, end, r["bps"], r["n"]))
+        # Sprint 6: giá đóng cửa cho detector C1 (lệch mức giá kéo dài giữa các sàn, vd. sai đơn vị).
+        if r.get("close") is not None:
+            rows.append(_row("close_price_1m", {"source": r["source"], "symbol_std": r["symbol_std"]},
+                             end, minute, end, r["close"], r["n"]))
 
     spreads = _safe(trino, f"""
         SELECT symbol_std, spread_bps, n_sources FROM iceberg.gold.cross_exchange_spread

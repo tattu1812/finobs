@@ -199,6 +199,19 @@ metrics:
     when_previous_minute_missing: null
     implemented_in: observability/collectors/table_metrics.py
 
+  - name: close_price_1m
+    pillar: cross_source
+    description: "Giá đóng cửa của phút theo nguồn; detector C1 so mức giá mỗi sàn với trung vị các sàn (Sprint 6)."
+    group_by: [source, symbol_std]
+    input: gold.ohlcv_1m
+    formula: "close của phút"
+    window: "1m"
+    compute_every: "1m"
+    settle_minutes: 2
+    unit: quote_currency_per_base
+    when_previous_minute_missing: null
+    implemented_in: observability/collectors/table_metrics.py
+
   - name: cross_source_spread_bps
     pillar: cross_source
     description: "Độ lệch giá đóng cửa giữa các sàn cho cùng tài sản; Binance định giá USDT nên có cả chênh USDT/USD."

@@ -1,0 +1,66 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S284_binance_x1000_ada
+title: 'binance ADAUSDT: FT09_value_anomaly (nhẹ, 3 phút) trên dữ liệu thật'
+fault_type: FT09_value_anomaly
+severity: medium
+description: Sinh tự động (Sprint 6). Giá ADAUSDT bị nhân 1000 (sai đơn vị), lệch hẳn các sàn khác. Tiêm vào gói
+  ngày thật 2026-11-25, cường độ 1.0.
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- binance
+- x1000
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - binance
+  symbols:
+  - ADAUSDT
+  window:
+    start: '2026-11-25T17:21:00.000Z'
+    end: '2026-11-25T17:51:00.000Z'
+  seed: 284
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.binance.trade
+    source: binance
+    symbols:
+    - ADAUSDT
+  start_offset_s: 600
+  duration_s: 180
+  params:
+    fault_type: FT09_value_anomaly
+    intensity: 1.0
+ground_truth:
+  is_incident: true
+  fault_type: FT09_value_anomaly
+  start_offset_s: 600
+  end_offset_s: 780
+  root_cause:
+    asset: finobs:raw.binance.trade
+    component: bộ parse giá binance
+    explanation: Giá ADAUSDT bị nhân 1000 (sai đơn vị), lệch hẳn các sàn khác.
+  affected_assets:
+  - finobs:raw.binance.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: close_price
+    group:
+      source: binance
+    direction: up
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

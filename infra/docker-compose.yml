@@ -57,7 +57,10 @@ x-airflow-common: &airflow-common
 services:
   # ------------------------------------------------------------------ lineage
   marquez-api:
-    image: marquezproject/marquez:0.50.0
+    build:
+      context: ..
+      dockerfile: infra/marquez/Dockerfile
+    image: finobs-marquez:local
     container_name: finobs-marquez-api
     profiles: [ops]
     mem_limit: 768m
@@ -69,8 +72,6 @@ services:
       MARQUEZ_DB_PASSWORD: ${MARQUEZ_DB_PASSWORD}
     ports:
       - "5000:5000"
-    volumes:
-      - ./configs/marquez/marquez.yml:/usr/src/app/marquez.finobs.yml:ro
     restart: unless-stopped
     networks:
       - finobs-network
@@ -295,7 +296,10 @@ services:
       - finobs-network
 
   trino:
-    image: trinodb/trino:477
+    build:
+      context: ..
+      dockerfile: infra/trino/Dockerfile
+    image: finobs-trino:local
     container_name: finobs-trino
     mem_limit: 1536m
     depends_on:
@@ -305,8 +309,6 @@ services:
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
-    volumes:
-      - ./configs/trino/catalog/iceberg.properties:/etc/trino/catalog/iceberg.properties:ro
     restart: unless-stopped
     networks:
       - finobs-network
@@ -325,8 +327,6 @@ services:
     ports:
       - "7077:7077"
       - "${SPARK_UI_PORT:-8082}:8080"
-    volumes:
-      - ./configs/spark/metrics.properties:/opt/spark/conf/metrics.properties:ro
     restart: unless-stopped
     networks:
       - finobs-network
@@ -343,8 +343,6 @@ services:
       --memory ${SPARK_WORKER_MEMORY:-2G}
     depends_on:
       - spark-master
-    volumes:
-      - ./configs/spark/metrics.properties:/opt/spark/conf/metrics.properties:ro
     restart: unless-stopped
     networks:
       - finobs-network
@@ -492,15 +490,32 @@ services:
     networks:
       - finobs-network
 
+  # Sprint 6 (OB-2): chạy detector (C1, z-score, luật ngưỡng) mỗi phút trên metric store, ghi bảng
+  # alerts cho agent (list_alerts). Chỉ đọc metric store, không chạm producer/Kafka/Iceberg.
+  detector-runner:
+    <<: *app-image
+    container_name: finobs-detector-runner
+    depends_on:
+      metrics-postgres:
+        condition: service_healthy
+    environment:
+      FINOBS_METRIC_DSN: postgresql://finobs:${METRICS_DB_PASSWORD}@metrics-postgres:5432/finobs_metrics
+    command: python observability/detectors/runner.py --every 60 --metrics-port 8002
+    mem_limit: 256m
+    restart: unless-stopped
+    networks:
+      - finobs-network
+
   prometheus:
-    image: prom/prometheus:v3.5.0
+    build:
+      context: ..
+      dockerfile: infra/prometheus/Dockerfile
+    image: finobs-prometheus:local
     container_name: finobs-prometheus
     mem_limit: 512m
     ports:
       - "9090:9090"
     volumes:
-      - ./configs/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./configs/prometheus/rules:/etc/prometheus/rules:ro
       - prometheus_data:/prometheus
     restart: unless-stopped
     networks:
@@ -508,16 +523,21 @@ services:
 
   # Nhận alert từ Prometheus; có TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID thì gửi vào Telegram (PL-9).
   alertmanager:
-    image: prom/alertmanager:v0.28.1
+    build:
+      context: ..
+      dockerfile: infra/alertmanager/Dockerfile
+    image: finobs-alertmanager:local
     container_name: finobs-alertmanager
     entrypoint: ["/bin/sh", "/etc/alertmanager/entrypoint.sh"]
     environment:
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      # Dead man's switch: URL ping ngoài (vd. healthchecks.io). Alert Watchdog luôn bắn được gửi
+      # tới đây mỗi 5 phút; mất ping = Prometheus, Alertmanager hoặc cả máy đã chết.
+      HEARTBEAT_URL: ${HEARTBEAT_URL:-}
     ports:
       - "${ALERTMANAGER_PORT:-9093}:9093"
     volumes:
-      - ./configs/alertmanager/entrypoint.sh:/etc/alertmanager/entrypoint.sh:ro
       - alertmanager_data:/alertmanager
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:9093/-/healthy > /dev/null 2>&1 || exit 1"]

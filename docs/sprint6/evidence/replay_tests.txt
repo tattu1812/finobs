@@ -1,0 +1,22 @@
+test_parse_speed_cli_values (tests.test_replay.ReplayerTest.test_parse_speed_cli_values) ... ok
+test_pause_and_resume_deterministic (tests.test_replay.ReplayerTest.test_pause_and_resume_deterministic) ... ok
+test_preserves_event_time_and_sequence_order (tests.test_replay.ReplayerTest.test_preserves_event_time_and_sequence_order) ... ok
+test_rejects_production_namespaces (tests.test_replay.ReplayerTest.test_rejects_production_namespaces) ... ok
+test_speed_control_within_tolerance (tests.test_replay.ReplayerTest.test_speed_control_within_tolerance) ... ok
+test_synthetic_symbol_scaling_and_official_csv (tests.test_replay.ReplayerTest.test_synthetic_symbol_scaling_and_official_csv) ... ok
+test_merge_sources (tests.test_historical_replay.HistoricalReplayTest.test_merge_sources) ... ok
+test_reject_empty_input (tests.test_historical_replay.HistoricalReplayTest.test_reject_empty_input) ... ok
+test_reject_invalid_speed (tests.test_historical_replay.HistoricalReplayTest.test_reject_invalid_speed) ... ok
+test_reject_production_namespace (tests.test_historical_replay.HistoricalReplayTest.test_reject_production_namespace) ... ok
+test_reject_unsorted_input (tests.test_historical_replay.HistoricalReplayTest.test_reject_unsorted_input) ... ok
+test_replay_two_sources (tests.test_historical_replay.HistoricalReplayTest.test_replay_two_sources) ... ok
+test_binance_only_mode (tests.test_volatile_replay.VolatileReplayTest.test_binance_only_mode) ... ok
+test_checksum_mismatch (tests.test_volatile_replay.VolatileReplayTest.test_checksum_mismatch) ... ok
+test_missing_checksum (tests.test_volatile_replay.VolatileReplayTest.test_missing_checksum) ... ok
+test_missing_coinbase (tests.test_volatile_replay.VolatileReplayTest.test_missing_coinbase) ... ok
+test_three_days_two_sources (tests.test_volatile_replay.VolatileReplayTest.test_three_days_two_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.021s
+
+OK

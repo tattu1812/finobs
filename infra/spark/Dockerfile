@@ -17,6 +17,9 @@ ADD --chmod=644 ${MAVEN}/org/apache/iceberg/iceberg-spark-runtime-3.5_2.12/${ICE
 ADD --chmod=644 ${MAVEN}/org/apache/iceberg/iceberg-aws-bundle/${ICEBERG_VERSION}/iceberg-aws-bundle-${ICEBERG_VERSION}.jar /opt/spark/jars/
 
 COPY infra/configs/spark/spark-defaults.conf /opt/spark/conf/spark-defaults.conf
+# metrics.properties nằm trong image, không bind mount từ host: Docker Desktop khởi động trước
+# distro WSL thì mount file đơn lẻ lỗi "not a directory" và Spark không lên lại (sự cố 26/11).
+COPY infra/configs/spark/metrics.properties /opt/spark/conf/metrics.properties
 COPY platform/streaming/ /opt/finobs/platform/streaming/
 COPY platform/lineage.py /opt/finobs/platform/lineage.py
 COPY config/ /opt/finobs/config/

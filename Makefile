@@ -21,8 +21,8 @@ TRINO = docker exec finobs-trino trino --output-format ALIGNED --execute
 
 .PHONY: help check build up down stop restart ps logs venv clock-check record analyze \
 	validate-contracts validate-scenarios test test-agent test-observability test-platform test-reconcile \
-	lineage bronze-check official-check load-official up-core timesync reprocess gold-check \
-	completeness-check bench test-spark reconcile replay test-airflow
+	test-sprint4 test-sprint5 test-sprint6 validate-slo lineage bronze-check official-check load-official up-core timesync reprocess gold-check \
+	completeness-check bench test-spark reconcile replay export-day bench-s6 tune-s6 rca-s6 scalability test-airflow
 
 help:
 	@echo "FinObs commands:"
@@ -47,6 +47,13 @@ help:
 	@echo "  make bench              - Chạy injector trên mọi scenario (ra bench/, BENCH_DSN= để ghi bench.scenarios)"
 	@echo "  make reconcile          - Đối soát D+1 stream vs file chính thức (DATE=$(DATE))"
 	@echo ""
+	@echo "Sprint 6 (đánh giá trên dữ liệu thật, KHÔNG chạy trên máy đang thu):"
+	@echo "  make export-day DATE=..   - Đóng gói ngày thật từ volume raw_data vào data/real/<ngày>"
+	@echo "  make bench-s6             - FinObs-Bench Sprint 6 (SPLIT=tuning|eval|all) -> reports/sprint6/"
+	@echo "  make tune-s6              - Tune detector trên tập tuning rồi đóng băng config/detectors.yaml"
+	@echo "  make rca-s6               - Đánh giá RCA (heuristic; agent nếu có FINOBS_LLM_API_KEY)"
+	@echo "  make scalability          - Replay 10/100/500 mã + đo thời gian detector"
+	@echo ""
 	@echo "Ingest (chạy trên máy, ra file):"
 	@echo "  make venv               - Tạo .venv và cài requirements-ingest.txt + requirements-test.txt"
 	@echo "  make clock-check        - Đo lệch đồng hồ (dừng nếu > 250 ms)"
@@ -60,6 +67,10 @@ help:
 	@echo "  make test-platform      - Producer (Kafka writer) + bộ nạp file chính thức"
 	@echo "  make test-observability - Collector trade_count, freshness, vòng chạy liên tục"
 	@echo "  make test-agent         - 5 tool agent, RCA heuristic"
+	@echo "  make test-reconcile     - Gap detection, đối soát D+1"
+	@echo "  make test-sprint4       - Sketch profiling, SLO engine, gộp sự cố, evaluation v2"
+	@echo "  make test-sprint5       - Detector, ReAct agent, tool chỉ-đọc, backfill, replay, baseline"
+	@echo "  make test-sprint6       - C1, luật ngưỡng, detector-runner, bench dữ liệu thật, agent LLM, hạ tầng"
 	@echo "  make test-airflow       - Reconciliation regression and Airflow integration tests"
 	@echo "  make test-spark         - Logic silver/gold trên Spark local (trong image finobs-spark)"
 	@echo "  make lineage            - In đồ thị lineage (MARQUEZ_URL=http://localhost:5000 để dùng Marquez thật)"
@@ -115,7 +126,7 @@ validate-contracts: $(PY_DEP)
 	$(PY) platform/contracts/validate.py --in tests/fixtures/invalid --expect-invalid --show 0
 	$(PY) -c "import yaml, pathlib; [yaml.safe_load(p.read_text(encoding='utf-8')) for p in sorted(pathlib.Path('config/contracts').glob('*.contract.yaml'))]"
 
-test: test-platform test-observability test-agent test-reconcile test-sprint4
+test: test-platform test-observability test-agent test-reconcile test-sprint4 test-sprint5 test-sprint6
 
 test-platform: $(PY_DEP)
 	$(PY) -m unittest tests.test_producer_sinks tests.test_kraken_adapter tests.test_binance_official \
@@ -150,6 +161,13 @@ test-reconcile: $(PY_DEP)
 test-sprint4: $(PY_DEP)
 	$(PY) -m unittest tests.test_sketch_profiler tests.test_slo_engine tests.test_rca_incidents tests.test_eval_v2 -v
 
+test-sprint5: $(PY_DEP)
+	$(PY) -m unittest tests.test_detectors tests.test_react_agent tests.test_readonly_tools \
+	  tests.test_reconcile_backfill tests.test_replay tests.test_sprint5_baseline -v
+
+test-sprint6: $(PY_DEP)
+	$(PY) -m unittest tests.test_detectors_s6 tests.test_detector_runner tests.test_sprint6_eval 	  tests.test_agent_s6 tests.test_export_day tests.test_infra_robustness -v
+
 validate-slo: $(PY_DEP)
 	$(PY) -c "from observability.slo.slo_engine import validate_slo_file; validate_slo_file(); print('SLO YAML OK')"
 
@@ -159,6 +177,7 @@ lineage: $(PY_DEP)
 validate-scenarios: $(PY_DEP)
 	$(if $(PY_DEP),$(VENV)/bin/pip install -q -r requirements-eval.txt)
 	$(PY) evaluation/scenarios/validate.py
+	$(PY) evaluation/scenarios/validate.py --in evaluation/scenarios/generated
 	$(PY) evaluation/scenarios/validate.py --in tests/fixtures/scenarios_v1
 	$(PY) evaluation/scenarios/validate.py --in tests/fixtures/scenarios_invalid --expect-invalid
 	$(PY) -m unittest discover -s evaluation/scenarios -p test_validate.py
@@ -224,3 +243,33 @@ replay: $(PY_DEP)
 	  $(if $(SYMBOLS),--symbols $(SYMBOLS)) $(if $(NUM_SYMBOLS),--num-symbols $(NUM_SYMBOLS)) \
 	  $(if $(FROM),--from $(FROM)) $(if $(TO),--to $(TO)) \
 	  $(if $(SEED),--seed $(SEED)) $(if $(OUT),--out $(OUT))
+
+# Sprint 6: Multi-day historical replay
+.PHONY: replay-volatile
+
+replay-volatile:
+	$(PY) tools/replay/run_volatile_days.py \
+	  --dates "$(DATES)" \
+	  --symbols "$(or $(SYMBOLS),BTCUSDT)" \
+	  --speed "$(or $(SPEED),max)" \
+	  --namespace "$(or $(NAMESPACE),replay_s6)" \
+	  $(if $(filter 1,$(BINANCE_ONLY)),--binance-only) \
+	  $(if $(filter 1,$(WRITE_EVENTS)),--write-events)
+# ------------------------------------------------------------------ Sprint 6: dữ liệu thật
+REAL_DIR ?= data/real
+
+export-day:
+	docker run --rm -v finobs_raw_data:/raw:ro -v "$(CURDIR)/platform/batch:/s:ro" 	  -v "$(CURDIR)/$(REAL_DIR):/out" --user root --entrypoint python finobs-app:local 	  /s/export_day.py --raw /raw --date $(DATE) --out /out
+
+bench-s6: $(PY_DEP)
+	$(PY) evaluation/bench/run_sprint6_eval.py --split $(or $(SPLIT),eval) --data $(REAL_DIR)
+
+tune-s6: $(PY_DEP)
+	$(PY) evaluation/bench/tune_detectors.py --data $(REAL_DIR)
+
+rca-s6: $(PY_DEP)
+	$(PY) evaluation/bench/run_rca_eval.py --split $(or $(SPLIT),eval) --data $(REAL_DIR)
+
+scalability: $(PY_DEP)
+	$(PY) infra/replay/scalability.py --input $(or $(IN),$(REAL_DIR)/$(DATE)) --minutes $(or $(MINUTES_S),10) \
+	  $(if $(START),--start $(START))

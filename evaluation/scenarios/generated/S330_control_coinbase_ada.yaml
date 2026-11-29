@@ -1,0 +1,38 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S330_control_coinbase_ada
+title: Đối chứng coinbase ADA-USD lúc 2026-11-26 08:44 (không tiêm lỗi)
+fault_type: FT09_value_anomaly
+severity: low
+description: 'Sinh tự động (Sprint 6). Cửa sổ dữ liệu thật không tiêm lỗi: ngày 26/11, đồng hồ máy thu lệch ~2 s
+  (kiểm báo giả do đồng hồ)'
+tags:
+- sprint6
+- generated
+- real_data
+- control
+- eval
+- coinbase
+- clock_skewed_day
+input:
+  mode: replay
+  dataset: data/real/2026-11-26
+  sources:
+  - coinbase
+  symbols:
+  - ADA-USD
+  window:
+    start: '2026-11-26T08:44:00.000Z'
+    end: '2026-11-26T09:14:00.000Z'
+  seed: 330
+injection: null
+ground_truth:
+  is_incident: false
+  must_not_alert:
+  - metric: close_price
+    group:
+      source: coinbase
+    note: Biến động thị trường hợp lệ không được báo động
+evaluation:
+  metrics:
+  - false_positive_count

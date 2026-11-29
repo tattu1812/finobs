@@ -1,0 +1,66 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S226_kraken_dup_sol
+title: 'kraken SOL/USD: FT03_duplicate_events (nhẹ, 5 phút) trên dữ liệu thật'
+fault_type: FT03_duplicate_events
+severity: medium
+description: Sinh tự động (Sprint 6). Bản ghi SOL/USD bị gửi lặp (retry không idempotent). Tiêm vào gói ngày thật
+  2026-11-25, cường độ 0.2.
+tags:
+- sprint6
+- generated
+- real_data
+- eval
+- kraken
+- dup
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - kraken
+  symbols:
+  - SOL/USD
+  window:
+    start: '2026-11-25T21:48:00.000Z'
+    end: '2026-11-25T22:18:00.000Z'
+  seed: 226
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.kraken.trade
+    source: kraken
+    symbols:
+    - SOL/USD
+  start_offset_s: 600
+  duration_s: 300
+  params:
+    fault_type: FT03_duplicate_events
+    intensity: 0.2
+ground_truth:
+  is_incident: true
+  fault_type: FT03_duplicate_events
+  start_offset_s: 600
+  end_offset_s: 900
+  root_cause:
+    asset: finobs:raw.kraken.trade
+    component: producer kraken
+    explanation: Bản ghi SOL/USD bị gửi lặp (retry không idempotent).
+  affected_assets:
+  - finobs:raw.kraken.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: trade_id_duplicate_count_1m
+    group:
+      source: kraken
+    direction: up
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

@@ -1,0 +1,66 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S295_kraken_mismatch_ada
+title: 'kraken ADA/USD: FT10_cross_source_mismatch (nặng, 15 phút) trên dữ liệu thật'
+fault_type: FT10_cross_source_mismatch
+severity: high
+description: Sinh tự động (Sprint 6). Giá ADA/USD trượt đều vài phần trăm so với các sàn khác. Tiêm vào gói ngày
+  thật 2026-11-25, cường độ 0.4.
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- kraken
+- mismatch
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - kraken
+  symbols:
+  - ADA/USD
+  window:
+    start: '2026-11-25T17:35:00.000Z'
+    end: '2026-11-25T18:05:00.000Z'
+  seed: 295
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.kraken.trade
+    source: kraken
+    symbols:
+    - ADA/USD
+  start_offset_s: 600
+  duration_s: 900
+  params:
+    fault_type: FT10_cross_source_mismatch
+    intensity: 0.4
+ground_truth:
+  is_incident: true
+  fault_type: FT10_cross_source_mismatch
+  start_offset_s: 600
+  end_offset_s: 1500
+  root_cause:
+    asset: finobs:raw.kraken.trade
+    component: ánh xạ tỷ giá kraken
+    explanation: Giá ADA/USD trượt đều vài phần trăm so với các sàn khác.
+  affected_assets:
+  - finobs:raw.kraken.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: close_price
+    group:
+      source: kraken
+    direction: shift
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k
