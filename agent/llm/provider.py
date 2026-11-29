@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import os
+import time
+import urllib.error
 import urllib.request
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
@@ -16,9 +18,15 @@ from typing import Any
 
 @dataclass
 class LLMResponse:
+    """tool_calls: [{"name", "args", "id"?}]. ``id`` là id provider cấp (OpenAI ``tool_call_id``);
+    agent phải gửi lại đúng id đó trong message ``tool`` (Sprint 6: thiếu id thì API thật từ chối)."""
+
     content: str
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
     tokens_used: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    latency_s: float = 0.0
 
 
 class LLMProvider(ABC):
@@ -102,7 +110,10 @@ class OpenAICompatibleProvider(LLMProvider):
         api_key: str | None = None,
         base_url: str | None = None,
         model: str | None = None,
-        timeout_s: float = 30.0,
+        timeout_s: float = 60.0,
+        max_retries: int = 3,
+        price_in_per_mtok: float | None = None,
+        price_out_per_mtok: float | None = None,
     ) -> None:
         self.api_key = api_key if api_key is not None else os.environ.get("FINOBS_LLM_API_KEY", "")
         self.base_url = (
@@ -110,8 +121,38 @@ class OpenAICompatibleProvider(LLMProvider):
         ).rstrip("/")
         self.model = model or os.environ.get("FINOBS_LLM_MODEL", "gpt-4o-mini")
         self.timeout_s = timeout_s
+        self.max_retries = max_retries
+        # Giá USD / 1 triệu token, để ước chi phí mỗi lần chẩn đoán (AI-3). Không đặt = không ước.
+        self.price_in = price_in_per_mtok if price_in_per_mtok is not None else _env_float("FINOBS_LLM_PRICE_IN_PER_MTOK")
+        self.price_out = price_out_per_mtok if price_out_per_mtok is not None else _env_float("FINOBS_LLM_PRICE_OUT_PER_MTOK")
         if not self.api_key:
             raise ValueError("Thiếu biến môi trường FINOBS_LLM_API_KEY")
+
+    def cost_usd(self, prompt_tokens: int, completion_tokens: int) -> float | None:
+        if self.price_in is None or self.price_out is None:
+            return None
+        return round((prompt_tokens * self.price_in + completion_tokens * self.price_out) / 1e6, 6)
+
+    def _post(self, payload: bytes) -> dict:
+        """POST có retry với 429 / 5xx / lỗi mạng (backoff 1, 2, 4 s)."""
+        for attempt in range(self.max_retries + 1):
+            req = urllib.request.Request(
+                f"{self.base_url}/chat/completions",
+                data=payload,
+                headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.api_key}"},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (429, 500, 502, 503, 504) or attempt == self.max_retries:
+                    raise
+            except urllib.error.URLError:
+                if attempt == self.max_retries:
+                    raise
+            time.sleep(2 ** attempt)
+        raise RuntimeError("không tới được LLM")  # không tới đây
 
     def complete(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]) -> LLMResponse:
         openai_tools = [
@@ -131,23 +172,32 @@ class OpenAICompatibleProvider(LLMProvider):
             "tools": openai_tools,
             "temperature": 0.0,
         }).encode("utf-8")
-        req = urllib.request.Request(
-            f"{self.base_url}/chat/completions",
-            data=payload,
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {self.api_key}",
-            },
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        started = time.perf_counter()
+        data = self._post(payload)
+        latency = round(time.perf_counter() - started, 3)
         choice = data["choices"][0]["message"]
         calls = []
         for tc in choice.get("tool_calls") or []:
             fn = tc.get("function", {})
             raw_args = fn.get("arguments", "{}")
-            args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
-            calls.append({"name": fn.get("name"), "args": args})
-        tokens = int(data.get("usage", {}).get("total_tokens", 0))
-        return LLMResponse(content=choice.get("content") or "", tool_calls=calls, tokens_used=tokens)
+            try:
+                args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
+            except json.JSONDecodeError:
+                args = {"_unparseable_arguments": raw_args}  # để tool trả lỗi invalid_input cho model tự sửa
+            calls.append({"name": fn.get("name"), "args": args, "id": tc.get("id")})
+        usage = data.get("usage", {})
+        return LLMResponse(
+            content=choice.get("content") or "", tool_calls=calls,
+            tokens_used=int(usage.get("total_tokens", 0)),
+            prompt_tokens=int(usage.get("prompt_tokens", 0)),
+            completion_tokens=int(usage.get("completion_tokens", 0)),
+            latency_s=latency,
+        )
+
+
+def _env_float(name: str) -> float | None:
+    raw = os.environ.get(name)
+    try:
+        return float(raw) if raw not in (None, "") else None
+    except ValueError:
+        return None

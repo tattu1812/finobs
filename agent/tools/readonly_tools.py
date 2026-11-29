@@ -1,18 +1,27 @@
-"""5 tool chỉ-đọc có kiểm soát chặt chẽ cho Agent v1 (AI, Sprint 5):
-  1. read_metrics
-  2. read_lineage
-  3. query_table
-  4. read_incident
-  5. read_config
+"""Bộ tool DUY NHẤT của agent: 5 tool chỉ-đọc có kiểm soát (AI, Sprint 5; hợp nhất ở Sprint 6):
+  1. read_metrics   -> Toolbox.query_metric          (metric store)
+  2. read_lineage   -> Toolbox.get_lineage           (Marquez)
+  3. query_table    -> SELECT allowlist, LIMIT <= 100 (Trino cho bảng Iceberg, PostgreSQL cho metric store)
+  4. read_incident  -> Toolbox.list_alerts + get_contract_violations (+ get_job_runs nếu có job)
+  5. read_config    -> file trong config/, chặn .env và path traversal
+
+``agent.tools.registry.Toolbox`` là lớp BACKEND (schema JSON + nguồn dữ liệu fake/live), không đưa
+thẳng cho LLM. Ba cách dựng, cùng một code kiểm SQL/đường dẫn:
+
+    ReadOnlyToolkit()                                   # dữ liệu giả (CI, demo offline)
+    ReadOnlyToolkit.live(dsn, marquez_url, trino_url)   # hệ thống thật (bảng alerts của detector-runner)
+    ReadOnlyToolkit.from_world(world, table_rows)       # một kịch bản bench (evaluation/bench/run_rca_eval.py)
 """
 
 from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from agent.tools.registry import Toolbox
+
+SqlExecutor = Callable[[str, str], list[dict[str, Any]]]  # (sql đã kiểm, bảng) -> dòng
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -119,11 +128,30 @@ class ReadOnlyToolkit:
         incidents: list[dict[str, Any]] | None = None,
         table_rows: dict[str, list[dict[str, Any]]] | None = None,
         repo_root: Path = ROOT,
+        sql_executor: SqlExecutor | None = None,
     ) -> None:
         self.toolbox = toolbox or Toolbox.fake()
         self.incidents = incidents or []
-        self.table_rows = table_rows or self._default_fake_tables()
+        self.table_rows = table_rows if table_rows is not None else self._default_fake_tables()
         self.repo_root = repo_root
+        self.sql_executor = sql_executor
+
+    @classmethod
+    def live(cls, dsn: str, marquez_url: str, trino_url: str | None = None) -> ReadOnlyToolkit:
+        """Hệ thống thật: metric store + bảng alerts (detector-runner) + Marquez + Trino."""
+        return cls(Toolbox.live(dsn, marquez_url), table_rows={},
+                   sql_executor=LiveSqlExecutor(dsn, trino_url) if trino_url else LiveSqlExecutor(dsn))
+
+    @classmethod
+    def from_world(cls, world, table_rows: dict[str, list[dict[str, Any]]] | None = None, *,
+                   jobs: dict | None = None, violation_store=None) -> ReadOnlyToolkit:
+        """Một kịch bản bench: metric, cảnh báo, vi phạm contract của đúng kịch bản đó (FakeWorld).
+        jobs: topology lineage {job: (inputs, outputs)}; violation_store: backend get_contract_violations."""
+        from agent.tools.marquez import FakeTransport, MarquezClient
+
+        toolbox = Toolbox(world, MarquezClient(FakeTransport(jobs)))
+        toolbox.violation_store = violation_store
+        return cls(toolbox, table_rows=table_rows or {})
 
     @staticmethod
     def _default_fake_tables() -> dict[str, list[dict[str, Any]]]:
@@ -220,7 +248,14 @@ class ReadOnlyToolkit:
             except SecurityValidationError as exc:
                 return {"error": {"code": "forbidden_sql", "message": str(exc)}}
             tbl = parsed["tables"][0]
-            rows = self.table_rows.get(tbl, [])[: parsed["limit"]]
+            if self.sql_executor is not None:
+                sql = parsed["sql"] if LIMIT_RE.search(parsed["sql"]) else f"{parsed['sql']} LIMIT {parsed['limit']}"
+                try:
+                    rows = self.sql_executor(sql, tbl)[: parsed["limit"]]
+                except Exception as exc:  # noqa: BLE001 — lỗi SQL/backend trả cho agent tự sửa
+                    return {"error": {"code": "query_failed", "message": str(exc)[:500]}}
+            else:
+                rows = self.table_rows.get(tbl, [])[: parsed["limit"]]
             return {"table": tbl, "row_count": len(rows), "rows": rows}
 
         if name == "read_incident":
@@ -232,14 +267,17 @@ class ReadOnlyToolkit:
             start = args.get("start", "2026-10-27T03:00:00.000Z")
             end = args.get("end", "2026-10-27T03:20:00.000Z")
             alerts = self.toolbox.call("list_alerts", {"start": start, "end": end})
-            source = args.get("source", "binance")
-            violations = self.toolbox.call(
-                "get_contract_violations", {"source": source, "start": start, "end": end}
-            )
+            sources = [args["source"]] if args.get("source") else sorted({
+                a.get("group", {}).get("source") for a in alerts.get("alerts", []) if a.get("group", {}).get("source")
+            }) or ["binance"]
+            violations = {
+                s: self.toolbox.call("get_contract_violations", {"source": s, "start": start, "end": end})
+                for s in sources
+            }
             return {
                 "incident_id": inc_id or "INC-CURRENT",
                 "alerts": alerts,
-                "contract_violations": violations,
+                "contract_violations": violations[sources[0]] if len(sources) == 1 else violations,
             }
 
         if name == "read_config":
@@ -253,3 +291,25 @@ class ReadOnlyToolkit:
             return {"path": str(args["path"]), "content": content[:4000]}
 
         return {"error": {"code": "unknown_tool", "message": f"Không có tool '{name}'"}}
+
+
+class LiveSqlExecutor:
+    """Chạy SELECT đã kiểm: bảng Iceberg qua Trino (catalog iceberg), metric_observations qua PostgreSQL."""
+
+    def __init__(self, dsn: str, trino_url: str = "http://trino:8080", timeout: float = 30.0) -> None:
+        self.dsn = dsn
+        self.trino_url = trino_url
+        self.timeout = timeout
+
+    def __call__(self, sql: str, table: str) -> list[dict[str, Any]]:
+        if table == "metric_observations":
+            import psycopg
+            from psycopg.rows import dict_row
+
+            with psycopg.connect(self.dsn, connect_timeout=5, row_factory=dict_row) as conn:
+                conn.execute("SET TRANSACTION READ ONLY")
+                return [{k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in row.items()}
+                        for row in conn.execute(sql).fetchall()]
+        from observability.collectors.trino_client import TrinoClient
+
+        return TrinoClient(self.trino_url, timeout=self.timeout).query(sql)
