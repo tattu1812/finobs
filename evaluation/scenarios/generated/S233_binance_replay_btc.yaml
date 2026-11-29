@@ -1,0 +1,66 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S233_binance_replay_btc
+title: 'binance BTCUSDT: FT04_history_replay (nặng, 5 phút) trên dữ liệu thật'
+fault_type: FT04_history_replay
+severity: high
+description: Sinh tự động (Sprint 6). Trade cũ của BTCUSDT bị phát lại sau khi kết nối lại. Tiêm vào gói ngày thật
+  2026-11-25, cường độ 1.0.
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- binance
+- replay
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - binance
+  symbols:
+  - BTCUSDT
+  window:
+    start: '2026-11-25T18:53:00.000Z'
+    end: '2026-11-25T19:23:00.000Z'
+  seed: 233
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.binance.trade
+    source: binance
+    symbols:
+    - BTCUSDT
+  start_offset_s: 600
+  duration_s: 300
+  params:
+    fault_type: FT04_history_replay
+    intensity: 1.0
+ground_truth:
+  is_incident: true
+  fault_type: FT04_history_replay
+  start_offset_s: 600
+  end_offset_s: 900
+  root_cause:
+    asset: finobs:raw.binance.trade
+    component: producer binance
+    explanation: Trade cũ của BTCUSDT bị phát lại sau khi kết nối lại.
+  affected_assets:
+  - finobs:raw.binance.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: trade_id_duplicate_count_1m
+    group:
+      source: binance
+    direction: up
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

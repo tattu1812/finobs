@@ -1,0 +1,66 @@
+# Sinh tự động bởi evaluation/bench/generate_scenarios.py — đừng sửa tay.
+scenario_version: 2
+id: S261_coinbase_schema_doge
+title: 'coinbase DOGE-USD: FT07_schema_drift (nặng, 5 phút) trên dữ liệu thật'
+fault_type: FT07_schema_drift
+severity: high
+description: Sinh tự động (Sprint 6). Trường giá của DOGE-USD bị đổi tên, vi phạm data contract. Tiêm vào gói ngày
+  thật 2026-11-25, cường độ 1.0.
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- coinbase
+- schema
+input:
+  mode: replay
+  dataset: data/real/2026-11-25
+  sources:
+  - coinbase
+  symbols:
+  - DOGE-USD
+  window:
+    start: '2026-11-25T18:25:00.000Z'
+    end: '2026-11-25T18:55:00.000Z'
+  seed: 261
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.coinbase.trade
+    source: coinbase
+    symbols:
+    - DOGE-USD
+  start_offset_s: 600
+  duration_s: 300
+  params:
+    fault_type: FT07_schema_drift
+    intensity: 1.0
+ground_truth:
+  is_incident: true
+  fault_type: FT07_schema_drift
+  start_offset_s: 600
+  end_offset_s: 900
+  root_cause:
+    asset: finobs:raw.coinbase.trade
+    component: adapter coinbase
+    explanation: Trường giá của DOGE-USD bị đổi tên, vi phạm data contract.
+  affected_assets:
+  - finobs:raw.coinbase.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: contract_violation_count_1m
+    group:
+      source: coinbase
+    direction: up
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

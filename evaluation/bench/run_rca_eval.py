@@ -1,0 +1,204 @@
+"""Đánh giá chẩn đoán nguyên nhân gốc (AI-4 / M5, M6; Sprint 6).
+
+Với mỗi kịch bản sự cố đã được detector phát hiện (run_sprint6_eval.py):
+  - sự cố "mở" lúc cảnh báo khớp đầu tiên; bộ chẩn đoán nhận khoảng [t - 15 phút, t + 5 phút] và
+    MỌI cảnh báo trong đó (kể cả báo giả ở sàn khác), không biết ground truth;
+  - mỗi kịch bản có một "thế giới" riêng (metric, cảnh báo, vi phạm contract tính từ đúng dữ liệu
+    của kịch bản; lineage 3 sàn) đưa cho bộ tool ``ReadOnlyToolkit.from_world``.
+
+Hai bộ chẩn đoán:
+  1. ``heuristic``  observability/rca/heuristic.py (tổ tiên sớm nhất có bất thường) — luôn chạy.
+  2. ``agent``      ReAct agent với LLM thật (FINOBS_LLM_API_KEY), N lần mỗi kịch bản vì LLM không
+                    tất định. Không có key thì ghi "not_run" — KHÔNG thay bằng LLM giả.
+
+Chỉ số: AC@1, AC@3 (root_cause.asset nằm trong top-k), MTTDiag (giây), tỷ lệ kết luận có bằng
+chứng hợp lệ (M6), chi phí LLM.
+
+    python evaluation/bench/run_rca_eval.py --split eval [--agent-runs 3]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import statistics
+import sys
+import time
+from collections import defaultdict
+from datetime import timedelta
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from agent.tools.fake_world import FakeWorld  # noqa: E402
+from agent.tools.live_backends import alert_to_tool_format  # noqa: E402
+from agent.tools.readonly_tools import ReadOnlyToolkit  # noqa: E402
+from evaluation.bench.run_sprint6_eval import CACHE_DIR, evaluate, load_scenarios, prepared_cached  # noqa: E402
+from observability.detectors.features import ContractChecker, iso_ms, parse_ts  # noqa: E402
+from observability.detectors.suite import load_config  # noqa: E402
+from observability.rca.heuristic import rank_from_toolbox  # noqa: E402
+
+# Topology thật (docs/conventions/lineage-naming.md): producer -> raw.<nguồn>.trade -> bronze -> silver -> gold
+JOBS = {
+    "producer": ([], ["raw.binance.trade", "raw.coinbase.trade", "raw.kraken.trade"]),
+    "bronze_trades": (["raw.binance.trade", "raw.coinbase.trade", "raw.kraken.trade"], ["bronze.trades_raw"]),
+    "silver_gold": (["bronze.trades_raw"], ["silver.trades", "gold.ohlcv_1m", "gold.cross_exchange_spread"]),
+}
+UNITS = {"trade_count_1m": "trades", "ingest_delay_p95_ms": "milliseconds", "close_price": "quote_currency_per_base",
+         "contract_violation_count_1m": "events", "null_price_count_1m": "events",
+         "trade_id_duplicate_count_1m": "events", "trade_id_out_of_order_count_1m": "events",
+         "trade_id_gap_missing_1m": "ids", "last_live_trade_age_seconds": "seconds"}
+
+
+class ScenarioViolations:
+    """get_contract_violations từ đúng metric của kịch bản (không có mẫu lỗi giả)."""
+
+    def __init__(self, observations: list[dict]):
+        self.by_source: dict[str, list[tuple]] = defaultdict(list)
+        counts = {(o["source"], o["ts"]): o["value"] for o in observations if o["metric"] == "trade_count_1m"}
+        for o in observations:
+            if o["metric"] == "contract_violation_count_1m":
+                self.by_source[o["source"]].append((parse_ts(o["ts"]), o["value"], counts.get((o["source"], o["ts"]), 0)))
+
+    def violations(self, source, start, end, sample_limit):
+        rows = [r for r in self.by_source.get(source, []) if start <= r[0] < end]
+        invalid = int(sum(r[1] for r in rows))
+        checked = int(sum(r[2] for r in rows))
+        bad = [r[0] for r in rows if r[1]]
+        return {"source": source, "start": iso_ms(start), "end": iso_ms(end), "checked": checked, "invalid": invalid,
+                "invalid_rate": round(invalid / checked, 6) if checked else None,
+                "first_violation_at": iso_ms(min(bad)) if bad else None, "by_error": [], "by_symbol": {},
+                "samples": [], "note": "kịch bản bench: chỉ có số đếm, không có mẫu lỗi"}
+
+
+def build_world(prepared: dict, alerts: list[dict]) -> tuple[FakeWorld, ScenarioViolations]:
+    world = FakeWorld()
+    series: dict[tuple[str, tuple], list] = defaultdict(list)
+    for o in prepared["history"] + prepared["window"]:
+        series[(o["metric"], (("source", o["source"]), ("symbol", o["symbol"])))].append((parse_ts(o["ts"]), o["value"]))
+    for (metric, group), points in series.items():
+        entry = world.metrics.setdefault(metric, {"unit": UNITS.get(metric, "value"), "series": []})
+        entry["series"].append((dict(group), sorted(points)))
+    world.alerts = [alert_to_tool_format(a) for a in alerts]
+    return world, ScenarioViolations(prepared["history"] + prepared["window"])
+
+
+def diagnose_heuristic(toolkit: ReadOnlyToolkit, start: str, end: str) -> dict[str, Any]:
+    t0 = time.perf_counter()
+    ranked = rank_from_toolbox(toolkit.toolbox, start, end, k=3)
+    return {"candidates": [r["candidate_node"] for r in ranked], "elapsed_s": round(time.perf_counter() - t0, 4),
+            "verified": True}
+
+
+def diagnose_agent(toolkit: ReadOnlyToolkit, incident: dict) -> dict[str, Any]:
+    from agent.llm.provider import OpenAICompatibleProvider
+    from agent.react_agent import AgentConfig, ReActAgent
+
+    agent = ReActAgent(toolkit=toolkit, llm=OpenAICompatibleProvider(),
+                       config=AgentConfig(max_steps=8, max_tokens=60000, timeout_s=180.0))
+    res = agent.diagnose(incident)
+    hyps = sorted(res["hypotheses"], key=lambda h: h.get("rank", 99))
+    return {"candidates": [h.get("suspected_asset") for h in hyps], "elapsed_s": res["elapsed_seconds"],
+            "verified": res["status"] == "completed" and bool(hyps), "status": res["status"],
+            "tokens": res["total_tokens"], "cost_usd": res["cost_usd"]}
+
+
+def run(split: str, data_root: Path, agent_runs: int) -> dict[str, Any]:
+    config = load_config()
+    checker = ContractChecker()
+    use_agent = agent_runs > 0 and bool(os.environ.get("FINOBS_LLM_API_KEY"))
+    rows = []
+    for which, doc in load_scenarios(split):
+        if not doc["ground_truth"]["is_incident"]:
+            continue
+        prepared = prepared_cached(doc, data_root, checker, CACHE_DIR)
+        out = evaluate(prepared, config)
+        truth = doc["ground_truth"]["root_cause"]["asset"]
+        row = {"scenario_id": doc["id"], "split": which, "fault_type": doc["fault_type"], "truth": truth,
+               "detected": out["row"]["detected"], "mttd_seconds": out["row"]["mttd_seconds"]}
+        if not out["row"]["detected"]:
+            rows.append(row)
+            continue
+        gt = prepared["ground_truths"][0]
+        first = min((a for a in out["alerts"] if a["source"] == gt["source"] and a["detected_at"] > gt["start_ts"]),
+                    key=lambda a: a["detected_at"])
+        t = parse_ts(first["detected_at"])
+        start, end = iso_ms(t - timedelta(minutes=15)), iso_ms(t + timedelta(minutes=5))
+        world, violations = build_world(prepared, out["alerts"])
+        toolkit = ReadOnlyToolkit.from_world(world, jobs=JOBS, violation_store=violations)
+        h = diagnose_heuristic(toolkit, start, end)
+        row["heuristic"] = {**h, "ac1": truth in h["candidates"][:1], "ac3": truth in h["candidates"][:3]}
+        if use_agent:
+            runs = [diagnose_agent(toolkit, {"incident_id": f"INC-{doc['id']}", "start": start, "end": end})
+                    for _ in range(agent_runs)]
+            row["agent_runs"] = [{**r, "ac1": truth in r["candidates"][:1], "ac3": truth in r["candidates"][:3]}
+                                 for r in runs]
+        rows.append(row)
+        print(f"{doc['id']:<40} heuristic top3={h['candidates']} truth={truth}", flush=True)
+    return summarize(rows, use_agent, agent_runs)
+
+
+def _rate(values) -> float | None:
+    values = list(values)
+    return round(sum(values) / len(values), 4) if values else None
+
+
+def summarize(rows: list[dict], use_agent: bool, agent_runs: int) -> dict[str, Any]:
+    detected = [r for r in rows if r["detected"]]
+    # Chỉ một nguồn có cảnh báo -> chỉ một ứng viên -> heuristic không thể sai. Chỉ số có ý nghĩa
+    # là AC@1 trên các ca có >= 2 ứng viên (báo giả ở sàn khác rơi vào cùng cửa sổ).
+    multi = [r for r in detected if len(r["heuristic"]["candidates"]) > 1]
+    out = {
+        "incidents": len(rows), "detected": len(detected),
+        "heuristic": {
+            "ac1_on_detected": _rate(r["heuristic"]["ac1"] for r in detected),
+            "ac3_on_detected": _rate(r["heuristic"]["ac3"] for r in detected),
+            "ac1_end_to_end": _rate(bool(r.get("heuristic", {}).get("ac1")) for r in rows),
+            "single_candidate_incidents": len(detected) - len(multi),
+            "multi_candidate_incidents": len(multi),
+            "ac1_multi_candidate": _rate(r["heuristic"]["ac1"] for r in multi),
+            "max_candidates": max((len(r["heuristic"]["candidates"]) for r in detected), default=0),
+            "mttdiag_median_s": (round(statistics.median(r["heuristic"]["elapsed_s"] for r in detected), 4)
+                                 if detected else None),
+            # M6 đo trên agent (verify_evidence); heuristic chỉ xếp hạng, không sinh lời giải thích tự do.
+            "evidence_grounded_rate": None,
+        },
+        "agent": {"status": "not_run",
+                  "reason": "Không có FINOBS_LLM_API_KEY: kết quả agent LLM thật chưa đo (không thay bằng LLM giả)."},
+        "rows": rows,
+    }
+    if use_agent:
+        runs = [run for r in detected for run in r.get("agent_runs", [])]
+        per_scen_ac1 = [statistics.fmean(x["ac1"] for x in r["agent_runs"]) for r in detected if r.get("agent_runs")]
+        out["agent"] = {
+            "status": "run", "runs_per_scenario": agent_runs,
+            "ac1": _rate(x["ac1"] for x in runs), "ac3": _rate(x["ac3"] for x in runs),
+            "ac1_std_across_scenarios": round(statistics.pstdev(per_scen_ac1), 4) if per_scen_ac1 else None,
+            "mttdiag_median_s": round(statistics.median(x["elapsed_s"] for x in runs), 2) if runs else None,
+            "evidence_grounded_rate": _rate(x["verified"] for x in runs),
+            "total_cost_usd": round(sum(x["cost_usd"] or 0 for x in runs), 4) if runs else None,
+        }
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--split", choices=["tuning", "eval", "all"], default="eval")
+    ap.add_argument("--data", default=str(ROOT / "data" / "real"))
+    ap.add_argument("--agent-runs", type=int, default=3)
+    ap.add_argument("--out", default=str(ROOT / "reports" / "sprint6"))
+    args = ap.parse_args(argv)
+    summary = run(args.split, Path(args.data), args.agent_runs)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"rca_{args.split}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

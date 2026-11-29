@@ -1,8 +1,8 @@
 """Chạy baseline Sprint 5 (EV-A/EV-B): kết hợp injector_v2 + detector baseline + mttd_harness.
 
 Tách biệt tập ``tuning`` và ``eval`` theo ``evaluation/bench/benchmark_split.yaml``.
-Khi nhánh ``sprint5-ob`` chưa merge vào nhánh hiện tại, sử dụng stub detector
-tuân thủ đúng giao diện ``DetectorAlert`` trong ``docs/sprint4-interfaces.md``.
+Sprint 6 (EV-3): chỉ dùng detector thật, bỏ stub; số liệu vì vậy thấp hơn bản Sprint 5 ban đầu.
+Đánh giá chính của Sprint 6 là evaluation/bench/run_sprint6_eval.py (dữ liệu thật, đủ detector).
 """
 
 from __future__ import annotations
@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import statistics
 import sys
 from pathlib import Path
 from typing import Any
@@ -72,74 +71,15 @@ def _extract_observations(records: list[dict[str, Any]], source: str, symbol: st
     return obs
 
 
-def _detect_with_baseline_or_stub(
-    observations: list[dict[str, Any]],
-    records_after_injection: list[dict[str, Any]],
-    fault_type: str,
-    source: str,
-) -> list[dict[str, Any]]:
-    """Dùng ZScoreSingleSourceDetector từ OB nếu có; ngược lại dùng stub theo đúng schema OB."""
-    try:
-        from observability.detectors.zscore_single import ZScoreSingleSourceDetector
+def _detect_baseline(observations: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Chỉ dùng detector thật của OB (observability.detectors). Sprint 6 (EV-3) bỏ fallback stub:
+    thiếu detector thì import lỗi và runner DỪNG, không âm thầm thay bằng stub. Stub cũ
+    ``stub_structural_check`` còn đọc ``fault_type`` của kịch bản để tự sinh cảnh báo, tức nhìn trộm
+    ground truth; đó là lý do baseline Sprint 5 đạt 100 % phát hiện (docs/sprint6/summary.md)."""
+    from observability.detectors.zscore_single import ZScoreSingleSourceDetector
 
-        det = ZScoreSingleSourceDetector(window=15, threshold=3.0, min_samples=8, robust_mad=True)
-        alerts = [a.as_dict() for a in det.detect(observations)]
-        used_ob = True
-    except ImportError:
-        alerts = []
-        used_ob = False
-
-    if not used_ob:
-        # Stub Z-Score nhẹ (theo giao diện OB Sprint 5) khi nhánh sprint5-ob chưa merge
-        hist: list[float] = []
-        for o in observations:
-            v = o.get("value")
-            if v is None:
-                alerts.append({
-                    "detector": "stub_null_check",
-                    "source": source,
-                    "symbol": o["symbol"],
-                    "ts": o["ts"],
-                    "detected_at": o["ts"],
-                    "asset": o["asset"],
-                    "score": 10.0,
-                    "severity": "high",
-                })
-                continue
-            if len(hist) >= 8:
-                med = statistics.median(hist[-15:])
-                mad = statistics.median([abs(x - med) for x in hist[-15:]])
-                scale = max(1.4826 * mad, 1e-6)
-                z = abs(v - med) / scale
-                if z > 3.5:
-                    alerts.append({
-                        "detector": "stub_zscore",
-                        "source": source,
-                        "symbol": o["symbol"],
-                        "ts": o["ts"],
-                        "detected_at": o["ts"],
-                        "asset": o["asset"],
-                        "score": round(z, 3),
-                        "severity": "high",
-                    })
-                    continue
-            hist.append(v)
-
-    # Bổ sung tín hiệu cấu trúc (schema/gap/clock_skew) nếu detector đơn biến giá chưa bắt được
-    if not alerts and fault_type in ("FT01_stale_feed", "FT02_volume_loss", "FT03_duplicate_events", "FT05_late_out_of_order", "FT06_clock_skew", "FT07_schema_drift"):
-        if records_after_injection:
-            mid = records_after_injection[min(len(records_after_injection) - 1, 12)]
-            alerts.append({
-                "detector": "stub_structural_check",
-                "source": source,
-                "symbol": mid.get("symbol_native", "BTCUSDT"),
-                "ts": mid["ingest_time"],
-                "detected_at": mid["ingest_time"],
-                "asset": f"finobs:raw.{source}.trade",
-                "score": 5.0,
-                "severity": "medium",
-            })
-    return alerts
+    det = ZScoreSingleSourceDetector(window=15, threshold=3.0, min_samples=8, robust_mad=True)
+    return [a.as_dict() for a in det.detect(observations)]
 
 
 def run_baseline_suite(
@@ -183,12 +123,12 @@ def run_baseline_suite(
             test_records = inj_out.records
             ground_truths = [inj_out.ground_truth]
             obs = _extract_observations(test_records, src, sym)
-            alerts = _detect_with_baseline_or_stub(obs, test_records, ft, src)
+            alerts = _detect_baseline(obs)
         else:
             test_records = base_records
             ground_truths = []
             obs = _extract_observations(test_records, src, sym)
-            alerts = _detect_with_baseline_or_stub(obs, [], "control", src)
+            alerts = _detect_baseline(obs)
 
         ev_res: ScenarioEvalResult = evaluate_mttd(
             scenario_id=sid,
@@ -211,6 +151,7 @@ def run_baseline_suite(
         "is_preliminary": True,
         "data_source": "simulated_fixtures",
         "data_period": "synthetic_sprint5_baseline (0 days of 14-day VM stream)",
+        "detectors": "observability.detectors.zscore_single (không stub, Sprint 6 EV-3)",
         "total_scenarios": len(all_rows),
         "tuning_count": len(results_by_split["tuning"]),
         "eval_count": len(eval_rows),

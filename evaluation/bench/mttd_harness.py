@@ -52,6 +52,7 @@ def evaluate_mttd(
     alerts: list[dict],
     detect_grace_s: float = 300.0,
     early_tolerance_s: float = 0.0,
+    strict_after_start: bool = False,
 ) -> ScenarioEvalResult:
     """Khớp cảnh báo với danh sách ground_truth và tính MTTD, misses, false_positives."""
     matched_alert_ids: set[int] = set()
@@ -76,7 +77,9 @@ def evaluate_mttd(
 
             al_ts = _parse_ts(al["detected_at"])
             delta_s = (al_ts - gt_start).total_seconds()
-            if delta_s < -early_tolerance_s:
+            # strict_after_start (Sprint 6): metric gắn ts = CUỐI phút, nên cảnh báo đúng lúc start_ts đến
+            # từ phút chỉ chứa dữ liệu TRƯỚC lỗi -> không phải phát hiện, tính là báo sớm / báo giả.
+            if delta_s < -early_tolerance_s or (strict_after_start and delta_s <= 0):
                 early_count += 1
                 continue
             if al_ts.timestamp() <= gt_end.timestamp() + detect_grace_s:

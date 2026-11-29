@@ -1,0 +1,82 @@
+[
+  {
+    "step": "start",
+    "J": -9.0,
+    "detected": 65,
+    "false_scenarios": 74
+  },
+  {
+    "step": "pass1",
+    "param": "zscore_single.threshold",
+    "value": 6.0,
+    "J": -4.0,
+    "detected": 65,
+    "false_scenarios": 69
+  },
+  {
+    "step": "pass1",
+    "param": "zscore_single.threshold",
+    "value": 8.0,
+    "J": -2.0,
+    "detected": 65,
+    "false_scenarios": 67
+  },
+  {
+    "step": "pass1",
+    "param": "zscore_single.threshold",
+    "value": 12.0,
+    "J": 6.0,
+    "detected": 65,
+    "false_scenarios": 59
+  },
+  {
+    "step": "pass1",
+    "param": "zscore_single.window",
+    "value": 60,
+    "J": 13.0,
+    "detected": 65,
+    "false_scenarios": 52
+  },
+  {
+    "step": "pass1",
+    "param": "zscore_single.metrics",
+    "value": [
+      "trade_count_1m"
+    ],
+    "J": 37.0,
+    "detected": 56,
+    "false_scenarios": 19
+  },
+  {
+    "step": "pass1",
+    "param": "historical_bounds.enabled",
+    "value": true,
+    "J": 39.0,
+    "detected": 64,
+    "false_scenarios": 25
+  },
+  {
+    "step": "pass1",
+    "param": "historical_bounds.margin_factor",
+    "value": 1.0,
+    "J": 42.0,
+    "detected": 62,
+    "false_scenarios": 20
+  },
+  {
+    "step": "pass1",
+    "param": "rules.trade_id_gap_missing_1m",
+    "value": 0,
+    "J": 43.0,
+    "detected": 63,
+    "false_scenarios": 20
+  },
+  {
+    "step": "pass1",
+    "param": "rules.trade_id_duplicate_count_1m",
+    "value": 5,
+    "J": 47.0,
+    "detected": 62,
+    "false_scenarios": 15
+  }
+]
