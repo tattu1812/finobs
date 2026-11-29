@@ -389,10 +389,10 @@ def replay_records(
 
 
 def _parse_speed(raw: str) -> float:
-    val = raw.strip().lower().rstrip("x")
+    val = raw.strip().lower()
     if val == "max":
         return 0.0
-    return float(val)
+    return float(val.removesuffix("x"))
 
 
 def main(argv: list[str] | None = None) -> int:

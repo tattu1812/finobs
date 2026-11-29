@@ -9,6 +9,7 @@ from pathlib import Path
 
 from infra.replay.replayer import (
     DryRunSink,
+    _parse_speed,
     ReplayConfig,
     ReplayNamespaceError,
     load_official_csv_records,
@@ -21,6 +22,25 @@ RAW_FIXTURE = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "raw"
 
 
 class ReplayerTest(unittest.TestCase):
+
+    def test_parse_speed_cli_values(self):
+        cases = {
+            "max": 0.0,
+            "MAX": 0.0,
+            " max ": 0.0,
+            "1x": 1.0,
+            "10x": 10.0,
+            "100x": 100.0,
+            "10": 10.0,
+        }
+
+        for raw, expected in cases.items():
+            with self.subTest(speed=raw):
+                self.assertEqual(_parse_speed(raw), expected)
+
+        with self.assertRaises(ValueError):
+            _parse_speed("invalid")
+
     def test_rejects_production_namespaces(self):
         for bad in ["raw", "bronze", "silver", "gold", "live", "prod", "finobs", "raw.binance", "bronze_test"]:
             with self.assertRaises(ReplayNamespaceError):
