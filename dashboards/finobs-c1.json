@@ -1,0 +1,87 @@
+{
+  "uid": "finobs-c1",
+  "title": "FinObs - C1 Cross-Source Diagnostics",
+  "tags": ["finobs", "cross-source", "sprint6"],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "editable": true,
+  "time": {"from": "now-6h", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "C1 classification",
+      "description": "Current C1 classification by asset: normal, market_event, or data_incident.",
+      "datasource": {"type": "prometheus", "uid": "finobs-prometheus"},
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi"}},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "finobs_c1_classification",
+          "legendFormat": "{{asset}} {{classification}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Source trust score",
+      "description": "C1 trust score in the range 0..1. Lower values indicate disagreement or instability.",
+      "datasource": {"type": "prometheus", "uid": "finobs-prometheus"},
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "fieldConfig": {
+        "defaults": {"min": 0, "max": 1, "unit": "percentunit"},
+        "overrides": []
+      },
+      "options": {"legend": {"displayMode": "table", "placement": "bottom"}, "tooltip": {"mode": "multi"}},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "finobs_c1_source_trust_score",
+          "legendFormat": "{{asset}} {{source}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Residual robust z-score",
+      "description": "Residual return z-score against the rolling C1 baseline; the detector threshold is configurable.",
+      "datasource": {"type": "prometheus", "uid": "finobs-prometheus"},
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "options": {"legend": {"displayMode": "table", "placement": "bottom"}, "tooltip": {"mode": "multi"}},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "finobs_c1_residual_robust_z",
+          "legendFormat": "{{asset}} {{source}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "BOCPD change probability",
+      "description": "Posterior probability that the current residual regime has changed.",
+      "datasource": {"type": "prometheus", "uid": "finobs-prometheus"},
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "fieldConfig": {
+        "defaults": {"min": 0, "max": 1, "unit": "percentunit"},
+        "overrides": []
+      },
+      "options": {"legend": {"displayMode": "table", "placement": "bottom"}, "tooltip": {"mode": "multi"}},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "finobs_c1_change_probability",
+          "legendFormat": "{{asset}} {{source}}"
+        }
+      ]
+    }
+  ]
+}
