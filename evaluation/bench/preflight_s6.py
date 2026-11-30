@@ -18,14 +18,17 @@ from pathlib import Path
 import yaml
 
 from evaluation.bench import generate_scenarios as gen
+from evaluation.scenarios.validate import check_file, load_validators
 
 
 def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: bool = False) -> dict:
     errors: list[str] = []
     warnings: list[str] = []
     docs: dict[str, dict] = {}
+    validators = load_validators()
     for path in sorted(scenario_dir.glob("S*.yaml")):
         try:
+            errors.extend(f"{path.name}: {message}" for message in check_file(path, validators))
             doc = yaml.safe_load(path.read_text(encoding="utf-8"))
             sid = doc["id"]
             if sid in docs:
@@ -79,7 +82,10 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
         except (KeyError, TypeError) as exc:
             errors.append(f"missing dataset in scenario {doc.get('id')}: {exc}")
 
+    scenario_errors = list(errors)
     missing_data: list[str] = []
+    manifest_metadata: dict[str, dict] = {}
+    data_issues: list[dict] = []
     verified_files = 0
     unverified_files = 0
     for day, sources in sorted(required.items()):
@@ -90,6 +96,17 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
             continue
         try:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest_metadata[day] = {"clock": manifest.get("clock"), "sources": {
+                source: {key: entry.get(key) for key in ("symbols", "first_event", "last_event", "gaps", "minutes_covered", "truncated_files")}
+                for source, entry in manifest.get("sources", {}).items() if isinstance(entry, dict)}}
+            for doc in docs.values():
+                if Path(doc["input"]["dataset"]).name != day:
+                    continue
+                source = doc["input"]["sources"][0]
+                symbols = manifest.get("sources", {}).get(source, {}).get("symbols")
+                for symbol in doc["input"].get("symbols", []):
+                    if isinstance(symbols, dict) and symbol not in symbols:
+                        data_issues.append({"scenario_id": doc["id"], "kind": "symbol_missing", "source": source, "symbol": symbol})
             for source in sorted(sources):
                 entry = manifest.get("sources", {}).get(source, {})
                 filename = entry.get("file", f"{source}.jsonl.gz")
@@ -114,6 +131,8 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
                             verified_files += 1
                 else:
                     unverified_files += 1
+        except PermissionError as exc:
+            data_issues.append({"kind": "permission_denied", "day": day, "detail": str(exc)})
         except (OSError, ValueError, TypeError, AttributeError) as exc:
             errors.append(f"invalid manifest {manifest_path}: {exc}")
 
@@ -121,8 +140,8 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
         warnings.append("captured-day files are missing; end-to-end benchmark cannot run here")
     return {
         # This is only input presence, NOT validation of record coverage or an E2E pass.
-        "inputs_present": not errors and not missing_data,
-        "scenario_contract_ok": not errors,
+        "inputs_present": not errors and not missing_data and not data_issues,
+        "scenario_contract_ok": not scenario_errors,
         "scenario_count": len(docs),
         "incident_count": len(incidents),
         "control_count": controls,
@@ -133,6 +152,13 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
         "sha256_verified_files": verified_files,
         "sha256_unverified_files": unverified_files,
         "missing_data": missing_data,
+        "data_issues": data_issues,
+        "manifest_metadata": manifest_metadata,
+        "coverage_status": "NOT_VERIFIED",  # symbol presence and day bounds cannot prove per-window coverage
+        "capture_sha256_status": ("FAIL" if any("SHA-256 mismatch" in e for e in errors) else
+                                  "PASS" if verify_sha256 and verified_files and not errors and not missing_data
+                                  and not data_issues
+                                  else "NOT_VERIFIED"),
         "errors": errors,
         "warnings": warnings,
     }

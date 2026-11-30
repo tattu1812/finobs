@@ -23,11 +23,13 @@ import gzip
 import hashlib
 import json
 import re
+import platform
+import subprocess
 import statistics
 import sys
 import time
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -159,6 +161,8 @@ def prepare(doc: dict, data_root: Path, checker: ContractChecker) -> dict[str, A
                                       start_ts=iso_ms(start), end_ts=iso_ms(end),
                                       intensity=float(inj["params"]["intensity"]), seed=int(inp.get("seed", 42)))
             records, n_affected = out.records, out.ground_truth["affected_records"]
+            if n_affected == 0:
+                raise ValueError(f"injection affected zero records: {doc['id']}")
         use_checker = None
         if src == target_src:
             fresh = None
@@ -192,6 +196,8 @@ def prepare(doc: dict, data_root: Path, checker: ContractChecker) -> dict[str, A
 
 
 def evaluate(prepared: dict, config: dict) -> dict[str, Any]:
+    if prepared["is_incident"] and prepared["affected_records"] <= 0:
+        raise ValueError(f"injection affected zero records: {prepared['id']}")
     alerts = run_suite(prepared["window"], config, history=prepared["history"])
     res = evaluate_mttd(scenario_id=prepared["id"], ground_truths=prepared["ground_truths"], alerts=alerts,
                         detect_grace_s=prepared["detect_within_s"], strict_after_start=True).as_dict()
@@ -324,13 +330,41 @@ def run(split: str, data_root: Path, config: dict, cache_dir: Path = CACHE_DIR,
     return rows, alerts_by_id
 
 
-def write_reports(rows: list[dict], out_dir: Path, config: dict, label: str) -> dict:
+def build_provenance(data_root: Path, config: dict, rows: list[dict]) -> dict:
+    """Identify inputs without exposing local paths or claiming coverage validation."""
+    try:
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                  text=True, check=True, timeout=10).stdout.strip()
+        dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True,
+                                    text=True, check=True, timeout=10).stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        revision, dirty = None, None
+    selected_ids = {row["scenario_id"] for row in rows}
+    days = sorted({Path(doc["input"]["dataset"]).name for _, doc in load_scenarios("all")
+                   if doc["id"] in selected_ids})
+    manifests = {}
+    for day_dir in sorted(data_root.iterdir()) if data_root.is_dir() else []:
+        path = day_dir / "manifest.json"
+        if path.is_file():
+            manifests[day_dir.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    canonical = json.dumps(config, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return {"revision": revision, "working_tree_dirty": dirty,
+            "run_at_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
+            "runner": "evaluation/bench/run_sprint6_eval.py", "cache_version": 2,
+            "config_sha256": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
+            "manifest_sha256_by_day": manifests, "scenario_days": days,
+            "coverage_verified": False, "capture_sha256_verified": False}
+
+
+def write_reports(rows: list[dict], out_dir: Path, config: dict, label: str,
+                  provenance: dict | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = {
         "label": label,
         "is_preliminary": True,
         "data_source": "real_capture_replayed",
-        "data_period": "2026-11-25 15:00–24:00 UTC (+ đối chứng 2026-11-26); chưa đủ 14 ngày",
+        "data_period": "not supplied; see manifest provenance",
+        "provenance": provenance or {},
         "config_frozen": bool(config.get("frozen")),
         "config_frozen_at": config.get("frozen_at"),
         "splits": {name: summarize([r for r in rows if r["split"] == name])
@@ -358,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
     config = load_config(Path(args.config))
     rows, _ = run(args.split, Path(args.data), config)
     label = args.label or f"bench_{args.split}"
-    summary = write_reports(rows, Path(args.out), config, label)
+    summary = write_reports(rows, Path(args.out), config, label, build_provenance(Path(args.data), config, rows))
     print(json.dumps({k: v for k, v in summary.items() if k != "results"}, ensure_ascii=False, indent=2))
     return 0
 

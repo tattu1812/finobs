@@ -161,6 +161,8 @@ def summarize(rows: list[dict], use_agent: bool, agent_runs: int) -> dict[str, A
     multi = [r for r in detected if len(r["heuristic"]["candidates"]) > 1]
     out = {
         "incidents": len(rows), "detected": len(detected),
+        "evaluation_scope": "oracle matched alert selected using ground truth; not independent end-to-end",
+        "time_metrics_note": "elapsed_s is algorithm runtime; incident-to-diagnosis is not measured",
         "heuristic": {
             "ac1_on_detected": _rate(r["heuristic"]["ac1"] for r in detected),
             "ac3_on_detected": _rate(r["heuristic"]["ac3"] for r in detected),
@@ -169,13 +171,15 @@ def summarize(rows: list[dict], use_agent: bool, agent_runs: int) -> dict[str, A
             "multi_candidate_incidents": len(multi),
             "ac1_multi_candidate": _rate(r["heuristic"]["ac1"] for r in multi),
             "max_candidates": max((len(r["heuristic"]["candidates"]) for r in detected), default=0),
-            "mttdiag_median_s": (round(statistics.median(r["heuristic"]["elapsed_s"] for r in detected), 4)
+            "algorithm_runtime_median_s": (round(statistics.median(r["heuristic"]["elapsed_s"] for r in detected), 4)
                                  if detected else None),
+            "mttdiag_median_s": None,
             # M6 đo trên agent (verify_evidence); heuristic chỉ xếp hạng, không sinh lời giải thích tự do.
             "evidence_grounded_rate": None,
         },
         "agent": {"status": "not_run",
-                  "reason": "Không có FINOBS_LLM_API_KEY: kết quả agent LLM thật chưa đo (không thay bằng LLM giả)."},
+                  "reason": ("Agent disabled by agent_runs=0" if agent_runs <= 0 else
+                             "FINOBS_LLM_API_KEY unavailable; real agent not measured")},
         "rows": rows,
     }
     if use_agent:
@@ -185,7 +189,8 @@ def summarize(rows: list[dict], use_agent: bool, agent_runs: int) -> dict[str, A
             "status": "run", "runs_per_scenario": agent_runs,
             "ac1": _rate(x["ac1"] for x in runs), "ac3": _rate(x["ac3"] for x in runs),
             "ac1_std_across_scenarios": round(statistics.pstdev(per_scen_ac1), 4) if per_scen_ac1 else None,
-            "mttdiag_median_s": round(statistics.median(x["elapsed_s"] for x in runs), 2) if runs else None,
+            "algorithm_runtime_median_s": round(statistics.median(x["elapsed_s"] for x in runs), 2) if runs else None,
+            "mttdiag_median_s": None,
             "evidence_grounded_rate": _rate(x["verified"] for x in runs),
             "total_cost_usd": round(sum(x["cost_usd"] or 0 for x in runs), 4) if runs else None,
         }

@@ -1,10 +1,10 @@
 # Sprint 6 — checklist bàn giao cho Trung Nguyễn (EV)
 
 Nguồn phân công: tài liệu *FinObs – Kế hoạch chia việc 9 sprint*, Sprint 6
-(27/11–03/12/2026). Mục tiêu của Trung Nguyễn: ít nhất **100 kịch bản có nhãn
-chạy tự động end-to-end** và khung Method trong `docs/report/`.
+(27/11–03/12/2026). Mục tiêu kỹ thuật: ít nhất **100 kịch bản có nhãn chạy tự động end-to-end**.
+Method/IEEE tạm hoãn theo yêu cầu người dùng.
 
-## Đã có trong main (chưa đồng nghĩa nghiệm thu)
+## Đã có trên branch trungnguyen-s6 (chưa đồng nghĩa nghiệm thu)
 
 - Generator 132 scenario, gồm 110 incident / 22 control, 11 nhóm lỗi;
   split 74 tuning / 58 eval.
@@ -55,8 +55,8 @@ chạy tự động end-to-end** và khung Method trong `docs/report/`.
    bằng điểm của heuristic.
 4. **Cả nhóm:** định nghĩa chính thức `Avg@5` trong PLAN trước khi công bố.
    Hiện runner chỉ có AC@1/AC@3; không giả định Avg@5 là MRR@5 hay AP@5.
-5. **Trung Nguyễn:** đồng bộ số liệu thực tế sang `03_experiments.tex`,
-   `04_results.tex`, `05_limitations.tex` và nêu rõ phạm vi chưa nghiệm thu.
+5. **Trung Nguyễn:** kiểm tra provenance, coverage và log trước khi công bố;
+   Method/IEEE đang tạm hoãn.
 
 ## Tiêu chí đóng S6
 
@@ -65,7 +65,7 @@ chạy tự động end-to-end** và khung Method trong `docs/report/`.
 - [ ] Tập eval tách khỏi tuning theo thời gian, cấu hình detector đã đóng băng.
 - [ ] Có detection metrics và RCA metrics, định nghĩa mẫu số được ghi rõ.
 - [ ] Kết quả có log, manifest, commit, cấu hình và khả năng chạy lại.
-- [ ] Method và kết quả phản ánh đúng những gì đã đo; phần thiếu dữ liệu/LLM
+- [ ] Kết quả phản ánh đúng những gì đã đo; phần thiếu dữ liệu/LLM
       được đánh dấu sơ bộ hoặc chưa đo.
 
 ## Ghi chú blocker tại workspace hiện tại (29/11/2026)
@@ -81,5 +81,41 @@ chạy tự động end-to-end** và khung Method trong `docs/report/`.
   AP@5 hoặc MRR@5.
 - **BLOCKED — agent thật:** cần quyền truy cập LLM và interface/hợp đồng đầu
   ra với Khánh; heuristic không phải số liệu agent.
-- **PENDING — giao nộp:** thay đổi của Trung vẫn nằm trên workspace, chưa
-  được review/commit/push/merge lên GitHub.
+- Commit `96ad328fcab61a62396f3ce600bd109308dba42c` đã push lên
+  `origin/trungnguyen-s6`; chưa có bằng chứng đã merge vào main.
+
+
+## Audit và hợp đồng metric bổ sung
+
+- Artifact cũ `reports/sprint6/bench_all.json`: 132 ID khác nhau; 110 incident
+  có `affected_records > 0`, 105 detected. Đây là kết quả *được báo cáo* trên
+  capture thực tế, chưa xác minh độc lập manifest/capture trong checkout mới.
+- `python -m evaluation.bench.audit_artifact reports/sprint6/bench_all.json --legacy`
+  kiểm tra các mẫu số và ID. Bỏ `--legacy` với artifact mới: revision, thời điểm,
+  trạng thái dirty, phiên bản runner/cache, hash config và manifest là bắt buộc.
+  Artifact cũ không có đầy đủ provenance; không sửa lại số liệu quá khứ.
+- TP/FN: số incident detected/miss; FP/TN: số control có/không có alert sai.
+  Scenario precision = TP/(TP+FP), recall = TP/(TP+FN), F1 = 2TP/(2TP+FP+FN).
+  Alert precision dùng số alert khớp/tổng alert, có mẫu số khác. MTTD tính trên
+  incident được phát hiện; miss có MTTD null. Nhiều alert trong cửa sổ khớp
+  cùng incident đều được đánh dấu matched; alert trước, ngoài window hoặc sai
+  source là false alert. Incident không tác động bản ghi bị từ chối khi prepare.
+- RCA đang chọn alert khớp dựa vào ground truth: đây là phép đo có oracle,
+  chưa phải RCA end-to-end độc lập. `algorithm_runtime_median_s` đo thời gian
+  chạy; `mttdiag_median_s` là null khi chưa có thời điểm chẩn đoán theo mốc
+  incident. Không đồng nhất thời gian xử lý với MTTDiag từ lúc incident.
+- BLOCKED: missing authoritative Avg@5 definition. Cần công thức, mẫu số,
+  xử lý control/miss, tie, duplicate và danh sách ngắn hơn 5; không suy đoán.
+- Agent thật chỉ chạy khi có dữ liệu và quyền dùng LLM; API có thể phát sinh
+  chi phí. Kết quả fake/heuristic không chứng minh agent thật đã chạy.
+- Preflight kiểm tra manifest, symbol khai báo và checksum theo tùy chọn;
+  `coverage_status=NOT_VERIFIED` ngay cả khi có file vì metadata ngày không
+  chứng minh coverage từng cửa sổ. Chưa có capture/manifest trong checkout này.
+- Chú ý: runner mặc định ghi `_index` trong thư mục gói ngày và cache trong
+  `data/bench_cache`; trước khi smoke test phải dùng bản sao dữ liệu riêng và
+  output cách ly, không chạy trên capture gốc.
+
+- Kiểm tra ngày 30/11: 234 unit test, 12 skipped, 0 fail; 11 test
+  validator PASS. Ruff 0.9.10 trên file Evaluation sửa đổi PASS; lint toàn
+  repo còn ba lỗi E402 đã có trong hai file replay trên main. Cần chạy lại
+  test sau mọi thay đổi và gắn SHA thực tế của commit vào log CI.
