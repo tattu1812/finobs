@@ -119,3 +119,53 @@ Method/IEEE tạm hoãn theo yêu cầu người dùng.
   validator PASS. Ruff 0.9.10 trên file Evaluation sửa đổi PASS; lint toàn
   repo còn ba lỗi E402 đã có trong hai file replay trên main. Cần chạy lại
   test sau mọi thay đổi và gắn SHA thực tế của commit vào log CI.
+
+
+## Kiểm tra coverage theo scenario (chỉ đọc)
+
+```bash
+python -m evaluation.bench.preflight_s6 --json --verify-coverage --verify-sha256 --min-records 1 --max-missing-minutes 0
+```
+
+Thêm `--data /duong/dan/goi-ngay` khi cần. `--verify-coverage` quét
+streaming mỗi file nguồn/ngày một lần, ghi tiến độ ra stderr, JSON ra stdout;
+không tạo `_index`, cache hoặc file trong capture. Không bật cờ thì không
+quét bản ghi. SHA-256 chỉ được kiểm khi thêm `--verify-sha256`.
+
+Kết quả `coverage.scenarios` ghi ID, ngày, split, nguồn/symbol theo mapping
+runner, cửa sổ, 45 phút history, khoảng tiêm, số bản ghi history/window/tiêm,
+phân bố theo phút, danh sách phút trống và issues. Runner đọc theo ingest_time
+trong `[history_start, window_end)`; trường `observation_last_bucket_start`
+cho biết phút cuối được tạo observation. Bản ghi trùng được đếm nguyên văn,
+không khẳng định số event logic duy nhất. Event_time không dùng để đo coverage.
+
+Không có ngưỡng chính thức trong repo: mặc định **không chọn chính sách**,
+và coverage là `NOT_VERIFIED` ngay cả khi file đọc được. `--min-records N`
+yêu cầu tối thiểu N bản ghi cho từng nguồn/symbol trong history và window,
+và N bản ghi trong khoảng tiêm của target. `--max-missing-minutes M` đặt số
+phút trống tối đa cho từng cặp trong cả history và window; nếu chỉ chọn M,
+tự dùng min-records=1. Đây là chính sách kỹ thuật do người chạy chọn, không
+phải ngưỡng nghiệm thu nhóm. Thị trường thưa tự nhiên cũng có thể có phút
+trống; số phút trống không tự xác định nguyên nhân mất dữ liệu.
+
+`PASS`: đáp ứng toàn bộ ngưỡng được chọn và dữ liệu liên quan đọc được.
+`FAIL`: đọc được dữ liệu và có bằng chứng vi phạm ngưỡng. `NOT_VERIFIED`:
+thiếu file/manifest, dữ liệu hỏng hoặc timestamp không phù hợp, checksum
+không khớp khi yêu cầu kiểm, cửa sổ qua ngày không được runner hỗ trợ, hoặc
+chưa chọn chính sách. Tóm tắt gồm pass/fail/not_verified và số pass theo
+split/incident/control; `at_least_100` là true/false hoặc null khi chưa đủ
+bằng chứng. Đủ coverage không chứng minh injection, detection, RCA hay
+benchmark end-to-end thành công. Manifest và minutes_covered toàn ngày không
+thể thay thế kiểm tra theo symbol và window.
+
+Khi bật coverage, mã thoát 0 nghĩa là mọi scenario đạt chính sách đã chọn,
+1 là lỗi hợp đồng/checksum hoặc có scenario FAIL, 2 là thiếu thông tin hoặc
+có scenario NOT_VERIFIED. Nếu không bật coverage, mã thoát trước đây được giữ
+nguyên (0 có đầu vào, 2 thiếu/lỗi). Kiểm tra thật cần capture, manifest và
+quyền đọc; trước khi khẳng định >=100 phải chọn chính sách phù hợp, kiểm
+checksum, dữ liệu và ý nghĩa các khoảng trống với nhóm.
+
+Kiểm thử offline ngày 30/11: 247 unit test, 12 skipped, 0 fail; sau đó
+bổ sung test tổng hợp control/split và lỗi deflate; chạy lại 15 test coverage đều PASS.
+Test fixture không chứng minh coverage capture thật. Lần preflight trên
+checkout này: 132 NOT_VERIFIED do thiếu hai manifest; chưa xác định >=100.

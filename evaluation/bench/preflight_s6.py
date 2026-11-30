@@ -21,7 +21,9 @@ from evaluation.bench import generate_scenarios as gen
 from evaluation.scenarios.validate import check_file, load_validators
 
 
-def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: bool = False) -> dict:
+def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: bool = False,
+          verify_coverage: bool = False, min_records: int | None = None,
+          max_missing_minutes: int | None = None, progress: bool = False) -> dict:
     errors: list[str] = []
     warnings: list[str] = []
     docs: dict[str, dict] = {}
@@ -88,6 +90,7 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
     data_issues: list[dict] = []
     verified_files = 0
     unverified_files = 0
+    sha_status: dict[tuple[str, str], str] = {}
     for day, sources in sorted(required.items()):
         day_dir = data_root / day
         manifest_path = day_dir / "manifest.json"
@@ -116,6 +119,7 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
                 elif not (day_dir / filename).is_file() or (day_dir / filename).stat().st_size == 0:
                     missing_data.append(str(day_dir / filename))
                 elif verify_sha256:
+                    sha_status[(day, source)] = "NOT_VERIFIED"
                     expected = entry.get("sha256")
                     if not isinstance(expected, str) or len(expected) != 64:
                         unverified_files += 1
@@ -126,8 +130,10 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
                             for chunk in iter(lambda: stream.read(1024 * 1024), b""):
                                 digest.update(chunk)
                         if digest.hexdigest() != expected:
+                            sha_status[(day, source)] = "FAIL"
                             errors.append(f"SHA-256 mismatch for {day}/{source}")
                         else:
+                            sha_status[(day, source)] = "PASS"
                             verified_files += 1
                 else:
                     unverified_files += 1
@@ -138,7 +144,7 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
 
     if missing_data:
         warnings.append("captured-day files are missing; end-to-end benchmark cannot run here")
-    return {
+    result = {
         # This is only input presence, NOT validation of record coverage or an E2E pass.
         "inputs_present": not errors and not missing_data and not data_issues,
         "scenario_contract_ok": not scenario_errors,
@@ -162,6 +168,23 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
         "errors": errors,
         "warnings": warnings,
     }
+    if verify_coverage:
+        from evaluation.bench.coverage_s6 import scan
+
+        # An explicitly selected policy always requires at least one record in
+        # history, window and target injection, even if only a gap limit is set.
+        if min_records is None and max_missing_minutes is not None:
+            min_records = 1
+        result["coverage"] = scan(list(docs.values()), {"tuning": tuning, "eval": evaluation}, data_root,
+                                  min_records, max_missing_minutes, progress,
+                                  sha_status if verify_sha256 else None)
+        summary = result["coverage"]["summary"]
+        result["coverage_status"] = ("FAIL" if summary["fail"] else
+                                     "NOT_VERIFIED" if summary["not_verified"] or not summary["total"]
+                                     else "PASS")
+        if verify_sha256 and result["capture_sha256_status"] != "PASS":
+            result["warnings"].append("checksum verification incomplete or failed; coverage is not trusted")
+    return result
 
 
 def main() -> int:
@@ -171,8 +194,19 @@ def main() -> int:
     parser.add_argument("--data", type=Path, default=gen.ROOT / "data" / "real")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--verify-sha256", action="store_true", help="stream and verify every capture checksum")
+    parser.add_argument("--verify-coverage", action="store_true", help="stream capture data, read-only")
+    parser.add_argument("--min-records", type=int, help="opt-in minimum per pair for history, window and injection")
+    parser.add_argument("--max-missing-minutes", type=int, help="opt-in maximum per pair across history and window")
     args = parser.parse_args()
-    result = check(args.scenarios, args.split_file, args.data, verify_sha256=args.verify_sha256)
+    if not args.verify_coverage and (args.min_records is not None or args.max_missing_minutes is not None):
+        parser.error("coverage thresholds require --verify-coverage")
+    if args.min_records is not None and args.min_records < 1:
+        parser.error("--min-records must be >= 1")
+    if args.max_missing_minutes is not None and args.max_missing_minutes < 0:
+        parser.error("--max-missing-minutes must be >= 0")
+    result = check(args.scenarios, args.split_file, args.data, verify_sha256=args.verify_sha256,
+                   verify_coverage=args.verify_coverage, min_records=args.min_records,
+                   max_missing_minutes=args.max_missing_minutes, progress=args.verify_coverage)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
@@ -182,6 +216,11 @@ def main() -> int:
         print(f"Capture files present (not E2E validation): {'YES' if result['inputs_present'] else 'NO'}")
         for message in result["errors"] + result["missing_data"]:
             print(f"  - {message}")
+    if args.verify_coverage:
+        if result["errors"] or result["coverage_status"] == "FAIL":
+            return 1
+        if not result["inputs_present"] or result["coverage_status"] != "PASS":
+            return 2
     return 0 if result["inputs_present"] else 2
 
 
