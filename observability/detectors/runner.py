@@ -160,11 +160,40 @@ def run_once(source: MetricSource, sink: AlertSink, config: dict[str, Any], now:
     observations = source.fetch(sorted(METRICS), start, now)
     history = [o for o in observations if o["ts"] < window_start]
     window = [o for o in observations if o["ts"] >= window_start]
-    alerts = run_suite(window, config, history=history) if window else []
+    diagnostics: list[dict[str, Any]] = []
+    alerts = run_suite(window, config, history=history, diagnostics=diagnostics) if window else []
     for a in alerts:
         a["alert_id"] = alert_id(a)
     written = sink.write(alerts)
-    return {"observations": len(observations), "window": len(window), "alerts": len(alerts), "inserted": written}
+    return {
+        "observations": len(observations),
+        "window": len(window),
+        "alerts": len(alerts),
+        "inserted": written,
+        "diagnostics": diagnostics,
+    }
+
+
+def _publish_c1_diagnostics(stats: dict[str, Any], gauges: dict[str, Any]) -> None:
+    """Publish the latest C1 diagnostics without creating high-cardinality labels."""
+    latest_by_asset: dict[str, dict[str, Any]] = {}
+    for diagnostic in stats.get("diagnostics", []):
+        asset = str(diagnostic.get("asset_std", "unknown"))
+        latest_by_asset[asset] = diagnostic
+
+    for asset, diagnostic in latest_by_asset.items():
+        for classification in (
+            "normal", "market_event", "data_incident", "ambiguous", "insufficient_data", "unknown"
+        ):
+            gauges["classification"].labels(classification=classification, asset=asset).set(0)
+        gauges["classification"].labels(
+            classification=str(diagnostic.get("classification", "unknown")), asset=asset
+        ).set(1)
+        for source, detail in (diagnostic.get("sources") or {}).items():
+            labels = {"source": str(source), "asset": asset}
+            gauges["trust"].labels(**labels).set(float(detail.get("trust_score") or 0.0))
+            gauges["robust_z"].labels(**labels).set(float(detail.get("robust_z") or 0.0))
+            gauges["change_probability"].labels(**labels).set(float(detail.get("change_probability") or 0.0))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -187,12 +216,23 @@ def main(argv: list[str] | None = None) -> int:
     source, sink = PostgresMetricSource(dsn), PostgresAlertSink(dsn)
 
     last_run = alerts_total = None
+    c1_gauges: dict[str, Any] = {}
     if args.metrics_port:
         from prometheus_client import Counter, Gauge, start_http_server
 
         start_http_server(args.metrics_port)
         last_run = Gauge("finobs_detector_last_run_timestamp_seconds", "Lần chạy detector thành công gần nhất")
         alerts_total = Counter("finobs_detector_alerts_inserted_total", "Cảnh báo mới ghi vào bảng alerts")
+        c1_gauges = {
+            "trust": Gauge("finobs_c1_source_trust_score", "Điểm tin cậy C1 theo source và asset", ["source", "asset"]),
+            "robust_z": Gauge("finobs_c1_residual_robust_z", "Robust z của residual C1", ["source", "asset"]),
+            "change_probability": Gauge(
+                "finobs_c1_change_probability", "Xác suất change point BOCPD của C1", ["source", "asset"]
+            ),
+            "classification": Gauge(
+                "finobs_c1_classification", "Phân loại C1 hiện tại", ["classification", "asset"]
+            ),
+        }
 
     while True:
         config = load_config(Path(args.config))
@@ -203,6 +243,7 @@ def main(argv: list[str] | None = None) -> int:
             if last_run is not None:
                 last_run.set_to_current_time()
                 alerts_total.inc(stats["inserted"])
+                _publish_c1_diagnostics(stats, c1_gauges)
         except Exception as exc:  # noqa: BLE001 — DB tạm mất: ghi log, chu kỳ sau thử lại
             print(f"[detector] lỗi: {exc}", file=sys.stderr, flush=True)
             if args.once:

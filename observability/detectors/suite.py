@@ -63,6 +63,14 @@ def build_detectors(config: dict[str, Any]):
             return_threshold_bps=float(c.get("return_threshold_bps", 40.0)),
             k_mad=float(c.get("k_mad", 8.0)), window=int(c.get("window", 120)),
             min_samples=int(c.get("min_samples", 10)),
+            residual_z_threshold=float(c.get("residual_z_threshold", 8.0)),
+            bocpd_hazard=float(c.get("bocpd_hazard", 1 / 120)),
+            bocpd_change_threshold=float(c.get("bocpd_change_threshold", 0.6)),
+            bocpd_max_run_length=int(c.get("bocpd_max_run_length", 240)),
+            bocpd_min_samples=int(c.get("bocpd_min_samples", 20)),
+            market_return_threshold_bps=float(c.get("market_return_threshold_bps", 80.0)),
+            market_dispersion_threshold_bps=float(c.get("market_dispersion_threshold_bps", 20.0)),
+            emit_market_events=bool(c.get("emit_market_events", False)),
         ), False))
     r = config.get("rules")
     if r is None or r:
@@ -75,6 +83,7 @@ def run_suite(
     config: dict[str, Any] | None = None,
     *,
     history: list[dict[str, Any]] | None = None,
+    diagnostics: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     cfg = load_config() if config is None else config
     history = history or []
@@ -91,6 +100,10 @@ def run_suite(
             # Detector luồng: chạy qua lịch sử để khởi động, chỉ giữ cảnh báo trong cửa sổ.
             found = [a for a in det.detect(history + observations)
                      if window_start is None or a.ts >= window_start]
+        if diagnostics is not None:
+            found_diagnostics = getattr(det, "last_diagnostics", None)
+            if found_diagnostics:
+                diagnostics.extend(found_diagnostics)
         alerts.extend(a.as_dict() for a in found)
     alerts.sort(key=lambda a: (a["detected_at"], a["detector"], a["source"], a["symbol"]))
     return alerts
