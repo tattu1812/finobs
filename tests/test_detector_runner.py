@@ -125,6 +125,27 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(gauges["trust"].values[("asset", "BTC"), ("source", "binance")], 0.95)
 
 
+class LogSummaryTest(unittest.TestCase):
+    def test_log_line_is_small_and_has_no_diagnostic_list(self):
+        stats = runner.run_once(MemorySource(_rows()), MemorySink(), load_config(), NOW)
+        self.assertGreater(len(stats["diagnostics"]), 100)
+        line = json.dumps(runner.log_summary(stats))
+        self.assertLess(len(line), 1000)  # trước đây ~128 KB mỗi tài sản mỗi chu kỳ
+        summary = runner.log_summary(stats)
+        self.assertEqual(summary["diagnostics"], len(stats["diagnostics"]))
+        self.assertIn("BTC", summary["c1_latest"])
+        self.assertEqual(summary["inserted"], stats["inserted"])
+
+    def test_detector_runner_logs_are_rotated(self):
+        import yaml
+        from pathlib import Path
+
+        compose = yaml.safe_load((Path(runner.ROOT) / "infra" / "docker-compose.yml").read_text(encoding="utf-8"))
+        opts = compose["services"]["detector-runner"]["logging"]["options"]
+        self.assertIn("max-size", opts)
+        self.assertIn("max-file", opts)
+
+
 class FakeCursor:
     def __init__(self, log):
         self.log, self.rowcount = log, 1

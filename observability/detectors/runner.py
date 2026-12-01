@@ -174,6 +174,21 @@ def run_once(source: MetricSource, sink: AlertSink, config: dict[str, Any], now:
     }
 
 
+def log_summary(stats: dict[str, Any]) -> dict[str, Any]:
+    """Dòng log mỗi chu kỳ: chỉ số đếm, KHÔNG in cả danh sách diagnostics.
+
+    diagnostics phủ toàn bộ 180 phút lookback cho mọi tài sản (~128 KB mỗi tài sản mỗi chu kỳ,
+    ~1,3 GB log/ngày với 7 tài sản). Chi tiết đã có ở metric Prometheus finobs_c1_*."""
+    out = {k: v for k, v in stats.items() if k != "diagnostics"}
+    diagnostics = stats.get("diagnostics") or []
+    latest: dict[str, str] = {}
+    for d in diagnostics:
+        latest[str(d.get("asset_std", "unknown"))] = str(d.get("classification", "unknown"))
+    out["diagnostics"] = len(diagnostics)
+    out["c1_latest"] = dict(sorted(latest.items()))
+    return out
+
+
 def _publish_c1_diagnostics(stats: dict[str, Any], gauges: dict[str, Any]) -> None:
     """Publish the latest C1 diagnostics without creating high-cardinality labels."""
     latest_by_asset: dict[str, dict[str, Any]] = {}
@@ -239,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             stats = run_once(source, sink, config, datetime.now(timezone.utc),
                              lookback_minutes=args.lookback_minutes, window_minutes=args.window_minutes)
-            print(f"[detector] {json.dumps(stats)}", flush=True)
+            print(f"[detector] {json.dumps(log_summary(stats))}", flush=True)
             if last_run is not None:
                 last_run.set_to_current_time()
                 alerts_total.inc(stats["inserted"])

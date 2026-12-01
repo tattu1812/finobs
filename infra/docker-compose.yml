@@ -503,6 +503,12 @@ services:
     command: python observability/detectors/runner.py --every 60 --metrics-port 8002
     mem_limit: 256m
     restart: unless-stopped
+    # Docker mặc định không xoay vòng log json-file; chặn trên 30 MB cho service chạy mỗi phút.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - finobs-network
 
