@@ -314,7 +314,12 @@ class CrossSourceDetector(BaseDetector):
                 evidence = {
                     "asset_std": asset,
                     "sources_compared": sorted(prices),
-                    "classification": "data_incident",
+                    # Phân loại của CẢNH BÁO theo cách quy kết: chỉ 2 sàn thì không biết bên nào sai.
+                    # diagnostic_classification là kết luận BOCPD/residual của cùng phút (có thể khác,
+                    # vd. lệch mức giá kéo dài nhưng lợi suất phút bình thường).
+                    "classification": ("ambiguous" if info.get("attribution") == "ambiguous_2_sources"
+                                       else "data_incident"),
+                    "diagnostic_classification": diagnostic.get("classification"),
                     "confidence": diagnostic.get("confidence", 0.0),
                     "source_trust_score": detail.get("trust_score"),
                     "residual_bps": detail.get("residual_bps"),

@@ -74,6 +74,18 @@ class CrossSourceTest(unittest.TestCase):
         self.assertTrue(alerts)
         self.assertEqual(alerts[0].evidence["attribution"], "ambiguous_2_sources")
         self.assertEqual(alerts[0].source, "coinbase")
+        # 2 sàn: bằng chứng không được khẳng định "data_incident" (trước đây ghi cứng).
+        self.assertEqual(alerts[0].evidence["classification"], "ambiguous")
+        self.assertIn("diagnostic_classification", alerts[0].evidence)
+
+    def test_three_sources_alert_is_data_incident(self):
+        obs = _prices()
+        for o in obs:
+            if o["source"] == "binance" and o["ts"] == _ts(60):
+                o["value"] *= 1000
+        alert = CrossSourceDetector().detect(obs)[0]
+        self.assertEqual(alert.evidence["classification"], "data_incident")
+        self.assertEqual(alert.evidence["attribution"], "cross_sectional_median")
 
     def test_single_source_never_alerts(self):
         obs = [o for o in _prices() if o["source"] == "binance"]
