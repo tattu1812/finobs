@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 from infra.replay.historical import (  # noqa: E402
     iter_raw_file,
     merge_sources,
+    reorder,
     replay_stream,
 )
 from infra.replay.replayer import (  # noqa: E402
@@ -128,14 +129,25 @@ def run_day(args, day):
             )
         )
 
-    for path in coinbase_files:
-        streams.append(
-            filter_day(
-                iter_raw_file(path),
-                day,
-                "coinbase",
+    # File raw của producer theo THỨ TỰ ĐẾN, không theo event_time: sắp lại bằng bộ đệm có giới
+    # hạn; bản trễ hơn bộ đệm (Coinbase gửi lại trade cũ khi kết nối lại) bị bỏ và được đếm.
+    max_delay_s = float(getattr(args, "max_delay_s", 60.0))
+    reorder_stats: dict[str, dict] = {}
+    kraken_dir = getattr(args, "kraken_dir", None)
+    kraken_files = []
+    if kraken_dir and (Path(kraken_dir) / day).is_dir():
+        kraken_files = [p for p in sorted((Path(kraken_dir) / day).rglob("*.jsonl*")) if "_ops" not in p.parts]
+
+    for source, paths in (("coinbase", coinbase_files), ("kraken", kraken_files)):
+        for path in paths:
+            stats = reorder_stats.setdefault(str(path), {})
+            streams.append(
+                reorder(
+                    filter_day(iter_raw_file(path), day, source),
+                    max_delay_s=max_delay_s,
+                    stats=stats,
+                )
             )
-        )
 
     out_dir = Path(args.out) / day
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -177,6 +189,10 @@ def run_day(args, day):
     result["coinbase_files"] = [
         str(path) for path in coinbase_files
     ]
+    result["kraken_files"] = [str(path) for path in kraken_files]
+    result["reorder_max_delay_s"] = max_delay_s
+    result["reorder"] = reorder_stats
+    result["late_dropped_total"] = sum(st.get("late_dropped", 0) for st in reorder_stats.values())
     result["volatile_day_verified"] = False
     result["binance_metadata_reconstructed"] = True
 
@@ -203,6 +219,17 @@ def main():
     parser.add_argument(
         "--coinbase-dir",
         default="data/historical/coinbase",
+    )
+    parser.add_argument(
+        "--kraken-dir",
+        default="data/historical/kraken",
+        help="tuỳ chọn: file raw Kraken theo ngày (bỏ qua nếu không có)",
+    )
+    parser.add_argument(
+        "--max-delay-s",
+        type=float,
+        default=60.0,
+        help="bộ đệm sắp lại file raw theo event_time; bản trễ hơn bị bỏ và đếm",
     )
     parser.add_argument(
         "--out",

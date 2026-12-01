@@ -82,6 +82,9 @@ jobs:
       - name: Test Sprint 6 (C1, luật ngưỡng, detector-runner, bench dữ liệu thật, agent LLM, hạ tầng)
         run: make test-sprint6 PY=python
 
+      - name: Test Sprint 7 (BOCPD, phân loại C1, trust score, diagnostics)
+        run: make test-sprint7 PY=python
+
       - name: Prepare environment
         run: cp .env.example .env
 

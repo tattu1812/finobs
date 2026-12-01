@@ -70,6 +70,26 @@ class ComposeRobustnessTest(unittest.TestCase):
             self.assertTrue((ROOT / copied.rstrip("/")).exists(), copied)
 
 
+class TestsRunInCITest(unittest.TestCase):
+    """Mọi file tests/test_*.py phải nằm trong một target Makefile mà CI gọi (sau Sprint 6–7 có
+    7 file test bị bỏ sót: viết rồi nhưng CI không bao giờ chạy)."""
+
+    def test_every_test_module_is_run_by_ci(self):
+        import re
+
+        makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        ci_targets = set(re.findall(r"make ([a-z0-9-]+)", ci))
+        # nội dung từng target: từ "name:" tới dòng trống
+        targets = {m.group(1): m.group(2) for m in re.finditer(r"^([a-z0-9-]+):[^\n]*\n((?:\t[^\n]*\n?)*)", makefile, re.M)}
+        covered = set()
+        for name in ci_targets:
+            covered |= set(re.findall(r"tests\.(test_[a-z0-9_]+)", targets.get(name, "")))
+            covered |= set(re.findall(r"-p (test_[a-z0-9_]+)\.py", targets.get(name, "")))
+        missing = sorted(p.stem for p in (ROOT / "tests").glob("test_*.py") if p.stem not in covered)
+        self.assertEqual(missing, [], "Thêm vào một target test-* và gọi target đó trong .github/workflows/ci.yml")
+
+
 class AlertRulesTest(unittest.TestCase):
     def _rules(self):
         for path in sorted(RULES.glob("*.yml")):
