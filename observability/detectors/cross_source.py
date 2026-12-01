@@ -33,6 +33,7 @@ from statistics import median
 from typing import Any
 
 from observability.detectors.base import BaseDetector, DetectorAlert
+from observability.detectors.bocpd import BOCPD
 
 QUOTES = ("USDT", "USDC", "USD")
 
@@ -66,6 +67,10 @@ def _severity(excess_ratio: float) -> str:
     return "low"
 
 
+def _clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
+    return max(low, min(high, float(value)))
+
+
 class CrossSourceDetector(BaseDetector):
     name = "cross_source_c1"
 
@@ -78,15 +83,34 @@ class CrossSourceDetector(BaseDetector):
         window: int = 120,
         min_samples: int = 10,
         metric: str = "close_price",
+        residual_z_threshold: float = 8.0,
+        bocpd_hazard: float = 1 / 120,
+        bocpd_change_threshold: float = 0.6,
+        bocpd_max_run_length: int = 240,
+        bocpd_min_samples: int = 20,
+        market_return_threshold_bps: float = 80.0,
+        market_dispersion_threshold_bps: float = 20.0,
+        emit_market_events: bool = False,
     ) -> None:
-        if level_threshold_bps <= 0 or return_threshold_bps <= 0:
+        if level_threshold_bps <= 0 or return_threshold_bps <= 0 or residual_z_threshold <= 0:
             raise ValueError("ngưỡng phải > 0")
+        if market_return_threshold_bps <= 0 or market_dispersion_threshold_bps <= 0:
+            raise ValueError("ngưỡng market event phải > 0")
         self.level_threshold_bps = level_threshold_bps
         self.return_threshold_bps = return_threshold_bps
         self.k_mad = k_mad
         self.window = window
         self.min_samples = min_samples
         self.metric = metric
+        self.residual_z_threshold = residual_z_threshold
+        self.bocpd_hazard = bocpd_hazard
+        self.bocpd_change_threshold = bocpd_change_threshold
+        self.bocpd_max_run_length = bocpd_max_run_length
+        self.bocpd_min_samples = bocpd_min_samples
+        self.market_return_threshold_bps = market_return_threshold_bps
+        self.market_dispersion_threshold_bps = market_dispersion_threshold_bps
+        self.emit_market_events = emit_market_events
+        self.last_diagnostics: list[dict[str, Any]] = []
 
     # ------------------------------------------------------------------ helpers
     @staticmethod
@@ -105,6 +129,115 @@ class CrossSourceDetector(BaseDetector):
 
     def _threshold(self, hist: deque, floor: float) -> float:
         return max(floor, self.k_mad * _mad(hist)) if len(hist) >= self.min_samples else math.inf
+
+    def _robust_z(self, hist: deque, value: float) -> float:
+        if len(hist) < self.min_samples:
+            return 0.0
+        center = median(hist)
+        scale = max(_mad(hist), 1e-9)
+        return (value - center) / scale
+
+    def _source_trust(self, robust_z: float, change_probability: float) -> float:
+        agreement = 1.0 / (1.0 + abs(robust_z) / self.residual_z_threshold)
+        stability = 1.0 - _clamp(change_probability)
+        return round(_clamp(0.7 * agreement + 0.3 * stability), 6)
+
+    def _diagnose_bucket(
+        self,
+        asset: str,
+        ts: str,
+        prices: dict[str, float],
+        returns: dict[str, float],
+        ret_hist: dict[tuple[str, str], deque],
+        bocpd: dict[tuple[str, str], BOCPD],
+        rows: dict[str, tuple[float, str, str]],
+    ) -> dict[str, Any]:
+        if len(returns) < 2:
+            return {
+                "detector": self.name,
+                "asset_std": asset,
+                "ts": ts,
+                "classification": "insufficient_data",
+                "confidence": 0.0,
+                "active_sources": sorted(prices),
+                "sources": {},
+            }
+
+        market_return = median(returns.values())
+        source_details: dict[str, dict[str, Any]] = {}
+        for source, value in returns.items():
+            key = (asset, source)
+            residual = value - market_return
+            state = bocpd.setdefault(
+                key,
+                BOCPD(
+                    hazard=self.bocpd_hazard,
+                    max_run_length=self.bocpd_max_run_length,
+                    min_samples=self.bocpd_min_samples,
+                    change_threshold=self.bocpd_change_threshold,
+                ),
+            ).update(residual)
+            robust_z = self._robust_z(ret_hist[key], residual)
+            source_details[source] = {
+                "residual_bps": round(residual, 4),
+                "robust_z": round(robust_z, 4),
+                "change_probability": state["change_probability"],
+                "changed": state["changed"],
+                "trust_score": self._source_trust(robust_z, float(state["change_probability"])),
+            }
+
+        dispersion = median(abs(v - market_return) for v in returns.values())
+        candidates = [
+            source for source, detail in source_details.items()
+            if abs(detail["robust_z"]) >= self.residual_z_threshold
+            or (
+                detail["changed"]
+                and abs(float(detail["residual_bps"])) >= self.return_threshold_bps
+            )
+        ]
+        if candidates:
+            attribution = max(
+                candidates,
+                key=lambda source: max(
+                    abs(source_details[source]["robust_z"]),
+                    float(source_details[source]["change_probability"]) * self.residual_z_threshold,
+                ),
+            )
+            classification = "data_incident" if len(prices) >= 3 else "ambiguous"
+            signal = max(
+                abs(source_details[attribution]["robust_z"]) / self.residual_z_threshold,
+                float(source_details[attribution]["change_probability"]),
+            )
+            confidence = _clamp(0.55 * min(signal, 1.0) + 0.45 * min(len(prices) / 3.0, 1.0))
+        elif (
+            abs(market_return) >= self.market_return_threshold_bps
+            and dispersion <= self.market_dispersion_threshold_bps
+        ):
+            attribution = "market"
+            classification = "market_event"
+            confidence = _clamp(
+                0.5 * min(abs(market_return) / self.market_return_threshold_bps, 1.0)
+                + 0.3 * (1.0 - min(dispersion / self.market_dispersion_threshold_bps, 1.0))
+                + 0.2 * min(len(prices) / 3.0, 1.0)
+            )
+        else:
+            attribution = None
+            classification = "normal"
+            confidence = 0.0
+
+        return {
+            "detector": self.name,
+            "asset_std": asset,
+            "ts": ts,
+            "classification": classification,
+            "attribution": attribution,
+            "confidence": round(confidence, 6),
+            "market_return_bps": round(market_return, 4),
+            "dispersion_bps": round(dispersion, 4),
+            "active_sources": sorted(prices),
+            "sources": source_details,
+            "symbols": {source: rows[source][1] for source in rows},
+        }
 
     # ------------------------------------------------------------------ main
     def detect(self, observations: list[dict[str, Any]]) -> list[DetectorAlert]:
@@ -128,7 +261,9 @@ class CrossSourceDetector(BaseDetector):
         ret_hist: dict[tuple[str, str], deque] = defaultdict(lambda: deque(maxlen=self.window))
         own_ret_hist: dict[tuple[str, str], deque] = defaultdict(lambda: deque(maxlen=self.window))
         last_price: dict[tuple[str, str], float] = {}
+        bocpd: dict[tuple[str, str], BOCPD] = {}
         alerts: list[DetectorAlert] = []
+        self.last_diagnostics = []
 
         for (asset, ts) in sorted(buckets, key=lambda k: (k[1], k[0])):
             row = buckets[(asset, ts)]
@@ -142,6 +277,9 @@ class CrossSourceDetector(BaseDetector):
                 for s, p in prices.items():
                     last_price[(asset, s)] = p
                 continue
+
+            diagnostic = self._diagnose_bucket(asset, ts, prices, returns, ret_hist, bocpd, row)
+            self.last_diagnostics.append(diagnostic)
 
             findings: dict[str, dict] = {}
             for s, p in prices.items():
@@ -172,11 +310,39 @@ class CrossSourceDetector(BaseDetector):
             for s, info in flagged.items():
                 price, symbol, asset_name = row[s]
                 excess = max(sig.get("excess_ratio", 0.0) for k, sig in info.items() if isinstance(sig, dict))
+                detail = diagnostic.get("sources", {}).get(s, {})
+                evidence = {
+                    "asset_std": asset,
+                    "sources_compared": sorted(prices),
+                    "classification": "data_incident",
+                    "confidence": diagnostic.get("confidence", 0.0),
+                    "source_trust_score": detail.get("trust_score"),
+                    "residual_bps": detail.get("residual_bps"),
+                    "robust_z": detail.get("robust_z"),
+                    "change_probability": detail.get("change_probability"),
+                    **info,
+                }
                 alerts.append(DetectorAlert(
                     detector=self.name, source=s, symbol=symbol, ts=ts, detected_at=ts,
                     asset=asset_name, score=round(min(excess, 999.0), 4), severity=_severity(excess),
                     metric=self.metric,
-                    evidence={"asset_std": asset, "sources_compared": sorted(prices), **info},
+                    evidence=evidence,
+                ))
+
+            if self.emit_market_events and diagnostic.get("classification") == "market_event":
+                _, symbol, asset_name = next(iter(row.values()))
+                confidence = float(diagnostic["confidence"])
+                alerts.append(DetectorAlert(
+                    detector=self.name,
+                    source="market",
+                    symbol=asset,
+                    ts=ts,
+                    detected_at=ts,
+                    asset=asset_name,
+                    score=round(confidence, 4),
+                    severity="low",
+                    metric=self.metric,
+                    evidence=diagnostic,
                 ))
 
             # Cập nhật lịch sử: bỏ điểm bị cờ để lỗi không trở thành "nền" mới.

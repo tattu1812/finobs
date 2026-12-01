@@ -37,6 +37,16 @@ cross_source_c1:
   k_mad: 8.0
   window: 120
   min_samples: 10
+  residual_z_threshold: 8.0
+  bocpd_hazard: 0.008333333333333333
+  bocpd_change_threshold: 0.6
+  bocpd_max_run_length: 240
+  bocpd_min_samples: 20
+  market_return_threshold_bps: 80.0
+  market_dispersion_threshold_bps: 20.0
+  # Giữ false để không biến market event thành alert lỗi trong benchmark S6.
+  # Có thể bật ở profile demo S7 sau khi đã kiểm tra classification.
+  emit_market_events: false
 rules:
 - metric: contract_violation_count_1m
   op: '>'

@@ -79,6 +79,51 @@ class RunnerTest(unittest.TestCase):
         runner.run_once(source, MemorySink(), load_config(), NOW)
         self.assertNotIn("unrelated_metric", source.calls[0][0])
 
+    def test_publish_c1_diagnostics_keeps_latest_classification(self):
+        class FakeChild:
+            def __init__(self, values, labels):
+                self.values = values
+                self.labels_value = labels
+
+            def set(self, value):
+                self.values[self.labels_value] = value
+
+        class FakeGauge:
+            def __init__(self):
+                self.values = {}
+
+            def labels(self, **labels):
+                key = tuple(sorted(labels.items()))
+                return FakeChild(self.values, key)
+
+        gauges = {name: FakeGauge() for name in ("trust", "robust_z", "change_probability", "classification")}
+        stats = {
+            "diagnostics": [
+                {
+                    "asset_std": "BTC",
+                    "ts": "2026-11-25T18:00:00.000Z",
+                    "classification": "market_event",
+                    "sources": {
+                        "binance": {"trust_score": 0.9, "robust_z": 0.2, "change_probability": 0.1},
+                    },
+                },
+                {
+                    "asset_std": "BTC",
+                    "ts": "2026-11-25T18:01:00.000Z",
+                    "classification": "normal",
+                    "sources": {
+                        "binance": {"trust_score": 0.95, "robust_z": 0.1, "change_probability": 0.05},
+                    },
+                },
+            ],
+        }
+
+        runner._publish_c1_diagnostics(stats, gauges)
+
+        self.assertEqual(gauges["classification"].values[("asset", "BTC"), ("classification", "normal")], 1)
+        self.assertEqual(gauges["classification"].values[("asset", "BTC"), ("classification", "market_event")], 0)
+        self.assertEqual(gauges["trust"].values[("asset", "BTC"), ("source", "binance")], 0.95)
+
 
 class FakeCursor:
     def __init__(self, log):
