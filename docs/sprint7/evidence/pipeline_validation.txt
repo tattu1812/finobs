@@ -1,0 +1,32 @@
+Sun Nov 29 10:55:34 UTC 2026
+===== BRONZE =====
+docker exec finobs-trino trino --output-format ALIGNED --execute "SELECT source, count(*) AS rows, max(ingest_ts) AS newest_ingest, \
+  date_diff('second', max(bronze_ts), current_timestamp) AS bronze_age_s \
+  FROM iceberg.bronze.trades_raw GROUP BY source ORDER BY source"
+Nov 29, 2026 10:55:36 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+  source  |  rows   |         newest_ingest          | bronze_age_s
+----------+---------+--------------------------------+--------------
+ binance  | 1135792 | 2026-11-29 10:54:59.566000 UTC |           36
+ coinbase |  215275 | 2026-11-29 10:54:59.619000 UTC |           36
+ kraken   |   47607 | 2026-11-29 10:54:59.125000 UTC |           36
+ vnstock  |    1000 | 2026-11-27 07:30:17.360000 UTC |       185105
+(4 rows)
+===== SILVER =====
+Nov 29, 2026 10:55:38 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+  source  | total_rows |          latest_event
+----------+------------+--------------------------------
+ binance  |    1132234 | 2026-11-29 10:53:59.688000 UTC
+ coinbase |     213877 | 2026-11-29 10:53:59.714000 UTC
+ kraken   |      47422 | 2026-11-29 10:53:59.763000 UTC
+(3 rows)
+===== GOLD =====
+Nov 29, 2026 10:55:40 AM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+  source  | total_rows |         latest_minute
+----------+------------+--------------------------------
+ binance  |       1857 | 2026-11-29 10:53:00.000000 UTC
+ coinbase |       1390 | 2026-11-29 10:53:00.000000 UTC
+ kraken   |       1290 | 2026-11-29 10:53:00.000000 UTC
+(3 rows)

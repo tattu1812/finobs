@@ -12,6 +12,7 @@ Idempotent: chạy lại cùng ngày không nhân đôi kết quả (upsert metr
 from __future__ import annotations
 
 import json
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -47,6 +48,7 @@ def reconcile_symbol_task(symbol: str, data_interval_start=None, **_) -> dict:
 
     from observability.reconcile.reconcile import (
         ReconcileReport,
+        generate_markdown,
         reconcile_result_to_metrics,
         reconcile_symbol,
     )
@@ -57,49 +59,36 @@ def reconcile_symbol_task(symbol: str, data_interval_start=None, **_) -> dict:
     now = datetime.now(timezone.utc)
     observed_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # --- Lấy dữ liệu từ Trino ---
-    import subprocess
+    # --- Lấy dữ liệu từ Trino qua HTTP ---
+    from observability.collectors.trino_client import TrinoClient
 
-    def trino_query(sql: str) -> list[dict]:
-        """Chạy query Trino và trả về list of dicts."""
-        cmd = [
-            "docker", "exec", "finobs-trino", "trino",
-            "--output-format", "JSON",
-            "--execute", sql,
-        ]
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
-        if result.returncode != 0:
-            print(f"Trino error: {result.stderr}", file=sys.stderr)
-            return []
-        try:
-            return json.loads(result.stdout) if result.stdout.strip() else []
-        except json.JSONDecodeError:
-            return []
+    client = TrinoClient(
+        os.environ["TRINO_URL"],
+        timeout=300.0,
+    )
+    trino_query = client.query
 
     next_day = day + timedelta(days=1)
 
     # Stream trades
     stream_sql = (
-        f"SELECT event_id, payload, CAST(event_ts AS VARCHAR) AS event_ts "
+        f"SELECT event_id, payload, to_iso8601(event_ts) AS event_ts "
         f"FROM iceberg.bronze.trades_raw "
         f"WHERE source = 'binance' AND symbol = '{symbol}' "
-        f"AND event_ts >= TIMESTAMP '{day_str} 00:00:00' "
-        f"AND event_ts < TIMESTAMP '{next_day.isoformat()} 00:00:00'"
+        f"AND event_ts >= TIMESTAMP '{day_str} 00:00:00 UTC' "
+        f"AND event_ts < TIMESTAMP '{next_day.isoformat()} 00:00:00 UTC' "
+        "ORDER BY ingest_ts, kafka_partition, kafka_offset"
     )
 
     # Official trades
     official_sql = (
         f"SELECT CAST(trade_id AS VARCHAR) AS trade_id, "
         f"CAST(price AS VARCHAR) AS price, CAST(qty AS VARCHAR) AS qty, "
-        f"CAST(trade_ts AS VARCHAR) AS trade_ts "
+        f"to_iso8601(trade_ts) AS trade_ts "
         f"FROM iceberg.bronze.binance_official_trades "
         f"WHERE file_date = DATE '{day_str}' AND symbol = '{symbol}'"
     )
 
-    # Note: trong container Airflow, trino_query dùng docker exec — chỉ hoạt động
-    # nếu Airflow scheduler chạy trên host hoặc có Docker socket mount.
-    # Trong production, sẽ dùng trino Python client hoặc Spark SQL.
-    # Hiện tại, DAG này là reference implementation — chạy trên VM qua docker exec.
     from observability.reconcile.reconcile import (
         load_tolerances,
         parse_official_trade,
@@ -113,47 +102,72 @@ def reconcile_symbol_task(symbol: str, data_interval_start=None, **_) -> dict:
     official_rows = trino_query(official_sql)
 
     if not official_rows:
-        # File chính thức chưa được nạp hoặc chưa có
-        result_dict = {
-            "symbol": symbol, "date": day_str, "status": "OFFICIAL_NOT_AVAILABLE",
-            "note": "File chính thức chưa được nạp hoặc chưa có trên Binance Public Data",
-        }
-        print(json.dumps(result_dict, ensure_ascii=False))
-        return result_dict
+        raise RuntimeError(
+            f"Official data unavailable: {symbol} {day_str}"
+        )
 
     stream_trades = [parse_stream_trade(r) for r in stream_rows]
     official_trades = [parse_official_trade(r) for r in official_rows]
 
+    del stream_rows
+    del official_rows
+
     result = reconcile_symbol(stream_trades, official_trades, symbol, tolerances)
 
     # Ghi metric vào metric store
-    import os
+    from observability.collectors.trade_count import write_to_store
 
-    dsn = os.environ.get("FINOBS_METRIC_DSN")
-    if dsn:
-        sys.path.insert(0, str(FINOBS_HOME / "observability" / "collectors"))
-        from trade_count import write_to_store
+    dsn = os.environ["FINOBS_METRIC_DSN"]
 
-        metrics = reconcile_result_to_metrics(result, observed_at, day_str)
-        if result.gap_report:
-            metrics += gap_report_to_metrics(
-                result.gap_report, observed_at,
-                f"{day_str}T00:00:00Z", f"{next_day.isoformat()}T00:00:00Z",
-            )
-        try:
-            write_to_store(metrics, dsn)
-        except Exception as exc:
-            print(f"[reconcile] ghi metric store lỗi: {exc!r}", file=sys.stderr)
+    metrics = reconcile_result_to_metrics(
+        result, observed_at, day_str
+    )
+
+    if result.gap_report:
+        metrics += gap_report_to_metrics(
+            result.gap_report,
+            observed_at,
+            f"{day_str}T00:00:00Z",
+            f"{next_day.isoformat()}T00:00:00Z",
+        )
+
+    write_to_store(metrics, dsn)
 
     # Ghi báo cáo
-    report_dir = FINOBS_HOME / "reports" / "reconcile"
+    report_dir = FINOBS_HOME / "reports" / "reconcile" / day_str
     report_dir.mkdir(parents=True, exist_ok=True)
 
-    _report = ReconcileReport(  # noqa: F841
+    report = ReconcileReport(
         report_date=day_str, run_at=observed_at, code_version="airflow",
         is_partial_day=False, window_from=None, window_to=None,
         symbols=[result],
     )
+
+    json_path = report_dir / f"{symbol}.json"
+    md_path = report_dir / f"{symbol}.md"
+
+    json_tmp = json_path.with_suffix(".json.tmp")
+    md_tmp = md_path.with_suffix(".md.tmp")
+
+    json_tmp.write_text(
+        json.dumps(
+            report.as_dict(),
+            ensure_ascii=False,
+            indent=2,
+            default=str,
+        ),
+        encoding="utf-8",
+    )
+
+    md_tmp.write_text(
+        generate_markdown(report),
+        encoding="utf-8",
+    )
+
+    json_tmp.replace(json_path)
+    md_tmp.replace(md_path)
+
+    print(f"Reports: {json_path} | {md_path}")
 
     summary = result.as_dict()
     print(json.dumps(summary, ensure_ascii=False, default=str))

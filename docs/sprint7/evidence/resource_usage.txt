@@ -1,0 +1,33 @@
+Sun Nov 29 10:55:42 UTC 2026
+===== CONTAINER RESOURCES =====
+NAME                       CPU %     MEM USAGE / LIMIT   MEM %
+finobs-airflow-webserver   0.11%     656.4MiB / 1GiB     64.10%
+finobs-airflow-scheduler   3.97%     442.5MiB / 1.5GiB   28.81%
+finobs-alertmanager        0.09%     39.21MiB / 128MiB   30.63%
+finobs-airflow-postgres    8.41%     38.36MiB / 256MiB   14.98%
+finobs-silver-gold         0.68%     1.277GiB / 1.5GiB   85.11%
+finobs-pipeline-exporter   0.01%     18.77MiB / 128MiB   14.66%
+finobs-metrics-collector   0.00%     182.6MiB / 640MiB   28.53%
+finobs-bronze-stream       0.31%     591.4MiB / 1GiB     57.76%
+finobs-trino               3.19%     1.19GiB / 1.5GiB    79.35%
+finobs-producer            3.42%     49.79MiB / 384MiB   12.97%
+finobs-iceberg-rest        0.11%     212.2MiB / 512MiB   41.44%
+finobs-grafana             0.27%     145.6MiB / 256MiB   56.87%
+finobs-marquez-api         0.14%     184.3MiB / 768MiB   23.99%
+finobs-spark-worker        0.42%     1.991GiB / 2.5GiB   79.66%
+finobs-marquez-postgres    0.00%     53.02MiB / 256MiB   20.71%
+finobs-metrics-postgres    0.02%     41.21MiB / 256MiB   16.10%
+finobs-prometheus          0.33%     94.86MiB / 512MiB   18.53%
+finobs-kafka               1.43%     524.4MiB / 768MiB   68.28%
+finobs-minio               0.07%     281.6MiB / 512MiB   55.01%
+finobs-spark-master        0.14%     225.8MiB / 512MiB   44.10%
+finobs-timesync            0.00%     716KiB / 32MiB      2.19%
+===== SYSTEM MEMORY =====
+               total        used        free      shared  buff/cache   available
+Mem:            11Gi       9.6Gi       153Mi       110Mi       2.1Gi       1.9Gi
+Swap:          3.0Gi       1.7Gi       1.3Gi
+===== DISK USAGE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   25G  932G   3% /
+C:\             161G  155G  5.6G  97% /mnt/c
+D:\             315G   99G  216G  32% /mnt/d

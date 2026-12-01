@@ -1,0 +1,62 @@
+docker run --rm --network none \
+  -v "/home/tattu/projects/finobs:/workspace:ro" -w /workspace \
+  -e PYTHONDONTWRITEBYTECODE=1 \
+  --entrypoint python finobs-airflow:local \
+  -m unittest tests.test_reconcile tests.test_gap_detection \
+  tests.test_reconcile_backfill tests.test_binance_official \
+  tests.test_airflow_reconcile -v
+test_ok_produces_four_metrics (tests.test_reconcile.TestReconcileMetrics.test_ok_produces_four_metrics) ... ok
+test_unavailable_produces_one_metric (tests.test_reconcile.TestReconcileMetrics.test_unavailable_produces_one_metric) ... ok
+test_both_empty (tests.test_reconcile.TestReconcileSymbol.test_both_empty) ... ok
+test_detection_coverage (tests.test_reconcile.TestReconcileSymbol.test_detection_coverage) ... ok
+test_extra_in_stream (tests.test_reconcile.TestReconcileSymbol.test_extra_in_stream) ... ok
+test_missing_in_stream (tests.test_reconcile.TestReconcileSymbol.test_missing_in_stream) ... ok
+test_official_not_available (tests.test_reconcile.TestReconcileSymbol.test_official_not_available) ... ok
+test_perfect_match (tests.test_reconcile.TestReconcileSymbol.test_perfect_match) ... ok
+test_price_mismatch (tests.test_reconcile.TestReconcileSymbol.test_price_mismatch) ... ok
+test_stream_duplicates_not_counted_as_extra (tests.test_reconcile.TestReconcileSymbol.test_stream_duplicates_not_counted_as_extra) ... ok
+test_time_mismatch_exceeds_tolerance (tests.test_reconcile.TestReconcileSymbol.test_time_mismatch_exceeds_tolerance) ... ok
+test_timezone_boundary (tests.test_reconcile.TestReconcileSymbol.test_timezone_boundary)
+Trade ở 23:59:59.999Z (day) và 00:00:00.001Z (day+1) khớp theo ID. ... ok
+test_json_serialization (tests.test_reconcile.TestReportGeneration.test_json_serialization) ... ok
+test_markdown_contains_table (tests.test_reconcile.TestReportGeneration.test_markdown_contains_table) ... ok
+test_partial_day_note (tests.test_reconcile.TestReportGeneration.test_partial_day_note) ... ok
+test_coinbase_batch_reversed_order (tests.test_gap_detection.TestAnalyzeTradeIdSequence.test_coinbase_batch_reversed_order)
+Coinbase gửi batch 750, 749, 748 — 3 out-of-order nhưng 0 gap. ... ok
+test_combined_issues (tests.test_gap_detection.TestAnalyzeTradeIdSequence.test_combined_issues) ... ok
+test_complete_sequence (tests.test_gap_detection.TestAnalyzeTradeIdSequence.test_complete_sequence) ... ok
+test_duplicate_ids (tests.test_gap_detection.TestAnalyzeTradeIdSequence.test_duplicate_ids) ... ok
+test_empty_sequence (tests.test_gap_detection.TestAnalyzeTradeIdSequence.test_empty_sequence) ... ok
+test_gap_at_start_of_window (tests.test_gap_detection.TestAnalyzeTradeIdSequence.test_gap_at_start_of_window)
+Dãy [103, 104, 105] có 2 gap từ 101–102 nếu ID bắt đầu từ 100. ... ok
+test_multiple_gaps (tests.test_gap_detection.TestAnalyzeTradeIdSequence.test_multiple_gaps) ... ok
+test_out_of_order (tests.test_gap_detection.TestAnalyzeTradeIdSequence.test_out_of_order) ... ok
+test_single_element (tests.test_gap_detection.TestAnalyzeTradeIdSequence.test_single_element) ... ok
+test_single_gap (tests.test_gap_detection.TestAnalyzeTradeIdSequence.test_single_gap) ... ok
+test_as_dict (tests.test_gap_detection.TestGapReportSerialization.test_as_dict) ... ok
+test_as_dict_truncation (tests.test_gap_detection.TestGapReportSerialization.test_as_dict_truncation) ... ok
+test_produces_four_metrics (tests.test_gap_detection.TestGapReportToMetrics.test_produces_four_metrics) ... ok
+test_backfill_handles_missing_official_files (tests.test_reconcile_backfill.ReconcileBackfillAndDashboardTest.test_backfill_handles_missing_official_files) ... ok
+test_backfill_idempotent_and_partial_day (tests.test_reconcile_backfill.ReconcileBackfillAndDashboardTest.test_backfill_idempotent_and_partial_day) ... ok
+test_grafana_dashboard_json_valid (tests.test_reconcile_backfill.ReconcileBackfillAndDashboardTest.test_grafana_dashboard_json_valid) ... ok
+test_measure_m3_passes_on_fixtures (tests.test_reconcile_backfill.ReconcileBackfillAndDashboardTest.test_measure_m3_passes_on_fixtures) ... ok
+test_checksum_line_for_other_file_is_an_error (tests.test_binance_official.ChecksumTest.test_checksum_line_for_other_file_is_an_error) ... ok
+test_matching_checksum_passes (tests.test_binance_official.ChecksumTest.test_matching_checksum_passes) ... ok
+test_tampered_file_is_rejected (tests.test_binance_official.ChecksumTest.test_tampered_file_is_rejected) ... ok
+test_url_layout (tests.test_binance_official.ChecksumTest.test_url_layout) ... ok
+test_decimal_keeps_eight_places (tests.test_binance_official.ReadTradesTest.test_decimal_keeps_eight_places) ... ok
+test_microsecond_file_and_header (tests.test_binance_official.ReadTradesTest.test_microsecond_file_and_header) ... ok
+test_millisecond_file (tests.test_binance_official.ReadTradesTest.test_millisecond_file) ... ok
+test_small_blocks_give_same_rows_and_unit (tests.test_binance_official.ReadTradesTest.test_small_blocks_give_same_rows_and_unit)
+Đọc theo khối nhỏ (nhiều batch) phải cho đúng dữ liệu như đọc một lần, ... ok
+test_metric_store_failure_propagates (tests.test_airflow_reconcile.TestAirflowReconcile.test_metric_store_failure_propagates) ... ok
+test_missing_official_data_raises (tests.test_airflow_reconcile.TestAirflowReconcile.test_missing_official_data_raises) ... ok
+test_success_generates_metrics_and_reports (tests.test_airflow_reconcile.TestAirflowReconcile.test_success_generates_metrics_and_reports) ... ok
+test_trino_failure_propagates (tests.test_airflow_reconcile.TestAirflowReconcile.test_trino_failure_propagates) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 8.801s
+
+OK
+Reports: /tmp/tmp2_4obzik/reports/reconcile/2026-11-28/BTCUSDT.json | /tmp/tmp2_4obzik/reports/reconcile/2026-11-28/BTCUSDT.md
+{"symbol": "BTCUSDT", "status": "OK", "official_count": 1, "stream_count": 1, "matched": 1, "match_ratio": 1.0, "missing_in_stream_count": 0, "missing_in_stream": [], "extra_in_stream_count": 0, "extra_in_stream": [], "value_mismatch_count": 0, "value_mismatches": [], "detection_coverage": 1.0, "gap_report": {"source": "binance", "symbol": "BTCUSDT", "total_ids": 1, "distinct_ids": 1, "gap_count": 0, "gap_missing_total": 0, "gaps": [], "duplicate_count": 0, "duplicates": [], "out_of_order_count": 0}}

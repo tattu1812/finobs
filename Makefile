@@ -20,9 +20,9 @@ endif
 TRINO = docker exec finobs-trino trino --output-format ALIGNED --execute
 
 .PHONY: help check build up down stop restart ps logs venv clock-check record analyze \
-    validate-contracts validate-scenarios test test-agent test-observability test-platform test-reconcile \
-    test-sprint4 test-sprint5 test-sprint6 test-sprint7 validate-slo lineage bronze-check official-check load-official up-core timesync reprocess gold-check \
-	completeness-check bench test-spark reconcile replay export-day bench-s6 tune-s6 rca-s6 scalability
+	validate-contracts validate-scenarios test test-agent test-observability test-platform test-reconcile \
+	test-sprint4 test-sprint5 test-sprint6 validate-slo lineage bronze-check official-check load-official up-core timesync reprocess gold-check \
+	completeness-check bench test-spark reconcile replay export-day bench-s6 tune-s6 rca-s6 scalability test-airflow
 
 help:
 	@echo "FinObs commands:"
@@ -97,7 +97,7 @@ stop:
 	$(COMPOSE_ALL) stop
 
 restart:
-	$(COMPOSE) restart
+	$(COMPOSE_ALL) restart
 
 ps:
 	$(COMPOSE_ALL) ps
@@ -143,6 +143,17 @@ test-observability: $(PY_DEP)
 test-spark:
 	docker run --rm -v "$(CURDIR):/repo:ro" -w /repo -e PYTHONDONTWRITEBYTECODE=1 finobs-spark:local \
 	  sh -c 'PYTHONPATH=/opt/spark/python:$$(ls /opt/spark/python/lib/py4j-*.zip) python3 -m unittest tests.test_silver_gold -v'
+
+# Reconciliation regression and Airflow integration tests.
+# Isolated container: no network, read-only repository.
+test-airflow:
+	docker run --rm --network none \
+	  -v "$(CURDIR):/workspace:ro" -w /workspace \
+	  -e PYTHONDONTWRITEBYTECODE=1 \
+	  --entrypoint python finobs-airflow:local \
+	  -m unittest tests.test_reconcile tests.test_gap_detection \
+	  tests.test_reconcile_backfill tests.test_binance_official \
+	  tests.test_airflow_reconcile -v
 
 test-reconcile: $(PY_DEP)
 	$(PY) -m unittest tests.test_gap_detection tests.test_reconcile -v
