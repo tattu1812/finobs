@@ -20,13 +20,16 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import re
+import platform
+import subprocess
 import statistics
 import sys
 import time
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -158,6 +161,8 @@ def prepare(doc: dict, data_root: Path, checker: ContractChecker) -> dict[str, A
                                       start_ts=iso_ms(start), end_ts=iso_ms(end),
                                       intensity=float(inj["params"]["intensity"]), seed=int(inp.get("seed", 42)))
             records, n_affected = out.records, out.ground_truth["affected_records"]
+            if n_affected == 0:
+                raise ValueError(f"injection affected zero records: {doc['id']}")
         use_checker = None
         if src == target_src:
             fresh = None
@@ -191,6 +196,8 @@ def prepare(doc: dict, data_root: Path, checker: ContractChecker) -> dict[str, A
 
 
 def evaluate(prepared: dict, config: dict) -> dict[str, Any]:
+    if prepared["is_incident"] and prepared["affected_records"] <= 0:
+        raise ValueError(f"injection affected zero records: {prepared['id']}")
     alerts = run_suite(prepared["window"], config, history=prepared["history"])
     res = evaluate_mttd(scenario_id=prepared["id"], ground_truths=prepared["ground_truths"], alerts=alerts,
                         detect_grace_s=prepared["detect_within_s"], strict_after_start=True).as_dict()
@@ -219,6 +226,15 @@ def evaluate(prepared: dict, config: dict) -> dict[str, Any]:
 def summarize(rows: list[dict]) -> dict[str, Any]:
     inc = [r for r in rows if r["is_incident"]]
     ctl = [r for r in rows if not r["is_incident"]]
+    # Binary *scenario-level* decision: any unmatched alert in a control is a false alarm.
+    # Keep separate from alert_precision (which counts individual detector alerts).
+    tp = sum(bool(r["detected"]) for r in inc)
+    fn = len(inc) - tp
+    fp = sum(bool(r["false_alert_minutes"]) for r in ctl)
+    tn = len(ctl) - fp
+    scenario_precision = tp / (tp + fp) if tp + fp else None
+    scenario_recall = tp / (tp + fn) if tp + fn else None
+    scenario_f1 = (2 * tp / (2 * tp + fp + fn)) if 2 * tp + fp + fn else None
     mttds = [r["mttd_seconds"] for r in inc if r["mttd_seconds"] is not None]
     hours = sum(r["window_hours"] for r in rows)
     ctl_hours = sum(r["window_hours"] for r in ctl)
@@ -233,6 +249,10 @@ def summarize(rows: list[dict]) -> dict[str, Any]:
                         "first_detectors": dict(Counter(r["first_detector"] for r in sub if r["first_detector"]))}
     return {
         "scenarios": len(rows), "incidents": len(inc), "controls": len(ctl),
+        "scenario_confusion": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+        "scenario_precision": round(scenario_precision, 4) if scenario_precision is not None else None,
+        "scenario_recall": round(scenario_recall, 4) if scenario_recall is not None else None,
+        "scenario_f1": round(scenario_f1, 4) if scenario_f1 is not None else None,
         "detected": sum(r["detected"] for r in inc),
         "recall": round(sum(r["detected"] for r in inc) / len(inc), 4) if inc else None,
         "mttd_mean_s": round(statistics.fmean(mttds), 1) if mttds else None,
@@ -262,7 +282,24 @@ def load_scenarios(split: str, scenario_dir: Path = SCENARIO_DIR, split_path: Pa
 
 
 def prepared_cached(doc: dict, data_root: Path, checker: ContractChecker, cache_dir: Path) -> dict:
-    path = cache_dir / f"{doc['id']}.json.gz"
+    # Cache depends on scenario contents, captured-day manifest and capture file
+    # metadata. A fixed scenario ID is not a safe cache key after regenerating
+    # scenarios or replacing a day pack. Bump version when feature logic changes.
+    day_dir = data_root / Path(doc["input"]["dataset"]).name
+    manifest_path = day_dir / "manifest.json"
+    manifest_bytes = manifest_path.read_bytes()  # also fail if capture data is missing
+    manifest = json.loads(manifest_bytes)
+    captures = []
+    for src, entry in sorted(manifest.get("sources", {}).items()):
+        filename = entry.get("file", f"{src}.jsonl.gz")
+        capture = day_dir / filename
+        stat = capture.stat()
+        captures.append((src, filename, stat.st_size, stat.st_mtime_ns))
+    payload = json.dumps({"version": 2, "doc": doc, "data_root": str(data_root.resolve()),
+                          "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+                          "captures": captures}, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    digest = hashlib.sha256(payload).hexdigest()[:20]
+    path = cache_dir / f"{doc['id']}-{digest}.json.gz"
     if path.is_file():
         with gzip.open(path, "rt", encoding="utf-8") as fh:
             return json.load(fh)
@@ -293,13 +330,41 @@ def run(split: str, data_root: Path, config: dict, cache_dir: Path = CACHE_DIR,
     return rows, alerts_by_id
 
 
-def write_reports(rows: list[dict], out_dir: Path, config: dict, label: str) -> dict:
+def build_provenance(data_root: Path, config: dict, rows: list[dict]) -> dict:
+    """Identify inputs without exposing local paths or claiming coverage validation."""
+    try:
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                  text=True, check=True, timeout=10).stdout.strip()
+        dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True,
+                                    text=True, check=True, timeout=10).stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        revision, dirty = None, None
+    selected_ids = {row["scenario_id"] for row in rows}
+    days = sorted({Path(doc["input"]["dataset"]).name for _, doc in load_scenarios("all")
+                   if doc["id"] in selected_ids})
+    manifests = {}
+    for day_dir in sorted(data_root.iterdir()) if data_root.is_dir() else []:
+        path = day_dir / "manifest.json"
+        if path.is_file():
+            manifests[day_dir.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    canonical = json.dumps(config, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return {"revision": revision, "working_tree_dirty": dirty,
+            "run_at_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
+            "runner": "evaluation/bench/run_sprint6_eval.py", "cache_version": 2,
+            "config_sha256": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
+            "manifest_sha256_by_day": manifests, "scenario_days": days,
+            "coverage_verified": False, "capture_sha256_verified": False}
+
+
+def write_reports(rows: list[dict], out_dir: Path, config: dict, label: str,
+                  provenance: dict | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = {
         "label": label,
         "is_preliminary": True,
         "data_source": "real_capture_replayed",
-        "data_period": "2026-11-25 15:00–24:00 UTC (+ đối chứng 2026-11-26); chưa đủ 14 ngày",
+        "data_period": "not supplied; see manifest provenance",
+        "provenance": provenance or {},
         "config_frozen": bool(config.get("frozen")),
         "config_frozen_at": config.get("frozen_at"),
         "splits": {name: summarize([r for r in rows if r["split"] == name])
@@ -327,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
     config = load_config(Path(args.config))
     rows, _ = run(args.split, Path(args.data), config)
     label = args.label or f"bench_{args.split}"
-    summary = write_reports(rows, Path(args.out), config, label)
+    summary = write_reports(rows, Path(args.out), config, label, build_provenance(Path(args.data), config, rows))
     print(json.dumps({k: v for k, v in summary.items() if k != "results"}, ensure_ascii=False, indent=2))
     return 0
 

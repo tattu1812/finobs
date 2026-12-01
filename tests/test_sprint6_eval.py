@@ -8,6 +8,7 @@ import json
 import random
 import tempfile
 import unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -205,7 +206,31 @@ class RunnerTest(unittest.TestCase):
         summ = ev.summarize(rows)
         self.assertEqual((summ["incidents"], summ["controls"], summ["detected"]), (1, 1, 1))
         self.assertEqual(summ["recall"], 1.0)
+        self.assertEqual(summ["scenario_confusion"], {"tp": 1, "fp": 0, "fn": 0, "tn": 1})
+        self.assertEqual(summ["scenario_f1"], 1.0)
         self.assertIn("FT07_schema_drift", summ["by_fault_type"])
+
+    def test_scenario_classification_metrics_include_controls(self):
+        rows = [
+            {"is_incident": True, "detected": True, "false_alert_minutes": 0,
+             "mttd_seconds": 60, "window_hours": 1, "alerts": 1, "matched_alerts": 1,
+             "fault_type": "fault", "first_detector": "rule", "false_alert_detectors": {}},
+            {"is_incident": True, "detected": False, "false_alert_minutes": 0,
+             "mttd_seconds": None, "window_hours": 1, "alerts": 0, "matched_alerts": 0,
+             "fault_type": "fault", "first_detector": None, "false_alert_detectors": {}},
+            {"is_incident": False, "detected": False, "false_alert_minutes": 2,
+             "mttd_seconds": None, "window_hours": 1, "alerts": 2, "matched_alerts": 0,
+             "fault_type": "control", "first_detector": None, "false_alert_detectors": {}},
+            {"is_incident": False, "detected": False, "false_alert_minutes": 0,
+             "mttd_seconds": None, "window_hours": 1, "alerts": 0, "matched_alerts": 0,
+             "fault_type": "control", "first_detector": None, "false_alert_detectors": {}},
+        ]
+        report = ev.summarize(rows)
+        self.assertEqual(report["scenario_confusion"], {"tp": 1, "fp": 1, "fn": 1, "tn": 1})
+        self.assertEqual(report["scenario_precision"], 0.5)
+        self.assertEqual(report["scenario_recall"], 0.5)
+        self.assertEqual(report["scenario_f1"], 0.5)
+        self.assertEqual(report["alert_precision"], round(1 / 3, 4))
 
     def test_rca_heuristic_on_scenario_world(self):
         from evaluation.bench import run_rca_eval as rca
@@ -232,6 +257,30 @@ class RunnerTest(unittest.TestCase):
         doc["input"]["dataset"] = "data/real/2030-01-01"
         with self.assertRaises(FileNotFoundError):
             ev.prepare(doc, self.data, self.checker)
+
+    def test_cache_invalidates_when_scenario_or_capture_changes(self):
+        doc = scenario("FT07_schema_drift")
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            with mock.patch.object(ev, "prepare", return_value={"id": "prepared"}) as builder:
+                self.assertEqual(ev.prepared_cached(doc, self.data, self.checker, cache), {"id": "prepared"})
+                ev.prepared_cached(doc, self.data, self.checker, cache)
+                self.assertEqual(builder.call_count, 1)
+                modified = copy.deepcopy(doc)
+                modified["injection"]["params"]["intensity"] = 0.5
+                ev.prepared_cached(modified, self.data, self.checker, cache)
+                self.assertEqual(builder.call_count, 2)
+                capture = self.data / DAY / "binance.jsonl.gz"
+                # Metadata change represents a replaced capture file; no need to rewrite a large fixture.
+                import os
+
+                stat = capture.stat()
+                os.utime(capture, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000_000))
+                try:
+                    ev.prepared_cached(doc, self.data, self.checker, cache)
+                    self.assertEqual(builder.call_count, 3)
+                finally:
+                    os.utime(capture, ns=(stat.st_atime_ns, stat.st_mtime_ns))
 
 
 if __name__ == "__main__":
