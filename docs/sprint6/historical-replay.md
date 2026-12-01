@@ -97,6 +97,23 @@ Replay thông qua orchestrator có xác minh checksum:
 - Replay elapsed: 29,5287 giây.
 - Throughput: 141.210,78 events/s.
 
+### Replay file raw của producer (thu thật)
+
+File raw của producer (`data/raw/<nguồn>/<ngày>/*.jsonl.gz` hoặc gói `data/real/<ngày>/` của
+`platform/batch/export_day.py`) nằm theo **thứ tự đến**, không theo `event_time`: Coinbase gửi trade
+theo lô (mới nhất trước) và gửi lại trade cũ khi kết nối lại. Đưa thẳng vào `merge_sources` sẽ dừng với
+`Input is not sorted`. Dùng `reorder` (bộ đệm sắp lại, mặc định 60 s; `--max-delay-s`):
+
+```python
+from infra.replay.historical import iter_raw_file, reorder, merge_sources, replay_stream
+stats = {}
+replay_stream(merge_sources(reorder(iter_raw_file("data/real/2026-11-25/coinbase.jsonl.gz"), 60, stats)))
+# stats = {"reordered_in": ..., "late_dropped": ..., "max_late_s": ...}
+```
+
+`run_volatile_days.py` tự áp `reorder` cho file raw Coinbase và Kraken (`--kraken-dir`, tuỳ chọn) và ghi
+`reorder`, `late_dropped_total` vào `metrics.json`. Ngày 25/11: bỏ 0,17 % Binance, 0,81 % Coinbase, 0 % Kraken.
+
 ## 7. An toàn và giới hạn
 
 - Replay không ghi vào Kafka production.

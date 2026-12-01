@@ -1,4 +1,12 @@
-"""Memory-efficient historical replay for Sprint 6."""
+"""Memory-efficient historical replay for Sprint 6.
+
+Hai loại input:
+  - CSV chính thức Binance: đã sắp theo (event_time, trade id) -> ``checked_order`` kiểm chặt.
+  - File raw của producer: theo THỨ TỰ ĐẾN, không theo event_time. Đo trên dữ liệu thật 25/11:
+    Coinbase gửi lại trade cũ khi kết nối lại (trễ tới ~2,5 ngày, >9 500 bản trễ > 5 phút), Binance
+    có ~8 300 bản lệch tới ~50 phút khi hai tiến trình producer chạy chồng. Dùng ``reorder`` (bộ đệm
+    sắp lại có giới hạn) trước khi trộn; bản trễ hơn giới hạn bị bỏ và ĐẾM trong ``stats``.
+"""
 
 from __future__ import annotations
 
@@ -8,6 +16,7 @@ import json
 import math
 import time
 from collections import Counter
+from datetime import timedelta
 from pathlib import Path
 from typing import Iterable
 
@@ -20,10 +29,14 @@ from infra.replay.replayer import (
 )
 
 
+SUPPORTED_SOURCES = frozenset({"binance", "coinbase", "kraken", "vnstock"})
+
+
 def event_key(record: dict) -> tuple:
+    # vnstock có thể không có sequence: coi như 0 thay vì ném lỗi
     return (
         record["event_time"],
-        int(record["sequence"]),
+        int(record.get("sequence") or 0),
         record["source"],
         record["event_id"],
     )
@@ -61,6 +74,48 @@ def checked_order(
 
         previous = key
         yield record
+
+
+def reorder(
+    records: Iterable[dict],
+    max_delay_s: float = 60.0,
+    stats: dict | None = None,
+) -> Iterable[dict]:
+    """Sắp lại luồng theo event_time với bộ đệm ``max_delay_s`` giây (bộ nhớ có giới hạn).
+
+    Bản ghi được phát khi event_time của nó cũ hơn event_time mới nhất đã thấy quá ``max_delay_s``.
+    Bản ghi đến sau khi mốc của nó đã được phát (trễ hơn bộ đệm) KHÔNG thể phát đúng thứ tự: bị bỏ
+    và đếm vào ``stats["late_dropped"]`` (``stats["max_late_s"]`` = độ trễ lớn nhất gặp)."""
+    if max_delay_s < 0 or not math.isfinite(max_delay_s):
+        raise ValueError("max_delay_s phải là số >= 0")
+    stats = stats if stats is not None else {}
+    stats.setdefault("late_dropped", 0)
+    stats.setdefault("max_late_s", 0.0)
+    stats.setdefault("reordered_in", 0)
+    window = timedelta(seconds=max_delay_s)
+    heap: list[tuple] = []
+    newest = None
+    emitted_key = None
+    counter = 0
+    for record in records:
+        stats["reordered_in"] += 1
+        key = event_key(record)
+        current = _parse_iso(record["event_time"])
+        if emitted_key is not None and key < emitted_key:
+            late = (_parse_iso(emitted_key[0]) - current).total_seconds()
+            stats["late_dropped"] += 1
+            stats["max_late_s"] = max(stats["max_late_s"], round(late, 3))
+            continue
+        counter += 1
+        heapq.heappush(heap, (key, counter, record))
+        if newest is None or current > newest:
+            newest = current
+        while heap and _parse_iso(heap[0][0][0]) <= newest - window:
+            emitted_key, _, rec = heapq.heappop(heap)
+            yield rec
+    while heap:
+        emitted_key, _, rec = heapq.heappop(heap)
+        yield rec
 
 
 def merge_sources(
@@ -101,7 +156,7 @@ def replay_stream(
     for record in checked_order(records):
         source = record["source"]
 
-        if source not in {"binance", "coinbase"}:
+        if source not in SUPPORTED_SOURCES:
             raise ValueError(f"Unsupported source: {source}")
 
         current_time = _parse_iso(record["event_time"])
