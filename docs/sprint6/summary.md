@@ -77,3 +77,29 @@ Dữ liệu mô phỏng không lộ ra các lỗi này; dữ liệu thật thì 
 2. Chuyển ổ ảnh Docker sang ổ có >= 50 GB trống; bật `timesync` trên Docker Desktop.
 3. Kiểm hằng ngày: dashboard *Pipeline Health* và *Stream Completeness*, ổ host.
 4. Sau 14 ngày: `make export-day` cho từng ngày; đổi `DAYS`/`SLOTS` trong `generate_scenarios.py` (tuning = ngày 1–7, eval = ngày 8–14); `make tune-s6`, `make bench-s6 SPLIT=eval`, `make rca-s6`.
+
+## 4. Ghi nhận thay đổi ngoài quy trình (rà soát 01/12/2026)
+
+### 4.1. PR #27 sửa file bronze bị khóa mà chưa được duyệt
+
+Theo [bronze-freeze.md](../conventions/bronze-freeze.md) mục 4, ghi lại mốc thay đổi:
+
+| | |
+|---|---|
+| File | `platform/ingest/produce.py`, `platform/ingest/sinks.py` |
+| Thay đổi | Thêm 2 gauge Prometheus `finobs_producer_raw_volume_{free,size}_bytes` và hàm `update_disk_metrics` gọi trong vòng heartbeat 30 s |
+| Merge vào `main` | 2026-11-29 10:30 UTC (PR #27, commit `3f4d924`) |
+| Ảnh hưởng tới bản ghi | **Không**: không đổi cách đóng vỏ bản ghi, topic, contract hay danh sách mã; chỉ thêm metric. Silver không cần xử lý hai phiên bản |
+| Triển khai lên máy thu | Chưa: producer đang chạy vẫn là image cũ; thay đổi có hiệu lực ở lần `make up` (build lại image) tiếp theo. **Ghi lại thời điểm build lại vào đây khi triển khai.** |
+| Quy trình | CI (bước *Bronze freeze*) đã chặn PR vì thiếu nhãn `bronze-change-approved`, nhưng PR vẫn được merge. **Còn cần:** review riêng của DE (Phạm Thành Trung) và nhóm trưởng, rồi gắn nhãn hồi tố cho PR #27 |
+
+### 4.2. Thay đổi `config/detectors.yaml` sau khi đóng băng (PR #31, Sprint 7)
+
+PR #31 thêm 8 tham số cho C1 (residual z, BOCPD, phân loại sự kiện thị trường; `emit_market_events: false`). Không đổi tham số đã tune. Đã chạy lại cả 132 kịch bản Sprint 6 với code và cấu hình của PR #31: **mọi chỉ số tuning và eval giữ nguyên** (recall eval 43/44, MTTD trung vị 60 s, 16/58 kịch bản có báo giả), nên `results.md` vẫn đúng. Nếu sau này bật `emit_market_events` hoặc đổi ngưỡng, phải chạy lại `make bench-s6 SPLIT=all` và cập nhật kết quả.
+
+### 4.3. Sửa sau rà soát
+
+- `detector-runner` không in cả danh sách `diagnostics` mỗi chu kỳ (~128 KB/tài sản/phút, ước ~1,3 GB log/ngày); log chỉ còn số đếm và phân loại mới nhất mỗi tài sản; container có xoay vòng log (3 × 10 MB).
+- Bằng chứng cảnh báo C1 không còn ghi cứng `classification = data_incident`: ca 2 sàn ghi `ambiguous`; thêm `diagnostic_classification` (kết luận BOCPD/residual cùng phút).
+- Replay lịch sử đọc được file raw của producer (bộ đệm sắp lại `reorder`, bản trễ hơn bộ đệm bị bỏ và đếm) và chấp nhận Kraken, vnstock. Kiểm trên ngày thật 25/11: phát lại 6,6 triệu sự kiện cả 3 nguồn; bỏ 0,17 % Binance, 0,81 % Coinbase (trade cũ gửi lại khi kết nối lại, trễ tới ~2,5 ngày), 0 % Kraken.
+- CI chạy thêm `test-sprint7` và 5 file test trước đây không nằm trong target nào; `tests/test_infra_robustness.py` kiểm mọi `tests/test_*.py` đều được CI chạy.
