@@ -282,22 +282,49 @@ def _expand_symbols(
     rng = random.Random(seed)
     expanded = list(records)
     synth_count = num_symbols - len(existing)
+
+    # Shuffle deterministically while keeping all source-symbol pairs intact.
+    base_symbols = existing.copy()
+    rng.shuffle(base_symbols)
+
     for i in range(1, synth_count + 1):
-        template = copy.deepcopy(records[rng.randrange(len(records))])
-        src = template["source"]
-        synth_native = f"SYNTH{i:03d}USDT" if src == "binance" else f"SYNTH{i:03d}-USD"
-        synth_canon = f"SYNTH{i:03d}-USDT" if src == "binance" else f"SYNTH{i:03d}-USD"
-        # Nhân bản các bản ghi của cùng mã mẫu theo seed cố định
-        base_sym = existing[(i - 1) % len(existing)]
+        base_sym = base_symbols[(i - 1) % len(base_symbols)]
+
         for orig in records:
             if orig["symbol_native"] != base_sym:
                 continue
+
             clone = copy.deepcopy(orig)
+
+            # Source phải lấy từ chính bản ghi được nhân bản
+            src = clone["source"]
+
+            # Sinh symbol theo đúng định dạng của từng sàn
+            synth_native = (
+                f"SYNTH{i:03d}USDT"
+                if src == "binance"
+                else f"SYNTH{i:03d}-USD"
+            )
+
+            synth_canon = (
+                f"SYNTH{i:03d}-USDT"
+                if src == "binance"
+                else f"SYNTH{i:03d}-USD"
+            )
+
             clone["symbol_native"] = synth_native
             clone["symbol_canonical"] = synth_canon
-            clone["event_id"] = f"{src}:{synth_native}:{clone['sequence']}"
-            clone.setdefault("transport", {})["is_synthetic"] = True
+
+            clone["event_id"] = (
+                f"{src}:{synth_native}:{clone['sequence']}"
+            )
+
+            clone.setdefault("transport", {})[
+                "is_synthetic"
+            ] = True
+
             expanded.append(clone)
+
     return expanded, synth_count
 
 
