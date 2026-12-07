@@ -282,22 +282,83 @@ def _expand_symbols(
     rng = random.Random(seed)
     expanded = list(records)
     synth_count = num_symbols - len(existing)
+
+    # Shuffle deterministically while keeping all source-symbol pairs intact.
+    base_symbols = existing.copy()
+    rng.shuffle(base_symbols)
+
+    sources_by_symbol = {}
+    for record in records:
+        sources_by_symbol.setdefault(
+            record["symbol_native"], set()
+        ).add(record["source"])
+
+    sources_by_symbol = {
+        symbol: sorted(sources)
+        for symbol, sources in sources_by_symbol.items()
+    }
+
     for i in range(1, synth_count + 1):
-        template = copy.deepcopy(records[rng.randrange(len(records))])
-        src = template["source"]
-        synth_native = f"SYNTH{i:03d}USDT" if src == "binance" else f"SYNTH{i:03d}-USD"
-        synth_canon = f"SYNTH{i:03d}-USDT" if src == "binance" else f"SYNTH{i:03d}-USD"
-        # Nhân bản các bản ghi của cùng mã mẫu theo seed cố định
-        base_sym = existing[(i - 1) % len(existing)]
+        base_sym = base_symbols[(i - 1) % len(base_symbols)]
+
+        # Một synthetic symbol chỉ nhân bản từ một source.
+        sources = sources_by_symbol[base_sym]
+        base_source = sources[
+            ((i - 1) // len(base_symbols)) % len(sources)
+        ]
+
         for orig in records:
-            if orig["symbol_native"] != base_sym:
+            if (
+                orig["symbol_native"] != base_sym
+                or orig["source"] != base_source
+            ):
                 continue
+
             clone = copy.deepcopy(orig)
+
+            # Source phải lấy từ chính bản ghi được nhân bản
+            src = clone["source"]
+
+            # Sinh symbol theo đúng định dạng của từng sàn
+            if src == "binance":
+                synth_native = f"SYNTH{i:03d}USDT"
+            elif src == "kraken":
+                synth_native = f"SYNTH{i:03d}/USD"
+            else:
+                synth_native = f"SYNTH{i:03d}-USD"
+
+            synth_canon = (
+                f"SYNTH{i:03d}-USDT"
+                if src == "binance"
+                else f"SYNTH{i:03d}-USD"
+            )
+
             clone["symbol_native"] = synth_native
             clone["symbol_canonical"] = synth_canon
-            clone["event_id"] = f"{src}:{synth_native}:{clone['sequence']}"
-            clone.setdefault("transport", {})["is_synthetic"] = True
+
+            # Đồng bộ symbol trong payload với envelope.
+            payload_symbol_key = {
+                "binance": "s",
+                "coinbase": "product_id",
+                "kraken": "symbol",
+                "vnstock": "symbol",
+            }.get(src)
+
+            if payload_symbol_key is not None:
+                payload = clone.get("payload")
+                if isinstance(payload, dict):
+                    payload[payload_symbol_key] = synth_native
+
+            clone["event_id"] = (
+                f"{src}:{synth_native}:{clone['sequence']}"
+            )
+
+            clone.setdefault("transport", {})[
+                "is_synthetic"
+            ] = True
+
             expanded.append(clone)
+
     return expanded, synth_count
 
 

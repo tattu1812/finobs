@@ -1,0 +1,149 @@
+[
+  {
+    "symbols": 10,
+    "runs": 3,
+    "events": 33961,
+    "observations": 240,
+    "alerts": 0,
+    "replay_eps": {
+      "mean": 7522.6667,
+      "std": 3342.1509,
+      "cv_percent": 44.4277,
+      "min": 4094,
+      "max": 10771
+    },
+    "replay_peak_ram_mb": {
+      "mean": 1.0,
+      "std": 0.0,
+      "cv_percent": 0.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "features_s": {
+      "mean": 3.9833,
+      "std": 2.0353,
+      "cv_percent": 51.0966,
+      "min": 1.97,
+      "max": 6.04
+    },
+    "detectors_s": {
+      "mean": 0.0133,
+      "std": 0.0058,
+      "cv_percent": 43.3013,
+      "min": 0.01,
+      "max": 0.02
+    },
+    "processing_s_per_data_minute": {
+      "mean": 1.3317,
+      "std": 0.6792,
+      "cv_percent": 51.0003,
+      "min": 0.661,
+      "max": 2.019
+    },
+    "detector_peak_ram_mb": {
+      "mean": 6.8,
+      "std": 0.0,
+      "cv_percent": 0.0,
+      "min": 6.8,
+      "max": 6.8
+    }
+  },
+  {
+    "symbols": 100,
+    "runs": 3,
+    "events": 235063,
+    "observations": 2365,
+    "alerts": 0,
+    "replay_eps": {
+      "mean": 8533,
+      "std": 413.6411,
+      "cv_percent": 4.8475,
+      "min": 8206,
+      "max": 8998
+    },
+    "replay_peak_ram_mb": {
+      "mean": 7.3,
+      "std": 0.0,
+      "cv_percent": 0.0,
+      "min": 7.3,
+      "max": 7.3
+    },
+    "features_s": {
+      "mean": 17.3167,
+      "std": 0.0351,
+      "cv_percent": 0.2028,
+      "min": 17.28,
+      "max": 17.35
+    },
+    "detectors_s": {
+      "mean": 0.03,
+      "std": 0.0,
+      "cv_percent": 0.0,
+      "min": 0.03,
+      "max": 0.03
+    },
+    "processing_s_per_data_minute": {
+      "mean": 5.783,
+      "std": 0.0125,
+      "cv_percent": 0.2167,
+      "min": 5.77,
+      "max": 5.795
+    },
+    "detector_peak_ram_mb": {
+      "mean": 31.4,
+      "std": 0.0,
+      "cv_percent": 0.0,
+      "min": 31.4,
+      "max": 31.4
+    }
+  },
+  {
+    "symbols": 500,
+    "runs": 3,
+    "events": 1212417,
+    "observations": 11830,
+    "alerts": 0,
+    "replay_eps": {
+      "mean": 8433.6667,
+      "std": 54.9029,
+      "cv_percent": 0.651,
+      "min": 8383,
+      "max": 8492
+    },
+    "replay_peak_ram_mb": {
+      "mean": 38.0,
+      "std": 0.0,
+      "cv_percent": 0.0,
+      "min": 38.0,
+      "max": 38.0
+    },
+    "features_s": {
+      "mean": 89.7667,
+      "std": 1.7328,
+      "cv_percent": 1.9303,
+      "min": 88.62,
+      "max": 91.76
+    },
+    "detectors_s": {
+      "mean": 0.1233,
+      "std": 0.0058,
+      "cv_percent": 4.6812,
+      "min": 0.12,
+      "max": 0.13
+    },
+    "processing_s_per_data_minute": {
+      "mean": 29.9643,
+      "std": 0.5769,
+      "cv_percent": 1.9252,
+      "min": 29.583,
+      "max": 30.628
+    },
+    "detector_peak_ram_mb": {
+      "mean": 153.0,
+      "std": 0.0,
+      "cv_percent": 0.0,
+      "min": 153.0,
+      "max": 153.0
+    }
+  }
+]

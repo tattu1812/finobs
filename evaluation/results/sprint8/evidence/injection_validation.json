@@ -1,0 +1,41 @@
+[
+  {
+    "scenario": "FT02",
+    "source": "binance",
+    "symbol": "BTCUSDT",
+    "eligible_events": 18442,
+    "before_events": 272230,
+    "after_events": 266740,
+    "removed_events": 5490,
+    "added_events": 0,
+    "actual_drop_pct": 29.769005530853487,
+    "elapsed_s": 13.385
+  },
+  {
+    "scenario": "FT03",
+    "source": "binance",
+    "symbol": "BTCUSDT",
+    "eligible_events": 11316,
+    "before_events": 272230,
+    "after_events": 276762,
+    "removed_events": 0,
+    "added_events": 4532,
+    "actual_duplicate_pct": 40.04948745139625,
+    "elapsed_s": 9.674
+  },
+  {
+    "scenario": "FT06",
+    "source": "coinbase",
+    "symbol": "BTC-USD",
+    "eligible_events": 14250,
+    "before_events": 224461,
+    "after_events": 224461,
+    "removed_events": 0,
+    "added_events": 0,
+    "shifted_events": 14250,
+    "shift_distribution_ms": {
+      "-3000": 14250
+    },
+    "elapsed_s": 10.726
+  }
+]

@@ -1,0 +1,290 @@
+test_assistant_tool_calls_precede_tool_messages_with_matching_ids (test_agent_s6.ProtocolTest.test_assistant_tool_calls_precede_tool_messages_with_matching_ids) ... ok
+test_extract_json_from_prose (test_agent_s6.ProtocolTest.test_extract_json_from_prose) ... ok
+test_does_not_retry_on_401 (test_agent_s6.ProviderTest.test_does_not_retry_on_401) ... ok
+test_parses_ids_usage_and_cost (test_agent_s6.ProviderTest.test_parses_ids_usage_and_cost) ... ok
+test_retries_on_429_then_succeeds (test_agent_s6.ProviderTest.test_retries_on_429_then_succeeds) ... ok
+test_alert_store_maps_rows (test_agent_s6.ToolkitTest.test_alert_store_maps_rows) ... ok
+test_from_world_reads_only_scenario_data (test_agent_s6.ToolkitTest.test_from_world_reads_only_scenario_data) ... ok
+test_sql_executor_gets_validated_sql_with_limit (test_agent_s6.ToolkitTest.test_sql_executor_gets_validated_sql_with_limit) ... ok
+test_alert_values_match_metric (test_agent_tools.FakeWorldStoryTest.test_alert_values_match_metric) ... ok
+test_alerts (test_agent_tools.FakeWorldStoryTest.test_alerts) ... ok
+test_bronze_trades_fails_after_drift (test_agent_tools.FakeWorldStoryTest.test_bronze_trades_fails_after_drift) ... ok
+test_metric_group_filter (test_agent_tools.FakeWorldStoryTest.test_metric_group_filter) ... ok
+test_violations_only_binance_ethusdt_from_0305 (test_agent_tools.FakeWorldStoryTest.test_violations_only_binance_ethusdt_from_0305) ... ok
+test_tree_and_mermaid_render (test_agent_tools.LineageScriptTest.test_tree_and_mermaid_render) ... ok
+test_both_directions (test_agent_tools.LineageTest.test_both_directions) ... ok
+test_depth_limits_walk (test_agent_tools.LineageTest.test_depth_limits_walk) ... ok
+test_downstream_of_raw_binance_is_blast_radius (test_agent_tools.LineageTest.test_downstream_of_raw_binance_is_blast_radius) ... ok
+test_http_transport_against_local_marquez_stub (test_agent_tools.LineageTest.test_http_transport_against_local_marquez_stub)
+Đi qua đường HTTP thật: một server cục bộ trả JSON y hệt định dạng Marquez. ... ok
+test_upstream_of_gold_reaches_both_raw_sources (test_agent_tools.LineageTest.test_upstream_of_gold_reaches_both_raw_sources) ... ok
+test_definitions_for_llm_have_no_refs (test_agent_tools.ToolContractTest.test_definitions_for_llm_have_no_refs) ... ok
+test_every_tool_returns_valid_json (test_agent_tools.ToolContractTest.test_every_tool_returns_valid_json) ... ok
+test_exactly_five_tools (test_agent_tools.ToolContractTest.test_exactly_five_tools) ... ok
+test_fake_world_is_deterministic (test_agent_tools.ToolContractTest.test_fake_world_is_deterministic) ... ok
+test_schemas_are_valid_json_schema (test_agent_tools.ToolContractTest.test_schemas_are_valid_json_schema) ... ok
+test_bad_timestamp_and_reversed_window (test_agent_tools.ToolErrorTest.test_bad_timestamp_and_reversed_window) ... ok
+test_marquez_unreachable (test_agent_tools.ToolErrorTest.test_marquez_unreachable) ... ok
+test_missing_and_extra_arguments (test_agent_tools.ToolErrorTest.test_missing_and_extra_arguments) ... ok
+test_not_found (test_agent_tools.ToolErrorTest.test_not_found) ... ok
+test_unknown_tool (test_agent_tools.ToolErrorTest.test_unknown_tool) ... ok
+test_metric_store_failure_propagates (test_airflow_reconcile.TestAirflowReconcile.test_metric_store_failure_propagates) ... skipped 'Airflow image required'
+test_missing_official_data_raises (test_airflow_reconcile.TestAirflowReconcile.test_missing_official_data_raises) ... skipped 'Airflow image required'
+test_success_generates_metrics_and_reports (test_airflow_reconcile.TestAirflowReconcile.test_success_generates_metrics_and_reports) ... skipped 'Airflow image required'
+test_trino_failure_propagates (test_airflow_reconcile.TestAirflowReconcile.test_trino_failure_propagates) ... skipped 'Airflow image required'
+test_checksum_line_for_other_file_is_an_error (test_binance_official.ChecksumTest.test_checksum_line_for_other_file_is_an_error) ... ok
+test_matching_checksum_passes (test_binance_official.ChecksumTest.test_matching_checksum_passes) ... ok
+test_tampered_file_is_rejected (test_binance_official.ChecksumTest.test_tampered_file_is_rejected) ... ok
+test_url_layout (test_binance_official.ChecksumTest.test_url_layout) ... ok
+test_decimal_keeps_eight_places (test_binance_official.ReadTradesTest.test_decimal_keeps_eight_places) ... ok
+test_microsecond_file_and_header (test_binance_official.ReadTradesTest.test_microsecond_file_and_header) ... ok
+test_millisecond_file (test_binance_official.ReadTradesTest.test_millisecond_file) ... ok
+test_small_blocks_give_same_rows_and_unit (test_binance_official.ReadTradesTest.test_small_blocks_give_same_rows_and_unit)
+Đọc theo khối nhỏ (nhiều batch) phải cho đúng dữ liệu như đọc một lần, ... ok
+test_non_finite_observation_is_rejected (test_bocpd.BocpdTest.test_non_finite_observation_is_rejected) ... ok
+test_stable_stream_does_not_emit_change (test_bocpd.BocpdTest.test_stable_stream_does_not_emit_change) ... ok
+test_step_change_resets_run_length (test_bocpd.BocpdTest.test_step_change_resets_run_length) ... ok
+test_detector_runner_logs_are_rotated (test_detector_runner.LogSummaryTest.test_detector_runner_logs_are_rotated) ... ok
+test_log_line_is_small_and_has_no_diagnostic_list (test_detector_runner.LogSummaryTest.test_log_line_is_small_and_has_no_diagnostic_list) ... ok
+test_insert_uses_on_conflict_and_extracts_observed_baseline (test_detector_runner.PostgresSinkTest.test_insert_uses_on_conflict_and_extracts_observed_baseline) ... ok
+test_only_reads_needed_metrics (test_detector_runner.RunnerTest.test_only_reads_needed_metrics) ... ok
+test_publish_c1_diagnostics_keeps_latest_classification (test_detector_runner.RunnerTest.test_publish_c1_diagnostics_keeps_latest_classification) ... ok
+test_row_mapping (test_detector_runner.RunnerTest.test_row_mapping) ... ok
+test_run_once_detects_and_is_idempotent (test_detector_runner.RunnerTest.test_run_once_detects_and_is_idempotent) ... ok
+test_cli_runner_both_detectors (test_detectors.DetectorsBaselineTest.test_cli_runner_both_detectors) ... ok
+test_historical_bounds_train_eval_separation_and_alert (test_detectors.DetectorsBaselineTest.test_historical_bounds_train_eval_separation_and_alert) ... ok
+test_missing_data_and_zero_std_handled_safely (test_detectors.DetectorsBaselineTest.test_missing_data_and_zero_std_handled_safely) ... ok
+test_normal_series_produces_zero_alerts (test_detectors.DetectorsBaselineTest.test_normal_series_produces_zero_alerts) ... ok
+test_shock_triggers_alert_and_respects_warmup (test_detectors.DetectorsBaselineTest.test_shock_triggers_alert_and_respects_warmup) ... ok
+test_volatile_but_valid_day_fewer_false_positives_with_mad_and_margin (test_detectors.DetectorsBaselineTest.test_volatile_but_valid_day_fewer_false_positives_with_mad_and_margin) ... ok
+test_base_asset (test_detectors_s6.CrossSourceTest.test_base_asset) ... ok
+test_market_shock_moving_all_sources_is_not_alerted (test_detectors_s6.CrossSourceTest.test_market_shock_moving_all_sources_is_not_alerted) ... ok
+test_persistent_two_percent_drift (test_detectors_s6.CrossSourceTest.test_persistent_two_percent_drift) ... ok
+test_scale_error_on_one_source_is_attributed_to_it (test_detectors_s6.CrossSourceTest.test_scale_error_on_one_source_is_attributed_to_it) ... ok
+test_single_source_never_alerts (test_detectors_s6.CrossSourceTest.test_single_source_never_alerts) ... ok
+test_three_sources_alert_is_data_incident (test_detectors_s6.CrossSourceTest.test_three_sources_alert_is_data_incident) ... ok
+test_two_sources_ambiguous_attribution (test_detectors_s6.CrossSourceTest.test_two_sources_ambiguous_attribution) ... ok
+test_batches_newest_first_are_not_out_of_order_or_gaps (test_detectors_s6.FeatureBuilderTest.test_batches_newest_first_are_not_out_of_order_or_gaps)
+Coinbase market_trades: mỗi lô 5 trade, ID giảm dần trong lô, đến cùng lúc (dữ liệu thật 25/11). ... ok
+test_contract_checker_flags_schema_drift (test_detectors_s6.FeatureBuilderTest.test_contract_checker_flags_schema_drift) ... ok
+test_metrics_per_minute (test_detectors_s6.FeatureBuilderTest.test_metrics_per_minute) ... ok
+test_truly_late_record_is_counted (test_detectors_s6.FeatureBuilderTest.test_truly_late_record_is_counted) ... ok
+test_rule_threshold (test_detectors_s6.RuleAndDirectionTest.test_rule_threshold) ... ok
+test_zscore_direction_down_ignores_bursts (test_detectors_s6.RuleAndDirectionTest.test_zscore_direction_down_ignores_bursts) ... ok
+test_disabled_detectors_are_skipped (test_detectors_s6.SuiteTest.test_disabled_detectors_are_skipped) ... ok
+test_suite_uses_repo_config_and_history_warmup (test_detectors_s6.SuiteTest.test_suite_uses_repo_config_and_history_warmup) ... ok
+test_common_market_move_is_classified_as_market_event (test_detectors_s7.C1DiagnosticsTest.test_common_market_move_is_classified_as_market_event) ... ok
+test_market_event_can_be_emitted_as_a_low_severity_alert (test_detectors_s7.C1DiagnosticsTest.test_market_event_can_be_emitted_as_a_low_severity_alert) ... ok
+test_single_source_drift_is_classified_as_data_incident (test_detectors_s7.C1DiagnosticsTest.test_single_source_drift_is_classified_as_data_incident) ... ok
+test_suite_can_return_diagnostics_without_changing_alert_shape (test_detectors_s7.C1DiagnosticsTest.test_suite_can_return_diagnostics_without_changing_alert_shape) ... ok
+test_at_least_8_faults_and_deterministic (test_eval_v2.TestInjectorV2.test_at_least_8_faults_and_deterministic) ... ok
+test_exact_match_mttd (test_eval_v2.TestMTTDHarness.test_exact_match_mttd) ... ok
+test_miss_and_false_positive_and_early (test_eval_v2.TestMTTDHarness.test_miss_and_false_positive_and_early) ... ok
+test_overlapping_faults_and_reports (test_eval_v2.TestMTTDHarness.test_overlapping_faults_and_reports) ... ok
+test_dedup_salvage_and_manifest (test_export_day.ExportDayTest.test_dedup_salvage_and_manifest) ... ok
+test_default_keeps_natural_duplicates (test_export_day.ExportDayTest.test_default_keeps_natural_duplicates) ... ok
+test_gaps_cover_whole_day_edges (test_export_day.ExportDayTest.test_gaps_cover_whole_day_edges) ... ok
+test_sha256_reproducible_and_verify (test_export_day.ExportDayTest.test_sha256_reproducible_and_verify) ... ok
+test_age_uses_latest_live_trade_before_observed_at (test_freshness_collector.AgeTest.test_age_uses_latest_live_trade_before_observed_at) ... ok
+test_expected_pair_without_trades_is_no_data (test_freshness_collector.DelayTest.test_expected_pair_without_trades_is_no_data) ... ok
+test_negative_delay_is_kept (test_freshness_collector.DelayTest.test_negative_delay_is_kept) ... ok
+test_p95_per_minute_and_snapshot_excluded (test_freshness_collector.DelayTest.test_p95_per_minute_and_snapshot_excluded) ... ok
+test_nearest_rank (test_freshness_collector.NearestRankTest.test_nearest_rank) ... ok
+test_file_per_process_never_appends_to_existing_file (test_freshness_collector.RawWriterPartTest.test_file_per_process_never_appends_to_existing_file) ... ok
+test_compute_emits_three_metrics_per_recomputed_minute (test_freshness_collector.RunLoopTest.test_compute_emits_three_metrics_per_recomputed_minute) ... ok
+test_corrupted_file_does_not_crash_reader (test_freshness_collector.RunLoopTest.test_corrupted_file_does_not_crash_reader)
+Tái hiện lỗi gặp khi chạy thật: tiến trình ghi bị giết giữa khối nén, ... [collector] /tmp/tmpkesxuqbv/binance/2026-12-07/20.jsonl.gz: dừng đọc ở đoạn hỏng (Error -3 while decompressing data: invalid bit length repeat)
+ok
+test_incremental_reader_handles_file_being_written (test_freshness_collector.RunLoopTest.test_incremental_reader_handles_file_being_written) ... ok
+test_zero_when_source_active_and_unavailable_when_silent (test_freshness_collector.RunLoopTest.test_zero_when_source_active_and_unavailable_when_silent) ... ok
+test_coinbase_batch_reversed_order (test_gap_detection.TestAnalyzeTradeIdSequence.test_coinbase_batch_reversed_order)
+Coinbase gửi batch 750, 749, 748 — 3 out-of-order nhưng 0 gap. ... ok
+test_combined_issues (test_gap_detection.TestAnalyzeTradeIdSequence.test_combined_issues) ... ok
+test_complete_sequence (test_gap_detection.TestAnalyzeTradeIdSequence.test_complete_sequence) ... ok
+test_duplicate_ids (test_gap_detection.TestAnalyzeTradeIdSequence.test_duplicate_ids) ... ok
+test_empty_sequence (test_gap_detection.TestAnalyzeTradeIdSequence.test_empty_sequence) ... ok
+test_gap_at_start_of_window (test_gap_detection.TestAnalyzeTradeIdSequence.test_gap_at_start_of_window)
+Dãy [103, 104, 105] có 2 gap từ 101–102 nếu ID bắt đầu từ 100. ... ok
+test_multiple_gaps (test_gap_detection.TestAnalyzeTradeIdSequence.test_multiple_gaps) ... ok
+test_out_of_order (test_gap_detection.TestAnalyzeTradeIdSequence.test_out_of_order) ... ok
+test_single_element (test_gap_detection.TestAnalyzeTradeIdSequence.test_single_element) ... ok
+test_single_gap (test_gap_detection.TestAnalyzeTradeIdSequence.test_single_gap) ... ok
+test_as_dict (test_gap_detection.TestGapReportSerialization.test_as_dict) ... ok
+test_as_dict_truncation (test_gap_detection.TestGapReportSerialization.test_as_dict_truncation) ... ok
+test_produces_four_metrics (test_gap_detection.TestGapReportToMetrics.test_produces_four_metrics) ... ok
+test_merge_sources (test_historical_replay.HistoricalReplayTest.test_merge_sources) ... ok
+test_reject_empty_input (test_historical_replay.HistoricalReplayTest.test_reject_empty_input) ... ok
+test_reject_invalid_speed (test_historical_replay.HistoricalReplayTest.test_reject_invalid_speed) ... ok
+test_reject_production_namespace (test_historical_replay.HistoricalReplayTest.test_reject_production_namespace) ... ok
+test_reject_unsorted_input (test_historical_replay.HistoricalReplayTest.test_reject_unsorted_input) ... ok
+test_replay_two_sources (test_historical_replay.HistoricalReplayTest.test_replay_two_sources) ... ok
+test_invalid_delay (test_historical_replay.ReorderRawFilesTest.test_invalid_delay) ... ok
+test_kraken_and_missing_sequence_supported (test_historical_replay.ReorderRawFilesTest.test_kraken_and_missing_sequence_supported) ... ok
+test_raw_arrival_order_is_rejected_by_strict_check_but_reordered (test_historical_replay.ReorderRawFilesTest.test_raw_arrival_order_is_rejected_by_strict_check_but_reordered) ... ok
+test_records_later_than_buffer_are_dropped_and_counted (test_historical_replay.ReorderRawFilesTest.test_records_later_than_buffer_are_dropped_and_counted) ... ok
+test_disk_clock_and_watchdog_alerts_exist (test_infra_robustness.AlertRulesTest.test_disk_clock_and_watchdog_alerts_exist) ... ok
+test_every_alert_has_expr_severity_summary (test_infra_robustness.AlertRulesTest.test_every_alert_has_expr_severity_summary) ... ok
+test_no_rule_depends_on_unscraped_node_exporter (test_infra_robustness.AlertRulesTest.test_no_rule_depends_on_unscraped_node_exporter) ... ok
+test_heartbeat_url_routes_watchdog_every_5_minutes (test_infra_robustness.AlertmanagerEntrypointTest.test_heartbeat_url_routes_watchdog_every_5_minutes) ... ok
+test_telegram_and_heartbeat_together (test_infra_robustness.AlertmanagerEntrypointTest.test_telegram_and_heartbeat_together) ... ok
+test_without_env_everything_goes_to_null (test_infra_robustness.AlertmanagerEntrypointTest.test_without_env_everything_goes_to_null) ... ok
+test_config_baked_into_images (test_infra_robustness.ComposeRobustnessTest.test_config_baked_into_images) ... ok
+test_long_running_services_restart_unless_stopped (test_infra_robustness.ComposeRobustnessTest.test_long_running_services_restart_unless_stopped) ... ok
+test_no_single_file_bind_mounts (test_infra_robustness.ComposeRobustnessTest.test_no_single_file_bind_mounts) ... ok
+test_update_disk_metrics_sets_gauges (test_infra_robustness.ProducerDiskMetricTest.test_update_disk_metrics_sets_gauges) ... ok
+test_every_test_module_is_run_by_ci (test_infra_robustness.TestsRunInCITest.test_every_test_module_is_run_by_ci) ... ok
+test_drop_all_target_records (test_injector.InjectorTest.test_drop_all_target_records) ... ok
+test_duplicate_keeps_event_id (test_injector.InjectorTest.test_duplicate_keeps_event_id) ... ok
+test_mutate_payload_breaks_contract_shape (test_injector.InjectorTest.test_mutate_payload_breaks_contract_shape) ... ok
+test_outside_window_untouched_and_deterministic (test_injector.InjectorTest.test_outside_window_untouched_and_deterministic) ... ok
+test_scale_price_exact_decimal (test_injector.InjectorTest.test_scale_price_exact_decimal) ... ok
+test_shift_ingest_time (test_injector.InjectorTest.test_shift_ingest_time) ... ok
+test_canonical (test_kraken_adapter.KrakenAdapterTest.test_canonical) ... ok
+test_control_messages_ignored (test_kraken_adapter.KrakenAdapterTest.test_control_messages_ignored) ... ok
+test_decimals_kept_verbatim_as_strings (test_kraken_adapter.KrakenAdapterTest.test_decimals_kept_verbatim_as_strings) ... ok
+test_envelope_passes_contract (test_kraken_adapter.KrakenAdapterTest.test_envelope_passes_contract) ... ok
+test_live_trade_count (test_metric_store.MetricStoreIntegrationTest.test_live_trade_count) ... skipped 'cần FINOBS_METRIC_DSN trỏ tới metric store đang chạy'
+test_database_error_is_backend_unavailable (test_metric_store.MetricStoreTest.test_database_error_is_backend_unavailable) ... ok
+test_empty_result_is_not_found (test_metric_store.MetricStoreTest.test_empty_result_is_not_found) ... ok
+test_rows_grouped_by_dimensions_and_null_kept (test_metric_store.MetricStoreTest.test_rows_grouped_by_dimensions_and_null_kept) ... ok
+test_toolbox_output_matches_tool_schema (test_metric_store.MetricStoreTest.test_toolbox_output_matches_tool_schema) ... ok
+test_units_come_from_catalog (test_metric_store.MetricStoreTest.test_units_come_from_catalog) ... ok
+test_kafka_lag_and_batch_metrics (test_pipeline_health.ExporterTest.test_kafka_lag_and_batch_metrics) ... ok
+test_spark35_progress_uses_trigger_execution (test_pipeline_health.ExporterTest.test_spark35_progress_uses_trigger_execution)
+JSON tiến độ thật của Spark 3.5 không có batchDuration, chỉ có durationMs. ... ok
+test_events_follow_naming_convention (test_pipeline_health.LineageTest.test_events_follow_naming_convention) ... ok
+test_unreachable_marquez_never_raises (test_pipeline_health.LineageTest.test_unreachable_marquez_never_raises) ... [lineage] không gửi được START producer: down
+[lineage] không gửi được COMPLETE producer: down
+ok
+test_contract_violations_from_store (test_pipeline_health.LiveBackendsTest.test_contract_violations_from_store) ... ok
+test_job_runs_from_marquez (test_pipeline_health.LiveBackendsTest.test_job_runs_from_marquez) ... ok
+test_contract_rate_and_missing_source (test_pipeline_health.SchemaPillarTest.test_contract_rate_and_missing_source) ... ok
+test_freshness_and_distribution (test_pipeline_health.TableMetricsTest.test_freshness_and_distribution) ... ok
+test_close_flushes_producer (test_producer_sinks.KafkaWriterTest.test_close_flushes_producer) ... ok
+test_contract_violation_goes_to_dlq_with_errors (test_producer_sinks.KafkaWriterTest.test_contract_violation_goes_to_dlq_with_errors) ... ok
+test_cross_check_failure_is_a_violation (test_producer_sinks.KafkaWriterTest.test_cross_check_failure_is_a_violation) ... ok
+test_every_fixture_record_passes_the_gate (test_producer_sinks.KafkaWriterTest.test_every_fixture_record_passes_the_gate) ... ok
+test_topic_naming (test_producer_sinks.KafkaWriterTest.test_topic_naming) ... ok
+test_valid_record_goes_to_source_topic_keyed_by_symbol (test_producer_sinks.KafkaWriterTest.test_valid_record_goes_to_source_topic_keyed_by_symbol) ... ok
+test_counters_by_result (test_producer_sinks.MetricsTest.test_counters_by_result) ... ok
+test_writes_to_all_and_counts_first (test_producer_sinks.TeeWriterTest.test_writes_to_all_and_counts_first) ... ok
+test_branching_picks_common_ancestor (test_rca_heuristic.HeuristicTest.test_branching_picks_common_ancestor) ... ok
+test_child_without_alert_disqualifies (test_rca_heuristic.HeuristicTest.test_child_without_alert_disqualifies) ... ok
+test_dataset_edges_collapse_jobs (test_rca_heuristic.HeuristicTest.test_dataset_edges_collapse_jobs) ... ok
+test_downstream_only_symptom_ranked_after_root (test_rca_heuristic.HeuristicTest.test_downstream_only_symptom_ranked_after_root) ... ok
+test_fake_world_s002_root_is_raw_binance (test_rca_heuristic.HeuristicTest.test_fake_world_s002_root_is_raw_binance) ... ok
+test_downstream_distances (test_rca_incidents.TestBFSImpact.test_downstream_distances) ... ok
+test_handles_cycle_and_empty_graph (test_rca_incidents.TestBFSImpact.test_handles_cycle_and_empty_graph) ... ok
+test_group_related_and_separate_noise (test_rca_incidents.TestGroupingAndPriority.test_group_related_and_separate_noise) ... ok
+test_default_scripted_agent_succeeds_with_verified_evidence (test_react_agent.ReActAgentTest.test_default_scripted_agent_succeeds_with_verified_evidence) ... ok
+test_max_steps_limit_stops_infinite_loop (test_react_agent.ReActAgentTest.test_max_steps_limit_stops_infinite_loop) ... ok
+test_verifier_rejects_fabricated_call_id_or_excerpt (test_react_agent.ReActAgentTest.test_verifier_rejects_fabricated_call_id_or_excerpt) ... ok
+test_query_table_allows_valid_select (test_readonly_tools.ReadOnlyToolsSecurityTest.test_query_table_allows_valid_select) ... ok
+test_query_table_blocks_sql_injection_and_multistatement (test_readonly_tools.ReadOnlyToolsSecurityTest.test_query_table_blocks_sql_injection_and_multistatement) ... ok
+test_read_config_allows_safe_yaml_and_blocks_env_traversal (test_readonly_tools.ReadOnlyToolsSecurityTest.test_read_config_allows_safe_yaml_and_blocks_env_traversal) ... ok
+test_read_incident_and_lineage_return_expected_fields (test_readonly_tools.ReadOnlyToolsSecurityTest.test_read_incident_and_lineage_return_expected_fields) ... ok
+test_ok_produces_four_metrics (test_reconcile.TestReconcileMetrics.test_ok_produces_four_metrics) ... ok
+test_unavailable_produces_one_metric (test_reconcile.TestReconcileMetrics.test_unavailable_produces_one_metric) ... ok
+test_both_empty (test_reconcile.TestReconcileSymbol.test_both_empty) ... ok
+test_detection_coverage (test_reconcile.TestReconcileSymbol.test_detection_coverage) ... ok
+test_extra_in_stream (test_reconcile.TestReconcileSymbol.test_extra_in_stream) ... ok
+test_missing_in_stream (test_reconcile.TestReconcileSymbol.test_missing_in_stream) ... ok
+test_official_not_available (test_reconcile.TestReconcileSymbol.test_official_not_available) ... ok
+test_perfect_match (test_reconcile.TestReconcileSymbol.test_perfect_match) ... ok
+test_price_mismatch (test_reconcile.TestReconcileSymbol.test_price_mismatch) ... ok
+test_stream_duplicates_not_counted_as_extra (test_reconcile.TestReconcileSymbol.test_stream_duplicates_not_counted_as_extra) ... ok
+test_time_mismatch_exceeds_tolerance (test_reconcile.TestReconcileSymbol.test_time_mismatch_exceeds_tolerance) ... ok
+test_timezone_boundary (test_reconcile.TestReconcileSymbol.test_timezone_boundary)
+Trade ở 23:59:59.999Z (day) và 00:00:00.001Z (day+1) khớp theo ID. ... ok
+test_json_serialization (test_reconcile.TestReportGeneration.test_json_serialization) ... ok
+test_markdown_contains_table (test_reconcile.TestReportGeneration.test_markdown_contains_table) ... ok
+test_partial_day_note (test_reconcile.TestReportGeneration.test_partial_day_note) ... ok
+test_backfill_handles_missing_official_files (test_reconcile_backfill.ReconcileBackfillAndDashboardTest.test_backfill_handles_missing_official_files) ... ok
+test_backfill_idempotent_and_partial_day (test_reconcile_backfill.ReconcileBackfillAndDashboardTest.test_backfill_idempotent_and_partial_day) ... ok
+test_grafana_dashboard_json_valid (test_reconcile_backfill.ReconcileBackfillAndDashboardTest.test_grafana_dashboard_json_valid) ... ok
+test_measure_m3_passes_on_fixtures (test_reconcile_backfill.ReconcileBackfillAndDashboardTest.test_measure_m3_passes_on_fixtures) ... ok
+test_kraken_synthetic_symbol_format (test_replay.ReplayerTest.test_kraken_synthetic_symbol_format) ... ok
+test_parse_speed_cli_values (test_replay.ReplayerTest.test_parse_speed_cli_values) ... ok
+test_pause_and_resume_deterministic (test_replay.ReplayerTest.test_pause_and_resume_deterministic) ... ok
+test_preserves_event_time_and_sequence_order (test_replay.ReplayerTest.test_preserves_event_time_and_sequence_order) ... ok
+test_rejects_production_namespaces (test_replay.ReplayerTest.test_rejects_production_namespaces) ... ok
+test_shared_native_symbol_scaling (test_replay.ReplayerTest.test_shared_native_symbol_scaling) ... ok
+test_speed_control_within_tolerance (test_replay.ReplayerTest.test_speed_control_within_tolerance) ... ok
+test_synthetic_event_id_matches_source_symbol_sequence (test_replay.ReplayerTest.test_synthetic_event_id_matches_source_symbol_sequence) ... ok
+test_synthetic_payload_matches_native_symbol (test_replay.ReplayerTest.test_synthetic_payload_matches_native_symbol) ... ok
+test_synthetic_symbol_scaling_and_official_csv (test_replay.ReplayerTest.test_synthetic_symbol_scaling_and_official_csv) ... ok
+test_binance_side_is_taker (test_silver_gold.SilverGoldTest.test_binance_side_is_taker) ... skipped 'cần pyspark (chạy trong image finobs-spark: make test-spark)'
+test_coinbase_reconnect_resend_is_deduplicated (test_silver_gold.SilverGoldTest.test_coinbase_reconnect_resend_is_deduplicated)
+DE-4 (Sprint 6): mỗi lần kết nối lại, Coinbase gửi lại các trade gần nhất (thấy ~15 000 bản ... skipped 'cần pyspark (chạy trong image finobs-spark: make test-spark)'
+test_late_rows_dropped_and_duplicates_removed (test_silver_gold.SilverGoldTest.test_late_rows_dropped_and_duplicates_removed) ... skipped 'cần pyspark (chạy trong image finobs-spark: make test-spark)'
+test_ohlcv_and_vwap (test_silver_gold.SilverGoldTest.test_ohlcv_and_vwap) ... skipped 'cần pyspark (chạy trong image finobs-spark: make test-spark)'
+test_parse_three_sources (test_silver_gold.SilverGoldTest.test_parse_three_sources) ... skipped 'cần pyspark (chạy trong image finobs-spark: make test-spark)'
+test_spread_three_and_two_sources (test_silver_gold.SilverGoldTest.test_spread_three_and_two_sources) ... skipped 'cần pyspark (chạy trong image finobs-spark: make test-spark)'
+test_distinct_and_merge (test_sketch_profiler.TestHyperLogLog.test_distinct_and_merge) ... ok
+test_accuracy_and_merge (test_sketch_profiler.TestKLLSketch.test_accuracy_and_merge) ... ok
+test_compare_vs_exact (test_sketch_profiler.TestKLLSketch.test_compare_vs_exact) ... ok
+test_empty_returns_none (test_sketch_profiler.TestKLLSketch.test_empty_returns_none) ... ok
+test_measure_overhead (test_sketch_profiler.TestProfileRecordsAndOverhead.test_measure_overhead) ... ok
+test_profile_records_windows_and_snapshot_filter (test_sketch_profiler.TestProfileRecordsAndOverhead.test_profile_records_windows_and_snapshot_filter) ... ok
+test_default_slos_yaml_is_valid (test_slo_engine.TestSLOEngine.test_default_slos_yaml_is_valid) ... ok
+test_generate_prometheus_rules (test_slo_engine.TestSLOEngine.test_generate_prometheus_rules) ... ok
+test_missing_data_never_counted_as_good (test_slo_engine.TestSLOEngine.test_missing_data_never_counted_as_good) ... ok
+test_short_and_sustained_breach (test_slo_engine.TestSLOEngine.test_short_and_sustained_breach) ... ok
+test_slo_meets_target (test_slo_engine.TestSLOEngine.test_slo_meets_target) ... ok
+test_trading_hours_hose (test_slo_engine.TestSLOEngine.test_trading_hours_hose) ... ok
+test_baseline_suite_runs_and_separates_splits (test_sprint5_baseline.Sprint5BaselineTest.test_baseline_suite_runs_and_separates_splits) ... ok
+test_cached_incident_with_no_effect_is_not_scored (test_sprint6_artifact_audit.ArtifactAuditTest.test_cached_incident_with_no_effect_is_not_scored) ... ok
+test_duplicate_and_wrong_denominator_are_detected (test_sprint6_artifact_audit.ArtifactAuditTest.test_duplicate_and_wrong_denominator_are_detected) ... ok
+test_historical_report_is_consistent_but_has_no_provenance (test_sprint6_artifact_audit.ArtifactAuditTest.test_historical_report_is_consistent_but_has_no_provenance) ... ok
+test_missing_affected_records_is_rejected (test_sprint6_artifact_audit.ArtifactAuditTest.test_missing_affected_records_is_rejected) ... ok
+test_new_provenance_hashes_manifest_and_does_not_claim_coverage (test_sprint6_artifact_audit.ArtifactAuditTest.test_new_provenance_hashes_manifest_and_does_not_claim_coverage) ... ok
+test_rca_runtime_is_not_incident_to_diagnosis (test_sprint6_artifact_audit.ArtifactAuditTest.test_rca_runtime_is_not_incident_to_diagnosis) ... ok
+test_scenario_confusion_mismatch_is_rejected (test_sprint6_artifact_audit.ArtifactAuditTest.test_scenario_confusion_mismatch_is_rejected) ... ok
+test_bad_offset_is_not_mistaken_for_coverage (test_sprint6_coverage.CoverageTest.test_bad_offset_is_not_mistaken_for_coverage) ... ok
+test_bad_timestamp_and_corrupt_gzip_are_not_verified (test_sprint6_coverage.CoverageTest.test_bad_timestamp_and_corrupt_gzip_are_not_verified) ... ok
+test_complete_and_read_only (test_sprint6_coverage.CoverageTest.test_complete_and_read_only) ... ok
+test_control_counts_and_threshold_summary_are_consistent (test_sprint6_coverage.CoverageTest.test_control_counts_and_threshold_summary_are_consistent) ... ok
+test_cross_midnight_is_not_verified (test_sprint6_coverage.CoverageTest.test_cross_midnight_is_not_verified) ... ok
+test_deflate_corruption_does_not_abort_other_scenarios (test_sprint6_coverage.CoverageTest.test_deflate_corruption_does_not_abort_other_scenarios) ... ok
+test_gap_and_duplicate_raw_rows (test_sprint6_coverage.CoverageTest.test_gap_and_duplicate_raw_rows) ... ok
+test_injection_window_must_have_records (test_sprint6_coverage.CoverageTest.test_injection_window_must_have_records) ... ok
+test_missing_manifest_and_checksum_failure (test_sprint6_coverage.CoverageTest.test_missing_manifest_and_checksum_failure) ... ok
+test_missing_source_is_not_verified (test_sprint6_coverage.CoverageTest.test_missing_source_is_not_verified) ... ok
+test_missing_symbol_fails_policy (test_sprint6_coverage.CoverageTest.test_missing_symbol_fails_policy) ... ok
+test_missing_window_and_warmup_fail (test_sprint6_coverage.CoverageTest.test_missing_window_and_warmup_fail) ... ok
+test_multiple_days_continue_and_control_count (test_sprint6_coverage.CoverageTest.test_multiple_days_continue_and_control_count) ... ok
+test_no_policy_is_not_verified (test_sprint6_coverage.CoverageTest.test_no_policy_is_not_verified) ... ok
+test_preflight_checksum_mismatch_and_json_cli (test_sprint6_coverage.CoverageTest.test_preflight_checksum_mismatch_and_json_cli) ... ok
+test_at_least_100_valid_scenarios_time_split (test_sprint6_eval.GeneratorTest.test_at_least_100_valid_scenarios_time_split) ... ok
+test_committed_generated_files_match_generator (test_sprint6_eval.GeneratorTest.test_committed_generated_files_match_generator) ... ok
+test_new_faults (test_sprint6_eval.InjectorWindowTest.test_new_faults) ... ok
+test_cache_invalidates_when_scenario_or_capture_changes (test_sprint6_eval.RunnerTest.test_cache_invalidates_when_scenario_or_capture_changes) ... ok
+test_control_window_on_clean_data_has_no_false_alert (test_sprint6_eval.RunnerTest.test_control_window_on_clean_data_has_no_false_alert) ... ok
+test_detects_each_fault_family_without_ground_truth (test_sprint6_eval.RunnerTest.test_detects_each_fault_family_without_ground_truth) ... ok
+test_missing_day_pack_is_an_error (test_sprint6_eval.RunnerTest.test_missing_day_pack_is_an_error) ... ok
+test_prepare_never_passes_ground_truth_to_detectors (test_sprint6_eval.RunnerTest.test_prepare_never_passes_ground_truth_to_detectors) ... ok
+test_rca_heuristic_on_scenario_world (test_sprint6_eval.RunnerTest.test_rca_heuristic_on_scenario_world) ... ok
+test_scenario_classification_metrics_include_controls (test_sprint6_eval.RunnerTest.test_scenario_classification_metrics_include_controls) ... ok
+test_summary (test_sprint6_eval.RunnerTest.test_summary) ... ok
+test_alert_exactly_at_start_is_not_a_detection (test_sprint6_eval.StrictStartTest.test_alert_exactly_at_start_is_not_a_detection) ... ok
+test_accepts_present_capture_files_without_modifying_them (test_sprint6_preflight.PreflightTest.test_accepts_present_capture_files_without_modifying_them) ... ok
+test_committed_inventory_without_local_data (test_sprint6_preflight.PreflightTest.test_committed_inventory_without_local_data) ... ok
+test_rejects_overlap_and_unassigned_ids (test_sprint6_preflight.PreflightTest.test_rejects_overlap_and_unassigned_ids) ... ok
+test_minute_boundary_uses_ingest_time (test_trade_count_collector.TradeCountCollectorTests.test_minute_boundary_uses_ingest_time) ... ok
+test_snapshot_and_repeated_trade_do_not_add_volume (test_trade_count_collector.TradeCountCollectorTests.test_snapshot_and_repeated_trade_do_not_add_volume) ... ok
+test_across_lunch_counts_only_session_time (test_trading_calendar.CalendarTest.test_across_lunch_counts_only_session_time) ... ok
+test_freshness_rows_not_late_over_weekend (test_trading_calendar.CalendarTest.test_freshness_rows_not_late_over_weekend) ... ok
+test_freshness_without_trade_during_session (test_trading_calendar.CalendarTest.test_freshness_without_trade_during_session) ... ok
+test_lunch_weekend_holiday_add_no_trading_seconds (test_trading_calendar.CalendarTest.test_lunch_weekend_holiday_add_no_trading_seconds) ... ok
+test_open_hours (test_trading_calendar.CalendarTest.test_open_hours) ... ok
+test_next_session (test_trading_calendar.VnstockScheduleTest.test_next_session) ... ok
+test_binance_only_mode (test_volatile_replay.VolatileReplayTest.test_binance_only_mode) ... ok
+test_checksum_mismatch (test_volatile_replay.VolatileReplayTest.test_checksum_mismatch) ... ok
+test_missing_checksum (test_volatile_replay.VolatileReplayTest.test_missing_checksum) ... ok
+test_missing_coinbase (test_volatile_replay.VolatileReplayTest.test_missing_coinbase) ... ok
+test_three_days_two_sources (test_volatile_replay.VolatileReplayTest.test_three_days_two_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 273 tests in 25.601s
+
+OK (skipped=11)
