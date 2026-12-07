@@ -85,6 +85,9 @@ jobs:
       - name: Test Sprint 7 (BOCPD, phân loại C1, trust score, diagnostics)
         run: make test-sprint7 PY=python
 
+      - name: Test read-only API, replay and RCA
+        run: make test-s9 PY=python
+
       - name: Prepare environment
         run: cp .env.example .env
 
