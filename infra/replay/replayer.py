@@ -287,11 +287,31 @@ def _expand_symbols(
     base_symbols = existing.copy()
     rng.shuffle(base_symbols)
 
+    sources_by_symbol = {}
+    for record in records:
+        sources_by_symbol.setdefault(
+            record["symbol_native"], set()
+        ).add(record["source"])
+
+    sources_by_symbol = {
+        symbol: sorted(sources)
+        for symbol, sources in sources_by_symbol.items()
+    }
+
     for i in range(1, synth_count + 1):
         base_sym = base_symbols[(i - 1) % len(base_symbols)]
 
+        # Một synthetic symbol chỉ nhân bản từ một source.
+        sources = sources_by_symbol[base_sym]
+        base_source = sources[
+            ((i - 1) // len(base_symbols)) % len(sources)
+        ]
+
         for orig in records:
-            if orig["symbol_native"] != base_sym:
+            if (
+                orig["symbol_native"] != base_sym
+                or orig["source"] != base_source
+            ):
                 continue
 
             clone = copy.deepcopy(orig)
@@ -300,11 +320,12 @@ def _expand_symbols(
             src = clone["source"]
 
             # Sinh symbol theo đúng định dạng của từng sàn
-            synth_native = (
-                f"SYNTH{i:03d}USDT"
-                if src == "binance"
-                else f"SYNTH{i:03d}-USD"
-            )
+            if src == "binance":
+                synth_native = f"SYNTH{i:03d}USDT"
+            elif src == "kraken":
+                synth_native = f"SYNTH{i:03d}/USD"
+            else:
+                synth_native = f"SYNTH{i:03d}-USD"
 
             synth_canon = (
                 f"SYNTH{i:03d}-USDT"
@@ -314,6 +335,19 @@ def _expand_symbols(
 
             clone["symbol_native"] = synth_native
             clone["symbol_canonical"] = synth_canon
+
+            # Đồng bộ symbol trong payload với envelope.
+            payload_symbol_key = {
+                "binance": "s",
+                "coinbase": "product_id",
+                "kraken": "symbol",
+                "vnstock": "symbol",
+            }.get(src)
+
+            if payload_symbol_key is not None:
+                payload = clone.get("payload")
+                if isinstance(payload, dict):
+                    payload[payload_symbol_key] = synth_native
 
             clone["event_id"] = (
                 f"{src}:{synth_native}:{clone['sequence']}"

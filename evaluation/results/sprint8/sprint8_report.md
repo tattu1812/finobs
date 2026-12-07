@@ -15,11 +15,11 @@
 
 | Hạng mục | Kết quả |
 |---|---|
-| Replay correctness | 0 source mismatches |
-| Regression tests | 259 passed, 11 skipped |
+| Replay correctness | 0 source mismatches, 0 payload symbol mismatches |
+| Regression tests | 262 passed, 11 skipped |
 | Scalability benchmark | 3 mức tải, mỗi mức 3 lượt chạy |
-| Replay throughput tại 500 mã | 11.528 events/s |
-| Processing tại 500 mã | 21,8913 s/phút dữ liệu |
+| Replay throughput tại 500 mã | 8.433,67 events/s |
+| Processing tại 500 mã | 29,9643 s/phút dữ liệu |
 | KLL memory saving tại 500 mã | 6,72% |
 | HLL memory saving tại 500 mã | 46,28% |
 | HLL mean relative error tại 500 mã | 2,53% |
@@ -41,13 +41,29 @@ Regression test kiểm tra event_id được tạo đúng theo:
 
 Kết quả kiểm thử sau khi sửa:
 
-- Targeted tests: 28/28 passed.
-- Full test suite: 270 tests, gồm 259 passed và 11 skipped.
+Bản sửa bổ sung xử lý:
+
+- Payload symbol không nhất quán với symbol_native.
+- Định dạng native symbol của Kraken.
+- Số lượng synthetic symbols khi nhiều source
+  dùng chung native symbol.
+
+Kết quả kiểm thử sau bản sửa bổ sung:
+
+- Full test suite: 273 tests.
+- Passed: 262.
+- Skipped: 11.
+- Failed: 0.
 - Ruff: PASS.
 - Git diff check: PASS.
 
+Production schema và frozen detector config
+không thay đổi.
+
 Bản sửa replay chưa giải quyết toàn bộ vấn đề
 contract validation của synthetic records.
+Cụ thể, transport.is_synthetic chưa được
+production schema hỗ trợ.
 
 MTTD runner sử dụng bước chuẩn hóa riêng để bảo đảm
 payload symbol và transport metadata phù hợp với contract,
@@ -97,13 +113,35 @@ Colab từng reset trong quá trình thực nghiệm.
 Không khẳng định tất cả lượt benchmark được thực hiện
 trên cùng một cấu hình phần cứng.
 
+Scalability được chạy lại ba lượt sau bản sửa bổ sung.
+Thông tin môi trường được ghi nhận trước benchmark mới:
+
+- [Environment recheck](evidence/environment_recheck.json).
+
+Kết quả trước sửa được giữ lại để đối chiếu:
+
+- [Original scalability summary](evidence/scalability_before_recheck/scalability.json).
+- [Performance comparison](evidence/scalability_comparison.json).
+
+Sketch vs Exact được giữ nguyên vì số lượng nhóm
+và sketch input hashes trước/sau sửa giống nhau.
+MTTD sử dụng materialization riêng, không phụ thuộc
+vào phần synthetic expansion được sửa lần này.
+
 ## 6. Phát hiện chính
 
 ### 6.1. Scalability
 
 Ở mức 500 mã, thời gian dựng metric và chạy detector
-trung bình là 21,89 giây/phút dữ liệu,
-tương đương 36,49% ngân sách 60 giây.
+trung bình là 29,96 giây/phút dữ liệu,
+tương đương 49,94% ngân sách 60 giây.
+
+Replay throughput trung bình đạt
+8.433,67 events/s tại 500 mã.
+
+Kết quả sau sửa thấp hơn benchmark trước sửa,
+nhưng chưa đủ bằng chứng để xác định mức chênh lệch
+do patch hay do biến động tài nguyên Colab.
 
 Feature extraction chiếm trên 99% thời gian xử lý
 feature và detector tại mức tải này.
@@ -164,6 +202,10 @@ và không có rule riêng kiểm tra negative ingest delay.
 - Chỉ đánh giá ba loại fault trên ba mức tải.
 - Detector config được giữ nguyên, không retune.
 - Colab từng reset trong quá trình thực nghiệm.
+- Chưa có controlled A/B benchmark để cô lập
+  ảnh hưởng hiệu năng của bản sửa replay.
+- Synthetic marker chưa được production schema hỗ trợ.
+- Scalability không thực hiện đầy đủ contract validation.
 - Một số scripts chuẩn bị dữ liệu ban đầu không còn.
 
 ## 8. Đề xuất cải tiến
@@ -202,3 +244,29 @@ và độ chính xác của Legacy MTTD matching.
 Các kết quả là cơ sở cho những cải tiến tiếp theo,
 không phải bằng chứng rằng toàn bộ production pipeline
 đã đáp ứng yêu cầu real-time.
+
+
+## Phụ lục: Bảng kết quả chuẩn hóa
+
+Sản phẩm Sprint 8 được lưu trong
+`evaluation/results/sprint8/` theo yêu cầu phân công.
+
+- [Scalability CSV](scalability.csv).
+- [Sketch vs Exact CSV](sketch_vs_exact.csv).
+- [MTTD scenarios CSV](mttd_results.csv).
+- [MTTD by fault CSV](mttd_by_fault.csv).
+
+### Median và P95 MTTD
+
+| Fault | Recall | Median | P95 |
+|---|---:|---:|---:|
+| FT02 | 100% | 60s | 60s |
+| FT03 | 100% | 60s | 60s |
+| FT06 | 0% | N/A | N/A |
+| Overall | 66,67% | 60s | 60s |
+
+Kết quả sử dụng control-adjusted matching.
+Percentile chỉ tính trên các trường hợp detected.
+
+Các bảng CSV được sinh trực tiếp từ JSON gốc,
+không thay đổi kết quả thực nghiệm.

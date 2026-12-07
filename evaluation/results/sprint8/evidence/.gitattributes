@@ -1,0 +1,2 @@
+# Preserve the original benchmark patch byte-for-byte.
+finobs_s8_replay_fix.patch -text -whitespace

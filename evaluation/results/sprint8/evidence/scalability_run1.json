@@ -1,0 +1,38 @@
+[
+  {
+    "symbols": 10,
+    "events": 33961,
+    "replay_eps": 4094,
+    "replay_peak_ram_mb": 1.0,
+    "observations": 240,
+    "alerts": 0,
+    "features_s": 6.04,
+    "detectors_s": 0.02,
+    "processing_s_per_data_minute": 2.019,
+    "detector_peak_ram_mb": 6.8
+  },
+  {
+    "symbols": 100,
+    "events": 235063,
+    "replay_eps": 8395,
+    "replay_peak_ram_mb": 7.3,
+    "observations": 2365,
+    "alerts": 0,
+    "features_s": 17.28,
+    "detectors_s": 0.03,
+    "processing_s_per_data_minute": 5.77,
+    "detector_peak_ram_mb": 31.4
+  },
+  {
+    "symbols": 500,
+    "events": 1212417,
+    "replay_eps": 8383,
+    "replay_peak_ram_mb": 38.0,
+    "observations": 11830,
+    "alerts": 0,
+    "features_s": 88.92,
+    "detectors_s": 0.12,
+    "processing_s_per_data_minute": 29.682,
+    "detector_peak_ram_mb": 153.0
+  }
+]

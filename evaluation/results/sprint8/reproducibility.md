@@ -3,9 +3,23 @@
 ## 1. Repository
 
 - Branch: tattu/s8-scalability.
-- Benchmark commit:
+- Original benchmark base commit:
 
       838479798c5eebc6f07ea259c506877f15fe83b2
+
+Scalability chính thức sử dụng base commit trên
+cộng với replay fix patch bổ sung.
+
+Patch:
+
+    evidence/finobs_s8_replay_fix.patch
+
+Patch SHA256:
+
+    7dd5472253c12a733cf838b30eeb1a7197fefb707f1849e088e28a9d8dffe822
+
+Không áp dụng patch lần nữa nếu repository
+đã tích hợp bản sửa.
 
 Frozen detector config SHA256:
 
@@ -89,8 +103,12 @@ Các scripts gốc sử dụng đường dẫn cố định:
 
 Sử dụng Colab CPU runtime.
 
-Repository cần chứa implementation tại benchmark commit
-và các scripts bàn giao trong reports/sprint8/scripts.
+Repository cần chứa implementation sau replay fix
+và các scripts bàn giao trong evaluation/results/sprint8/scripts.
+
+Benchmark cũ sử dụng base commit tại mục 1.
+Scalability chính thức sử dụng base commit cộng patch.
+Sketch và MTTD giữ nguyên kết quả ban đầu.
 
 Cài môi trường:
 
@@ -122,7 +140,7 @@ Hash phải khớp với giá trị tại mục 1.
 Copy scripts thực nghiệm vào /content:
 
 ```bash
-cp reports/sprint8/scripts/*.py /content/
+cp evaluation/results/sprint8/scripts/*.py /content/
 
 export PYTHONPATH=/content/finobs:/content
 
@@ -166,14 +184,14 @@ Dataset đã chuẩn bị là đầu vào chính
 ## 6. Scalability
 
 ```bash
-for OUT in sprint8 sprint8_run2 sprint8_run3
+for OUT in run1 run2 run3
 do
   "$PY" -u -m infra.replay.scalability \
     --input /content/finobs-data/benchmark/real_trades.jsonl.gz \
     --start 2026-12-05T12:00:00Z \
     --minutes 3 \
     --symbols 10,100,500 \
-    --out "/content/finobs-data/results/$OUT"
+    --out "/content/finobs-data/results/sprint8_reproduced/$OUT"
 done
 ```
 
@@ -206,8 +224,23 @@ Các kết quả chính thức được lưu tại:
 - evidence/scalability_run3.json
 - scalability.json
 
-Chưa có script tổng hợp độc lập được bàn giao
-cho bước này.
+Script tổng hợp độc lập:
+
+    python evaluation/results/sprint8/scripts/summarize_scalability.py --out /tmp/scalability_reproduced.json
+
+Kiểm tra kết quả:
+
+    cmp /tmp/scalability_reproduced.json evaluation/results/sprint8/scalability.json
+
+Đã xác minh JSON tái tạo giống từng byte
+với JSON chính thức.
+
+Để tổng hợp ba lượt benchmark mới:
+
+    NEW=/content/finobs-data/results/sprint8_reproduced
+    "$PY" evaluation/results/sprint8/scripts/summarize_scalability.py --runs "$NEW/run1/scalability.json" "$NEW/run2/scalability.json" "$NEW/run3/scalability.json" --out "$NEW/scalability_summary.json"
+
+Không ghi đè evidence chính thức khi chạy lại benchmark.
 
 ## 7. Sketch vs Exact
 
@@ -274,7 +307,7 @@ khôi phục các JSON theo cấu trúc script yêu cầu:
 ```bash
 cd /content/finobs
 
-REPORT=reports/sprint8
+REPORT=evaluation/results/sprint8
 OUT=/content/finobs-data/results/sprint8
 
 mkdir -p "$OUT/mttd/evaluation"
@@ -291,7 +324,7 @@ cp "$REPORT/mttd_results.json" \
 cp "$REPORT/evidence/ft06_root_cause.json" \
    "$OUT/mttd/ft06_root_cause.json"
 
-python /content/generate_s8_charts.py
+MPLBACKEND=Agg "$PY" /content/generate_s8_charts.py
 ```
 
 Các lệnh trên dùng để tái tạo biểu đồ chính thức
@@ -305,6 +338,20 @@ Kết quả được xuất tại:
     /content/finobs-data/results/sprint8/charts/
 
 Tổng cộng 14 biểu đồ PNG.
+
+### Tái tạo ba biểu đồ Scalability chính thức
+
+    RECHECK=/content/finobs-data/results/sprint8_recheck
+    mkdir -p "$RECHECK"
+    cp "$REPORT/scalability.json" "$RECHECK/scalability_summary.json"
+    MPLBACKEND=Agg "$PY" /content/generate_scalability_recheck_charts.py
+
+Ba biểu đồ Scalability chính thức sau recheck
+được tạo bằng generate_scalability_recheck_charts.py.
+
+Script generate_s8_charts.py là script ban đầu.
+Kiểu trình bày ba biểu đồ Scalability có thể khác
+phiên bản chính thức sau recheck.
 
 ## 10. Danh sách scripts bàn giao
 
@@ -323,7 +370,11 @@ Tổng cộng 14 biểu đồ PNG.
 | prepare_mttd_faults.py | Chuẩn bị fault observations |
 | run_mttd_s8.py | Chạy MTTD benchmark |
 | verify_ft06_root_cause.py | Kiểm chứng nguyên nhân FT06 |
-| generate_s8_charts.py | Tạo biểu đồ |
+| generate_s8_charts.py | Tạo biểu đồ ban đầu |
+| compare_s8_workload.py | Kiểm tra workload và sketch input hashes |
+| summarize_scalability.py | Tổng hợp ba raw scalability runs |
+| generate_scalability_recheck_charts.py | Tạo ba biểu đồ Scalability mới |
+| export_results_csv.py | Xuất bốn bảng CSV |
 
 ## 11. Scripts chưa được khôi phục
 
@@ -362,7 +413,15 @@ các giá trị đã ghi nhận.
 
 ## 13. Evidence
 
-- [Environment](evidence/environment.json)
+- [Original environment](evidence/environment.json)
+- [Recheck environment](evidence/environment_recheck.json)
+- [Replay fix patch](evidence/finobs_s8_replay_fix.patch)
+- [Recheck unit tests](evidence/s8_recheck_tests.log)
+- [Workload before](evidence/workload_before.json)
+- [Workload after](evidence/workload_after.json)
+- [Workload comparison](evidence/workload_comparison.json)
+- [Performance comparison](evidence/scalability_comparison.json)
+- [Original scalability results](evidence/scalability_before_recheck/)
 - [Benchmark selection](evidence/benchmark_selection.json)
 - [Benchmark conversion](evidence/benchmark_conversion_summary.json)
 - [MTTD selection](evidence/mttd_selection.json)
@@ -386,3 +445,77 @@ cache signature khi sử dụng script đã chỉnh sửa.
 
 Khi tái lập với script bàn giao, cần sử dụng cache mới
 hoặc sử dụng đúng script gốc tương ứng với cache cũ.
+
+
+## 15. Export CSV tables
+
+Các bảng CSV có thể được tạo lại trực tiếp từ
+ba benchmark JSON đã bàn giao, không cần chạy lại
+benchmark hoặc tải raw datasets.
+
+Từ repository root:
+
+    python evaluation/results/sprint8/scripts/export_results_csv.py
+
+Expected outputs:
+
+- scalability.csv: 3 rows.
+- sketch_vs_exact.csv: 6 rows.
+- mttd_results.csv: 12 rows.
+- mttd_by_fault.csv: 3 rows.
+
+P90 và P95 sử dụng phương pháp nearest-rank,
+chỉ tính trên các trường hợp phát hiện thành công.
+
+Giá trị MTTD của các trường hợp miss được để trống
+trong CSV, tương ứng với null trong JSON.
+
+Việc chuẩn hóa thư mục và xuất CSV không thay đổi
+benchmark implementation, frozen detector configuration
+hoặc số liệu thực nghiệm gốc.
+
+
+## 16. Post-fix benchmark recheck
+
+Replay fix bổ sung xử lý payload symbol consistency,
+Kraken native symbol format và synthetic symbol count
+khi nhiều source sử dụng chung native symbol.
+
+### Verification
+
+- Full unit tests: 273.
+- Passed: 262.
+- Skipped: 11.
+- Failed: 0.
+- Production schema: unchanged.
+- Frozen detector configuration: unchanged.
+- Workload event counts: unchanged.
+- Sketch input hashes: unchanged.
+- Payload symbol mismatches after fix: 0.
+- Scalability summary reproduction: byte-identical.
+
+Scalability được chạy lại ba lần tuần tự
+trên Colab CPU với cùng dataset 3 phút.
+
+Kết quả mới là kết quả Scalability chính thức.
+Kết quả cũ được lưu trong:
+
+    evidence/scalability_before_recheck/
+
+Sketch vs Exact được giữ nguyên do input equivalence.
+MTTD sử dụng materialization riêng nên không phụ thuộc
+vào phần synthetic expansion được sửa lần này.
+
+### Remaining limitations
+
+- transport.is_synthetic chưa được production schema
+  hỗ trợ; marker được giữ theo yêu cầu replay hiện tại.
+- Không thay đổi schema hoặc detector config.
+- Chưa có controlled A/B benchmark để cô lập
+  ảnh hưởng hiệu năng của patch.
+- Scalability là offline benchmark, không đo
+  toàn bộ Kafka-to-alert latency.
+- Chưa tái lập độc lập toàn bộ quy trình từ Bronze
+  archive do thiếu một số scripts chuẩn bị dữ liệu.
+- Các scripts thực nghiệm sử dụng đường dẫn Colab
+  được giữ lại để bảo toàn quy trình gốc.

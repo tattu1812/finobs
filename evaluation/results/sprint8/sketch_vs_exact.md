@@ -204,3 +204,14 @@ về memory, accuracy, streaming state và throughput.
 - [Benchmark script](scripts/benchmark_sketch.py)
 
 [Quay lại báo cáo tổng hợp](sprint8_report.md)
+
+
+## Bảng kết quả CSV
+
+- [Sketch vs Exact benchmark](sketch_vs_exact.csv).
+
+Bảng gồm sáu dòng dữ liệu tương ứng với
+KLL và HLL tại ba mức tải 10, 100 và 500 symbols.
+
+Các chỉ tiêu bao gồm runtime, memory, accuracy,
+runtime ratio và runtime overhead.

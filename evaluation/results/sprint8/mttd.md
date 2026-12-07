@@ -178,6 +178,7 @@ Matching grace sau fault end là 120 giây,
 | Mean MTTD (detected only) | 60s |
 | Median MTTD (detected only) | 60s |
 | P90 MTTD (detected only) | 60s |
+| P95 MTTD (detected only) | 60s |
 | SLA <= 120s | 6/9 |
 
 Các trường hợp MISS không được tính là MTTD bằng 0.
@@ -386,3 +387,30 @@ và không có detector phù hợp khác phát cảnh báo.
 - [Data conversion](evidence/mttd_conversion_summary.json)
 
 [Quay lại báo cáo tổng hợp](sprint8_report.md)
+
+
+## Phụ lục: Median và P95 theo loại lỗi
+
+Kết quả sử dụng control-adjusted matching,
+tổng hợp trên ba mức tải 10, 100 và 500 symbols.
+
+| Fault | Detected | Recall | Median | P90 | P95 |
+|---|---:|---:|---:|---:|---:|
+| FT02 | 3/3 | 100% | 60s | 60s | 60s |
+| FT03 | 3/3 | 100% | 60s | 60s | 60s |
+| FT06 | 0/3 | 0% | N/A | N/A | N/A |
+| Overall | 6/9 | 66,67% | 60s | 60s | 60s |
+
+P90 và P95 được tính theo phương pháp nearest-rank
+trên các trường hợp phát hiện thành công.
+
+Các trường hợp miss không được gán MTTD bằng 0.
+Ba mức tải sử dụng cùng fault targets nên không
+được xem là các thử nghiệm độc lập hoàn toàn.
+
+Bảng kết quả CSV:
+
+- [Kết quả từng scenario](mttd_results.csv).
+- [Thống kê theo loại lỗi](mttd_by_fault.csv).
+
+CSV lưu đầy đủ kết quả của cả bốn phương pháp matching.
