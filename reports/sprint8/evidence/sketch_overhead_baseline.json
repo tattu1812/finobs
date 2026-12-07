@@ -1,0 +1,20 @@
+[
+  {
+    "n_items": 10000,
+    "elapsed_seconds": 0.4124,
+    "throughput_eps": 24249.1,
+    "peak_memory_kb": 35.61
+  },
+  {
+    "n_items": 50000,
+    "elapsed_seconds": 1.4599,
+    "throughput_eps": 34247.8,
+    "peak_memory_kb": 37.26
+  },
+  {
+    "n_items": 100000,
+    "elapsed_seconds": 2.358,
+    "throughput_eps": 42408.3,
+    "peak_memory_kb": 28.48
+  }
+]
