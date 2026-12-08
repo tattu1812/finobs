@@ -86,7 +86,10 @@ jobs:
         run: make test-sprint7 PY=python
 
       - name: Test read-only API, replay and RCA
-        run: make test-s9 test-s8-results PY=python
+        run: make test-s9 PY=python
+
+      - name: Test Sprint 8 experiment reports
+        run: make test-s8-results PY=python
 
       - name: Prepare environment
         run: cp .env.example .env
