@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from infra.replay.replayer import (
+    _expand_symbols,
     DryRunSink,
     _parse_speed,
     ReplayConfig,
@@ -98,6 +99,33 @@ class ReplayerTest(unittest.TestCase):
             sink_full = DryRunSink(capture=True)
             replay_records(records, ReplayConfig(namespace="replay", speed=0, seed=7), sink=sink_full)
             self.assertEqual(combined_ids, [r["event_id"] for r in sink_full.records])
+
+    def test_synthetic_event_id_matches_source_symbol_sequence(self):
+        records = load_raw_records(RAW_FIXTURE)
+
+        expanded, synthetic_count = _expand_symbols(
+            records,
+            num_symbols=100,
+            seed=6,
+        )
+
+        synthetic = [
+            r for r in expanded
+            if r.get("transport", {}).get("is_synthetic")
+        ]
+
+        self.assertGreater(synthetic_count, 0)
+        self.assertTrue(synthetic)
+
+        for record in synthetic:
+            expected = (
+                f"{record['source']}:"
+                f"{record['symbol_native']}:"
+                f"{record['sequence']}"
+            )
+
+            with self.subTest(event_id=record["event_id"]):
+                self.assertEqual(record["event_id"], expected)
 
     def test_synthetic_symbol_scaling_and_official_csv(self):
         records = load_raw_records(RAW_FIXTURE)

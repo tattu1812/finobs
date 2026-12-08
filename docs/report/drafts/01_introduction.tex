@@ -1,12 +1,3 @@
-% DRAFT Introduction (Sprint 1). Owner: Trung.
-% Drop-in replacement for sections/01_introduction.tex in the IEEE scaffold
-% (branch origin/trungnguyen). New BibTeX keys are in drafts/references-additions.bib;
-% merge them into references.bib together with this section.
-%
-% Rules followed: every number below is a measured Sprint 1 observation
-% (docs/sprint1/report.md). Nothing about FinObs results is claimed yet;
-% contributions are stated as goals. Lines marked TODO need team confirmation.
-
 \section{Introduction}
 \label{sec:introduction}
 
@@ -14,7 +5,7 @@ Financial decisions increasingly rest on data that is collected, joined, and
 transformed by long chains of automated jobs. A trading dashboard, a risk report,
 or a model feature for Vietnamese equities may depend on tick streams from several
 exchanges, an ingestion service, a message queue, streaming and batch
-transformations, and a lakehouse table format~\cite{armbrust2021lakehouse}.
+transformations, and a lakehouse table format.
 Each hop can corrupt the data without failing: a job that finishes
 successfully on stale, duplicated, or mis-typed input still produces a
 plausible-looking number. Such \emph{silent data failures} are particularly costly
@@ -77,47 +68,7 @@ value anomalies, cross-source mismatch, and job failures. Each fault should be
 linked to the signals it produces and to the pipeline stage where it originates.
 
 \subsection{Research questions}
-
-FinObs investigates whether detection and diagnosis of such faults can be
-automated and evaluated reproducibly. We address three research questions:
-\begin{description}
-  \item[RQ1 (Detection).] How quickly and how precisely can per-source freshness,
-        volume, distribution, schema, and pipeline-health signals detect injected
-        data faults in a multi-source financial pipeline, measured by mean time to
-        detect (MTTD), precision, and recall?
-  \item[RQ2 (Diagnosis).] Can an agent that queries metrics, data contracts, and
-        dataset lineage locate the root-cause asset of an incident? We measure this
-        with top-$k$ accuracy (AC@$k$) and mean time to diagnose (MTTDiag).
-  \item[RQ3 (Cross-source evidence).] Does comparing independent sources of the
-        same instrument reduce false alarms on genuine market events and reveal
-        faults that single-source checks miss?
-\end{description}
+RQ1 asks how cross-source evidence changes false alarms compared with single-source measurements on market movements. RQ2 asks which stream errors are visible through comparison with an independent batch record. RQ3 asks how diagnosis methods adapted from microservices rank root-cause datasets in a lineage graph.
 
 \subsection{Contributions}
-
-This work aims to make the following contributions.
-% TODO (team): keep only the items that are delivered by the final sprint.
-\begin{enumerate}
-  \item A \textbf{fault taxonomy} for multi-source financial data pipelines with
-        eleven fault types. It is grounded in the root-cause categories of Foidl
-        et al.~\cite{foidl2023pipeline} and in faults observed in real exchange data.
-  \item A \textbf{labelled scenario benchmark}: a YAML format that separates fault
-        injection from ground truth. The ground truth includes the root-cause
-        lineage asset, the expected signals, and signals that must \emph{not}
-        alert. The benchmark also contains negative-control scenarios built from
-        real market events.
-  \item An \textbf{observability layer} over a lakehouse pipeline that ingests
-        Binance, Coinbase, and HOSE VN30 data. It includes explicit data contracts
-        and per-source watermarks.
-  \item A \textbf{diagnosis agent} that uses tools over metrics and lineage to
-        propose ranked root causes, evaluated against the benchmark ground truth.
-\end{enumerate}
-
-\subsection{Paper organisation}
-
-Section~\ref{sec:related} reviews related work on data validation, stream
-processing, and truth discovery. Section~\ref{sec:problem} defines the problem and
-the requirements. Section~\ref{sec:architecture} describes the FinObs architecture,
-and Section~\ref{sec:methodology} the detection and diagnosis methods.
-Section~\ref{sec:evaluation} presents the evaluation protocol and
-Section~\ref{sec:results} the results. Section~\ref{sec:conclusion} concludes.
+C1 aligns price evidence across exchanges, measures residual changes and assigns a diagnostic trust score. C2 compares observed trades with an official next-day publication and tracks live identifier gaps. C3 combines fault injection into real captures with scored predictions and lineage-based source attribution. These contributions distinguish the point where a symptom was observed from the upstream dataset whose corruption could explain it.
