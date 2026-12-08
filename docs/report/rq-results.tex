@@ -1,0 +1,36 @@
+\subsection{RQ1: exposure and measured false alerts}
+In the fourteen held-out fault-free windows, both the frozen single-source z-score detector and C1 produced zero false alerts over seven scenario-hours. Some windows overlap. A relative reduction from a zero baseline is undefined. The two detectors also monitor different quantities here: trade count for z-score and peer price residuals for C1. The full suite generated eight false notifications over the same controls; historical bounds and structural rules contributed them. This is preliminary evidence from the short November capture. The multi-day volatile-market comparison remains open.
+
+\paragraph{Notification policy.} The tuning protocol selected the fewest false notifications among policies with at least 90\% recall, breaking ties in favor of recall and the original policy. It retained the frozen policy. Suppressing historical-bounds notifications would have reduced held-out control pages from eight to four, but detection fell from 43 to 37 out of 44 incidents (97.7\% to 84.1\%). The proposed change therefore sacrifices 13.6 percentage points of recall. The objective of at most one false notification per volatile day remains unmet. The design's 50\% reduction criterion with at most five points of recall loss also lacks acceptance evidence.
+
+\subsection{RQ2: missing identities and incorrect values survive to D+1}
+The batch experiment applied the same evaluation recipes to four synthetic BTC traces per fault, mapped to Binance for an available unmodified fixture reference. Table~\ref{tab:batch} gives separate denominators for each family. A final set comparison finds missing trades and changed prices. Duplicating an existing identity or delaying its arrival can leave the end-of-day set unchanged. The online baseline combines source volume and return z-scores, historical delay bounds, freshness and contract checks. Its fixture topology remains fixed and no job failures are injected. Scheduled D+1 latency is a simulation; actual file publication and full-day operational M3 remain unmeasured.
+\begin{table}[htbp]\centering
+\caption{Synthetic injection benchmark. Each rate counts detections in four trials. Times are median/p95 seconds among detections only.}\label{tab:batch}
+\begin{tabular}{lrrrr}\toprule
+Fault & Batch hits & Batch lag & Online hits & Online lag\\\midrule
+Volume loss &4/4&46,800/46,800&4/4&60/60\\
+Duplicate trades &0/4&---&0/4&---\\
+Late arrival &0/4&---&4/4&60/60\\
+Ingest clock shift &0/4&---&4/4&60/60\\
+Offset price &4/4&46,800/46,800&4/4&60/60\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{RQ3: source rankings depend on ambiguity and exposure}
+FinObs implements a BARO-inspired maximum post-alert shift against a median/MAD baseline. The RCD-inspired ranker computes a Fisher-transformed partial association between each metric and the incident regime, conditioning on peer observations in the local lineage neighborhood. It assumes a linear relation and is sensitive to autocorrelation. The hybrid sums reciprocal ranks with offset 60 across heuristic and statistical rankers. Equal scores share rank: a tied group of size $t$ with $s$ available top-$k$ slots gets hit credit $\min(1,s/t)$. Historical heuristic ranks retain their original tie order. The capture runner excludes contract-violation series from the new rankers when preparation computes historic schema checks only for the injected source. This avoids revealing the answer but removes a potentially useful signal.
+
+\begin{table}[htbp]\centering
+\caption{Diagnostic accuracy in percent. All-incident scores include the missed incident. Nine IDs are the multi-candidate subset of the archived run.}\label{tab:rca}
+\begin{tabular}{llrrrr}\toprule
+Scope & Ranker & $n$ & AC@1 & AC@3 & Avg@5\\\midrule
+Capture, preliminary & Heuristic &44&81.82&97.73&93.18\\
+Capture, hard & Heuristic &9&22.22&100&77.78\\
+Synthetic BTC & Heuristic &44&100&100&100\\
+Synthetic BTC & BARO-inspired &44&100&100&100\\
+Synthetic BTC & RCD-inspired &44&95.45&100&98.64\\
+Synthetic BTC & Hybrid &44&100&100&100\\
+Synthetic, hard IDs & Each ranker &9&100&100&100\\\bottomrule
+\end{tabular}\end{table}
+The archived records retain heuristic rankings but omit the per-minute metric history needed to run BARO, RCD and hybrid on those exact inputs. Their capture scores are \texttt{not\_run}. The fixture reuses each recipe's source, fault, intensity, duration and seed on one synthetic BTC window. Matching a historically hard ID does not recreate the noisy competing alerts that made its original capture difficult. The three-candidate ceiling also makes AC@3 a weak discriminator. Conditional scenario bootstrap intervals (2,000 draws, seed 20261207) put the archived all-incident heuristic AC@1 at 70.45--93.18\%, AC@3 at 93.18--100\% and Avg@5 at 87.27--97.73\%. With only nine cases the hard subset is reported descriptively. The live LLM remains \texttt{not\_run} throughout.
+
+\paragraph{Reproducibility.} Run \texttt{make sprint8-results} from the repository root to regenerate the underlying tables. The archived S6 inputs are from commit \texttt{12bb1ffd}; the full detector checksum, per-scenario data, fixture parameters and split definitions are recorded in \path{docs/sprint8/results.md} and \path{reports/sprint8/}. The additional three-minute synthetic CPU run processed 600/6,000/30,000 events at 10/100/500 symbols with Python allocation peaks of 0.1/1.6/8.6 MB and one-core-equivalent CPU of 81.5/100.0/96.9\% on the recorded machine. Those inputs differ from the archived scalability sweep below, which predates the replay source-identity fix.

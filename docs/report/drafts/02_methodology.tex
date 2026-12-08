@@ -11,7 +11,7 @@ FinObs ingests trade ticks from three cryptocurrency exchanges (Binance, Coinbas
 Kraken) over WebSocket and from the Ho Chi Minh Stock Exchange through the vnstock
 API. A producer validates every record against a per-source data contract (JSON
 Schema plus three cross-field checks) before publishing it to a Kafka topic
-\texttt{raw.<source>.trade}; violating records go to a dead-letter topic. Spark
+\path{raw.<source>.trade}; violating records go to a dead-letter topic. Spark
 Structured Streaming writes an append-only Iceberg table \texttt{bronze.trades\_raw},
 a second job deduplicates on \((\textit{source}, \textit{symbol}, \textit{trade\_id})\)
 into \texttt{silver.trades} and recomputes one-minute OHLCV bars and a three-exchange
@@ -25,7 +25,7 @@ series and store them in PostgreSQL. The detectors in this paper use nine of the
 trade count, 95th-percentile ingest delay
 (\(\textit{ingest\_time} - \textit{event\_time}\)), contract violations, null prices,
 duplicate, out-of-order and missing trade identifiers, seconds since the last trade,
-and the closing price of the minute. Two definitions matter for honest evaluation.
+and the closing price of the minute. Three definitions matter for honest evaluation.
 First, a minute's metric is time-stamped at the \emph{end} of the minute, when it can
 first be computed, so a detector can never appear to fire before the fault starts.
 Second, records are processed in \emph{arrival} order (the producer's file order), not

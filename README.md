@@ -5,7 +5,7 @@ nhiều nguồn (Binance, Coinbase, VN30 qua vnstock), kiểm tra dữ liệu th
 (độ tươi, khối lượng, phân phối...) và dùng một agent LLM để chẩn đoán nguyên nhân gốc khi dữ liệu hỏng âm thầm
 (*silent data failures*): trùng lặp, đổi schema, lệch đồng hồ, dữ liệu cũ...
 
-> Trạng thái: đang phát triển, đã xong **Sprint 6** (detector C1 đối chứng chéo và detector-runner chạy liên tục, FinObs-Bench 132 kịch bản trên dữ liệu thật, agent dùng được LLM thật, sửa độ bền hạ tầng sau sự cố 26/11). Số liệu vẫn **sơ bộ**: mới có ~1 ngày dữ liệu thật, chưa đủ 14 ngày. Xem [Trạng thái dự án](#trạng-thái-dự-án).
+> Sprint 7–9 có chẩn đoán C1, xếp hạng RCA và API đọc sự cố qua replay. Kết quả capture hiện còn sơ bộ. Xem [bảng bàn giao](docs/sprint9/checklist.md).
 
 ---
 
@@ -56,7 +56,7 @@ flowchart LR
 Đã hoàn thiện (tới Sprint 6): 3 sàn crypto + vnstock → Kafka → bronze → silver → gold, DAG nạp & đối soát D+1 file chính thức,
 metric 5 trụ cột + completeness/reconciliation + sketch profiling + SLO burn rate, OpenLineage từ mọi job, gộp sự cố & xếp hạng RCA, injector v2 + MTTD harness, backup/restore,
 **replay tool** (phát lại dữ liệu lịch sử tốc độ cao, namespace cách ly), **z-score & historical-bounds detectors** (baseline C2), **ReAct agent v1** (5 tools + LLM loop), **stream-completeness dashboard & backfill**, **detector C1** (đối chứng chéo 3 sàn) + luật ngưỡng chạy liên tục (`detector-runner` → bảng `alerts`), **FinObs-Bench 132 kịch bản trên dữ liệu thật** (11 loại lỗi, tách tuning/eval theo thời gian), agent ReAct gọi được LLM thật (OpenAI-compatible).
-Chưa có: đợt thu 14 ngày liên tục, số đo agent với LLM thật (chưa có API key), API/dashboard nghiệp vụ.
+Các phép đo cần thêm đầu vào gồm đợt thu liên tục 14 ngày, đối soát D+1 trên ngày thu đầy đủ và đánh giá agent với LLM thật.
 
 ## Trạng thái dự án
 
@@ -71,7 +71,7 @@ Chưa có: đợt thu 14 ngày liên tục, số đo agent với LLM thật (ch�
 | **Observability dữ liệu** | 5 trụ cột + **gap detection** & **đối soát D+1 Binance**, **sketch profiling**, **SLO engine** (`slos.yaml`), **gộp sự cố** (`incident_grouper`); **z-score & historical-bounds detectors** (baseline C2, warmup, MAD fallback); **stream-completeness dashboard** & **backfill**; **detector C1** (`cross_source_c1`), **luật ngưỡng** (`rule_threshold`), service **`detector-runner`** ghi bảng `alerts` | Tham số chốt trên 14 ngày thật |
 | **Agent / RCA** | **RCA heuristic** theo lineage (đúng top-1 trên S002); `impact_bfs`, `priority_ranker`; `query_metric`, `get_contract_violations`, `get_job_runs`, `get_lineage` đọc dữ liệu thật; **ReAct agent** (prompt v1.1, giao thức tool call chuẩn OpenAI, ghi token/chi phí); bộ tool hợp nhất `ReadOnlyToolkit` (giả / live / kịch bản), `list_alerts` đọc bảng `alerts` | Đo agent với LLM thật (cần `FINOBS_LLM_API_KEY`) |
 | **Evaluation** | **Injector v1 & v2**, **MTTD harness** (`mttd_harness.py`), `benchmark_split.yaml`, scenario v1/v2; **FinObs-Bench Sprint 6: 132 kịch bản trên dữ liệu thật** (`make bench-s6`), tuning đóng băng (`make tune-s6`), RCA AC@k (`make rca-s6`); injector 11 loại lỗi; baseline Sprint 5 bỏ stub nhìn trộm đáp án | Đánh giá trên 14 ngày |
-| **API / Dashboard nghiệp vụ** | — | Chưa bắt đầu |
+| **API / Dashboard nghiệp vụ** | FastAPI chỉ đọc, snapshot replay, Grafana C1 | Tích hợp và nghiệm thu trên stack live |
 
 **Sprint 6**: xem [docs/sprint6/summary.md](docs/sprint6/summary.md) (tóm tắt, việc còn lại) và [docs/sprint6/results.md](docs/sprint6/results.md) (số liệu sơ bộ trên dữ liệu thật).
 
@@ -382,3 +382,15 @@ helm lint infra/helm/finobs        # nếu có sửa Helm chart
 | [evaluation/scenarios/README.md](evaluation/scenarios/README.md) | Hướng dẫn viết scenario |
 | [evaluation/scenarios/MIGRATION_v1_to_v2.md](evaluation/scenarios/MIGRATION_v1_to_v2.md) | Chuyển scenario v1 sang v2 |
 | [evaluation/SPRINT2_REVIEW_HANDOFF.md](evaluation/SPRINT2_REVIEW_HANDOFF.md) | Bàn giao và quyết định D01–D05 của Sprint 2 |
+
+## Tái lập Sprint 8–9
+
+| Mục đích | Lệnh |
+|---|---|
+| Dựng stack | Sao chép `.env.example` thành `.env`, điền các biến bắt buộc, sau đó chạy `make up` |
+| Chạy kiểm thử và lint | `make test`, `make validate-contracts`, `ruff check .` |
+| Sinh lại bảng RQ và scalability | `make sprint8-results` |
+| Khởi động API replay để quay | `make demo`, rồi mở [Swagger UI](http://127.0.0.1:8090/docs) |
+| Khởi động API bằng Compose | `make api` |
+
+Xem [kịch bản quay](docs/sprint9/demo-script.md), [ma trận FR/NFR](docs/sprint9/requirements-status.md) và [điều kiện để đo tiếp](docs/sprint9/blocked.md).

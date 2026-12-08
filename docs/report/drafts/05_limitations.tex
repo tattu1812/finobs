@@ -27,8 +27,7 @@ are used only to test whether the detectors raise false alerts under a wrong clo
 \paragraph{LLM agent.} The agent loop, tools, evidence verifier and cost accounting
 are implemented and tested against a scripted model, and the harness runs the agent
 three times per incident when an API key is available. At the time of writing no key
-was configured, so AC@\(k\) is reported for the lineage heuristic only; agent results
-are future work and must not be inferred from the heuristic.
+was configured. All LLM metrics therefore have status \texttt{not\_run}. The other rankers have synthetic benchmark measurements, and only the heuristic has archived capture rankings.
 
 \paragraph{Two-exchange assets.} Cross-source attribution needs at least three
 exchanges. For assets quoted on two exchanges the deviation is symmetric and C1 can
