@@ -24,7 +24,7 @@ Tuning (chỉ trên tập tuning) giảm số kịch bản tuning có báo giả
 - **Đĩa và đồng hồ:** producer xuất `finobs_producer_raw_volume_{free,size}_bytes`; alert `RawVolumeAlmostFull`, `RawVolumeFillingUp`. Bỏ `HostLowMemory`/`HostDiskAlmostFull` vì dựa trên node_exporter không có trong stack (chưa bao giờ bắn được). `ClockSkew` nâng lên high, `for: 15m`.
 - **Producer đóng gzip an toàn:** đã có từ trước (xử lý SIGTERM, flush 5 s, file riêng mỗi tiến trình). File cụt chỉ xảy ra khi máy tắt cứng; nay đọc được tới lần flush cuối (DE-3).
 - **Thử mở rộng** `infra/replay/scalability.py` (`make scalability`): ở 500 mã, chạy detector chỉ tốn 0,34 s cho 3 phút dữ liệu; dựng metric bằng Python tốn ~40 s mỗi phút dữ liệu (sát giới hạn một lõi). Xem results.md mục 4.
-- **Runbook** ([runbook-infra.md](../runbook-infra.md) mục 5): bài học 25–28/11, kiểm ổ host trên Docker Desktop, cách sửa lỗi Docker Desktop `Secrets Engine ... engine.sock` (gặp 29/11; **không** bấm *Reset to factory defaults*).
+- **Runbook** ([infrastructure-runbook.md](../infrastructure-runbook.md) mục 5): bài học 25–28/11, kiểm ổ host trên Docker Desktop, cách sửa lỗi Docker Desktop `Secrets Engine ... engine.sock` (gặp 29/11; **không** bấm *Reset to factory defaults*).
 
 ### DE — Dữ liệu thật
 - `platform/batch/export_day.py` (`make export-day`): gói ngày `data/real/<ngày>/` giữ **đúng luồng producer nhận** (thứ tự đến, cả bản trùng tự nhiên của Coinbase), đọc được file gzip cụt, `manifest.json` có khoảng trống, độ lệch đồng hồ, `sha256` (`--verify`). Bản đầu giữ cả ngày trong RAM (~6 GB, suýt làm máy ảo Docker hết bộ nhớ); bản cuối chạy luồng (~90 MB).
@@ -47,7 +47,7 @@ Tuning (chỉ trên tập tuning) giảm số kịch bản tuning có báo giả
 ### EV — Đánh giá
 - **Baseline Sprint 5 "đẹp giả":** stub `stub_structural_check` của runner Sprint 5 đọc `fault_type` của kịch bản để tự sinh cảnh báo. Bỏ stub (EV-3), tỷ lệ phát hiện trên tập eval Sprint 5 **giảm từ 100 % xuống 22 %**.
 - **FinObs-Bench 132 kịch bản** (`generate_scenarios.py`): 110 sự cố (11 loại lỗi) + 22 đối chứng trên dữ liệu thật, tách tuning/eval **theo thời gian**, eval 44 %. Injector thêm FT04, FT08, FT10 và tiêm theo khoảng thời gian.
-- Runner `run_sprint6_eval.py`, tuning `tune_detectors.py`. Chương báo cáo: `docs/report/drafts/02_methodology.tex`, `03_experiments.tex`, `04_results.tex`, `05_limitations.tex`. Slide: [docs/slides/sprint6-demo.md](../slides/sprint6-demo.md).
+- Runner `run_sprint6_eval.py`, tuning `tune_detectors.py`. Chương báo cáo: `docs/report/drafts/02_methodology.tex`, `03_experiments.tex`, `04_results.tex`, `05_limitations.tex`. Slide: [docs/slides/sprint-6-demo-outline.md](../slides/sprint-6-demo-outline.md).
 - CI chạy thêm `test-reconcile`, `test-sprint4`, `validate-slo`, `test-sprint5`, `test-sprint6` và kiểm 132 kịch bản.
 
 ### Lỗi phương pháp tìm ra khi chạy trên dữ liệu thật (đã sửa, có test)

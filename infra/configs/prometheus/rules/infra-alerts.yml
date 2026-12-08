@@ -26,7 +26,7 @@ groups:
 
       # Sprint 6: thay HostLowMemory/HostDiskAlmostFull (dựa trên node_exporter, nhưng stack không có
       # node_exporter nên hai rule đó không bao giờ bắn). Producer tự đo ổ chứa volume raw_data.
-      # Trên Docker Desktop đây là đĩa máy ảo Docker; ổ host (C:) phải kiểm riêng, xem runbook-infra.md.
+      # Trên Docker Desktop đây là đĩa máy ảo Docker; ổ host (C:) phải kiểm riêng, xem infrastructure-runbook.md.
       - alert: RawVolumeAlmostFull
         expr: (finobs_producer_raw_volume_free_bytes / finobs_producer_raw_volume_size_bytes) < 0.10
         for: 5m
