@@ -1,0 +1,252 @@
+\clearpage
+\subsection{Silent feed}
+After an adapter stops publishing, packet-level checks have no new envelope to examine. Source age and missing observations provide evidence. A quiet market can also have long inter-trade gaps. The SLO must account for scheduled breaks on HOSE.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT01.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S200 & tuning & binance BTCUSDT & 19793 & 5 & 5 & 0\\
+S201 & tuning & coinbase DOGE-USD & 51 & 7 & 7 & 0\\
+S202 & tuning & kraken ADA/USD & 23 & 4 & 4 & 0\\
+S203 & tuning & binance XRPUSDT & 2308 & 4 & 4 & 0\\
+S204 & tuning & coinbase SOL-USD & 850 & 5 & 5 & 0\\
+S205 & tuning & kraken ETH/USD & 140 & 4 & 4 & 0\\
+S206 & eval & binance BTCUSDT & 19078 & 4 & 4 & 0\\
+S207 & eval & coinbase DOGE-USD & 466 & 4 & 4 & 0\\
+S208 & eval & kraken ADA/USD & 19 & 7 & 4 & 3\\
+S209 & eval & binance XRPUSDT & 1332 & 4 & 4 & 0\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 4 of 4 incidents were detected. 3 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{Partial volume loss}
+Dropping a fraction of trades reduces throughput, yet an ordinarily quiet interval can produce the same observation. Missing identifiers give complementary evidence. Only the official set for the same exchange, instrument and UTC interval can establish which trades are absent.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT02.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S210 & tuning & coinbase ETH-USD & 2202 & 10 & 10 & 0\\
+S211 & tuning & kraken BTC/USD & 1912 & 10 & 10 & 0\\
+S212 & tuning & binance DOGEUSDT & 2885 & 10 & 10 & 0\\
+S213 & tuning & coinbase ADA-USD & 362 & 11 & 11 & 0\\
+S214 & tuning & kraken XRP/USD & 604 & 10 & 10 & 0\\
+S215 & tuning & binance SOLUSDT & 8881 & 10 & 10 & 0\\
+S216 & eval & coinbase ETH-USD & 2060 & 10 & 10 & 0\\
+S217 & eval & kraken BTC/USD & 1425 & 10 & 10 & 0\\
+S218 & eval & binance DOGEUSDT & 2722 & 10 & 10 & 0\\
+S219 & eval & coinbase ADA-USD & 467 & 12 & 11 & 1\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 4 of 4 incidents were detected. 3 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{Duplicate events}
+A repeated event identity increases raw message count without increasing unique trades. Deduplication in Silver protects aggregates while erasing the chronology needed to establish how the duplicate arrived. The raw layer preserves that evidence.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT03.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S220 & tuning & kraken SOL/USD & 169 & 1 & 1 & 0\\
+S221 & tuning & binance ETHUSDT & 11065 & 5 & 5 & 0\\
+S222 & tuning & coinbase BTC-USD & 10947 & 7 & 6 & 1\\
+S223 & tuning & kraken DOGE/USD & 16 & 0 & 0 & 0\\
+S224 & tuning & binance ADAUSDT & 715 & 5 & 5 & 0\\
+S225 & tuning & coinbase XRP-USD & 544 & 5 & 5 & 0\\
+S226 & eval & kraken SOL/USD & 136 & 2 & 2 & 0\\
+S227 & eval & binance ETHUSDT & 2917 & 5 & 5 & 0\\
+S228 & eval & coinbase BTC-USD & 6265 & 5 & 5 & 0\\
+S229 & eval & kraken DOGE/USD & 25 & 2 & 1 & 1\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 4 of 4 incidents were detected. 3 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{History replay}
+A reconnect or application replay can resend a valid trade far outside its original minute. Row schemas may validate every event. Event timestamps, arrival order and previously seen trade identifiers jointly reveal the episode.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT04.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S230 & tuning & binance XRPUSDT & 2714 & 5 & 5 & 0\\
+S231 & tuning & coinbase SOL-USD & 834 & 5 & 5 & 0\\
+S232 & tuning & kraken ETH/USD & 138 & 4 & 4 & 0\\
+S233 & tuning & binance BTCUSDT & 18486 & 5 & 5 & 0\\
+S234 & tuning & coinbase DOGE-USD & 225 & 3 & 3 & 0\\
+S235 & tuning & kraken ADA/USD & 77 & 3 & 3 & 0\\
+S236 & eval & binance XRPUSDT & 728 & 6 & 5 & 1\\
+S237 & eval & coinbase SOL-USD & 597 & 5 & 5 & 0\\
+S238 & eval & kraken ETH/USD & 198 & 6 & 5 & 1\\
+S239 & eval & binance BTCUSDT & 4381 & 5 & 5 & 0\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 4 of 4 incidents were detected. 2 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{Late or out-of-order trades}
+A stream may contain exactly the expected identifier set while arriving too late to contribute to a timely bar. Set reconciliation alone therefore misses part of the problem. Event/ingest delays and arrival-order evidence complement the daily check.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT05.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S240 & tuning & coinbase ADA-USD & 290 & 0 & 0 & 0\\
+S241 & tuning & kraken XRP/USD & 985 & 11 & 11 & 0\\
+S242 & tuning & binance SOLUSDT & 11569 & 11 & 11 & 0\\
+S243 & tuning & coinbase ETH-USD & 2674 & 2 & 2 & 0\\
+S244 & tuning & kraken BTC/USD & 2835 & 3 & 1 & 2\\
+S245 & tuning & binance DOGEUSDT & 2283 & 1 & 1 & 0\\
+S246 & eval & coinbase ADA-USD & 190 & 10 & 10 & 0\\
+S247 & eval & kraken XRP/USD & 539 & 11 & 11 & 0\\
+S248 & eval & binance SOLUSDT & 3651 & 10 & 10 & 0\\
+S249 & eval & coinbase ETH-USD & 2387 & 11 & 11 & 0\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 4 of 4 incidents were detected. 4 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{Clock skew}
+Shifting the collector clock changes measured freshness even with complete, correctly priced data. Compare measured offsets across the transition before interpreting a delay as a transport fault. The held-out miss makes this a priority for a longer evaluation.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT06.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S250 & tuning & kraken DOGE/USD & 67 & 10 & 10 & 0\\
+S251 & tuning & binance ADAUSDT & 564 & 10 & 10 & 0\\
+S252 & tuning & coinbase XRP-USD & 1995 & 0 & 0 & 0\\
+S253 & tuning & kraken SOL/USD & 351 & 10 & 10 & 0\\
+S254 & tuning & binance ETHUSDT & 26004 & 2 & 0 & 2\\
+S255 & tuning & coinbase BTC-USD & 11032 & 10 & 10 & 0\\
+S256 & eval & kraken DOGE/USD & 45 & 12 & 10 & 2\\
+S257 & eval & binance ADAUSDT & 824 & 10 & 10 & 0\\
+S258 & eval & coinbase XRP-USD & 2061 & 11 & 10 & 1\\
+S259 & eval & kraken SOL/USD & 328 & 0 & 0 & 0\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 3 of 4 incidents were detected. 2 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{Schema drift}
+A field rename changes the semantic interface while the transport can remain healthy. A source-specific contract can localize the first invalid boundary. Downstream row counts alone cannot distinguish invalid input redirected to dead letters from missing upstream messages.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT07.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S260 & tuning & binance BTCUSDT & 27923 & 11 & 5 & 6\\
+S261 & tuning & coinbase DOGE-USD & 80 & 6 & 6 & 0\\
+S262 & tuning & kraken ADA/USD & 47 & 5 & 5 & 0\\
+S263 & tuning & binance XRPUSDT & 3527 & 5 & 5 & 0\\
+S264 & tuning & coinbase SOL-USD & 653 & 5 & 5 & 0\\
+S265 & tuning & kraken ETH/USD & 196 & 6 & 5 & 1\\
+S266 & eval & binance BTCUSDT & 7651 & 5 & 5 & 0\\
+S267 & eval & coinbase DOGE-USD & 58 & 6 & 5 & 1\\
+S268 & eval & kraken ADA/USD & 110 & 7 & 5 & 2\\
+S269 & eval & binance XRPUSDT & 895 & 6 & 5 & 1\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 4 of 4 incidents were detected. 1 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{Type or precision error}
+An invalid price representation can trigger a schema or cross-field check. A syntactically valid representation with incorrect magnitude may instead appear as a cross-source residual. The first responding detector can differ across variants of this fault.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT08.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S270 & tuning & coinbase ETH-USD & 901 & 6 & 5 & 1\\
+S271 & tuning & kraken BTC/USD & 864 & 5 & 5 & 0\\
+S272 & tuning & binance DOGEUSDT & 1526 & 10 & 10 & 0\\
+S273 & tuning & coinbase ADA-USD & 114 & 5 & 5 & 0\\
+S274 & tuning & kraken XRP/USD & 238 & 8 & 5 & 3\\
+S275 & tuning & binance SOLUSDT & 2900 & 5 & 5 & 0\\
+S276 & eval & coinbase ETH-USD & 599 & 5 & 5 & 0\\
+S277 & eval & kraken BTC/USD & 1193 & 5 & 5 & 0\\
+S278 & eval & binance DOGEUSDT & 863 & 10 & 10 & 0\\
+S279 & eval & coinbase ADA-USD & 129 & 5 & 5 & 0\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 4 of 4 incidents were detected. 4 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{Price unit anomaly}
+A multiplicative price error can preserve volume and cadence while invalidating a bar. Comparison with independently observed prices makes a large scale change visible. This case establishes sensitivity to a conspicuous corruption; it does not estimate sensitivity to small valuation errors.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT09.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S280 & tuning & kraken SOL/USD & 78 & 3 & 3 & 0\\
+S281 & tuning & binance ETHUSDT & 7314 & 4 & 3 & 1\\
+S282 & tuning & coinbase BTC-USD & 4216 & 3 & 3 & 0\\
+S283 & tuning & kraken DOGE/USD & 33 & 3 & 3 & 0\\
+S284 & tuning & binance ADAUSDT & 376 & 3 & 3 & 0\\
+S285 & tuning & coinbase XRP-USD & 268 & 3 & 3 & 0\\
+S286 & eval & kraken SOL/USD & 73 & 3 & 3 & 0\\
+S287 & eval & binance ETHUSDT & 1929 & 3 & 3 & 0\\
+S288 & eval & coinbase BTC-USD & 4654 & 6 & 3 & 3\\
+S289 & eval & kraken DOGE/USD & 7 & 3 & 3 & 0\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 4 of 4 incidents were detected. 3 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{Cross-source mismatch}
+A relative shift can develop while each exchange continues trading. Interpreting the residual requires mapping the same economic asset on each venue and accounting for quote currency and usual spread.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT10.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S290 & tuning & binance XRPUSDT & 4424 & 2 & 2 & 0\\
+S291 & tuning & coinbase SOL-USD & 2106 & 15 & 15 & 0\\
+S292 & tuning & kraken ETH/USD & 733 & 3 & 2 & 1\\
+S293 & tuning & binance BTCUSDT & 71361 & 16 & 15 & 1\\
+S294 & tuning & coinbase DOGE-USD & 359 & 17 & 16 & 1\\
+S295 & tuning & kraken ADA/USD & 169 & 14 & 14 & 0\\
+S296 & eval & binance XRPUSDT & 3805 & 2 & 2 & 0\\
+S297 & eval & coinbase SOL-USD & 1230 & 15 & 15 & 0\\
+S298 & eval & kraken ETH/USD & 595 & 2 & 2 & 0\\
+S299 & eval & binance BTCUSDT & 41613 & 15 & 15 & 0\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 4 of 4 incidents were detected. 4 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{Null-price spike}
+Missing prices invalidate subsequent value aggregation even while event counts remain plausible. A field-level signal can identify the ingest boundary and retain a count of malformed observations. The score counts incidents rather than individual null values.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/FT12.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S300 & tuning & coinbase ADA-USD & 105 & 5 & 5 & 0\\
+S301 & tuning & kraken XRP/USD & 191 & 5 & 5 & 0\\
+S302 & tuning & binance SOLUSDT & 3002 & 5 & 5 & 0\\
+S303 & tuning & coinbase ETH-USD & 1118 & 5 & 5 & 0\\
+S304 & tuning & kraken BTC/USD & 864 & 5 & 5 & 0\\
+S305 & tuning & binance DOGEUSDT & 1305 & 6 & 5 & 1\\
+S306 & eval & coinbase ADA-USD & 85 & 5 & 5 & 0\\
+S307 & eval & kraken XRP/USD & 208 & 7 & 5 & 2\\
+S308 & eval & binance SOLUSDT & 2518 & 5 & 5 & 0\\
+S309 & eval & coinbase ETH-USD & 715 & 5 & 5 & 0\\
+\bottomrule\end{tabular}\par}
+On the held-out split, 4 of 4 incidents were detected. 3 held-out windows had zero false-alert minutes. The chart preserves misses separately from measured lags.
+\clearpage
+\subsection{Control windows}
+A control has no injected incident. Its stream can still contain real network jitter, reconnect duplicates or clock artifacts. A warning in such a window contributes to the benchmark false-alert measure even if it describes an operationally relevant observation.
+\par\medskip
+\includegraphics[width=.92\linewidth]{figures/control.pdf}
+\par\smallskip
+{\small\centering\begin{tabular}{lllr r r r}\toprule
+ID & Split & Market & Affected & Alerts & Matched & False min.\\\midrule
+S310 & tuning & binance ETHUSDT & 0 & 5 & 0 & 5\\
+S311 & tuning & coinbase SOL-USD & 0 & 0 & 0 & 0\\
+S312 & tuning & kraken XRP/USD & 0 & 0 & 0 & 0\\
+S313 & tuning & binance ADAUSDT & 0 & 0 & 0 & 0\\
+S314 & tuning & coinbase DOGE-USD & 0 & 1 & 0 & 1\\
+S315 & tuning & kraken BTC/USD & 0 & 0 & 0 & 0\\
+S316 & tuning & binance ETHUSDT & 0 & 1 & 0 & 1\\
+S317 & tuning & coinbase SOL-USD & 0 & 0 & 0 & 0\\
+S318 & eval & binance ETHUSDT & 0 & 0 & 0 & 0\\
+S319 & eval & coinbase SOL-USD & 0 & 0 & 0 & 0\\
+S320 & eval & kraken XRP/USD & 0 & 0 & 0 & 0\\
+S321 & eval & binance ADAUSDT & 0 & 0 & 0 & 0\\
+S322 & eval & coinbase DOGE-USD & 0 & 3 & 0 & 3\\
+S323 & eval & kraken BTC/USD & 0 & 0 & 0 & 0\\
+S324 & eval & binance ETHUSDT & 0 & 0 & 0 & 0\\
+S325 & eval & coinbase SOL-USD & 0 & 0 & 0 & 0\\
+S326 & eval & binance BTCUSDT & 0 & 0 & 0 & 0\\
+S327 & eval & coinbase ETH-USD & 0 & 0 & 0 & 0\\
+S328 & eval & kraken SOL/USD & 0 & 2 & 0 & 2\\
+S329 & eval & binance XRPUSDT & 0 & 2 & 0 & 2\\
+S330 & eval & coinbase ADA-USD & 0 & 1 & 0 & 1\\
+S331 & eval & kraken DOGE/USD & 0 & 0 & 0 & 0\\
+\bottomrule\end{tabular}\par}
+Of 14 evaluation controls, 10 recorded zero false-alert minutes. The denominator here is observation windows; several share the same underlying capture.
