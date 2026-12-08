@@ -51,13 +51,16 @@ def verify_evidence(
     errors: list[str] = []
 
     for idx, hyp in enumerate(hypotheses):
-        ev_list = hyp.get("evidence") or []
-        if not ev_list:
+        ev_list = hyp.get("evidence") if isinstance(hyp, dict) else None
+        if not isinstance(ev_list, list) or not ev_list:
             errors.append(f"Hypothesis #{idx + 1} thiếu mảng evidence")
             continue
 
         valid_evs = []
         for ev in ev_list:
+            if not isinstance(ev, dict) or not isinstance(ev.get("excerpt"), str):
+                errors.append(f"Hypothesis #{idx + 1}: malformed citation")
+                continue
             cid = str(ev.get("call_id", ""))
             excerpt = str(ev.get("excerpt", "")).strip()
             obs_text = tool_observations.get(cid)

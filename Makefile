@@ -279,3 +279,24 @@ rca-s6: $(PY_DEP)
 scalability: $(PY_DEP)
 	$(PY) infra/replay/scalability.py --input $(or $(IN),$(REAL_DIR)/$(DATE)) --minutes $(or $(MINUTES_S),10) \
 	  $(if $(START),--start $(START))
+
+
+.PHONY: test-s9 api demo
+test: test-s9
+test-s9: $(PY_DEP)
+	$(PY) -m unittest tests.test_s9_api tests.test_s9_methods -v
+
+api:
+	$(COMPOSE) --profile ops up -d --build api
+
+demo: $(PY_DEP)
+	$(PY) -m uvicorn api.main:app --host 127.0.0.1 --port 8090
+
+
+.PHONY: sprint8-results test-s8-results
+sprint8-results: $(PY_DEP)
+	$(PY) -m evaluation.bench.sprint8_results
+
+test: test-s8-results
+test-s8-results: $(PY_DEP)
+	$(PY) -m unittest tests.test_sprint8_results -v

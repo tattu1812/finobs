@@ -40,7 +40,8 @@ from agent.tools.readonly_tools import ReadOnlyToolkit  # noqa: E402
 from evaluation.bench.run_sprint6_eval import CACHE_DIR, evaluate, load_scenarios, prepared_cached  # noqa: E402
 from observability.detectors.features import ContractChecker, iso_ms, parse_ts  # noqa: E402
 from observability.detectors.suite import load_config  # noqa: E402
-from observability.rca.heuristic import rank_from_toolbox  # noqa: E402
+from observability.rca.methods import diagnose, hit_at  # noqa: E402
+from observability.rca.heuristic import dataset_edges, rank_from_toolbox  # noqa: E402
 
 # Topology thật (docs/conventions/lineage-naming.md): producer -> raw.<nguồn>.trade -> bronze -> silver -> gold
 JOBS = {
@@ -139,6 +140,16 @@ def run(split: str, data_root: Path, agent_runs: int) -> dict[str, Any]:
         toolkit = ReadOnlyToolkit.from_world(world, jobs=JOBS, violation_store=violations)
         h = diagnose_heuristic(toolkit, start, end)
         row["heuristic"] = {**h, "ac1": truth in h["candidates"][:1], "ac3": truth in h["candidates"][:3]}
+        graph = toolkit.toolbox.call("get_lineage", {"asset": "finobs:gold.ohlcv_1m", "direction": "upstream", "depth": 20})
+        edges = dataset_edges((e["from"], e["to"]) for e in graph["edges"])
+        obs = [o for o in prepared["history"] + prepared["window"] if start <= o["ts"] <= end
+               and o["metric"] != "contract_violation_count_1m"]
+        anomalies = {}
+        for alert in world.alerts:
+            ts, asset = alert["detected_at"], alert["asset"]
+            if start <= ts <= end:
+                anomalies[asset] = min(ts, anomalies.get(asset, ts))
+        row["rankings"] = diagnose(obs, iso_ms(t), edges, anomalies)
         if use_agent:
             runs = [diagnose_agent(toolkit, {"incident_id": f"INC-{doc['id']}", "start": start, "end": end})
                     for _ in range(agent_runs)]
@@ -182,12 +193,28 @@ def summarize(rows: list[dict], use_agent: bool, agent_runs: int) -> dict[str, A
                              "FINOBS_LLM_API_KEY unavailable; real agent not measured")},
         "rows": rows,
     }
+    for name in ("heuristic", "baro", "rcd", "hybrid"):
+        by_scope = {}
+        for scope, group in (("all", rows), ("detected", detected), ("hard", multi)):
+            credits = []
+            for row in group:
+                if name == "heuristic":
+                    ranked = [{"rank": i, "candidate_node": a} for i, a in enumerate(
+                        row.get("heuristic", {}).get("candidates", []), 1)]
+                else:
+                    ranked = row.get("rankings", {}).get(name, [])
+                credits.append([hit_at(ranked, row.get("truth"), k) for k in range(1, 6)])
+            by_scope[scope] = {"n": len(group), "ac1": _rate(v[0] for v in credits),
+                               "ac3": _rate(v[2] for v in credits), "avg5": _rate(statistics.fmean(v) for v in credits)}
+        out.setdefault("ranking_metrics", {})[name] = by_scope
     if use_agent:
         runs = [run for r in detected for run in r.get("agent_runs", [])]
         per_scen_ac1 = [statistics.fmean(x["ac1"] for x in r["agent_runs"]) for r in detected if r.get("agent_runs")]
         out["agent"] = {
             "status": "run", "runs_per_scenario": agent_runs,
             "ac1": _rate(x["ac1"] for x in runs), "ac3": _rate(x["ac3"] for x in runs),
+            "avg5_on_detected": _rate(statistics.fmean(row["truth"] in run["candidates"][:k] for k in range(1, 6))
+                                      for row in detected for run in row.get("agent_runs", [])),
             "ac1_std_across_scenarios": round(statistics.pstdev(per_scen_ac1), 4) if per_scen_ac1 else None,
             "algorithm_runtime_median_s": round(statistics.median(x["elapsed_s"] for x in runs), 2) if runs else None,
             "mttdiag_median_s": None,

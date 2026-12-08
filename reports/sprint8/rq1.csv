@@ -1,0 +1,3 @@
+detector,control_scenarios,scenario_hours,alerts,alerts_per_24_scenario_hours
+zscore_single,14,7.0,0,0.0
+cross_source_c1,14,7.0,0,0.0
