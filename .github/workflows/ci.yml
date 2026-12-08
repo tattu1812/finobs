@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, "s9/**"]
 
 jobs:
   # Khóa bronze trong thời gian thu 14 ngày (docs/conventions/bronze-freeze.md):
@@ -86,7 +86,7 @@ jobs:
         run: make test-sprint7 PY=python
 
       - name: Test read-only API, replay and RCA
-        run: make test-s9 PY=python
+        run: make test-s9 test-s8-results PY=python
 
       - name: Prepare environment
         run: cp .env.example .env

@@ -291,3 +291,12 @@ api:
 
 demo: $(PY_DEP)
 	$(PY) -m uvicorn api.main:app --host 127.0.0.1 --port 8090
+
+
+.PHONY: sprint8-results test-s8-results
+sprint8-results: $(PY_DEP)
+	$(PY) -m evaluation.bench.sprint8_results
+
+test: test-s8-results
+test-s8-results: $(PY_DEP)
+	$(PY) -m unittest tests.test_sprint8_results -v
