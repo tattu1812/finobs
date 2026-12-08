@@ -69,6 +69,7 @@ def inject_fault(
     intensity: float = 0.5,
     seed: int = 42,
     live_inject: bool = False,
+    measure_actual: bool = False,
 ) -> InjectionOutput:
     """Tiêm một loại lỗi có kiểm soát vào bản sao của ``records`` và sinh ground truth."""
     if fault_type not in SUPPORTED_FAULTS:
@@ -77,6 +78,7 @@ def inject_fault(
     rng = random.Random(seed)
     cloned = copy.deepcopy(records)
     out: list[dict] = []
+    actual_affected = 0
 
     matching_indices = [
         idx for idx, r in enumerate(cloned)
@@ -99,13 +101,17 @@ def inject_fault(
             out.append(rec)
             continue
 
+        before = copy.deepcopy(rec) if measure_actual else None
+        out_count = len(out)
         if fault_type == "FT01_stale_feed":
             # Ngừng phát toàn bộ event trong cửa sổ
+            actual_affected += int(measure_actual)
             continue
 
         elif fault_type == "FT02_volume_loss":
             # Bỏ ngẫu nhiên theo intensity -> tạo khoảng hở trade_id
             if rng.random() < intensity:
+                actual_affected += int(measure_actual)
                 continue
             out.append(rec)
 
@@ -169,6 +175,10 @@ def inject_fault(
                     payload[key] = None
             out.append(rec)
 
+        if measure_actual:
+            additions = len(out) - out_count
+            actual_affected += max(0, additions - 1) if additions > 1 else int(rec != before)
+
     if fault_type == "FT05_late_out_of_order":
         out.sort(key=lambda r: r.get("ingest_time", ""))
 
@@ -183,6 +193,8 @@ def inject_fault(
         "end_ts": end_ts,
         "seed": seed,
     }
+    if measure_actual:
+        ground_truth["actual_affected_records"] = actual_affected
     return InjectionOutput(
         records=out,
         ground_truth=ground_truth,
@@ -205,6 +217,7 @@ def inject_fault_window(
     end_ts: str,
     intensity: float = 0.5,
     seed: int = 42,
+    measure_actual: bool = False,
 ) -> InjectionOutput:
     """Tiêm lỗi vào mọi bản ghi của (source, symbol) có ingest_time trong [start_ts, end_ts).
 
@@ -216,6 +229,7 @@ def inject_fault_window(
         if r.get("source") == source and (symbol is None or r.get("symbol_native") == symbol)
     ]
     inside = [k for k, i in enumerate(matching) if start <= _parse(records[i]["ingest_time"]) < end]
+    actual_affected = 0
     if not inside:
         out = InjectionOutput(records=list(records), ground_truth={}, target_topic="", dry_run=True)
     else:
@@ -229,7 +243,9 @@ def inject_fault_window(
         while hi < len(records) and _parse(records[hi]["ingest_time"]) <= hi_limit:
             hi += 1
         part = inject_fault(records[lo:hi], fault_type=fault_type, source=source, symbol=symbol,
-                            start_idx=inside[0] - m0, duration_count=len(inside), intensity=intensity, seed=seed)
+                            start_idx=inside[0] - m0, duration_count=len(inside), intensity=intensity, seed=seed,
+                            measure_actual=measure_actual)
+        actual_affected = part.ground_truth.get("actual_affected_records", 0)
         out = InjectionOutput(records=records[:lo] + part.records + records[hi:], ground_truth=part.ground_truth,
                               target_topic=part.target_topic, dry_run=part.dry_run)
     out.ground_truth = {
@@ -237,4 +253,6 @@ def inject_fault_window(
         "affected_asset": f"finobs:raw.{source}.trade", "start_ts": start_ts, "end_ts": end_ts,
         "seed": seed, "affected_records": len(inside),
     }
+    if measure_actual:
+        out.ground_truth.update({"eligible_records": len(inside), "actual_affected_records": actual_affected})
     return out

@@ -1,0 +1,68 @@
+scenario_version: 2
+id: S1087_coinbase_mismatch_eth
+title: 'coinbase ETH-USD: FT10_cross_source_mismatch (nặng, 15 phút) trên dữ liệu
+  thật'
+fault_type: FT10_cross_source_mismatch
+severity: high
+description: Sinh tự động (Sprint 6). Giá ETH-USD trượt đều vài phần trăm so với các
+  sàn khác. Tiêm vào gói ngày thật 2026-12-06, cường độ 0.4.
+tags:
+- sprint6
+- generated
+- real_data
+- eval
+- coinbase
+- mismatch
+- bronze_reconstructed_capture
+- manifest_sha256_73c0f753d8f7903879b42ef66154fb585611a68ff18108bec9d4d900948056b0
+input:
+  mode: replay
+  dataset: data/bronze_two_sources/2026-12-06
+  sources:
+  - coinbase
+  symbols:
+  - ETH-USD
+  window:
+    start: '2026-12-06T11:45:00.000Z'
+    end: '2026-12-06T12:15:00.000Z'
+  seed: 1093
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.coinbase.trade
+    source: coinbase
+    symbols:
+    - ETH-USD
+  start_offset_s: 600
+  duration_s: 900
+  params:
+    fault_type: FT10_cross_source_mismatch
+    intensity: 0.4
+ground_truth:
+  is_incident: true
+  fault_type: FT10_cross_source_mismatch
+  start_offset_s: 600
+  end_offset_s: 1500
+  root_cause:
+    asset: finobs:raw.coinbase.trade
+    component: ánh xạ tỷ giá coinbase
+    explanation: Giá ETH-USD trượt đều vài phần trăm so với các sàn khác.
+  affected_assets:
+  - finobs:raw.coinbase.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: close_price
+    group:
+      source: coinbase
+    direction: shift
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

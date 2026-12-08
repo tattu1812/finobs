@@ -1,0 +1,67 @@
+scenario_version: 2
+id: S1047_coinbase_skew_eth
+title: 'coinbase ETH-USD: FT06_clock_skew (nặng, 10 phút) trên dữ liệu thật'
+fault_type: FT06_clock_skew
+severity: high
+description: 'Sinh tự động (Sprint 6). Đồng hồ máy thu lùi 3 s khi nhận ETH-USD: độ
+  trễ âm. Tiêm vào gói ngày thật 2026-12-06, cường độ 1.0.'
+tags:
+- sprint6
+- generated
+- real_data
+- eval
+- coinbase
+- skew
+- bronze_reconstructed_capture
+- manifest_sha256_73c0f753d8f7903879b42ef66154fb585611a68ff18108bec9d4d900948056b0
+input:
+  mode: replay
+  dataset: data/bronze_two_sources/2026-12-06
+  sources:
+  - coinbase
+  symbols:
+  - ETH-USD
+  window:
+    start: '2026-12-06T11:45:00.000Z'
+    end: '2026-12-06T12:15:00.000Z'
+  seed: 1053
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.coinbase.trade
+    source: coinbase
+    symbols:
+    - ETH-USD
+  start_offset_s: 600
+  duration_s: 600
+  params:
+    fault_type: FT06_clock_skew
+    intensity: 1.0
+ground_truth:
+  is_incident: true
+  fault_type: FT06_clock_skew
+  start_offset_s: 600
+  end_offset_s: 1200
+  root_cause:
+    asset: finobs:raw.coinbase.trade
+    component: đồng hồ máy thu coinbase
+    explanation: 'Đồng hồ máy thu lùi 3 s khi nhận ETH-USD: độ trễ âm.'
+  affected_assets:
+  - finobs:raw.coinbase.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: ingest_delay_p95_ms
+    group:
+      source: coinbase
+    direction: down
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

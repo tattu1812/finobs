@@ -65,6 +65,11 @@ def audit(report: dict, require_provenance: bool = True) -> list[str]:
                       "cache_version", "config_sha256", "manifest_sha256_by_day", "scenario_days"):
             if provenance.get(field) is None or provenance.get(field) in ("", {}, []):
                 errors.append(f"missing provenance: {field}")
+        if provenance.get("profile") == "bronze_two_sources":
+            if provenance.get("data_classification") != "bronze_reconstructed_capture":
+                errors.append("bronze profile missing reconstructed capture classification")
+            if not provenance.get("git_diff_sha256"):
+                errors.append("bronze profile missing uncommitted diff hash")
         if set(provenance.get("scenario_days", [])) - set(provenance.get("manifest_sha256_by_day", {})):
             errors.append("scenario day is missing manifest provenance")
     return errors

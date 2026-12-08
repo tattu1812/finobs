@@ -1,0 +1,67 @@
+scenario_version: 2
+id: S1082_binance_mismatch_btc
+title: 'binance BTCUSDT: FT10_cross_source_mismatch (nặng, 15 phút) trên dữ liệu thật'
+fault_type: FT10_cross_source_mismatch
+severity: high
+description: Sinh tự động (Sprint 6). Giá BTCUSDT trượt đều vài phần trăm so với các
+  sàn khác. Tiêm vào gói ngày thật 2026-12-05, cường độ 0.4.
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- binance
+- mismatch
+- bronze_reconstructed_capture
+- manifest_sha256_93e3d1724dad7fb6e35705caeb49747fe064159d6f31cc60980613c015364f5c
+input:
+  mode: replay
+  dataset: data/bronze_two_sources/2026-12-05
+  sources:
+  - binance
+  symbols:
+  - BTCUSDT
+  window:
+    start: '2026-12-05T11:15:00.000Z'
+    end: '2026-12-05T11:45:00.000Z'
+  seed: 1088
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.binance.trade
+    source: binance
+    symbols:
+    - BTCUSDT
+  start_offset_s: 600
+  duration_s: 900
+  params:
+    fault_type: FT10_cross_source_mismatch
+    intensity: 0.4
+ground_truth:
+  is_incident: true
+  fault_type: FT10_cross_source_mismatch
+  start_offset_s: 600
+  end_offset_s: 1500
+  root_cause:
+    asset: finobs:raw.binance.trade
+    component: ánh xạ tỷ giá binance
+    explanation: Giá BTCUSDT trượt đều vài phần trăm so với các sàn khác.
+  affected_assets:
+  - finobs:raw.binance.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: close_price
+    group:
+      source: binance
+    direction: shift
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

@@ -170,6 +170,7 @@ test-sprint6: $(PY_DEP)
 	  tests.test_agent_s6 tests.test_export_day tests.test_infra_robustness \
 	  tests.test_historical_replay tests.test_volatile_replay \
 	  tests.test_sprint6_artifact_audit tests.test_sprint6_coverage tests.test_sprint6_preflight -v
+	$(PY) -m unittest tests.test_bronze_two_sources -v
 
 test-sprint7: $(PY_DEP)
 	$(PY) -m unittest tests.test_bocpd tests.test_detectors_s7 tests.test_detector_runner -v
