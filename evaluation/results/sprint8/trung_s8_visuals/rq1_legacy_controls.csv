@@ -1,0 +1,3 @@
+detector,control_scenarios,scenario_hours,alerts,alerts_per_24_scenario_hours,dataset_scope,evidence
+zscore_single,14,7.0,0,0.0,legacy capture eval; preliminary; 14 controls,reports/sprint8/rq1.csv
+cross_source_c1,14,7.0,0,0.0,legacy capture eval; preliminary; 14 controls,reports/sprint8/rq1.csv

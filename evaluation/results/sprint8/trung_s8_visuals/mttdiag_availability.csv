@@ -1,0 +1,22 @@
+dataset_scope,fault_type,incident_count,validated_mttdiag_count,median_seconds,p95_seconds,status,missing,evidence
+bronze_two_sources_122,FT01_stale_feed,10,0,,,NOT_AVAILABLE,incident onset plus diagnosis completion timestamps linked per scenario,evaluation/results/sprint8/bronze_two_sources/metrics.json
+bronze_two_sources_122,FT03_duplicate_events,10,0,,,NOT_AVAILABLE,incident onset plus diagnosis completion timestamps linked per scenario,evaluation/results/sprint8/bronze_two_sources/metrics.json
+bronze_two_sources_122,FT04_history_replay,10,0,,,NOT_AVAILABLE,incident onset plus diagnosis completion timestamps linked per scenario,evaluation/results/sprint8/bronze_two_sources/metrics.json
+bronze_two_sources_122,FT05_late_out_of_order,10,0,,,NOT_AVAILABLE,incident onset plus diagnosis completion timestamps linked per scenario,evaluation/results/sprint8/bronze_two_sources/metrics.json
+bronze_two_sources_122,FT06_clock_skew,10,0,,,NOT_AVAILABLE,incident onset plus diagnosis completion timestamps linked per scenario,evaluation/results/sprint8/bronze_two_sources/metrics.json
+bronze_two_sources_122,FT07_schema_drift,10,0,,,NOT_AVAILABLE,incident onset plus diagnosis completion timestamps linked per scenario,evaluation/results/sprint8/bronze_two_sources/metrics.json
+bronze_two_sources_122,FT08_type_precision,10,0,,,NOT_AVAILABLE,incident onset plus diagnosis completion timestamps linked per scenario,evaluation/results/sprint8/bronze_two_sources/metrics.json
+bronze_two_sources_122,FT09_value_anomaly,10,0,,,NOT_AVAILABLE,incident onset plus diagnosis completion timestamps linked per scenario,evaluation/results/sprint8/bronze_two_sources/metrics.json
+bronze_two_sources_122,FT10_cross_source_mismatch,10,0,,,NOT_AVAILABLE,incident onset plus diagnosis completion timestamps linked per scenario,evaluation/results/sprint8/bronze_two_sources/metrics.json
+bronze_two_sources_122,FT12_null_spike,10,0,,,NOT_AVAILABLE,incident onset plus diagnosis completion timestamps linked per scenario,evaluation/results/sprint8/bronze_two_sources/metrics.json
+legacy_132_eval_archived_rca,FT01_stale_feed,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
+legacy_132_eval_archived_rca,FT02_volume_loss,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
+legacy_132_eval_archived_rca,FT03_duplicate_events,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
+legacy_132_eval_archived_rca,FT04_history_replay,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
+legacy_132_eval_archived_rca,FT05_late_out_of_order,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
+legacy_132_eval_archived_rca,FT06_clock_skew,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
+legacy_132_eval_archived_rca,FT07_schema_drift,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
+legacy_132_eval_archived_rca,FT08_type_precision,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
+legacy_132_eval_archived_rca,FT09_value_anomaly,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
+legacy_132_eval_archived_rca,FT10_cross_source_mismatch,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
+legacy_132_eval_archived_rca,FT12_null_spike,4,0,,,NOT_AVAILABLE,archived rows contain RCA elapsed runtime but no diagnosis completion timestamps,reports/sprint6/rca_eval.json
