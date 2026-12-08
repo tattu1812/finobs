@@ -1,6 +1,6 @@
 # Đối chiếu 23 FR và 12 NFR
 
-Mã và tiêu chí lấy từ *FinObs – Đặc tả thiết kế giải pháp*, Bảng 5–6, trang 3–5 (`SolutionDesign.pdf` do nhóm cung cấp cùng thư mục tài liệu đề tài). “Xong” chỉ phạm vi được ghi trong ô bằng chứng. “Một phần” đồng nghĩa còn thiếu một tiêu chí hoặc minh chứng. Các phép đo cần dữ liệu ngoài được ghi trong [sổ việc bị chặn](blocked.md).
+Mã và tiêu chí lấy từ *FinObs – Đặc tả thiết kế giải pháp*, Bảng 5–6, trang 3–5 (`SolutionDesign.pdf` do nhóm cung cấp cùng thư mục tài liệu đề tài). “Xong” chỉ phạm vi được ghi trong ô bằng chứng. “Một phần” đồng nghĩa còn thiếu một tiêu chí hoặc minh chứng. Các phép đo cần dữ liệu ngoài được ghi trong [sổ việc bị chặn](pending-validation.md).
 
 | Mã | Tiêu chí | Trạng thái | Bằng chứng và phạm vi |
 |---|---|---|---|
@@ -15,11 +15,11 @@ Mã và tiêu chí lấy từ *FinObs – Đặc tả thiết kế giải pháp*
 | FR-09 | Collector 5 trụ cột cho mỗi topic/bảng | Một phần | [Danh mục metric](../../observability/metric_catalog.yaml), [10 metric chạy thật](../sprint3/summary.md); thiếu ma trận độ phủ theo toàn bộ bảng. |
 | FR-10 | KLL, HLL và drift PSI/KS | Một phần | [Sketch cửa sổ](../../observability/collectors/sketch_profiler.py) và [unit test](../../tests/test_sketch_profiler.py); thiếu kết quả PSI/KS trên stream thật. |
 | FR-11 | Data contract cho từng topic/bảng | Một phần | [Contract cho raw](../../platform/contracts/README.md); contract Silver/Gold vẫn là [phần còn lại](../sprint6/summary.md). |
-| FR-12 | Phân loại sự cố dữ liệu và biến động thị trường | Xong | [C1, phân loại và quy tắc emit mặc định](../sprint7-c1.md). Xác minh đầu-cuối trên Gold thật còn mở. |
+| FR-12 | Phân loại sự cố dữ liệu và biến động thị trường | Xong | [C1, phân loại và quy tắc emit mặc định](../sprint7/c1-diagnostics.md). Xác minh đầu-cuối trên Gold thật còn mở. |
 | FR-13 | Phát hiện khoảng hở trade ID trong ngày | Xong | [Thuật toán và ca kiểm thử](../sprint4/reconciliation.md) |
 | FR-14 | Đối soát theo giờ, completeness và mismatch | Một phần | [Dashboard và backfill](../sprint5/stream-completeness.md); thiếu kết quả cả ngày với file chính thức khớp. |
 | FR-15 | SLO YAML, error budget, burn rate và lịch HOSE/HNX | Một phần | [SLO](../../observability/slo/slos.yaml), [lịch hai sàn](../../config/trading_calendar.yaml); có ngày nghỉ mang cờ `verified: false`. |
-| FR-16 | Điểm tin cậy nguồn theo giờ trong ngày | Một phần | [Điểm C1 theo nguồn và timestamp](../sprint7-c1.md); thiếu kết quả thẩm định theo từng giờ trong ngày. |
+| FR-16 | Điểm tin cậy nguồn theo giờ trong ngày | Một phần | [Điểm C1 theo nguồn và timestamp](../sprint7/c1-diagnostics.md); thiếu kết quả thẩm định theo từng giờ trong ngày. |
 | FR-17 | Gộp alert, BFS tính ảnh hưởng, ưu tiên P1–P4 | Xong | [Bộ gộp](../../observability/rca/incident_grouper.py), [BFS](../../observability/rca/impact_bfs.py), [ưu tiên](../../observability/rca/priority_ranker.py) |
 | FR-18 | RCA top-k heuristic, BARO/RCD, LLM và hybrid | Một phần | [Runner RCA](../../evaluation/bench/run_rca_eval.py); đánh giá agent thật `not_run`. |
 | FR-19 | Agent chỉ đọc, kết luận kèm bằng chứng | Xong | [Giao thức và verifier](../sprint5/agent-v1.md), [test provider](../../tests/test_agent_s6.py). Kết quả mô hình thật chưa đo. |

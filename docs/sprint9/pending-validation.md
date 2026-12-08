@@ -11,4 +11,4 @@
 | Azure/VM, nghiệm thu triển khai và SLA | Ngoài phạm vi chạy cục bộ. | Cấp máy thử biệt lập, quyền truy cập, cấu hình và ngân sách. |
 | Quay video | Nhóm phụ trách thao tác quay. | Chạy `make demo` và quay theo `demo-script.md`. |
 
-File snapshot Bronze là bản sao Iceberg, khác định dạng gói ngày mà FinObs-Bench đọc. Chạy lại benchmark trên capture khác cần xuất từng ngày kèm manifest/checksum rồi chọn cửa sổ phù hợp. [Bàn giao dữ liệu](../sprint6/trung-handoff.md)
+File snapshot Bronze là bản sao Iceberg, khác định dạng gói ngày mà FinObs-Bench đọc. Chạy lại benchmark trên capture khác cần xuất từng ngày kèm manifest/checksum rồi chọn cửa sổ phù hợp. [Bàn giao dữ liệu](../sprint6/capture-validation-handoff.md)

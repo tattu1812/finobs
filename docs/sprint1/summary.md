@@ -2,8 +2,8 @@
 
 **Người thực hiện:** Trung · **Dữ liệu:** 60 phút thu thật, 2026-10-27 02:48–03:48 UTC
 
-Đây là bản tóm tắt một trang cho cả nhóm. Chi tiết xem [báo cáo đầy đủ](report.md),
-[ghi chú Dataflow Model](../papers/dataflow-model.md), [slide](slides.md) và
+Đây là bản tóm tắt một trang cho cả nhóm. Chi tiết xem [báo cáo đầy đủ](ingestion-report.md),
+[ghi chú Dataflow Model](../papers/dataflow-model.md), [slide](ingestion-slide-outline.md) và
 [README contract](../../platform/contracts/README.md).
 
 ## Đã làm được

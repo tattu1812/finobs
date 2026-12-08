@@ -1,11 +1,8 @@
 # FinObs
 
-**FinObs** là nền tảng *data observability* cho dữ liệu tài chính thời gian thực. Hệ thống thu tick giao dịch từ
-nhiều nguồn (Binance, Coinbase, VN30 qua vnstock), kiểm tra dữ liệu theo data contract, tính các metric chất lượng
-(độ tươi, khối lượng, phân phối...) và dùng một agent LLM để chẩn đoán nguyên nhân gốc khi dữ liệu hỏng âm thầm
-(*silent data failures*): trùng lặp, đổi schema, lệch đồng hồ, dữ liệu cũ...
+**FinObs** giám sát chất lượng dữ liệu tài chính theo thời gian thực. Hệ thống thu giao dịch từ Binance, Coinbase, Kraken và dữ liệu VN30 qua vnstock. Pipeline kiểm tra data contract, theo dõi chất lượng, phát hiện bất thường liên sàn và xếp hạng nguyên nhân theo lineage.
 
-> Sprint 7–9 có chẩn đoán C1, xếp hạng RCA và API đọc sự cố qua replay. Kết quả capture hiện còn sơ bộ. Xem [bảng bàn giao](docs/sprint9/checklist.md).
+> Nhánh bàn giao Sprint 9 gồm detector C1, đối soát Binance D+1, benchmark, RCA và API chỉ đọc. Các [PR RCA/API](https://github.com/tattu1812/finobs/pull/34), [thí nghiệm](https://github.com/tattu1812/finobs/pull/36) và [bàn giao](https://github.com/tattu1812/finobs/pull/37) ghi lại các thay đổi Sprint 8–9. Bằng chứng trên capture hiện còn sơ bộ.
 
 ---
 
@@ -21,6 +18,8 @@ nhiều nguồn (Binance, Coinbase, VN30 qua vnstock), kiểm tra dữ liệu th
 - [Kiểm thử và CI](#kiểm-thử-và-ci)
 - [Quy trình đóng góp](#quy-trình-đóng-góp)
 - [Tài liệu](#tài-liệu)
+- [Tái lập Sprint 8–9](#tái-lập-sprint-89)
+- [Hướng nâng cấp](#hướng-nâng-cấp)
 
 ---
 
@@ -47,50 +46,41 @@ flowchart LR
     GD & BO --> T[Trino]
     P --> RAW[(file raw)] --> MC[metrics-collector] --> MS[(metric store<br/>PostgreSQL)]
     T --> MC
-    MS --> A[RCA heuristic + Agent<br/>5 tools]
+    MS --> DR[detector-runner] --> AL[(alerts)]
+    AL --> A[RCA theo lineage và ReAct agent]
+    RP[Replay tổng hợp] --> API[FastAPI chỉ đọc]
     P & S & SG & AF -. OpenLineage .-> MQ[Marquez] --> A
     P & S & SG -. metric .-> PR[Prometheus] --> AM[Alertmanager<br/>Telegram]
     INJ[Injector<br/>bench.*] -. tiêm lỗi .-> P
 ```
 
-Đã hoàn thiện (tới Sprint 6): 3 sàn crypto + vnstock → Kafka → bronze → silver → gold, DAG nạp & đối soát D+1 file chính thức,
-metric 5 trụ cột + completeness/reconciliation + sketch profiling + SLO burn rate, OpenLineage từ mọi job, gộp sự cố & xếp hạng RCA, injector v2 + MTTD harness, backup/restore,
-**replay tool** (phát lại dữ liệu lịch sử tốc độ cao, namespace cách ly), **z-score & historical-bounds detectors** (baseline C2), **ReAct agent v1** (5 tools + LLM loop), **stream-completeness dashboard & backfill**, **detector C1** (đối chứng chéo 3 sàn) + luật ngưỡng chạy liên tục (`detector-runner` → bảng `alerts`), **FinObs-Bench 132 kịch bản trên dữ liệu thật** (11 loại lỗi, tách tuning/eval theo thời gian), agent ReAct gọi được LLM thật (OpenAI-compatible).
-Các phép đo cần thêm đầu vào gồm đợt thu liên tục 14 ngày, đối soát D+1 trên ngày thu đầy đủ và đánh giá agent với LLM thật.
-
 ## Trạng thái dự án
 
-| Mảng | Đã có | Chưa có |
+| Mảng | Đã triển khai | Còn cần hoàn thiện hoặc kiểm chứng |
 |---|---|---|
-| **Hạ tầng** | Compose 25 service chia profile (lõi / `ops` / `timesync`), `mem_limit` từng service; init tự động; Alertmanager → Telegram + **heartbeat ngoài** (`HEARTBEAT_URL`); cấu hình nằm trong image (không bind mount file đơn lẻ, sự cố 26/11); DAG bảo trì Iceberg & đối soát D+1; script backup/restore & runbook; Helm phác thảo; CI build image + chạy test Spark; **replay tool** (`make replay`, namespace `replay.`, 1×–max speed, pause/resume, seed cố định); thử mở rộng 10/100/500 mã (`make scalability`) | Template Helm cho các thành phần còn lại, cấu hình production |
-| **Ingest** | Producer 24/7: Binance, Coinbase, **Kraken** (WS) và vnstock (poll trong phiên HOSE); kiểm contract từng bản ghi (vi phạm → `raw.dlq`); đo NTP; đo dung lượng ổ raw; **gói ngày dữ liệu thật** (`make export-day`) | Schema riêng cho vnstock |
-| **Data contract** | Contract 1.1.0 + contract Sprint 4 (`gap_detection`, `reconciliation`, `sketch_profiling`); **bronze bị khóa** trong đợt thu ([quy định](docs/conventions/bronze-freeze.md), CI chặn) | Contract cho bảng silver/gold |
-| **Xử lý dữ liệu** | Bronze (trigger 60 s); **silver** (DECIMAL, taker side, `symbol_std`, khử trùng, bỏ bản ghi trễ > 10 phút); **gold** OHLCV 1 phút, VWAP, spread 3 sàn; `make reprocess` tính lại từ đầu bronze | vnstock silver (`vn_quotes`), dbt |
-| **Lineage** | Mọi job phát OpenLineage về Marquez theo [quy ước tên](docs/conventions/lineage-naming.md) | Facet chi tiết (schema, số dòng) |
-| **Giám sát** | Pipeline health (Kafka lag, thời gian micro-batch, job đứng, gold cũ, DAG lỗi); alert hạ tầng (`infra-alerts`: đĩa raw, lệch đồng hồ, Watchdog) & **SLO burn rate**; dashboard Grafana **pipeline health** | — |
-| **Observability dữ liệu** | 5 trụ cột + **gap detection** & **đối soát D+1 Binance**, **sketch profiling**, **SLO engine** (`slos.yaml`), **gộp sự cố** (`incident_grouper`); **z-score & historical-bounds detectors** (baseline C2, warmup, MAD fallback); **stream-completeness dashboard** & **backfill**; **detector C1** (`cross_source_c1`), **luật ngưỡng** (`rule_threshold`), service **`detector-runner`** ghi bảng `alerts` | Tham số chốt trên 14 ngày thật |
-| **Agent / RCA** | **RCA heuristic** theo lineage (đúng top-1 trên S002); `impact_bfs`, `priority_ranker`; `query_metric`, `get_contract_violations`, `get_job_runs`, `get_lineage` đọc dữ liệu thật; **ReAct agent** (prompt v1.1, giao thức tool call chuẩn OpenAI, ghi token/chi phí); bộ tool hợp nhất `ReadOnlyToolkit` (giả / live / kịch bản), `list_alerts` đọc bảng `alerts` | Đo agent với LLM thật (cần `FINOBS_LLM_API_KEY`) |
-| **Evaluation** | **Injector v1 & v2**, **MTTD harness** (`mttd_harness.py`), `benchmark_split.yaml`, scenario v1/v2; **FinObs-Bench Sprint 6: 132 kịch bản trên dữ liệu thật** (`make bench-s6`), tuning đóng băng (`make tune-s6`), RCA AC@k (`make rca-s6`); injector 11 loại lỗi; baseline Sprint 5 bỏ stub nhìn trộm đáp án | Đánh giá trên 14 ngày |
-| **API / Dashboard nghiệp vụ** | FastAPI chỉ đọc, snapshot replay, Grafana C1 | Tích hợp và nghiệm thu trên stack live |
+| Thu và xử lý dữ liệu | Kafka → Spark → Iceberg Bronze/Silver/Gold cho ba sàn crypto. VN30 qua vnstock đi đến Bronze. | Silver/Gold cho vnstock và data contract cho Silver/Gold. |
+| C1 và giám sát | So chéo giá, phân loại sự kiện thị trường, điểm tin cậy theo nguồn, cảnh báo, SLO burn rate và Grafana. | Kiểm chứng C1 từ Gold/Trino trên stack live và đánh giá NFR-03 qua nhiều ngày biến động. |
+| C2 và đối soát | Kiểm tra khoảng hở trade ID, Airflow nạp tệp Binance D+1 có SHA-256, báo cáo đối soát và backfill. | Đối soát trọn ngày thu thật, đo độ phủ và độ trễ theo M3. |
+| RCA và API | Heuristic theo lineage, biến thể lấy cảm hứng từ BARO/RCD, hybrid, ReAct agent và API chỉ đọc từ snapshot. | Chấm các ranker trên đúng 9 ca khó của capture, đo LLM thật và kết nối API với backend live. |
+| Vận hành | Docker Compose theo profile, OpenLineage/Marquez, Prometheus, Alertmanager, replay và CI. Helm đã có chart một phần. | Đo Kafka → Bronze, xác minh khôi phục kho Iceberg và kiểm chứng thu liên tục 14 ngày. |
 
-**Sprint 6**: xem [docs/sprint6/summary.md](docs/sprint6/summary.md) (tóm tắt, việc còn lại) và [docs/sprint6/results.md](docs/sprint6/results.md) (số liệu sơ bộ trên dữ liệu thật).
+### Kết quả hiện có
 
-**Sprint 5**: xem [docs/sprint5/detectors-baseline.md](docs/sprint5/detectors-baseline.md), [docs/sprint5/agent-v1.md](docs/sprint5/agent-v1.md), [docs/sprint5/stream-completeness.md](docs/sprint5/stream-completeness.md), [docs/sprint5/targets-m2-m6.md](docs/sprint5/targets-m2-m6.md), [docs/replay.md](docs/replay.md).
+| Phạm vi | Kết quả |
+|---|---|
+| Capture ngắn, tiêm lỗi · Sprint 6 | FinObs-Bench có 132 kịch bản. Tập eval phát hiện **43/44 sự cố (97,7%)**, MTTD trung vị **60 giây**. Có báo giả ở **4/14 đối chứng**. |
+| Capture ngắn · Sprint 8 | Heuristic AC@1 **81,8%** trên toàn bộ 44 sự cố và **22,2%** trên 9 ca khó. Z-score và C1 đều có 0 cảnh báo trong 7 giờ đối chứng cộng dồn, nên mức giảm tương đối chưa xác định. |
+| Fixture · Sprint 8 | D+1 bắt **4/4** ca mất giao dịch và **4/4** ca sai giá. Hybrid đứng đầu đúng **44/44** kịch bản tổng hợp. Replay 500 mã đạt khoảng **19.427 sự kiện/giây** qua DryRunSink. |
+| Chưa đo | Agent LLM thật (`not_run`), RCA mới trên đúng các ca khó từ capture, và các chỉ số vận hành cần 14 ngày dữ liệu. |
 
-**Sprint 4**: xem [docs/sprint4/reconciliation.md](docs/sprint4/reconciliation.md), [docs/sprint4/evaluation-v2.md](docs/sprint4/evaluation-v2.md) và [docs/sprint4-de-handoff.md](docs/sprint4-de-handoff.md).
-
-**Sprint 3**: xem [docs/sprint3/summary.md](docs/sprint3/summary.md).
-
-**Sprint 2** (25/11/2026): giá live của 20 mã trên bảng bronze với độ trễ khoảng 15 giây; 9,2 triệu trade chính thức
-ngày 24/11 đã nạp, dãy trade ID liền mạch. Chi tiết trong [docs/sprint2/summary.md](docs/sprint2/summary.md).
-
-**Sprint 1** (thu thật 60 phút, 2026-10-27): 231 859 trade từ 20 mã, 100% đạt contract. Độ trễ p50/p99: Binance
-7/42 ms, Coinbase 160/272 ms. Chi tiết trong [docs/sprint1/summary.md](docs/sprint1/summary.md).
+Kết quả chi tiết và cách tái lập nằm trong [báo cáo Sprint 6](docs/sprint6/results.md), [bảng Sprint 8](docs/sprint8/results.md) và [điều kiện nghiệm thu còn thiếu](docs/sprint9/pending-validation.md).
 
 ## Cấu trúc thư mục
 
 ```text
 finobs/
+├── api/                  # FastAPI chỉ đọc và replay demo
+├── dashboards/           # Dashboard Grafana cho C1 và độ đầy đủ
 ├── agent/tools/          # 5 tool cho agent, schema JSON, client Marquez, backend metric store, dữ liệu giả
 ├── config/symbols.json   # Danh sách mã theo từng nguồn
 ├── docs/                 # Báo cáo sprint, quy ước, hướng dẫn hạ tầng, ghi chú paper, báo cáo LaTeX
@@ -102,7 +92,7 @@ finobs/
 │   ├── airflow/          # Image finobs-airflow (pyiceberg) và dags/
 │   ├── configs/          # Marquez, Prometheus (+ alert), Alertmanager, Grafana, Spark, Trino
 │   └── helm/finobs/      # Helm chart phác thảo
-├── observability/        # Metric catalog, collector, SLO lịch giao dịch, RCA heuristic, SQL metric store
+├── observability/        # Metric catalog, collector, SLO lịch giao dịch, các phương pháp RCA, SQL metric store
 ├── platform/
 │   ├── contracts/        # JSON Schema cho raw event + validate.py
 │   ├── ingest/           # Adapter từng sàn, producer Kafka, clock_check, analyze
@@ -115,7 +105,7 @@ finobs/
 └── requirements-*.txt    # ingest, runtime (image), test, observability, eval
 ```
 
-Các thư mục chỉ chứa `.gitkeep` (`api/`, `dashboards/`, `platform/dbt/`...) là chỗ dành sẵn cho các sprint sau.
+`platform/dbt/` là thư mục dành cho phần chuyển đổi dbt.
 
 ## Cài đặt
 
@@ -255,7 +245,7 @@ make export-day DATE=2026-11-25          # volume raw_data -> data/real/2026-11-
 make bench-s6 SPLIT=all                  # 132 kịch bản -> reports/sprint6/bench_all.{json,csv}
 make tune-s6                             # chọn tham số trên tập tuning, đóng băng config/detectors.yaml
 make bench-s6 SPLIT=eval                 # số liệu báo cáo (tập eval, tham số đã đóng băng)
-make rca-s6                              # AC@1/AC@3 (heuristic; agent nếu có FINOBS_LLM_API_KEY)
+make rca-s6                              # AC@1, AC@3, Avg@5 và so sánh ranker
 python agent/run_agent.py --live --use-live-llm --start ... --end ...   # agent trên hệ thống thật
 ```
 
@@ -331,13 +321,13 @@ Mọi thành phần đọc dữ liệu raw đều phải tuân theo các quy ư�
 
 ## Kiểm thử và CI
 
-GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) chạy trên mỗi push và PR vào `main`:
+GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) chạy khi push vào `main` hoặc mở/cập nhật PR nhắm vào `main` và các nhánh `s9/`:
 
 1. `ruff check .`
 2. `make validate-contracts` trên fixtures
 3. `make validate-scenarios` (v2, v1, ca lỗi, unit test)
-4. `make test-platform`, `make test-agent`, `make test-observability`
-5. Kiểm tra cấu hình Docker Compose và build cả 3 image
+4. Các bộ kiểm thử từ ingestion, observability, RCA đến API và báo cáo Sprint 8
+5. Kiểm tra cấu hình Docker Compose, build các image và kiểm thử tích hợp Airflow/Spark
 6. `helm lint` và `helm template` cho `infra/helm/finobs`
 
 Chạy lại ở máy local trước khi mở PR:
@@ -360,28 +350,16 @@ helm lint infra/helm/finobs        # nếu có sửa Helm chart
 
 ## Tài liệu
 
-| Tài liệu | Nội dung |
+| Mục đích | Tài liệu |
 |---|---|
-| [docs/sprint3/summary.md](docs/sprint3/summary.md) | Tóm tắt Sprint 3: khóa hạ tầng, số liệu, phát hiện |
-| [docs/sprint2/summary.md](docs/sprint2/summary.md) | Tóm tắt Sprint 2: pipeline end-to-end, số liệu, phát hiện |
-| [docs/conventions/bronze-freeze.md](docs/conventions/bronze-freeze.md) | Quy định khóa bronze trong đợt thu 14 ngày |
-| [docs/sprint4/reconciliation.md](docs/sprint4/reconciliation.md) | Sprint 4: Gap detection & Đối soát D+1 Binance |
-| [docs/sprint4-de-handoff.md](docs/sprint4-de-handoff.md) | Sprint 4: Bàn giao DE cho OB, AI và EV |
-| [docs/sprint1/summary.md](docs/sprint1/summary.md) | Tóm tắt Sprint 1 trong một trang |
-| [docs/sprint1/report.md](docs/sprint1/report.md) | Báo cáo đầy đủ Sprint 1 |
-| [docs/conventions/lineage-naming.md](docs/conventions/lineage-naming.md) | Quy ước tên dataset/job trong lineage và scenario |
-| [docs/airflow-marquez.md](docs/airflow-marquez.md) | Airflow, Marquez, OpenLineage, DAG `binance_official_daily` |
-| [docs/monitoring.md](docs/monitoring.md) | Prometheus, Grafana, alert rules |
-| [infra/helm/finobs/README.md](infra/helm/finobs/README.md) | Helm chart phác thảo |
-| [docs/papers/](docs/papers/) | Ghi chú paper Dataflow Model và Lakehouse |
-| [platform/contracts/README.md](platform/contracts/README.md) | Data contract tầng raw |
-| [observability/metric_catalog.yaml](observability/metric_catalog.yaml) | Định nghĩa metric |
-| [observability/collectors/README.md](observability/collectors/README.md) | Collector metric chạy liên tục |
-| [agent/tools/README.md](agent/tools/README.md) | Tool của agent chẩn đoán |
-| [evaluation/fault_taxonomy.md](evaluation/fault_taxonomy.md) | Phân loại lỗi FT01–FT12 |
-| [evaluation/scenarios/README.md](evaluation/scenarios/README.md) | Hướng dẫn viết scenario |
-| [evaluation/scenarios/MIGRATION_v1_to_v2.md](evaluation/scenarios/MIGRATION_v1_to_v2.md) | Chuyển scenario v1 sang v2 |
-| [evaluation/SPRINT2_REVIEW_HANDOFF.md](evaluation/SPRINT2_REVIEW_HANDOFF.md) | Bàn giao và quyết định D01–D05 của Sprint 2 |
+| Bàn giao và trình bày | [Checklist Sprint 9](docs/sprint9/checklist.md), [PDF IEEE](docs/report/finobs-final-report.pdf), [slide cuối kỳ](docs/slides/finobs-final-presentation.pptx), [kịch bản demo](docs/sprint9/demo-script.md) |
+| Kết quả và nghiệm thu | [Kết quả Sprint 8](docs/sprint8/results.md), [định nghĩa metric RCA](docs/sprint8/metrics.md), [ma trận FR/NFR](docs/sprint9/requirements-status.md), [các phép đo còn thiếu](docs/sprint9/pending-validation.md) |
+| Thu và kiểm tra capture | [Bàn giao kiểm tra capture](docs/sprint6/capture-validation-handoff.md), [replay](docs/replay.md), [đối soát D+1](docs/sprint4/reconciliation.md) |
+| Vận hành hạ tầng | [Runbook](docs/infrastructure-runbook.md), [Airflow và Marquez](docs/airflow-marquez.md), [giám sát](docs/monitoring.md), [backup và restore](docs/backup-restore.md), [Helm](infra/helm/finobs/README.md) |
+| Quy ước và phát triển | [Data contract](platform/contracts/README.md), [khóa Bronze](docs/conventions/bronze-freeze.md), [đặt tên lineage](docs/conventions/lineage-naming.md), [scenario](evaluation/scenarios/README.md) |
+| Lịch sử | [Changelog](CHANGELOG.md), [Sprint 1](docs/sprint1/summary.md), [Sprint 2](docs/sprint2/summary.md), [Sprint 3](docs/sprint3/summary.md), [Sprint 4](docs/sprint4/team-interfaces.md), [Sprint 5](docs/sprint5/baseline-detectors.md), [Sprint 6](docs/sprint6/summary.md), [Sprint 7](docs/sprint7/c1-diagnostics.md) |
+
+Tên tài liệu hướng dẫn, báo cáo và bộ slide dùng tiếng Anh với các từ nối bằng dấu gạch ngang. Tài liệu theo sprint nằm trong thư mục `docs/sprintN/`. Giữ tên `README.md` cho trang hướng dẫn của từng thư mục.
 
 ## Tái lập Sprint 8–9
 
@@ -393,4 +371,12 @@ helm lint infra/helm/finobs        # nếu có sửa Helm chart
 | Khởi động API replay để quay | `make demo`, rồi mở [Swagger UI](http://127.0.0.1:8090/docs) |
 | Khởi động API bằng Compose | `make api` |
 
-Xem [kịch bản quay](docs/sprint9/demo-script.md), [ma trận FR/NFR](docs/sprint9/requirements-status.md) và [điều kiện để đo tiếp](docs/sprint9/blocked.md).
+Xem [kịch bản quay](docs/sprint9/demo-script.md), [ma trận FR/NFR](docs/sprint9/requirements-status.md) và [điều kiện để đo tiếp](docs/sprint9/pending-validation.md).
+
+
+## Hướng nâng cấp
+
+1. **Tái lập trên dữ liệu thật.** Thử khôi phục snapshot Bronze vào kho Iceberg riêng, xác minh metadata và thời gian bao phủ, rồi xuất vài cửa sổ theo gói ngày để chạy lại benchmark. Tiếp theo thu đủ 14 ngày và ghép file Binance D+1 theo đúng ngày và mã. Báo tỷ lệ ngày đủ dữ liệu và tỷ lệ đối soát thành công.
+2. **Giảm cảnh báo sai theo sự cố.** Gộp cảnh báo liên tiếp thành một sự cố theo nguồn và tài sản. Chọn cửa sổ gộp trên tập tuning, đóng băng rồi chấm trên các ngày biến động để đo số báo giả/ngày, recall và MTTD. Đối chiếu đồng thời mục tiêu vận hành và NFR-03.
+3. **Đo RCA trên nhiều tầng lineage.** Bổ sung metric và ca tiêm lỗi tại Kafka, Bronze, Silver và Gold. Đánh giá AC@1, AC@3 và Avg@5 trên tập ứng viên nhiều tầng, gồm cả ca bỏ sót. Chỉ chạy LLM thật khi có cấu hình provider và ghi được chi phí cùng bằng chứng.
+4. **Nối API vào dữ liệu live.** Thêm backend chỉ đọc cho incident, trust và SLO. Kiểm tra phân trang, độ tươi và quyền truy cập. Đo p95 từ Kafka đến Bronze và tài nguyên từng thành phần trước khi quyết định chia collector theo nguồn.
