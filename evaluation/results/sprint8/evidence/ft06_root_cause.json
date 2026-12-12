@@ -1,0 +1,48 @@
+{
+  "scenario": "FT06",
+  "source": "coinbase",
+  "symbol": "BTC-USD",
+  "metric": "ingest_delay_p95_ms",
+  "fit_samples": 45,
+  "config": {
+    "enabled": true,
+    "metrics": [
+      "ingest_delay_p95_ms"
+    ],
+    "lower_quantile": 0.01,
+    "upper_quantile": 0.99,
+    "margin_factor": 1.0,
+    "min_fit_samples": 10,
+    "kll_k": 200
+  },
+  "lower_bound": -14059.0,
+  "upper_bound": 29018.0,
+  "alerts": 0,
+  "checks": [
+    {
+      "ts": "2026-12-05T12:05:00.000Z",
+      "before": 672.0,
+      "after": 647.0,
+      "inside_bounds": true
+    },
+    {
+      "ts": "2026-12-05T12:06:00.000Z",
+      "before": 1335.0,
+      "after": -1664.0,
+      "inside_bounds": true
+    },
+    {
+      "ts": "2026-12-05T12:07:00.000Z",
+      "before": 1471.0,
+      "after": -1515.0,
+      "inside_bounds": true
+    },
+    {
+      "ts": "2026-12-05T12:08:00.000Z",
+      "before": 2654.0,
+      "after": -341.0,
+      "inside_bounds": true
+    }
+  ],
+  "root_cause": "Expanded historical quantile bounds contain the injected negative delays."
+}

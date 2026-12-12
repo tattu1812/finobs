@@ -1,0 +1,856 @@
+{
+  "snapshot_id": 194418672198530857,
+  "window_start": "2026-12-05T11:15:00Z",
+  "window_end": "2026-12-05T12:15:00Z",
+  "evaluation_start": "2026-12-05T12:00:00Z",
+  "warmup_minutes": 45,
+  "evaluation_minutes": 15,
+  "candidate_files": [
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4579583-1b72e64d-b71d-44dc-ae74-a0674adb4699-24103-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 3532,
+      "size_bytes": 130165,
+      "ingest_min": "2026-12-05T11:46:21.119000+00:00",
+      "ingest_max": "2026-12-05T11:47:39.299000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4579584-1b72e64d-b71d-44dc-ae74-a0674adb4699-24103-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 13626,
+      "size_bytes": 300199,
+      "ingest_min": "2026-12-05T11:46:21.340000+00:00",
+      "ingest_max": "2026-12-05T11:47:39.488000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4580405-1b72e64d-b71d-44dc-ae74-a0674adb4699-24107-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 8380,
+      "size_bytes": 276185,
+      "ingest_min": "2026-12-05T11:51:37.432000+00:00",
+      "ingest_max": "2026-12-05T11:53:03.355000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4580406-1b72e64d-b71d-44dc-ae74-a0674adb4699-24107-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 9989,
+      "size_bytes": 235203,
+      "ingest_min": "2026-12-05T11:51:37.371000+00:00",
+      "ingest_max": "2026-12-05T11:53:03.364000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4583279-1b72e64d-b71d-44dc-ae74-a0674adb4699-24121-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 10020,
+      "size_bytes": 318246,
+      "ingest_min": "2026-12-05T12:10:21.563000+00:00",
+      "ingest_max": "2026-12-05T12:11:37.953000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4583280-1b72e64d-b71d-44dc-ae74-a0674adb4699-24121-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 7366,
+      "size_bytes": 177710,
+      "ingest_min": "2026-12-05T12:10:21.673000+00:00",
+      "ingest_max": "2026-12-05T12:11:37.952000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4578558-1b72e64d-b71d-44dc-ae74-a0674adb4699-24098-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 5014,
+      "size_bytes": 170472,
+      "ingest_min": "2026-12-05T11:39:59.911000+00:00",
+      "ingest_max": "2026-12-05T11:41:14.711000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4578559-1b72e64d-b71d-44dc-ae74-a0674adb4699-24098-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 10869,
+      "size_bytes": 242737,
+      "ingest_min": "2026-12-05T11:40:00.133000+00:00",
+      "ingest_max": "2026-12-05T11:41:14.780000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4582663-1b72e64d-b71d-44dc-ae74-a0674adb4699-24118-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 8435,
+      "size_bytes": 274645,
+      "ingest_min": "2026-12-05T12:06:15.998000+00:00",
+      "ingest_max": "2026-12-05T12:07:30.507000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4582664-1b72e64d-b71d-44dc-ae74-a0674adb4699-24118-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 8847,
+      "size_bytes": 196002,
+      "ingest_min": "2026-12-05T12:06:15.940000+00:00",
+      "ingest_max": "2026-12-05T12:07:30.417000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4576915-1b72e64d-b71d-44dc-ae74-a0674adb4699-24090-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 2971,
+      "size_bytes": 113894,
+      "ingest_min": "2026-12-05T11:29:17.105000+00:00",
+      "ingest_max": "2026-12-05T11:30:43.036000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4576916-1b72e64d-b71d-44dc-ae74-a0674adb4699-24090-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 14085,
+      "size_bytes": 341775,
+      "ingest_min": "2026-12-05T11:29:17.037000+00:00",
+      "ingest_max": "2026-12-05T11:30:43.035000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4576710-1b72e64d-b71d-44dc-ae74-a0674adb4699-24089-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 3354,
+      "size_bytes": 121889,
+      "ingest_min": "2026-12-05T11:27:55.915000+00:00",
+      "ingest_max": "2026-12-05T11:29:17.014000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4576711-1b72e64d-b71d-44dc-ae74-a0674adb4699-24089-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 13204,
+      "size_bytes": 316642,
+      "ingest_min": "2026-12-05T11:27:55.762000+00:00",
+      "ingest_max": "2026-12-05T11:29:17.036000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4578147-1b72e64d-b71d-44dc-ae74-a0674adb4699-24096-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 2893,
+      "size_bytes": 108311,
+      "ingest_min": "2026-12-05T11:37:23.099000+00:00",
+      "ingest_max": "2026-12-05T11:38:39.031000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4578148-1b72e64d-b71d-44dc-ae74-a0674adb4699-24096-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 12754,
+      "size_bytes": 296889,
+      "ingest_min": "2026-12-05T11:37:22.871000+00:00",
+      "ingest_max": "2026-12-05T11:38:39.151000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4577120-1b72e64d-b71d-44dc-ae74-a0674adb4699-24091-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 3437,
+      "size_bytes": 123215,
+      "ingest_min": "2026-12-05T11:30:43.036000+00:00",
+      "ingest_max": "2026-12-05T11:31:58.125000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4577121-1b72e64d-b71d-44dc-ae74-a0674adb4699-24091-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 11047,
+      "size_bytes": 262454,
+      "ingest_min": "2026-12-05T11:30:43.185000+00:00",
+      "ingest_max": "2026-12-05T11:31:58.604000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4581023-1b72e64d-b71d-44dc-ae74-a0674adb4699-24110-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 5293,
+      "size_bytes": 175420,
+      "ingest_min": "2026-12-05T11:55:42.118000+00:00",
+      "ingest_max": "2026-12-05T11:57:06.748000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4581024-1b72e64d-b71d-44dc-ae74-a0674adb4699-24110-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 11758,
+      "size_bytes": 291403,
+      "ingest_min": "2026-12-05T11:55:41.918000+00:00",
+      "ingest_max": "2026-12-05T11:57:06.809000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4577325-1b72e64d-b71d-44dc-ae74-a0674adb4699-24092-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 4268,
+      "size_bytes": 151180,
+      "ingest_min": "2026-12-05T11:31:58.605000+00:00",
+      "ingest_max": "2026-12-05T11:33:24.777000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4577326-1b72e64d-b71d-44dc-ae74-a0674adb4699-24092-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 14264,
+      "size_bytes": 355088,
+      "ingest_min": "2026-12-05T11:31:58.725000+00:00",
+      "ingest_max": "2026-12-05T11:33:24.776000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4578353-1b72e64d-b71d-44dc-ae74-a0674adb4699-24097-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 4492,
+      "size_bytes": 151985,
+      "ingest_min": "2026-12-05T11:38:39.201000+00:00",
+      "ingest_max": "2026-12-05T11:39:59.911000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4578354-1b72e64d-b71d-44dc-ae74-a0674adb4699-24097-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 12517,
+      "size_bytes": 279708,
+      "ingest_min": "2026-12-05T11:38:39.151000+00:00",
+      "ingest_max": "2026-12-05T11:39:59.874000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4576505-1b72e64d-b71d-44dc-ae74-a0674adb4699-24088-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 3620,
+      "size_bytes": 131541,
+      "ingest_min": "2026-12-05T11:26:31.401000+00:00",
+      "ingest_max": "2026-12-05T11:27:55.563000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4576506-1b72e64d-b71d-44dc-ae74-a0674adb4699-24088-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 14207,
+      "size_bytes": 339102,
+      "ingest_min": "2026-12-05T11:26:31.402000+00:00",
+      "ingest_max": "2026-12-05T11:27:55.745000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4582253-1b72e64d-b71d-44dc-ae74-a0674adb4699-24116-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 5443,
+      "size_bytes": 184268,
+      "ingest_min": "2026-12-05T12:03:43.708000+00:00",
+      "ingest_max": "2026-12-05T12:04:58.488000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4582254-1b72e64d-b71d-44dc-ae74-a0674adb4699-24116-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 10049,
+      "size_bytes": 242015,
+      "ingest_min": "2026-12-05T12:03:43.607000+00:00",
+      "ingest_max": "2026-12-05T12:04:58.487000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4575275-1b72e64d-b71d-44dc-ae74-a0674adb4699-24082-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 3892,
+      "size_bytes": 137775,
+      "ingest_min": "2026-12-05T11:18:46.573000+00:00",
+      "ingest_max": "2026-12-05T11:20:08.296000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4575276-1b72e64d-b71d-44dc-ae74-a0674adb4699-24082-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 13321,
+      "size_bytes": 315132,
+      "ingest_min": "2026-12-05T11:18:46.556000+00:00",
+      "ingest_max": "2026-12-05T11:20:08.396000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4575890-1b72e64d-b71d-44dc-ae74-a0674adb4699-24085-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 6228,
+      "size_bytes": 202052,
+      "ingest_min": "2026-12-05T11:22:44.705000+00:00",
+      "ingest_max": "2026-12-05T11:23:58.103000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4575891-1b72e64d-b71d-44dc-ae74-a0674adb4699-24085-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 9774,
+      "size_bytes": 221819,
+      "ingest_min": "2026-12-05T11:22:44.697000+00:00",
+      "ingest_max": "2026-12-05T11:23:58.145000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4578763-1b72e64d-b71d-44dc-ae74-a0674adb4699-24099-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 4581,
+      "size_bytes": 166140,
+      "ingest_min": "2026-12-05T11:41:14.804000+00:00",
+      "ingest_max": "2026-12-05T11:42:33.953000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4578764-1b72e64d-b71d-44dc-ae74-a0674adb4699-24099-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 11777,
+      "size_bytes": 275200,
+      "ingest_min": "2026-12-05T11:41:14.781000+00:00",
+      "ingest_max": "2026-12-05T11:42:33.952000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4575070-1b72e64d-b71d-44dc-ae74-a0674adb4699-24081-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 4521,
+      "size_bytes": 155322,
+      "ingest_min": "2026-12-05T11:17:27.715000+00:00",
+      "ingest_max": "2026-12-05T11:18:46.517000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4575071-1b72e64d-b71d-44dc-ae74-a0674adb4699-24081-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 12139,
+      "size_bytes": 274478,
+      "ingest_min": "2026-12-05T11:17:27.826000+00:00",
+      "ingest_max": "2026-12-05T11:18:46.507000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4581638-1b72e64d-b71d-44dc-ae74-a0674adb4699-24113-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 6191,
+      "size_bytes": 205109,
+      "ingest_min": "2026-12-05T11:59:50.820000+00:00",
+      "ingest_max": "2026-12-05T12:01:02.039000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4581639-1b72e64d-b71d-44dc-ae74-a0674adb4699-24113-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 9300,
+      "size_bytes": 221398,
+      "ingest_min": "2026-12-05T11:59:50.742000+00:00",
+      "ingest_max": "2026-12-05T12:01:02.119000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4577941-1b72e64d-b71d-44dc-ae74-a0674adb4699-24095-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 4919,
+      "size_bytes": 164538,
+      "ingest_min": "2026-12-05T11:36:07.800000+00:00",
+      "ingest_max": "2026-12-05T11:37:22.809000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4577942-1b72e64d-b71d-44dc-ae74-a0674adb4699-24095-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 11615,
+      "size_bytes": 294661,
+      "ingest_min": "2026-12-05T11:36:07.781000+00:00",
+      "ingest_max": "2026-12-05T11:37:22.871000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4576095-1b72e64d-b71d-44dc-ae74-a0674adb4699-24086-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 4268,
+      "size_bytes": 146437,
+      "ingest_min": "2026-12-05T11:23:58.213000+00:00",
+      "ingest_max": "2026-12-05T11:25:12.911000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4576096-1b72e64d-b71d-44dc-ae74-a0674adb4699-24086-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 10820,
+      "size_bytes": 286462,
+      "ingest_min": "2026-12-05T11:23:58.146000+00:00",
+      "ingest_max": "2026-12-05T11:25:13.001000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4582868-1b72e64d-b71d-44dc-ae74-a0674adb4699-24119-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 9100,
+      "size_bytes": 302204,
+      "ingest_min": "2026-12-05T12:07:30.507000+00:00",
+      "ingest_max": "2026-12-05T12:08:55.100000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-03/00034-4582869-1b72e64d-b71d-44dc-ae74-a0674adb4699-24119-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-03",
+      "record_count": 13,
+      "size_bytes": 6023,
+      "ingest_min": "2026-12-05T12:08:45.347000+00:00",
+      "ingest_max": "2026-12-05T12:08:45.347000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4582870-1b72e64d-b71d-44dc-ae74-a0674adb4699-24119-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 8552,
+      "size_bytes": 242815,
+      "ingest_min": "2026-12-05T12:07:30.478000+00:00",
+      "ingest_max": "2026-12-05T12:08:55.102000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-04/00092-4582871-1b72e64d-b71d-44dc-ae74-a0674adb4699-24119-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-04",
+      "record_count": 71,
+      "size_bytes": 8354,
+      "ingest_min": "2026-12-05T12:08:45.347000+00:00",
+      "ingest_max": "2026-12-05T12:08:45.347000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4579789-1b72e64d-b71d-44dc-ae74-a0674adb4699-24104-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 9779,
+      "size_bytes": 318487,
+      "ingest_min": "2026-12-05T11:47:39.520000+00:00",
+      "ingest_max": "2026-12-05T11:48:59.390000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4579790-1b72e64d-b71d-44dc-ae74-a0674adb4699-24104-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 6599,
+      "size_bytes": 159442,
+      "ingest_min": "2026-12-05T11:47:39.497000+00:00",
+      "ingest_max": "2026-12-05T11:48:59.380000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4580611-1b72e64d-b71d-44dc-ae74-a0674adb4699-24108-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 7256,
+      "size_bytes": 242277,
+      "ingest_min": "2026-12-05T11:53:03.336000+00:00",
+      "ingest_max": "2026-12-05T11:54:25.197000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4580612-1b72e64d-b71d-44dc-ae74-a0674adb4699-24108-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 10244,
+      "size_bytes": 252474,
+      "ingest_min": "2026-12-05T11:53:03.364000+00:00",
+      "ingest_max": "2026-12-05T11:54:25.177000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4577530-1b72e64d-b71d-44dc-ae74-a0674adb4699-24093-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 7487,
+      "size_bytes": 238088,
+      "ingest_min": "2026-12-05T11:33:24.777000+00:00",
+      "ingest_max": "2026-12-05T11:34:44.437000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4577531-1b72e64d-b71d-44dc-ae74-a0674adb4699-24093-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 10342,
+      "size_bytes": 254444,
+      "ingest_min": "2026-12-05T11:33:24.856000+00:00",
+      "ingest_max": "2026-12-05T11:34:44.508000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4581843-1b72e64d-b71d-44dc-ae74-a0674adb4699-24114-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 6497,
+      "size_bytes": 209082,
+      "ingest_min": "2026-12-05T12:01:02.316000+00:00",
+      "ingest_max": "2026-12-05T12:02:24.099000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4581844-1b72e64d-b71d-44dc-ae74-a0674adb4699-24114-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 9757,
+      "size_bytes": 262510,
+      "ingest_min": "2026-12-05T12:01:02.120000+00:00",
+      "ingest_max": "2026-12-05T12:02:24.169000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4582048-1b72e64d-b71d-44dc-ae74-a0674adb4699-24115-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 4841,
+      "size_bytes": 169443,
+      "ingest_min": "2026-12-05T12:02:24.338000+00:00",
+      "ingest_max": "2026-12-05T12:03:43.509000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4582049-1b72e64d-b71d-44dc-ae74-a0674adb4699-24115-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 11452,
+      "size_bytes": 249183,
+      "ingest_min": "2026-12-05T12:02:24.170000+00:00",
+      "ingest_max": "2026-12-05T12:03:43.600000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4578968-1b72e64d-b71d-44dc-ae74-a0674adb4699-24100-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 5581,
+      "size_bytes": 183187,
+      "ingest_min": "2026-12-05T11:42:33.953000+00:00",
+      "ingest_max": "2026-12-05T11:43:49.009000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4578969-1b72e64d-b71d-44dc-ae74-a0674adb4699-24100-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 9429,
+      "size_bytes": 242085,
+      "ingest_min": "2026-12-05T11:42:34.003000+00:00",
+      "ingest_max": "2026-12-05T11:43:49.002000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4581228-1b72e64d-b71d-44dc-ae74-a0674adb4699-24111-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 3850,
+      "size_bytes": 137063,
+      "ingest_min": "2026-12-05T11:57:07.098000+00:00",
+      "ingest_max": "2026-12-05T11:58:28.719000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4581229-1b72e64d-b71d-44dc-ae74-a0674adb4699-24111-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 13211,
+      "size_bytes": 321907,
+      "ingest_min": "2026-12-05T11:57:06.817000+00:00",
+      "ingest_max": "2026-12-05T11:58:28.851000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4583896-1b72e64d-b71d-44dc-ae74-a0674adb4699-24124-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 14294,
+      "size_bytes": 454373,
+      "ingest_min": "2026-12-05T12:14:16.379000+00:00",
+      "ingest_max": "2026-12-05T12:15:38.810000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4583897-1b72e64d-b71d-44dc-ae74-a0674adb4699-24124-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 4653,
+      "size_bytes": 110163,
+      "ingest_min": "2026-12-05T12:14:16.599000+00:00",
+      "ingest_max": "2026-12-05T12:15:38.793000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4577735-1b72e64d-b71d-44dc-ae74-a0674adb4699-24094-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 5467,
+      "size_bytes": 181061,
+      "ingest_min": "2026-12-05T11:34:44.555000+00:00",
+      "ingest_max": "2026-12-05T11:36:07.649000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4577736-1b72e64d-b71d-44dc-ae74-a0674adb4699-24094-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 11845,
+      "size_bytes": 278610,
+      "ingest_min": "2026-12-05T11:34:44.528000+00:00",
+      "ingest_max": "2026-12-05T11:36:07.780000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4576300-1b72e64d-b71d-44dc-ae74-a0674adb4699-24087-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 3150,
+      "size_bytes": 116723,
+      "ingest_min": "2026-12-05T11:25:13.002000+00:00",
+      "ingest_max": "2026-12-05T11:26:31.222000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4576301-1b72e64d-b71d-44dc-ae74-a0674adb4699-24087-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 14260,
+      "size_bytes": 312564,
+      "ingest_min": "2026-12-05T11:25:13.030000+00:00",
+      "ingest_max": "2026-12-05T11:26:31.401000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4574865-1b72e64d-b71d-44dc-ae74-a0674adb4699-24080-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 5698,
+      "size_bytes": 188882,
+      "ingest_min": "2026-12-05T11:16:10.896000+00:00",
+      "ingest_max": "2026-12-05T11:17:27.715000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4574866-1b72e64d-b71d-44dc-ae74-a0674adb4699-24080-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 11061,
+      "size_bytes": 228461,
+      "ingest_min": "2026-12-05T11:16:10.878000+00:00",
+      "ingest_max": "2026-12-05T11:17:27.714000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4580200-1b72e64d-b71d-44dc-ae74-a0674adb4699-24106-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 15883,
+      "size_bytes": 480775,
+      "ingest_min": "2026-12-05T11:50:18.351000+00:00",
+      "ingest_max": "2026-12-05T11:51:37.325000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4580201-1b72e64d-b71d-44dc-ae74-a0674adb4699-24106-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 2030,
+      "size_bytes": 54245,
+      "ingest_min": "2026-12-05T11:50:18.341000+00:00",
+      "ingest_max": "2026-12-05T11:51:37.344000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4583484-1b72e64d-b71d-44dc-ae74-a0674adb4699-24122-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 10955,
+      "size_bytes": 357611,
+      "ingest_min": "2026-12-05T12:11:37.953000+00:00",
+      "ingest_max": "2026-12-05T12:13:01.076000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4583485-1b72e64d-b71d-44dc-ae74-a0674adb4699-24122-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 7517,
+      "size_bytes": 176405,
+      "ingest_min": "2026-12-05T12:11:38.094000+00:00",
+      "ingest_max": "2026-12-05T12:13:01.076000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4583690-1b72e64d-b71d-44dc-ae74-a0674adb4699-24123-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 10112,
+      "size_bytes": 325854,
+      "ingest_min": "2026-12-05T12:13:01.076000+00:00",
+      "ingest_max": "2026-12-05T12:14:16.379000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4583691-1b72e64d-b71d-44dc-ae74-a0674adb4699-24123-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 6454,
+      "size_bytes": 183803,
+      "ingest_min": "2026-12-05T12:13:01.176000+00:00",
+      "ingest_max": "2026-12-05T12:14:16.378000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4582458-1b72e64d-b71d-44dc-ae74-a0674adb4699-24117-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 6708,
+      "size_bytes": 226495,
+      "ingest_min": "2026-12-05T12:04:58.639000+00:00",
+      "ingest_max": "2026-12-05T12:06:15.901000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4582459-1b72e64d-b71d-44dc-ae74-a0674adb4699-24117-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 9711,
+      "size_bytes": 223997,
+      "ingest_min": "2026-12-05T12:04:58.638000+00:00",
+      "ingest_max": "2026-12-05T12:06:15.940000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4579994-1b72e64d-b71d-44dc-ae74-a0674adb4699-24105-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 15814,
+      "size_bytes": 510138,
+      "ingest_min": "2026-12-05T11:48:59.390000+00:00",
+      "ingest_max": "2026-12-05T11:50:18.351000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4579995-1b72e64d-b71d-44dc-ae74-a0674adb4699-24105-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 1745,
+      "size_bytes": 47169,
+      "ingest_min": "2026-12-05T11:48:59.389000+00:00",
+      "ingest_max": "2026-12-05T11:50:18.272000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4574660-1b72e64d-b71d-44dc-ae74-a0674adb4699-24079-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 6008,
+      "size_bytes": 204462,
+      "ingest_min": "2026-12-05T11:14:54.838000+00:00",
+      "ingest_max": "2026-12-05T11:16:10.836000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4574661-1b72e64d-b71d-44dc-ae74-a0674adb4699-24079-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 10802,
+      "size_bytes": 236123,
+      "ingest_min": "2026-12-05T11:14:54.837000+00:00",
+      "ingest_max": "2026-12-05T11:16:10.877000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4581433-1b72e64d-b71d-44dc-ae74-a0674adb4699-24112-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 5218,
+      "size_bytes": 174831,
+      "ingest_min": "2026-12-05T11:58:28.912000+00:00",
+      "ingest_max": "2026-12-05T11:59:50.719000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4581434-1b72e64d-b71d-44dc-ae74-a0674adb4699-24112-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 12011,
+      "size_bytes": 266774,
+      "ingest_min": "2026-12-05T11:58:28.860000+00:00",
+      "ingest_max": "2026-12-05T11:59:50.732000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4575480-1b72e64d-b71d-44dc-ae74-a0674adb4699-24083-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 5585,
+      "size_bytes": 188308,
+      "ingest_min": "2026-12-05T11:20:08.397000+00:00",
+      "ingest_max": "2026-12-05T11:21:27.826000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4575481-1b72e64d-b71d-44dc-ae74-a0674adb4699-24083-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 10798,
+      "size_bytes": 247578,
+      "ingest_min": "2026-12-05T11:20:08.435000+00:00",
+      "ingest_max": "2026-12-05T11:21:28.147000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4579173-1b72e64d-b71d-44dc-ae74-a0674adb4699-24101-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 4625,
+      "size_bytes": 156007,
+      "ingest_min": "2026-12-05T11:43:49.042000+00:00",
+      "ingest_max": "2026-12-05T11:45:02.302000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4579174-1b72e64d-b71d-44dc-ae74-a0674adb4699-24101-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 9204,
+      "size_bytes": 257604,
+      "ingest_min": "2026-12-05T11:43:49.041000+00:00",
+      "ingest_max": "2026-12-05T11:45:02.301000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4583073-1b72e64d-b71d-44dc-ae74-a0674adb4699-24120-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 7014,
+      "size_bytes": 234086,
+      "ingest_min": "2026-12-05T12:08:55.200000+00:00",
+      "ingest_max": "2026-12-05T12:10:21.565000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4583074-1b72e64d-b71d-44dc-ae74-a0674adb4699-24120-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 10949,
+      "size_bytes": 249220,
+      "ingest_min": "2026-12-05T12:08:55.112000+00:00",
+      "ingest_max": "2026-12-05T12:10:21.564000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4580817-1b72e64d-b71d-44dc-ae74-a0674adb4699-24109-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 5009,
+      "size_bytes": 171854,
+      "ingest_min": "2026-12-05T11:54:25.177000+00:00",
+      "ingest_max": "2026-12-05T11:55:41.916000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4580818-1b72e64d-b71d-44dc-ae74-a0674adb4699-24109-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 10098,
+      "size_bytes": 229272,
+      "ingest_min": "2026-12-05T11:54:25.196000+00:00",
+      "ingest_max": "2026-12-05T11:55:41.918000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4575685-1b72e64d-b71d-44dc-ae74-a0674adb4699-24084-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 3742,
+      "size_bytes": 129646,
+      "ingest_min": "2026-12-05T11:21:28.217000+00:00",
+      "ingest_max": "2026-12-05T11:22:44.696000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4575686-1b72e64d-b71d-44dc-ae74-a0674adb4699-24084-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 10308,
+      "size_bytes": 249073,
+      "ingest_min": "2026-12-05T11:21:28.148000+00:00",
+      "ingest_max": "2026-12-05T11:22:44.705000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=coinbase/event_ts_day=2026-12-05/00007-4579378-1b72e64d-b71d-44dc-ae74-a0674adb4699-24102-00001.parquet",
+      "source": "coinbase",
+      "event_day": "2026-12-05",
+      "record_count": 3515,
+      "size_bytes": 130057,
+      "ingest_min": "2026-12-05T11:45:02.302000+00:00",
+      "ingest_max": "2026-12-05T11:46:21.009000+00:00"
+    },
+    {
+      "path": "trades_raw/data/source=binance/event_ts_day=2026-12-05/00062-4579379-1b72e64d-b71d-44dc-ae74-a0674adb4699-24102-00001.parquet",
+      "source": "binance",
+      "event_day": "2026-12-05",
+      "record_count": 12737,
+      "size_bytes": 268768,
+      "ingest_min": "2026-12-05T11:45:02.390000+00:00",
+      "ingest_max": "2026-12-05T11:46:21.118000+00:00"
+    }
+  ]
+}

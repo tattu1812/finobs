@@ -1,0 +1,26 @@
+[
+  {
+    "scale": 10,
+    "events": 33961,
+    "workload_equivalent_for_sketch": true,
+    "sketch_input_sha256": "03c62987273900a7123fd726dcab3d1d5e3b7aecbc6234cf21edf745490fd09a",
+    "payload_mismatches_before": 0,
+    "payload_mismatches_after": 0
+  },
+  {
+    "scale": 100,
+    "events": 235063,
+    "workload_equivalent_for_sketch": true,
+    "sketch_input_sha256": "514617d82ae32f63579349ddb19e9b19c868e1c74430e4d453dee8174dae8544",
+    "payload_mismatches_before": 198386,
+    "payload_mismatches_after": 0
+  },
+  {
+    "scale": 500,
+    "events": 1212417,
+    "workload_equivalent_for_sketch": true,
+    "sketch_input_sha256": "259d9f35c5ec3b9c9981e581106991246b0774e36c258623c2f918ed996f5a5e",
+    "payload_mismatches_before": 1175740,
+    "payload_mismatches_after": 0
+  }
+]

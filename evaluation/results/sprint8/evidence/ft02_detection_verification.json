@@ -1,0 +1,923 @@
+[
+  {
+    "symbols": 10,
+    "scenario": "FT02",
+    "fault_start": "2026-12-05T12:05:00.000Z",
+    "target_alert_count": 10,
+    "new_target_alert_count": 3,
+    "first_detection": {
+      "detector": "rule_threshold",
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "ts": "2026-12-05T12:06:00.000Z",
+      "detected_at": "2026-12-05T12:06:00.000Z",
+      "asset": "finobs:raw.binance.trade",
+      "score": 1370.0,
+      "severity": "medium",
+      "evidence": {
+        "value": 1370.0,
+        "rule": "trade_id_gap_missing_1m > 0"
+      },
+      "metric": "trade_id_gap_missing_1m",
+      "labels": {
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "detector": "rule_threshold",
+        "metric": "trade_id_gap_missing_1m"
+      }
+    },
+    "mttd_seconds": 60,
+    "volume_metric_alerts": 0,
+    "target_alerts": [
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:02:00.000Z",
+        "detected_at": "2026-12-05T12:02:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 17171.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 17171.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:04:00.000Z",
+        "detected_at": "2026-12-05T12:04:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 11953.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 11953.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:06:00.000Z",
+        "detected_at": "2026-12-05T12:06:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1370.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1370.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:07:00.000Z",
+        "detected_at": "2026-12-05T12:07:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 16247.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 16247.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:08:00.000Z",
+        "detected_at": "2026-12-05T12:08:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 945.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 945.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:09:00.000Z",
+        "detected_at": "2026-12-05T12:09:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 26481.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 26481.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:10:00.000Z",
+        "detected_at": "2026-12-05T12:10:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1351.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1351.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:11:00.000Z",
+        "detected_at": "2026-12-05T12:11:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 18302.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 18302.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:13:00.000Z",
+        "detected_at": "2026-12-05T12:13:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 14761.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 14761.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:15:00.000Z",
+        "detected_at": "2026-12-05T12:15:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 22167.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 22167.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      }
+    ],
+    "control_adjusted_alerts": [
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:06:00.000Z",
+        "detected_at": "2026-12-05T12:06:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1370.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1370.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:08:00.000Z",
+        "detected_at": "2026-12-05T12:08:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 945.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 945.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:10:00.000Z",
+        "detected_at": "2026-12-05T12:10:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1351.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1351.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      }
+    ]
+  },
+  {
+    "symbols": 100,
+    "scenario": "FT02",
+    "fault_start": "2026-12-05T12:05:00.000Z",
+    "target_alert_count": 10,
+    "new_target_alert_count": 3,
+    "first_detection": {
+      "detector": "rule_threshold",
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "ts": "2026-12-05T12:06:00.000Z",
+      "detected_at": "2026-12-05T12:06:00.000Z",
+      "asset": "finobs:raw.binance.trade",
+      "score": 1370.0,
+      "severity": "medium",
+      "evidence": {
+        "value": 1370.0,
+        "rule": "trade_id_gap_missing_1m > 0"
+      },
+      "metric": "trade_id_gap_missing_1m",
+      "labels": {
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "detector": "rule_threshold",
+        "metric": "trade_id_gap_missing_1m"
+      }
+    },
+    "mttd_seconds": 60,
+    "volume_metric_alerts": 0,
+    "target_alerts": [
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:02:00.000Z",
+        "detected_at": "2026-12-05T12:02:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 17171.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 17171.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:04:00.000Z",
+        "detected_at": "2026-12-05T12:04:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 11953.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 11953.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:06:00.000Z",
+        "detected_at": "2026-12-05T12:06:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1370.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1370.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:07:00.000Z",
+        "detected_at": "2026-12-05T12:07:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 16247.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 16247.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:08:00.000Z",
+        "detected_at": "2026-12-05T12:08:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 945.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 945.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:09:00.000Z",
+        "detected_at": "2026-12-05T12:09:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 26481.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 26481.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:10:00.000Z",
+        "detected_at": "2026-12-05T12:10:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1351.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1351.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:11:00.000Z",
+        "detected_at": "2026-12-05T12:11:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 18302.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 18302.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:13:00.000Z",
+        "detected_at": "2026-12-05T12:13:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 14761.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 14761.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:15:00.000Z",
+        "detected_at": "2026-12-05T12:15:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 22167.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 22167.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      }
+    ],
+    "control_adjusted_alerts": [
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:06:00.000Z",
+        "detected_at": "2026-12-05T12:06:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1370.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1370.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:08:00.000Z",
+        "detected_at": "2026-12-05T12:08:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 945.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 945.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:10:00.000Z",
+        "detected_at": "2026-12-05T12:10:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1351.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1351.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      }
+    ]
+  },
+  {
+    "symbols": 500,
+    "scenario": "FT02",
+    "fault_start": "2026-12-05T12:05:00.000Z",
+    "target_alert_count": 10,
+    "new_target_alert_count": 3,
+    "first_detection": {
+      "detector": "rule_threshold",
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "ts": "2026-12-05T12:06:00.000Z",
+      "detected_at": "2026-12-05T12:06:00.000Z",
+      "asset": "finobs:raw.binance.trade",
+      "score": 1370.0,
+      "severity": "medium",
+      "evidence": {
+        "value": 1370.0,
+        "rule": "trade_id_gap_missing_1m > 0"
+      },
+      "metric": "trade_id_gap_missing_1m",
+      "labels": {
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "detector": "rule_threshold",
+        "metric": "trade_id_gap_missing_1m"
+      }
+    },
+    "mttd_seconds": 60,
+    "volume_metric_alerts": 0,
+    "target_alerts": [
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:02:00.000Z",
+        "detected_at": "2026-12-05T12:02:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 17171.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 17171.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:04:00.000Z",
+        "detected_at": "2026-12-05T12:04:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 11953.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 11953.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:06:00.000Z",
+        "detected_at": "2026-12-05T12:06:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1370.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1370.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:07:00.000Z",
+        "detected_at": "2026-12-05T12:07:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 16247.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 16247.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:08:00.000Z",
+        "detected_at": "2026-12-05T12:08:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 945.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 945.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:09:00.000Z",
+        "detected_at": "2026-12-05T12:09:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 26481.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 26481.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:10:00.000Z",
+        "detected_at": "2026-12-05T12:10:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1351.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1351.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:11:00.000Z",
+        "detected_at": "2026-12-05T12:11:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 18302.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 18302.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:13:00.000Z",
+        "detected_at": "2026-12-05T12:13:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 14761.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 14761.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:15:00.000Z",
+        "detected_at": "2026-12-05T12:15:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 22167.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 22167.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      }
+    ],
+    "control_adjusted_alerts": [
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:06:00.000Z",
+        "detected_at": "2026-12-05T12:06:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1370.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1370.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:08:00.000Z",
+        "detected_at": "2026-12-05T12:08:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 945.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 945.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      },
+      {
+        "detector": "rule_threshold",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "ts": "2026-12-05T12:10:00.000Z",
+        "detected_at": "2026-12-05T12:10:00.000Z",
+        "asset": "finobs:raw.binance.trade",
+        "score": 1351.0,
+        "severity": "medium",
+        "evidence": {
+          "value": 1351.0,
+          "rule": "trade_id_gap_missing_1m > 0"
+        },
+        "metric": "trade_id_gap_missing_1m",
+        "labels": {
+          "source": "binance",
+          "symbol": "BTCUSDT",
+          "detector": "rule_threshold",
+          "metric": "trade_id_gap_missing_1m"
+        }
+      }
+    ]
+  }
+]

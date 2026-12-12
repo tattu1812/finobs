@@ -1,0 +1,274 @@
+{
+  "total_records": 36677,
+  "snapshot_records": 0,
+  "eligible_records": 36677,
+  "records_by_source": {
+    "binance": 23144,
+    "coinbase": 13533
+  },
+  "total_windows": 43,
+  "min_events_per_window": 1,
+  "max_events_per_window": 4359,
+  "mean_events_per_window": 852.95,
+  "errors": {},
+  "windows": [
+    {
+      "source": "binance",
+      "symbol": "ADA-USDT",
+      "minute": "2026-12-05T12:00",
+      "events": 37
+    },
+    {
+      "source": "binance",
+      "symbol": "ADA-USDT",
+      "minute": "2026-12-05T12:01",
+      "events": 39
+    },
+    {
+      "source": "binance",
+      "symbol": "ADA-USDT",
+      "minute": "2026-12-05T12:02",
+      "events": 44
+    },
+    {
+      "source": "binance",
+      "symbol": "ALGO-USDT",
+      "minute": "2026-12-05T12:00",
+      "events": 6
+    },
+    {
+      "source": "binance",
+      "symbol": "ALGO-USDT",
+      "minute": "2026-12-05T12:01",
+      "events": 31
+    },
+    {
+      "source": "binance",
+      "symbol": "ALGO-USDT",
+      "minute": "2026-12-05T12:02",
+      "events": 26
+    },
+    {
+      "source": "binance",
+      "symbol": "BTC-USDT",
+      "minute": "2026-12-05T12:00",
+      "events": 3489
+    },
+    {
+      "source": "binance",
+      "symbol": "BTC-USDT",
+      "minute": "2026-12-05T12:01",
+      "events": 3585
+    },
+    {
+      "source": "binance",
+      "symbol": "BTC-USDT",
+      "minute": "2026-12-05T12:02",
+      "events": 4359
+    },
+    {
+      "source": "binance",
+      "symbol": "DOGE-USDT",
+      "minute": "2026-12-05T12:00",
+      "events": 228
+    },
+    {
+      "source": "binance",
+      "symbol": "DOGE-USDT",
+      "minute": "2026-12-05T12:01",
+      "events": 317
+    },
+    {
+      "source": "binance",
+      "symbol": "DOGE-USDT",
+      "minute": "2026-12-05T12:02",
+      "events": 213
+    },
+    {
+      "source": "binance",
+      "symbol": "ETH-USDT",
+      "minute": "2026-12-05T12:00",
+      "events": 3264
+    },
+    {
+      "source": "binance",
+      "symbol": "ETH-USDT",
+      "minute": "2026-12-05T12:01",
+      "events": 2963
+    },
+    {
+      "source": "binance",
+      "symbol": "ETH-USDT",
+      "minute": "2026-12-05T12:02",
+      "events": 2670
+    },
+    {
+      "source": "binance",
+      "symbol": "SOL-USDT",
+      "minute": "2026-12-05T12:00",
+      "events": 289
+    },
+    {
+      "source": "binance",
+      "symbol": "SOL-USDT",
+      "minute": "2026-12-05T12:01",
+      "events": 421
+    },
+    {
+      "source": "binance",
+      "symbol": "SOL-USDT",
+      "minute": "2026-12-05T12:02",
+      "events": 275
+    },
+    {
+      "source": "binance",
+      "symbol": "XRP-USDT",
+      "minute": "2026-12-05T12:00",
+      "events": 256
+    },
+    {
+      "source": "binance",
+      "symbol": "XRP-USDT",
+      "minute": "2026-12-05T12:01",
+      "events": 396
+    },
+    {
+      "source": "binance",
+      "symbol": "XRP-USDT",
+      "minute": "2026-12-05T12:02",
+      "events": 235
+    },
+    {
+      "source": "binance",
+      "symbol": "ZIL-USDT",
+      "minute": "2026-12-05T12:01",
+      "events": 1
+    },
+    {
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "minute": "2026-12-05T12:00",
+      "events": 51
+    },
+    {
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "minute": "2026-12-05T12:01",
+      "events": 22
+    },
+    {
+      "source": "coinbase",
+      "symbol": "ADA-USD",
+      "minute": "2026-12-05T12:02",
+      "events": 51
+    },
+    {
+      "source": "coinbase",
+      "symbol": "ALGO-USD",
+      "minute": "2026-12-05T12:00",
+      "events": 14
+    },
+    {
+      "source": "coinbase",
+      "symbol": "ALGO-USD",
+      "minute": "2026-12-05T12:01",
+      "events": 10
+    },
+    {
+      "source": "coinbase",
+      "symbol": "ALGO-USD",
+      "minute": "2026-12-05T12:02",
+      "events": 8
+    },
+    {
+      "source": "coinbase",
+      "symbol": "BTC-USD",
+      "minute": "2026-12-05T12:00",
+      "events": 4155
+    },
+    {
+      "source": "coinbase",
+      "symbol": "BTC-USD",
+      "minute": "2026-12-05T12:01",
+      "events": 3564
+    },
+    {
+      "source": "coinbase",
+      "symbol": "BTC-USD",
+      "minute": "2026-12-05T12:02",
+      "events": 3788
+    },
+    {
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "minute": "2026-12-05T12:00",
+      "events": 46
+    },
+    {
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "minute": "2026-12-05T12:01",
+      "events": 15
+    },
+    {
+      "source": "coinbase",
+      "symbol": "DOGE-USD",
+      "minute": "2026-12-05T12:02",
+      "events": 19
+    },
+    {
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "minute": "2026-12-05T12:00",
+      "events": 394
+    },
+    {
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "minute": "2026-12-05T12:01",
+      "events": 254
+    },
+    {
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "minute": "2026-12-05T12:02",
+      "events": 299
+    },
+    {
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "minute": "2026-12-05T12:00",
+      "events": 149
+    },
+    {
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "minute": "2026-12-05T12:01",
+      "events": 129
+    },
+    {
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "minute": "2026-12-05T12:02",
+      "events": 171
+    },
+    {
+      "source": "coinbase",
+      "symbol": "XRP-USD",
+      "minute": "2026-12-05T12:00",
+      "events": 159
+    },
+    {
+      "source": "coinbase",
+      "symbol": "XRP-USD",
+      "minute": "2026-12-05T12:01",
+      "events": 98
+    },
+    {
+      "source": "coinbase",
+      "symbol": "XRP-USD",
+      "minute": "2026-12-05T12:02",
+      "events": 137
+    }
+  ]
+}

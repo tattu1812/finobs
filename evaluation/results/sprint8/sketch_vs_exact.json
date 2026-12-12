@@ -1,0 +1,308 @@
+[
+  {
+    "symbols": 10,
+    "synthetic_symbols": 0,
+    "events": 33961,
+    "windows": 30,
+    "kll": {
+      "exact": {
+        "mean_seconds": 0.014287546333434875,
+        "std_seconds": 0.0034351199854573615,
+        "runs_seconds": [
+          0.018248684000354842,
+          0.012486116000218317,
+          0.012127838999731466
+        ],
+        "peak_memory_kib": 119.03125
+      },
+      "sketch": {
+        "mean_seconds": 0.19943228166630433,
+        "std_seconds": 0.08496200908098041,
+        "runs_seconds": [
+          0.29567131899966625,
+          0.16780757299966353,
+          0.1348179529995832
+        ],
+        "peak_memory_kib": 49.859375
+      },
+      "performance": {
+        "speedup": 0.07164109147254905,
+        "memory_saving_percent": 58.112365450249406
+      },
+      "accuracy": {
+        "price_p50": {
+          "comparisons": 30,
+          "mean_error_percent": 0.00022506756761158723,
+          "median_error_percent": 0.0,
+          "max_error_percent": 0.0017768735978369093
+        },
+        "price_p95": {
+          "comparisons": 30,
+          "mean_error_percent": 7.838221147736471e-05,
+          "median_error_percent": 0.0,
+          "max_error_percent": 0.0007264221529693164
+        },
+        "price_p99": {
+          "comparisons": 30,
+          "mean_error_percent": 0.0005091598503497675,
+          "median_error_percent": 0.0,
+          "max_error_percent": 0.0065437888537569
+        },
+        "size_p50": {
+          "comparisons": 30,
+          "mean_error_percent": 0.9137875312277617,
+          "median_error_percent": 0.0,
+          "max_error_percent": 16.66666666666667
+        },
+        "size_p95": {
+          "comparisons": 30,
+          "mean_error_percent": 6.381080576203834,
+          "median_error_percent": 0.0,
+          "max_error_percent": 59.251753137716825
+        },
+        "size_p99": {
+          "comparisons": 30,
+          "mean_error_percent": 7.671399563690852,
+          "median_error_percent": 0.0,
+          "max_error_percent": 52.631045143733424
+        }
+      }
+    },
+    "hll": {
+      "exact": {
+        "mean_seconds": 0.0022621526665413207,
+        "std_seconds": 0.0003114834492887807,
+        "runs_seconds": [
+          0.002612330999909318,
+          0.002015977001065039,
+          0.0021581499986496055
+        ],
+        "peak_memory_kib": 162.12109375
+      },
+      "sketch": {
+        "mean_seconds": 0.0433331796660544,
+        "std_seconds": 0.001292723672180472,
+        "runs_seconds": [
+          0.044697912999254186,
+          0.04212711299987859,
+          0.04317451299903041
+        ],
+        "peak_memory_kib": 18.4453125
+      },
+      "performance": {
+        "speedup": 0.05220370819714869,
+        "memory_saving_percent": 88.62250921620124
+      },
+      "accuracy": {
+        "comparisons": 30,
+        "mean_error_percent": 2.6264999560513336,
+        "median_error_percent": 1.836172179309434,
+        "max_error_percent": 16.666666666666664
+      }
+    }
+  },
+  {
+    "symbols": 100,
+    "synthetic_symbols": 85,
+    "events": 235063,
+    "windows": 286,
+    "kll": {
+      "exact": {
+        "mean_seconds": 0.053792593333128025,
+        "std_seconds": 0.0024551250245112254,
+        "runs_seconds": [
+          0.05446393599959265,
+          0.05107163100001344,
+          0.055842212999777985
+        ],
+        "peak_memory_kib": 313.4140625
+      },
+      "sketch": {
+        "mean_seconds": 1.0955068399998709,
+        "std_seconds": 0.183060487686723,
+        "runs_seconds": [
+          0.9278671629999735,
+          1.290833835999365,
+          1.067819521000274
+        ],
+        "peak_memory_kib": 224.8984375
+      },
+      "performance": {
+        "speedup": 0.04910292785861051,
+        "memory_saving_percent": 28.242391006306555
+      },
+      "accuracy": {
+        "price_p50": {
+          "comparisons": 286,
+          "mean_error_percent": 0.00015291442682071832,
+          "median_error_percent": 0.0,
+          "max_error_percent": 0.0017768735978369093
+        },
+        "price_p95": {
+          "comparisons": 286,
+          "mean_error_percent": 5.195183422982555e-05,
+          "median_error_percent": 0.0,
+          "max_error_percent": 0.0007264221529693164
+        },
+        "price_p99": {
+          "comparisons": 286,
+          "mean_error_percent": 0.0003417875086265894,
+          "median_error_percent": 0.0,
+          "max_error_percent": 0.0065437888537569
+        },
+        "size_p50": {
+          "comparisons": 286,
+          "mean_error_percent": 0.670962872579825,
+          "median_error_percent": 0.0,
+          "max_error_percent": 16.66666666666667
+        },
+        "size_p95": {
+          "comparisons": 286,
+          "mean_error_percent": 5.038793686743958,
+          "median_error_percent": 0.0,
+          "max_error_percent": 59.251753137716825
+        },
+        "size_p99": {
+          "comparisons": 286,
+          "mean_error_percent": 5.534113326547301,
+          "median_error_percent": 0.0,
+          "max_error_percent": 52.631045143733424
+        }
+      }
+    },
+    "hll": {
+      "exact": {
+        "mean_seconds": 0.011210216999340142,
+        "std_seconds": 0.001581953980773394,
+        "runs_seconds": [
+          0.010615174000122352,
+          0.010012070999437128,
+          0.013003405998460948
+        ],
+        "peak_memory_kib": 172.58203125
+      },
+      "sketch": {
+        "mean_seconds": 0.3007037693332677,
+        "std_seconds": 0.012224416480318998,
+        "runs_seconds": [
+          0.2967437009992864,
+          0.29095031500037294,
+          0.3144172920001438
+        ],
+        "peak_memory_kib": 29.296875
+      },
+      "performance": {
+        "speedup": 0.037279935080946534,
+        "memory_saving_percent": 83.0243769946357
+      },
+      "accuracy": {
+        "comparisons": 286,
+        "mean_error_percent": 2.5527332891301713,
+        "median_error_percent": 1.8867924528301887,
+        "max_error_percent": 16.666666666666664
+      }
+    }
+  },
+  {
+    "symbols": 500,
+    "synthetic_symbols": 485,
+    "events": 1212417,
+    "windows": 1432,
+    "kll": {
+      "exact": {
+        "mean_seconds": 0.26667092333324643,
+        "std_seconds": 0.002122386973357762,
+        "runs_seconds": [
+          0.2669595989991649,
+          0.26441897400036396,
+          0.2686341970002104
+        ],
+        "peak_memory_kib": 1131.84375
+      },
+      "sketch": {
+        "mean_seconds": 5.64263666433241,
+        "std_seconds": 1.2032293035600365,
+        "runs_seconds": [
+          5.069634662999306,
+          7.02527282399933,
+          4.833002505998593
+        ],
+        "peak_memory_kib": 1055.796875
+      },
+      "performance": {
+        "speedup": 0.04725998486113703,
+        "memory_saving_percent": 6.718849222783618
+      },
+      "accuracy": {
+        "price_p50": {
+          "comparisons": 1432,
+          "mean_error_percent": 0.0001561068704179798,
+          "median_error_percent": 0.0,
+          "max_error_percent": 0.0017768735978369093
+        },
+        "price_p95": {
+          "comparisons": 1432,
+          "mean_error_percent": 5.46960974270673e-05,
+          "median_error_percent": 0.0,
+          "max_error_percent": 0.0007264221529693164
+        },
+        "price_p99": {
+          "comparisons": 1432,
+          "mean_error_percent": 0.0003545390461806755,
+          "median_error_percent": 0.0,
+          "max_error_percent": 0.0065437888537569
+        },
+        "size_p50": {
+          "comparisons": 1432,
+          "mean_error_percent": 0.6392434463586943,
+          "median_error_percent": 0.0,
+          "max_error_percent": 16.66666666666667
+        },
+        "size_p95": {
+          "comparisons": 1432,
+          "mean_error_percent": 5.146817617564683,
+          "median_error_percent": 0.0,
+          "max_error_percent": 59.251753137716825
+        },
+        "size_p99": {
+          "comparisons": 1432,
+          "mean_error_percent": 5.695488790243415,
+          "median_error_percent": 0.0,
+          "max_error_percent": 52.631045143733424
+        }
+      }
+    },
+    "hll": {
+      "exact": {
+        "mean_seconds": 0.050005749333043546,
+        "std_seconds": 0.0007587353306182622,
+        "runs_seconds": [
+          0.050863553000453976,
+          0.04973114899985376,
+          0.0494225459988229
+        ],
+        "peak_memory_kib": 247.16796875
+      },
+      "sketch": {
+        "mean_seconds": 1.5981303209997957,
+        "std_seconds": 0.024383758166508902,
+        "runs_seconds": [
+          1.5773866570016253,
+          1.6249898139994912,
+          1.5920144919982704
+        ],
+        "peak_memory_kib": 132.7734375
+      },
+      "performance": {
+        "speedup": 0.03129015742706125,
+        "memory_saving_percent": 46.28210193599368
+      },
+      "accuracy": {
+        "comparisons": 1432,
+        "mean_error_percent": 2.5291299014205046,
+        "median_error_percent": 1.8867924528301887,
+        "max_error_percent": 16.666666666666664
+      }
+    }
+  }
+]

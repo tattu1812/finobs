@@ -127,6 +127,112 @@ class ReplayerTest(unittest.TestCase):
             with self.subTest(event_id=record["event_id"]):
                 self.assertEqual(record["event_id"], expected)
 
+    def test_shared_native_symbol_scaling(self):
+        records = load_raw_records(RAW_FIXTURE)
+
+        binance = next(
+            r for r in records if r["source"] == "binance"
+        )
+        coinbase = next(
+            r for r in records if r["source"] == "coinbase"
+        )
+
+        sample = [
+            dict(binance, symbol_native="SHAREDUSD"),
+            dict(coinbase, symbol_native="SHAREDUSD"),
+        ]
+
+        for scale in (10, 100, 500):
+            expanded, count = _expand_symbols(
+                sample, num_symbols=scale, seed=6
+            )
+
+            distinct = {
+                r["symbol_native"] for r in expanded
+            }
+
+            with self.subTest(scale=scale):
+                self.assertEqual(len(distinct), scale)
+                self.assertEqual(count, scale - 1)
+
+    def test_kraken_synthetic_symbol_format(self):
+        records = load_raw_records(RAW_FIXTURE)
+
+        expanded, _ = _expand_symbols(
+            records, num_symbols=100, seed=6
+        )
+
+        synthetic = [
+            r for r in expanded
+            if r["source"] == "kraken"
+            and r.get("transport", {}).get("is_synthetic")
+        ]
+
+        self.assertTrue(synthetic)
+
+        for record in synthetic:
+            with self.subTest(event_id=record["event_id"]):
+                self.assertRegex(
+                    record["symbol_native"],
+                    r"^[A-Z0-9]+/[A-Z0-9]+$",
+                )
+                self.assertEqual(
+                    record["payload"]["symbol"],
+                    record["symbol_native"],
+                )
+                self.assertEqual(
+                    record["symbol_canonical"],
+                    record["symbol_native"].replace("/", "-"),
+                )
+
+    def test_synthetic_payload_matches_native_symbol(self):
+        records = load_raw_records(RAW_FIXTURE)
+
+        symbol_keys = {
+            "binance": "s",
+            "coinbase": "product_id",
+            "kraken": "symbol",
+            "vnstock": "symbol",
+        }
+
+        for scale in (100, 500):
+            expanded, synthetic_count = _expand_symbols(
+                records,
+                num_symbols=scale,
+                seed=6,
+            )
+
+            synthetic = [
+                r for r in expanded
+                if r.get("transport", {}).get("is_synthetic")
+            ]
+
+            self.assertGreater(synthetic_count, 0)
+            self.assertTrue(synthetic)
+
+            mismatches = []
+
+            for record in synthetic:
+                key = symbol_keys.get(record["source"])
+
+                if key is None:
+                    continue
+
+                actual = record["payload"].get(key)
+                expected = record["symbol_native"]
+
+                if actual != expected:
+                    mismatches.append(
+                        (record["event_id"], actual, expected)
+                    )
+
+            with self.subTest(scale=scale):
+                self.assertEqual(
+                    len(mismatches),
+                    0,
+                    f"Payload mismatches: {mismatches[:3]}",
+                )
+
     def test_synthetic_symbol_scaling_and_official_csv(self):
         records = load_raw_records(RAW_FIXTURE)
         sink = DryRunSink(capture=True)

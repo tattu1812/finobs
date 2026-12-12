@@ -1,0 +1,4862 @@
+{
+  "seed": 6,
+  "workloads": {
+    "10": {
+      "symbols": 10,
+      "real_symbols": 10,
+      "synthetic_symbols": 0,
+      "total_events": 749969,
+      "synthetic_events": 0,
+      "plan": [
+        {
+          "source": "binance",
+          "symbol_native": "BTCUSDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": false,
+          "records": 272230
+        },
+        {
+          "source": "binance",
+          "symbol_native": "DOGEUSDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": false,
+          "records": 14523
+        },
+        {
+          "source": "binance",
+          "symbol_native": "ETHUSDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": false,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SOLUSDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": false,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "XRPUSDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": false,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "BTC-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": false,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "DOGE-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": false,
+          "records": 2401
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "ETH-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": false,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SOL-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": false,
+          "records": 13608
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "XRP-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": false,
+          "records": 13637
+        }
+      ]
+    },
+    "100": {
+      "symbols": 100,
+      "real_symbols": 20,
+      "synthetic_symbols": 80,
+      "total_events": 3792675,
+      "synthetic_events": 3034140,
+      "plan": [
+        {
+          "source": "binance",
+          "symbol_native": "ADAUSDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": false,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "ALGOUSDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": false,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "BTCUSDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": false,
+          "records": 272230
+        },
+        {
+          "source": "binance",
+          "symbol_native": "CELRUSDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": false,
+          "records": 103
+        },
+        {
+          "source": "binance",
+          "symbol_native": "DOGEUSDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": false,
+          "records": 14523
+        },
+        {
+          "source": "binance",
+          "symbol_native": "ETHUSDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": false,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "ONEUSDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": false,
+          "records": 204
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SOLUSDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": false,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "XRPUSDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": false,
+          "records": 18960
+        },
+        {
+          "source": "binance",
+          "symbol_native": "ZILUSDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": false,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "ADA-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": false,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "ALGO-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": false,
+          "records": 915
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "BAND-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": false,
+          "records": 210
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "BTC-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": false,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "CTSI-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": false,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "DOGE-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": false,
+          "records": 2401
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "ETH-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": false,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SKL-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": false,
+          "records": 45
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SOL-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": false,
+          "records": 13608
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "XRP-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": false,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH001USDT",
+          "symbol_canonical": "SYNTH001-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH002-USD",
+          "symbol_canonical": "SYNTH002-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH003USDT",
+          "symbol_canonical": "SYNTH003-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH004-USD",
+          "symbol_canonical": "SYNTH004-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH005-USD",
+          "symbol_canonical": "SYNTH005-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH006USDT",
+          "symbol_canonical": "SYNTH006-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH007-USD",
+          "symbol_canonical": "SYNTH007-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH008-USD",
+          "symbol_canonical": "SYNTH008-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH009-USD",
+          "symbol_canonical": "SYNTH009-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH010USDT",
+          "symbol_canonical": "SYNTH010-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH011USDT",
+          "symbol_canonical": "SYNTH011-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH012USDT",
+          "symbol_canonical": "SYNTH012-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH013-USD",
+          "symbol_canonical": "SYNTH013-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH014-USD",
+          "symbol_canonical": "SYNTH014-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH015USDT",
+          "symbol_canonical": "SYNTH015-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH016USDT",
+          "symbol_canonical": "SYNTH016-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH017USDT",
+          "symbol_canonical": "SYNTH017-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH018-USD",
+          "symbol_canonical": "SYNTH018-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH019USDT",
+          "symbol_canonical": "SYNTH019-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH020-USD",
+          "symbol_canonical": "SYNTH020-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH021USDT",
+          "symbol_canonical": "SYNTH021-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH022-USD",
+          "symbol_canonical": "SYNTH022-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH023USDT",
+          "symbol_canonical": "SYNTH023-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH024-USD",
+          "symbol_canonical": "SYNTH024-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH025-USD",
+          "symbol_canonical": "SYNTH025-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH026USDT",
+          "symbol_canonical": "SYNTH026-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH027-USD",
+          "symbol_canonical": "SYNTH027-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH028-USD",
+          "symbol_canonical": "SYNTH028-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH029-USD",
+          "symbol_canonical": "SYNTH029-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH030USDT",
+          "symbol_canonical": "SYNTH030-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH031USDT",
+          "symbol_canonical": "SYNTH031-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH032USDT",
+          "symbol_canonical": "SYNTH032-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH033-USD",
+          "symbol_canonical": "SYNTH033-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH034-USD",
+          "symbol_canonical": "SYNTH034-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH035USDT",
+          "symbol_canonical": "SYNTH035-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH036USDT",
+          "symbol_canonical": "SYNTH036-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH037USDT",
+          "symbol_canonical": "SYNTH037-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH038-USD",
+          "symbol_canonical": "SYNTH038-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH039USDT",
+          "symbol_canonical": "SYNTH039-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH040-USD",
+          "symbol_canonical": "SYNTH040-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH041USDT",
+          "symbol_canonical": "SYNTH041-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH042-USD",
+          "symbol_canonical": "SYNTH042-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH043USDT",
+          "symbol_canonical": "SYNTH043-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH044-USD",
+          "symbol_canonical": "SYNTH044-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH045-USD",
+          "symbol_canonical": "SYNTH045-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH046USDT",
+          "symbol_canonical": "SYNTH046-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH047-USD",
+          "symbol_canonical": "SYNTH047-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH048-USD",
+          "symbol_canonical": "SYNTH048-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH049-USD",
+          "symbol_canonical": "SYNTH049-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH050USDT",
+          "symbol_canonical": "SYNTH050-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH051USDT",
+          "symbol_canonical": "SYNTH051-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH052USDT",
+          "symbol_canonical": "SYNTH052-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH053-USD",
+          "symbol_canonical": "SYNTH053-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH054-USD",
+          "symbol_canonical": "SYNTH054-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH055USDT",
+          "symbol_canonical": "SYNTH055-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH056USDT",
+          "symbol_canonical": "SYNTH056-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH057USDT",
+          "symbol_canonical": "SYNTH057-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH058-USD",
+          "symbol_canonical": "SYNTH058-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH059USDT",
+          "symbol_canonical": "SYNTH059-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH060-USD",
+          "symbol_canonical": "SYNTH060-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH061USDT",
+          "symbol_canonical": "SYNTH061-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH062-USD",
+          "symbol_canonical": "SYNTH062-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH063USDT",
+          "symbol_canonical": "SYNTH063-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH064-USD",
+          "symbol_canonical": "SYNTH064-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH065-USD",
+          "symbol_canonical": "SYNTH065-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH066USDT",
+          "symbol_canonical": "SYNTH066-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH067-USD",
+          "symbol_canonical": "SYNTH067-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH068-USD",
+          "symbol_canonical": "SYNTH068-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH069-USD",
+          "symbol_canonical": "SYNTH069-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH070USDT",
+          "symbol_canonical": "SYNTH070-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH071USDT",
+          "symbol_canonical": "SYNTH071-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH072USDT",
+          "symbol_canonical": "SYNTH072-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH073-USD",
+          "symbol_canonical": "SYNTH073-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH074-USD",
+          "symbol_canonical": "SYNTH074-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH075USDT",
+          "symbol_canonical": "SYNTH075-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH076USDT",
+          "symbol_canonical": "SYNTH076-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH077USDT",
+          "symbol_canonical": "SYNTH077-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH078-USD",
+          "symbol_canonical": "SYNTH078-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH079USDT",
+          "symbol_canonical": "SYNTH079-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH080-USD",
+          "symbol_canonical": "SYNTH080-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        }
+      ]
+    },
+    "500": {
+      "symbols": 500,
+      "real_symbols": 20,
+      "synthetic_symbols": 480,
+      "total_events": 18963375,
+      "synthetic_events": 18204840,
+      "plan": [
+        {
+          "source": "binance",
+          "symbol_native": "ADAUSDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": false,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "ALGOUSDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": false,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "BTCUSDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": false,
+          "records": 272230
+        },
+        {
+          "source": "binance",
+          "symbol_native": "CELRUSDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": false,
+          "records": 103
+        },
+        {
+          "source": "binance",
+          "symbol_native": "DOGEUSDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": false,
+          "records": 14523
+        },
+        {
+          "source": "binance",
+          "symbol_native": "ETHUSDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": false,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "ONEUSDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": false,
+          "records": 204
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SOLUSDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": false,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "XRPUSDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": false,
+          "records": 18960
+        },
+        {
+          "source": "binance",
+          "symbol_native": "ZILUSDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": false,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "ADA-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": false,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "ALGO-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": false,
+          "records": 915
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "BAND-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": false,
+          "records": 210
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "BTC-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": false,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "CTSI-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": false,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "DOGE-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": false,
+          "records": 2401
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "ETH-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": false,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SKL-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": false,
+          "records": 45
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SOL-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": false,
+          "records": 13608
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "XRP-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": false,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH001USDT",
+          "symbol_canonical": "SYNTH001-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH002-USD",
+          "symbol_canonical": "SYNTH002-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH003USDT",
+          "symbol_canonical": "SYNTH003-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH004-USD",
+          "symbol_canonical": "SYNTH004-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH005-USD",
+          "symbol_canonical": "SYNTH005-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH006USDT",
+          "symbol_canonical": "SYNTH006-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH007-USD",
+          "symbol_canonical": "SYNTH007-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH008-USD",
+          "symbol_canonical": "SYNTH008-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH009-USD",
+          "symbol_canonical": "SYNTH009-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH010USDT",
+          "symbol_canonical": "SYNTH010-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH011USDT",
+          "symbol_canonical": "SYNTH011-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH012USDT",
+          "symbol_canonical": "SYNTH012-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH013-USD",
+          "symbol_canonical": "SYNTH013-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH014-USD",
+          "symbol_canonical": "SYNTH014-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH015USDT",
+          "symbol_canonical": "SYNTH015-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH016USDT",
+          "symbol_canonical": "SYNTH016-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH017USDT",
+          "symbol_canonical": "SYNTH017-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH018-USD",
+          "symbol_canonical": "SYNTH018-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH019USDT",
+          "symbol_canonical": "SYNTH019-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH020-USD",
+          "symbol_canonical": "SYNTH020-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH021USDT",
+          "symbol_canonical": "SYNTH021-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH022-USD",
+          "symbol_canonical": "SYNTH022-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH023USDT",
+          "symbol_canonical": "SYNTH023-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH024-USD",
+          "symbol_canonical": "SYNTH024-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH025-USD",
+          "symbol_canonical": "SYNTH025-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH026USDT",
+          "symbol_canonical": "SYNTH026-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH027-USD",
+          "symbol_canonical": "SYNTH027-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH028-USD",
+          "symbol_canonical": "SYNTH028-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH029-USD",
+          "symbol_canonical": "SYNTH029-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH030USDT",
+          "symbol_canonical": "SYNTH030-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH031USDT",
+          "symbol_canonical": "SYNTH031-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH032USDT",
+          "symbol_canonical": "SYNTH032-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH033-USD",
+          "symbol_canonical": "SYNTH033-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH034-USD",
+          "symbol_canonical": "SYNTH034-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH035USDT",
+          "symbol_canonical": "SYNTH035-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH036USDT",
+          "symbol_canonical": "SYNTH036-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH037USDT",
+          "symbol_canonical": "SYNTH037-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH038-USD",
+          "symbol_canonical": "SYNTH038-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH039USDT",
+          "symbol_canonical": "SYNTH039-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH040-USD",
+          "symbol_canonical": "SYNTH040-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH041USDT",
+          "symbol_canonical": "SYNTH041-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH042-USD",
+          "symbol_canonical": "SYNTH042-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH043USDT",
+          "symbol_canonical": "SYNTH043-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH044-USD",
+          "symbol_canonical": "SYNTH044-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH045-USD",
+          "symbol_canonical": "SYNTH045-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH046USDT",
+          "symbol_canonical": "SYNTH046-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH047-USD",
+          "symbol_canonical": "SYNTH047-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH048-USD",
+          "symbol_canonical": "SYNTH048-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH049-USD",
+          "symbol_canonical": "SYNTH049-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH050USDT",
+          "symbol_canonical": "SYNTH050-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH051USDT",
+          "symbol_canonical": "SYNTH051-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH052USDT",
+          "symbol_canonical": "SYNTH052-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH053-USD",
+          "symbol_canonical": "SYNTH053-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH054-USD",
+          "symbol_canonical": "SYNTH054-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH055USDT",
+          "symbol_canonical": "SYNTH055-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH056USDT",
+          "symbol_canonical": "SYNTH056-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH057USDT",
+          "symbol_canonical": "SYNTH057-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH058-USD",
+          "symbol_canonical": "SYNTH058-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH059USDT",
+          "symbol_canonical": "SYNTH059-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH060-USD",
+          "symbol_canonical": "SYNTH060-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH061USDT",
+          "symbol_canonical": "SYNTH061-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH062-USD",
+          "symbol_canonical": "SYNTH062-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH063USDT",
+          "symbol_canonical": "SYNTH063-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH064-USD",
+          "symbol_canonical": "SYNTH064-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH065-USD",
+          "symbol_canonical": "SYNTH065-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH066USDT",
+          "symbol_canonical": "SYNTH066-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH067-USD",
+          "symbol_canonical": "SYNTH067-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH068-USD",
+          "symbol_canonical": "SYNTH068-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH069-USD",
+          "symbol_canonical": "SYNTH069-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH070USDT",
+          "symbol_canonical": "SYNTH070-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH071USDT",
+          "symbol_canonical": "SYNTH071-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH072USDT",
+          "symbol_canonical": "SYNTH072-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH073-USD",
+          "symbol_canonical": "SYNTH073-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH074-USD",
+          "symbol_canonical": "SYNTH074-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH075USDT",
+          "symbol_canonical": "SYNTH075-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH076USDT",
+          "symbol_canonical": "SYNTH076-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH077USDT",
+          "symbol_canonical": "SYNTH077-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH078-USD",
+          "symbol_canonical": "SYNTH078-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH079USDT",
+          "symbol_canonical": "SYNTH079-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH080-USD",
+          "symbol_canonical": "SYNTH080-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH081USDT",
+          "symbol_canonical": "SYNTH081-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH082-USD",
+          "symbol_canonical": "SYNTH082-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH083USDT",
+          "symbol_canonical": "SYNTH083-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH084-USD",
+          "symbol_canonical": "SYNTH084-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH085-USD",
+          "symbol_canonical": "SYNTH085-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH086USDT",
+          "symbol_canonical": "SYNTH086-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH087-USD",
+          "symbol_canonical": "SYNTH087-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH088-USD",
+          "symbol_canonical": "SYNTH088-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH089-USD",
+          "symbol_canonical": "SYNTH089-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH090USDT",
+          "symbol_canonical": "SYNTH090-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH091USDT",
+          "symbol_canonical": "SYNTH091-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH092USDT",
+          "symbol_canonical": "SYNTH092-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH093-USD",
+          "symbol_canonical": "SYNTH093-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH094-USD",
+          "symbol_canonical": "SYNTH094-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH095USDT",
+          "symbol_canonical": "SYNTH095-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH096USDT",
+          "symbol_canonical": "SYNTH096-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH097USDT",
+          "symbol_canonical": "SYNTH097-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH098-USD",
+          "symbol_canonical": "SYNTH098-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH099USDT",
+          "symbol_canonical": "SYNTH099-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH100-USD",
+          "symbol_canonical": "SYNTH100-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH101USDT",
+          "symbol_canonical": "SYNTH101-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH102-USD",
+          "symbol_canonical": "SYNTH102-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH103USDT",
+          "symbol_canonical": "SYNTH103-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH104-USD",
+          "symbol_canonical": "SYNTH104-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH105-USD",
+          "symbol_canonical": "SYNTH105-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH106USDT",
+          "symbol_canonical": "SYNTH106-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH107-USD",
+          "symbol_canonical": "SYNTH107-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH108-USD",
+          "symbol_canonical": "SYNTH108-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH109-USD",
+          "symbol_canonical": "SYNTH109-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH110USDT",
+          "symbol_canonical": "SYNTH110-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH111USDT",
+          "symbol_canonical": "SYNTH111-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH112USDT",
+          "symbol_canonical": "SYNTH112-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH113-USD",
+          "symbol_canonical": "SYNTH113-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH114-USD",
+          "symbol_canonical": "SYNTH114-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH115USDT",
+          "symbol_canonical": "SYNTH115-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH116USDT",
+          "symbol_canonical": "SYNTH116-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH117USDT",
+          "symbol_canonical": "SYNTH117-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH118-USD",
+          "symbol_canonical": "SYNTH118-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH119USDT",
+          "symbol_canonical": "SYNTH119-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH120-USD",
+          "symbol_canonical": "SYNTH120-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH121USDT",
+          "symbol_canonical": "SYNTH121-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH122-USD",
+          "symbol_canonical": "SYNTH122-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH123USDT",
+          "symbol_canonical": "SYNTH123-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH124-USD",
+          "symbol_canonical": "SYNTH124-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH125-USD",
+          "symbol_canonical": "SYNTH125-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH126USDT",
+          "symbol_canonical": "SYNTH126-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH127-USD",
+          "symbol_canonical": "SYNTH127-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH128-USD",
+          "symbol_canonical": "SYNTH128-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH129-USD",
+          "symbol_canonical": "SYNTH129-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH130USDT",
+          "symbol_canonical": "SYNTH130-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH131USDT",
+          "symbol_canonical": "SYNTH131-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH132USDT",
+          "symbol_canonical": "SYNTH132-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH133-USD",
+          "symbol_canonical": "SYNTH133-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH134-USD",
+          "symbol_canonical": "SYNTH134-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH135USDT",
+          "symbol_canonical": "SYNTH135-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH136USDT",
+          "symbol_canonical": "SYNTH136-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH137USDT",
+          "symbol_canonical": "SYNTH137-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH138-USD",
+          "symbol_canonical": "SYNTH138-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH139USDT",
+          "symbol_canonical": "SYNTH139-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH140-USD",
+          "symbol_canonical": "SYNTH140-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH141USDT",
+          "symbol_canonical": "SYNTH141-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH142-USD",
+          "symbol_canonical": "SYNTH142-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH143USDT",
+          "symbol_canonical": "SYNTH143-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH144-USD",
+          "symbol_canonical": "SYNTH144-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH145-USD",
+          "symbol_canonical": "SYNTH145-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH146USDT",
+          "symbol_canonical": "SYNTH146-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH147-USD",
+          "symbol_canonical": "SYNTH147-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH148-USD",
+          "symbol_canonical": "SYNTH148-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH149-USD",
+          "symbol_canonical": "SYNTH149-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH150USDT",
+          "symbol_canonical": "SYNTH150-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH151USDT",
+          "symbol_canonical": "SYNTH151-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH152USDT",
+          "symbol_canonical": "SYNTH152-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH153-USD",
+          "symbol_canonical": "SYNTH153-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH154-USD",
+          "symbol_canonical": "SYNTH154-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH155USDT",
+          "symbol_canonical": "SYNTH155-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH156USDT",
+          "symbol_canonical": "SYNTH156-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH157USDT",
+          "symbol_canonical": "SYNTH157-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH158-USD",
+          "symbol_canonical": "SYNTH158-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH159USDT",
+          "symbol_canonical": "SYNTH159-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH160-USD",
+          "symbol_canonical": "SYNTH160-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH161USDT",
+          "symbol_canonical": "SYNTH161-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH162-USD",
+          "symbol_canonical": "SYNTH162-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH163USDT",
+          "symbol_canonical": "SYNTH163-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH164-USD",
+          "symbol_canonical": "SYNTH164-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH165-USD",
+          "symbol_canonical": "SYNTH165-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH166USDT",
+          "symbol_canonical": "SYNTH166-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH167-USD",
+          "symbol_canonical": "SYNTH167-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH168-USD",
+          "symbol_canonical": "SYNTH168-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH169-USD",
+          "symbol_canonical": "SYNTH169-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH170USDT",
+          "symbol_canonical": "SYNTH170-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH171USDT",
+          "symbol_canonical": "SYNTH171-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH172USDT",
+          "symbol_canonical": "SYNTH172-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH173-USD",
+          "symbol_canonical": "SYNTH173-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH174-USD",
+          "symbol_canonical": "SYNTH174-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH175USDT",
+          "symbol_canonical": "SYNTH175-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH176USDT",
+          "symbol_canonical": "SYNTH176-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH177USDT",
+          "symbol_canonical": "SYNTH177-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH178-USD",
+          "symbol_canonical": "SYNTH178-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH179USDT",
+          "symbol_canonical": "SYNTH179-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH180-USD",
+          "symbol_canonical": "SYNTH180-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH181USDT",
+          "symbol_canonical": "SYNTH181-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH182-USD",
+          "symbol_canonical": "SYNTH182-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH183USDT",
+          "symbol_canonical": "SYNTH183-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH184-USD",
+          "symbol_canonical": "SYNTH184-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH185-USD",
+          "symbol_canonical": "SYNTH185-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH186USDT",
+          "symbol_canonical": "SYNTH186-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH187-USD",
+          "symbol_canonical": "SYNTH187-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH188-USD",
+          "symbol_canonical": "SYNTH188-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH189-USD",
+          "symbol_canonical": "SYNTH189-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH190USDT",
+          "symbol_canonical": "SYNTH190-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH191USDT",
+          "symbol_canonical": "SYNTH191-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH192USDT",
+          "symbol_canonical": "SYNTH192-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH193-USD",
+          "symbol_canonical": "SYNTH193-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH194-USD",
+          "symbol_canonical": "SYNTH194-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH195USDT",
+          "symbol_canonical": "SYNTH195-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH196USDT",
+          "symbol_canonical": "SYNTH196-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH197USDT",
+          "symbol_canonical": "SYNTH197-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH198-USD",
+          "symbol_canonical": "SYNTH198-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH199USDT",
+          "symbol_canonical": "SYNTH199-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH200-USD",
+          "symbol_canonical": "SYNTH200-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH201USDT",
+          "symbol_canonical": "SYNTH201-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH202-USD",
+          "symbol_canonical": "SYNTH202-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH203USDT",
+          "symbol_canonical": "SYNTH203-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH204-USD",
+          "symbol_canonical": "SYNTH204-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH205-USD",
+          "symbol_canonical": "SYNTH205-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH206USDT",
+          "symbol_canonical": "SYNTH206-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH207-USD",
+          "symbol_canonical": "SYNTH207-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH208-USD",
+          "symbol_canonical": "SYNTH208-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH209-USD",
+          "symbol_canonical": "SYNTH209-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH210USDT",
+          "symbol_canonical": "SYNTH210-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH211USDT",
+          "symbol_canonical": "SYNTH211-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH212USDT",
+          "symbol_canonical": "SYNTH212-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH213-USD",
+          "symbol_canonical": "SYNTH213-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH214-USD",
+          "symbol_canonical": "SYNTH214-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH215USDT",
+          "symbol_canonical": "SYNTH215-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH216USDT",
+          "symbol_canonical": "SYNTH216-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH217USDT",
+          "symbol_canonical": "SYNTH217-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH218-USD",
+          "symbol_canonical": "SYNTH218-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH219USDT",
+          "symbol_canonical": "SYNTH219-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH220-USD",
+          "symbol_canonical": "SYNTH220-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH221USDT",
+          "symbol_canonical": "SYNTH221-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH222-USD",
+          "symbol_canonical": "SYNTH222-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH223USDT",
+          "symbol_canonical": "SYNTH223-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH224-USD",
+          "symbol_canonical": "SYNTH224-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH225-USD",
+          "symbol_canonical": "SYNTH225-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH226USDT",
+          "symbol_canonical": "SYNTH226-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH227-USD",
+          "symbol_canonical": "SYNTH227-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH228-USD",
+          "symbol_canonical": "SYNTH228-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH229-USD",
+          "symbol_canonical": "SYNTH229-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH230USDT",
+          "symbol_canonical": "SYNTH230-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH231USDT",
+          "symbol_canonical": "SYNTH231-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH232USDT",
+          "symbol_canonical": "SYNTH232-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH233-USD",
+          "symbol_canonical": "SYNTH233-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH234-USD",
+          "symbol_canonical": "SYNTH234-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH235USDT",
+          "symbol_canonical": "SYNTH235-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH236USDT",
+          "symbol_canonical": "SYNTH236-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH237USDT",
+          "symbol_canonical": "SYNTH237-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH238-USD",
+          "symbol_canonical": "SYNTH238-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH239USDT",
+          "symbol_canonical": "SYNTH239-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH240-USD",
+          "symbol_canonical": "SYNTH240-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH241USDT",
+          "symbol_canonical": "SYNTH241-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH242-USD",
+          "symbol_canonical": "SYNTH242-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH243USDT",
+          "symbol_canonical": "SYNTH243-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH244-USD",
+          "symbol_canonical": "SYNTH244-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH245-USD",
+          "symbol_canonical": "SYNTH245-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH246USDT",
+          "symbol_canonical": "SYNTH246-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH247-USD",
+          "symbol_canonical": "SYNTH247-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH248-USD",
+          "symbol_canonical": "SYNTH248-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH249-USD",
+          "symbol_canonical": "SYNTH249-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH250USDT",
+          "symbol_canonical": "SYNTH250-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH251USDT",
+          "symbol_canonical": "SYNTH251-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH252USDT",
+          "symbol_canonical": "SYNTH252-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH253-USD",
+          "symbol_canonical": "SYNTH253-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH254-USD",
+          "symbol_canonical": "SYNTH254-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH255USDT",
+          "symbol_canonical": "SYNTH255-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH256USDT",
+          "symbol_canonical": "SYNTH256-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH257USDT",
+          "symbol_canonical": "SYNTH257-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH258-USD",
+          "symbol_canonical": "SYNTH258-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH259USDT",
+          "symbol_canonical": "SYNTH259-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH260-USD",
+          "symbol_canonical": "SYNTH260-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH261USDT",
+          "symbol_canonical": "SYNTH261-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH262-USD",
+          "symbol_canonical": "SYNTH262-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH263USDT",
+          "symbol_canonical": "SYNTH263-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH264-USD",
+          "symbol_canonical": "SYNTH264-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH265-USD",
+          "symbol_canonical": "SYNTH265-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH266USDT",
+          "symbol_canonical": "SYNTH266-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH267-USD",
+          "symbol_canonical": "SYNTH267-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH268-USD",
+          "symbol_canonical": "SYNTH268-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH269-USD",
+          "symbol_canonical": "SYNTH269-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH270USDT",
+          "symbol_canonical": "SYNTH270-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH271USDT",
+          "symbol_canonical": "SYNTH271-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH272USDT",
+          "symbol_canonical": "SYNTH272-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH273-USD",
+          "symbol_canonical": "SYNTH273-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH274-USD",
+          "symbol_canonical": "SYNTH274-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH275USDT",
+          "symbol_canonical": "SYNTH275-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH276USDT",
+          "symbol_canonical": "SYNTH276-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH277USDT",
+          "symbol_canonical": "SYNTH277-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH278-USD",
+          "symbol_canonical": "SYNTH278-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH279USDT",
+          "symbol_canonical": "SYNTH279-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH280-USD",
+          "symbol_canonical": "SYNTH280-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH281USDT",
+          "symbol_canonical": "SYNTH281-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH282-USD",
+          "symbol_canonical": "SYNTH282-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH283USDT",
+          "symbol_canonical": "SYNTH283-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH284-USD",
+          "symbol_canonical": "SYNTH284-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH285-USD",
+          "symbol_canonical": "SYNTH285-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH286USDT",
+          "symbol_canonical": "SYNTH286-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH287-USD",
+          "symbol_canonical": "SYNTH287-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH288-USD",
+          "symbol_canonical": "SYNTH288-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH289-USD",
+          "symbol_canonical": "SYNTH289-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH290USDT",
+          "symbol_canonical": "SYNTH290-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH291USDT",
+          "symbol_canonical": "SYNTH291-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH292USDT",
+          "symbol_canonical": "SYNTH292-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH293-USD",
+          "symbol_canonical": "SYNTH293-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH294-USD",
+          "symbol_canonical": "SYNTH294-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH295USDT",
+          "symbol_canonical": "SYNTH295-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH296USDT",
+          "symbol_canonical": "SYNTH296-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH297USDT",
+          "symbol_canonical": "SYNTH297-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH298-USD",
+          "symbol_canonical": "SYNTH298-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH299USDT",
+          "symbol_canonical": "SYNTH299-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH300-USD",
+          "symbol_canonical": "SYNTH300-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH301USDT",
+          "symbol_canonical": "SYNTH301-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH302-USD",
+          "symbol_canonical": "SYNTH302-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH303USDT",
+          "symbol_canonical": "SYNTH303-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH304-USD",
+          "symbol_canonical": "SYNTH304-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH305-USD",
+          "symbol_canonical": "SYNTH305-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH306USDT",
+          "symbol_canonical": "SYNTH306-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH307-USD",
+          "symbol_canonical": "SYNTH307-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH308-USD",
+          "symbol_canonical": "SYNTH308-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH309-USD",
+          "symbol_canonical": "SYNTH309-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH310USDT",
+          "symbol_canonical": "SYNTH310-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH311USDT",
+          "symbol_canonical": "SYNTH311-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH312USDT",
+          "symbol_canonical": "SYNTH312-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH313-USD",
+          "symbol_canonical": "SYNTH313-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH314-USD",
+          "symbol_canonical": "SYNTH314-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH315USDT",
+          "symbol_canonical": "SYNTH315-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH316USDT",
+          "symbol_canonical": "SYNTH316-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH317USDT",
+          "symbol_canonical": "SYNTH317-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH318-USD",
+          "symbol_canonical": "SYNTH318-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH319USDT",
+          "symbol_canonical": "SYNTH319-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH320-USD",
+          "symbol_canonical": "SYNTH320-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH321USDT",
+          "symbol_canonical": "SYNTH321-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH322-USD",
+          "symbol_canonical": "SYNTH322-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH323USDT",
+          "symbol_canonical": "SYNTH323-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH324-USD",
+          "symbol_canonical": "SYNTH324-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH325-USD",
+          "symbol_canonical": "SYNTH325-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH326USDT",
+          "symbol_canonical": "SYNTH326-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH327-USD",
+          "symbol_canonical": "SYNTH327-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH328-USD",
+          "symbol_canonical": "SYNTH328-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH329-USD",
+          "symbol_canonical": "SYNTH329-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH330USDT",
+          "symbol_canonical": "SYNTH330-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH331USDT",
+          "symbol_canonical": "SYNTH331-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH332USDT",
+          "symbol_canonical": "SYNTH332-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH333-USD",
+          "symbol_canonical": "SYNTH333-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH334-USD",
+          "symbol_canonical": "SYNTH334-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH335USDT",
+          "symbol_canonical": "SYNTH335-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH336USDT",
+          "symbol_canonical": "SYNTH336-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH337USDT",
+          "symbol_canonical": "SYNTH337-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH338-USD",
+          "symbol_canonical": "SYNTH338-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH339USDT",
+          "symbol_canonical": "SYNTH339-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH340-USD",
+          "symbol_canonical": "SYNTH340-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH341USDT",
+          "symbol_canonical": "SYNTH341-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH342-USD",
+          "symbol_canonical": "SYNTH342-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH343USDT",
+          "symbol_canonical": "SYNTH343-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH344-USD",
+          "symbol_canonical": "SYNTH344-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH345-USD",
+          "symbol_canonical": "SYNTH345-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH346USDT",
+          "symbol_canonical": "SYNTH346-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH347-USD",
+          "symbol_canonical": "SYNTH347-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH348-USD",
+          "symbol_canonical": "SYNTH348-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH349-USD",
+          "symbol_canonical": "SYNTH349-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH350USDT",
+          "symbol_canonical": "SYNTH350-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH351USDT",
+          "symbol_canonical": "SYNTH351-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH352USDT",
+          "symbol_canonical": "SYNTH352-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH353-USD",
+          "symbol_canonical": "SYNTH353-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH354-USD",
+          "symbol_canonical": "SYNTH354-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH355USDT",
+          "symbol_canonical": "SYNTH355-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH356USDT",
+          "symbol_canonical": "SYNTH356-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH357USDT",
+          "symbol_canonical": "SYNTH357-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH358-USD",
+          "symbol_canonical": "SYNTH358-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH359USDT",
+          "symbol_canonical": "SYNTH359-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH360-USD",
+          "symbol_canonical": "SYNTH360-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH361USDT",
+          "symbol_canonical": "SYNTH361-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH362-USD",
+          "symbol_canonical": "SYNTH362-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH363USDT",
+          "symbol_canonical": "SYNTH363-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH364-USD",
+          "symbol_canonical": "SYNTH364-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH365-USD",
+          "symbol_canonical": "SYNTH365-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH366USDT",
+          "symbol_canonical": "SYNTH366-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH367-USD",
+          "symbol_canonical": "SYNTH367-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH368-USD",
+          "symbol_canonical": "SYNTH368-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH369-USD",
+          "symbol_canonical": "SYNTH369-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH370USDT",
+          "symbol_canonical": "SYNTH370-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH371USDT",
+          "symbol_canonical": "SYNTH371-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH372USDT",
+          "symbol_canonical": "SYNTH372-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH373-USD",
+          "symbol_canonical": "SYNTH373-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH374-USD",
+          "symbol_canonical": "SYNTH374-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH375USDT",
+          "symbol_canonical": "SYNTH375-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH376USDT",
+          "symbol_canonical": "SYNTH376-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH377USDT",
+          "symbol_canonical": "SYNTH377-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH378-USD",
+          "symbol_canonical": "SYNTH378-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH379USDT",
+          "symbol_canonical": "SYNTH379-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH380-USD",
+          "symbol_canonical": "SYNTH380-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH381USDT",
+          "symbol_canonical": "SYNTH381-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH382-USD",
+          "symbol_canonical": "SYNTH382-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH383USDT",
+          "symbol_canonical": "SYNTH383-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH384-USD",
+          "symbol_canonical": "SYNTH384-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH385-USD",
+          "symbol_canonical": "SYNTH385-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH386USDT",
+          "symbol_canonical": "SYNTH386-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH387-USD",
+          "symbol_canonical": "SYNTH387-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH388-USD",
+          "symbol_canonical": "SYNTH388-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH389-USD",
+          "symbol_canonical": "SYNTH389-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH390USDT",
+          "symbol_canonical": "SYNTH390-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH391USDT",
+          "symbol_canonical": "SYNTH391-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH392USDT",
+          "symbol_canonical": "SYNTH392-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH393-USD",
+          "symbol_canonical": "SYNTH393-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH394-USD",
+          "symbol_canonical": "SYNTH394-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH395USDT",
+          "symbol_canonical": "SYNTH395-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH396USDT",
+          "symbol_canonical": "SYNTH396-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH397USDT",
+          "symbol_canonical": "SYNTH397-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH398-USD",
+          "symbol_canonical": "SYNTH398-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH399USDT",
+          "symbol_canonical": "SYNTH399-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH400-USD",
+          "symbol_canonical": "SYNTH400-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH401USDT",
+          "symbol_canonical": "SYNTH401-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH402-USD",
+          "symbol_canonical": "SYNTH402-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH403USDT",
+          "symbol_canonical": "SYNTH403-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH404-USD",
+          "symbol_canonical": "SYNTH404-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH405-USD",
+          "symbol_canonical": "SYNTH405-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH406USDT",
+          "symbol_canonical": "SYNTH406-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH407-USD",
+          "symbol_canonical": "SYNTH407-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH408-USD",
+          "symbol_canonical": "SYNTH408-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH409-USD",
+          "symbol_canonical": "SYNTH409-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH410USDT",
+          "symbol_canonical": "SYNTH410-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH411USDT",
+          "symbol_canonical": "SYNTH411-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH412USDT",
+          "symbol_canonical": "SYNTH412-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH413-USD",
+          "symbol_canonical": "SYNTH413-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH414-USD",
+          "symbol_canonical": "SYNTH414-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH415USDT",
+          "symbol_canonical": "SYNTH415-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH416USDT",
+          "symbol_canonical": "SYNTH416-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH417USDT",
+          "symbol_canonical": "SYNTH417-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH418-USD",
+          "symbol_canonical": "SYNTH418-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH419USDT",
+          "symbol_canonical": "SYNTH419-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH420-USD",
+          "symbol_canonical": "SYNTH420-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH421USDT",
+          "symbol_canonical": "SYNTH421-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH422-USD",
+          "symbol_canonical": "SYNTH422-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH423USDT",
+          "symbol_canonical": "SYNTH423-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH424-USD",
+          "symbol_canonical": "SYNTH424-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH425-USD",
+          "symbol_canonical": "SYNTH425-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH426USDT",
+          "symbol_canonical": "SYNTH426-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH427-USD",
+          "symbol_canonical": "SYNTH427-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH428-USD",
+          "symbol_canonical": "SYNTH428-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH429-USD",
+          "symbol_canonical": "SYNTH429-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH430USDT",
+          "symbol_canonical": "SYNTH430-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH431USDT",
+          "symbol_canonical": "SYNTH431-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH432USDT",
+          "symbol_canonical": "SYNTH432-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH433-USD",
+          "symbol_canonical": "SYNTH433-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH434-USD",
+          "symbol_canonical": "SYNTH434-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH435USDT",
+          "symbol_canonical": "SYNTH435-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH436USDT",
+          "symbol_canonical": "SYNTH436-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH437USDT",
+          "symbol_canonical": "SYNTH437-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH438-USD",
+          "symbol_canonical": "SYNTH438-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH439USDT",
+          "symbol_canonical": "SYNTH439-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH440-USD",
+          "symbol_canonical": "SYNTH440-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH441USDT",
+          "symbol_canonical": "SYNTH441-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH442-USD",
+          "symbol_canonical": "SYNTH442-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH443USDT",
+          "symbol_canonical": "SYNTH443-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH444-USD",
+          "symbol_canonical": "SYNTH444-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH445-USD",
+          "symbol_canonical": "SYNTH445-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH446USDT",
+          "symbol_canonical": "SYNTH446-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH447-USD",
+          "symbol_canonical": "SYNTH447-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH448-USD",
+          "symbol_canonical": "SYNTH448-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH449-USD",
+          "symbol_canonical": "SYNTH449-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH450USDT",
+          "symbol_canonical": "SYNTH450-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH451USDT",
+          "symbol_canonical": "SYNTH451-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH452USDT",
+          "symbol_canonical": "SYNTH452-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH453-USD",
+          "symbol_canonical": "SYNTH453-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH454-USD",
+          "symbol_canonical": "SYNTH454-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH455USDT",
+          "symbol_canonical": "SYNTH455-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH456USDT",
+          "symbol_canonical": "SYNTH456-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH457USDT",
+          "symbol_canonical": "SYNTH457-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH458-USD",
+          "symbol_canonical": "SYNTH458-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH459USDT",
+          "symbol_canonical": "SYNTH459-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH460-USD",
+          "symbol_canonical": "SYNTH460-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH461USDT",
+          "symbol_canonical": "SYNTH461-USDT",
+          "template": "binance:DOGEUSDT",
+          "is_synthetic": true,
+          "records": 14523
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH462-USD",
+          "symbol_canonical": "SYNTH462-USD",
+          "template": "coinbase:BAND-USD",
+          "is_synthetic": true,
+          "records": 210
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH463USDT",
+          "symbol_canonical": "SYNTH463-USDT",
+          "template": "binance:ONEUSDT",
+          "is_synthetic": true,
+          "records": 204
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH464-USD",
+          "symbol_canonical": "SYNTH464-USD",
+          "template": "coinbase:ETH-USD",
+          "is_synthetic": true,
+          "records": 25069
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH465-USD",
+          "symbol_canonical": "SYNTH465-USD",
+          "template": "coinbase:SKL-USD",
+          "is_synthetic": true,
+          "records": 45
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH466USDT",
+          "symbol_canonical": "SYNTH466-USDT",
+          "template": "binance:CELRUSDT",
+          "is_synthetic": true,
+          "records": 103
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH467-USD",
+          "symbol_canonical": "SYNTH467-USD",
+          "template": "coinbase:BTC-USD",
+          "is_synthetic": true,
+          "records": 224461
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH468-USD",
+          "symbol_canonical": "SYNTH468-USD",
+          "template": "coinbase:CTSI-USD",
+          "is_synthetic": true,
+          "records": 9
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH469-USD",
+          "symbol_canonical": "SYNTH469-USD",
+          "template": "coinbase:ALGO-USD",
+          "is_synthetic": true,
+          "records": 915
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH470USDT",
+          "symbol_canonical": "SYNTH470-USDT",
+          "template": "binance:ETHUSDT",
+          "is_synthetic": true,
+          "records": 138986
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH471USDT",
+          "symbol_canonical": "SYNTH471-USDT",
+          "template": "binance:SOLUSDT",
+          "is_synthetic": true,
+          "records": 26094
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH472USDT",
+          "symbol_canonical": "SYNTH472-USDT",
+          "template": "binance:ZILUSDT",
+          "is_synthetic": true,
+          "records": 139
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH473-USD",
+          "symbol_canonical": "SYNTH473-USD",
+          "template": "coinbase:ADA-USD",
+          "is_synthetic": true,
+          "records": 2192
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH474-USD",
+          "symbol_canonical": "SYNTH474-USD",
+          "template": "coinbase:XRP-USD",
+          "is_synthetic": true,
+          "records": 13637
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH475USDT",
+          "symbol_canonical": "SYNTH475-USDT",
+          "template": "binance:ADAUSDT",
+          "is_synthetic": true,
+          "records": 2735
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH476USDT",
+          "symbol_canonical": "SYNTH476-USDT",
+          "template": "binance:ALGOUSDT",
+          "is_synthetic": true,
+          "records": 2014
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH477USDT",
+          "symbol_canonical": "SYNTH477-USDT",
+          "template": "binance:XRPUSDT",
+          "is_synthetic": true,
+          "records": 18960
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH478-USD",
+          "symbol_canonical": "SYNTH478-USD",
+          "template": "coinbase:DOGE-USD",
+          "is_synthetic": true,
+          "records": 2401
+        },
+        {
+          "source": "binance",
+          "symbol_native": "SYNTH479USDT",
+          "symbol_canonical": "SYNTH479-USDT",
+          "template": "binance:BTCUSDT",
+          "is_synthetic": true,
+          "records": 272230
+        },
+        {
+          "source": "coinbase",
+          "symbol_native": "SYNTH480-USD",
+          "symbol_canonical": "SYNTH480-USD",
+          "template": "coinbase:SOL-USD",
+          "is_synthetic": true,
+          "records": 13608
+        }
+      ]
+    }
+  }
+}

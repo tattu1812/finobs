@@ -1,0 +1,86 @@
+[
+  {
+    "scenario": "FT02",
+    "fault_type": "FT02_volume_loss",
+    "source": "binance",
+    "symbol": "BTCUSDT",
+    "events_before": 272230,
+    "events_after": 266740,
+    "baseline_observations": 495,
+    "fault_observations": 495,
+    "changed_observations": 16,
+    "changed_metrics": [
+      "ingest_delay_p95_ms",
+      "last_live_trade_age_seconds",
+      "trade_count_1m",
+      "trade_id_gap_missing_1m"
+    ],
+    "expected_metric": "trade_count_1m",
+    "ground_truth": {
+      "fault_type": "FT02_volume_loss",
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "affected_asset": "finobs:raw.binance.trade",
+      "start_ts": "2026-12-05T12:05:00.000Z",
+      "end_ts": "2026-12-05T12:10:00.000Z",
+      "seed": 42,
+      "affected_records": 18442
+    },
+    "elapsed_s": 45.932
+  },
+  {
+    "scenario": "FT03",
+    "fault_type": "FT03_duplicate_events",
+    "source": "binance",
+    "symbol": "BTCUSDT",
+    "events_before": 272230,
+    "events_after": 276762,
+    "baseline_observations": 495,
+    "fault_observations": 495,
+    "changed_observations": 3,
+    "changed_metrics": [
+      "trade_id_duplicate_count_1m"
+    ],
+    "expected_metric": "trade_id_duplicate_count_1m",
+    "ground_truth": {
+      "fault_type": "FT03_duplicate_events",
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "affected_asset": "finobs:raw.binance.trade",
+      "start_ts": "2026-12-05T12:05:00.000Z",
+      "end_ts": "2026-12-05T12:08:00.000Z",
+      "seed": 42,
+      "affected_records": 11316
+    },
+    "elapsed_s": 47.312
+  },
+  {
+    "scenario": "FT06",
+    "fault_type": "FT06_clock_skew",
+    "source": "coinbase",
+    "symbol": "BTC-USD",
+    "events_before": 224461,
+    "events_after": 224461,
+    "baseline_observations": 495,
+    "fault_observations": 495,
+    "changed_observations": 15,
+    "changed_metrics": [
+      "close_price",
+      "ingest_delay_p95_ms",
+      "last_live_trade_age_seconds",
+      "trade_count_1m"
+    ],
+    "expected_metric": "ingest_delay_p95_ms",
+    "ground_truth": {
+      "fault_type": "FT06_clock_skew",
+      "source": "coinbase",
+      "symbol": "BTC-USD",
+      "affected_asset": "finobs:raw.coinbase.trade",
+      "start_ts": "2026-12-05T12:05:00.000Z",
+      "end_ts": "2026-12-05T12:08:00.000Z",
+      "seed": 42,
+      "affected_records": 14250
+    },
+    "elapsed_s": 55.906
+  }
+]

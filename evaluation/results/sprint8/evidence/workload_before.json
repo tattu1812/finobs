@@ -1,0 +1,41 @@
+[
+  {
+    "scale": 10,
+    "events": 33961,
+    "distinct_native_symbols": 10,
+    "synthetic_symbols": 0,
+    "events_by_source": {
+      "binance": 21271,
+      "coinbase": 12690
+    },
+    "payload_symbol_mismatches": 0,
+    "sketch_groups": 30,
+    "sketch_input_sha256": "03c62987273900a7123fd726dcab3d1d5e3b7aecbc6234cf21edf745490fd09a"
+  },
+  {
+    "scale": 100,
+    "events": 235063,
+    "distinct_native_symbols": 100,
+    "synthetic_symbols": 85,
+    "events_by_source": {
+      "binance": 152233,
+      "coinbase": 82830
+    },
+    "payload_symbol_mismatches": 198386,
+    "sketch_groups": 286,
+    "sketch_input_sha256": "514617d82ae32f63579349ddb19e9b19c868e1c74430e4d453dee8174dae8544"
+  },
+  {
+    "scale": 500,
+    "events": 1212417,
+    "distinct_native_symbols": 500,
+    "synthetic_symbols": 485,
+    "events_by_source": {
+      "binance": 764801,
+      "coinbase": 447616
+    },
+    "payload_symbol_mismatches": 1175740,
+    "sketch_groups": 1432,
+    "sketch_input_sha256": "259d9f35c5ec3b9c9981e581106991246b0774e36c258623c2f918ed996f5a5e"
+  }
+]

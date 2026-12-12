@@ -1,0 +1,30 @@
+{
+  "snapshot_id": 194418672198530857,
+  "window_start": "2026-12-05T12:00:00+00:00",
+  "window_end": "2026-12-05T12:03:00+00:00",
+  "candidate_files": 6,
+  "total_rows_read": 48038,
+  "outside_window": 11361,
+  "selected_records": 36677,
+  "duplicate_event_ids": 0,
+  "unique_native_symbols": 15,
+  "unique_source_symbol_pairs": 15,
+  "unique_canonical_symbols": 15,
+  "records_by_source": {
+    "coinbase": 13533,
+    "binance": 23144
+  },
+  "symbols_by_source": {
+    "coinbase": 7,
+    "binance": 8
+  },
+  "records_by_minute": {
+    "2026-12-05 12:00": 12537,
+    "2026-12-05 12:01": 11845,
+    "2026-12-05 12:02": 12295
+  },
+  "first_ingest_time": "2026-12-05T12:00:00.050Z",
+  "last_ingest_time": "2026-12-05T12:02:59.999Z",
+  "output_bytes": 711871,
+  "sha256": "a5ed818cbfc4788ff43a0de30169cee08609460eaa849b6c98ec4d8728776884"
+}

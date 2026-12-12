@@ -1,0 +1,104 @@
+[
+  {
+    "symbols": 10,
+    "replay_eps": {
+      "before": 11470,
+      "after": 7522.6667,
+      "change_percent": -34.4144
+    },
+    "replay_peak_ram_mb": {
+      "before": 1.0,
+      "after": 1.0,
+      "change_percent": 0.0
+    },
+    "features_s": {
+      "before": 2.0367,
+      "after": 3.9833,
+      "change_percent": 95.5762
+    },
+    "detectors_s": {
+      "before": 0.0133,
+      "after": 0.0133,
+      "change_percent": 0.0
+    },
+    "processing_s_per_data_minute": {
+      "before": 0.6827,
+      "after": 1.3317,
+      "change_percent": 95.0637
+    },
+    "detector_peak_ram_mb": {
+      "before": 6.8,
+      "after": 6.8,
+      "change_percent": 0.0
+    },
+    "processing_budget_percent": 2.2195
+  },
+  {
+    "symbols": 100,
+    "replay_eps": {
+      "before": 11656.3333,
+      "after": 8533,
+      "change_percent": -26.7952
+    },
+    "replay_peak_ram_mb": {
+      "before": 7.3,
+      "after": 7.3,
+      "change_percent": 0.0
+    },
+    "features_s": {
+      "before": 12.9133,
+      "after": 17.3167,
+      "change_percent": 34.0997
+    },
+    "detectors_s": {
+      "before": 0.03,
+      "after": 0.03,
+      "change_percent": 0.0
+    },
+    "processing_s_per_data_minute": {
+      "before": 4.3143,
+      "after": 5.783,
+      "change_percent": 34.0426
+    },
+    "detector_peak_ram_mb": {
+      "before": 31.4,
+      "after": 31.4,
+      "change_percent": 0.0
+    },
+    "processing_budget_percent": 9.6383
+  },
+  {
+    "symbols": 500,
+    "replay_eps": {
+      "before": 11528,
+      "after": 8433.6667,
+      "change_percent": -26.8419
+    },
+    "replay_peak_ram_mb": {
+      "before": 38.0,
+      "after": 38.0,
+      "change_percent": 0.0
+    },
+    "features_s": {
+      "before": 65.5833,
+      "after": 89.7667,
+      "change_percent": 36.8743
+    },
+    "detectors_s": {
+      "before": 0.09,
+      "after": 0.1233,
+      "change_percent": 37.0
+    },
+    "processing_s_per_data_minute": {
+      "before": 21.8913,
+      "after": 29.9643,
+      "change_percent": 36.8777
+    },
+    "detector_peak_ram_mb": {
+      "before": 153.0,
+      "after": 153.0,
+      "change_percent": 0.0
+    },
+    "processing_budget_percent": 49.9405
+  }
+]

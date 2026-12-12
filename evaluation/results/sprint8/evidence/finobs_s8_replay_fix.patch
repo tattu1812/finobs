@@ -1,0 +1,192 @@
+diff --git a/infra/replay/replayer.py b/infra/replay/replayer.py
+index 2f57eab..4e67e2e 100644
+--- a/infra/replay/replayer.py
++++ b/infra/replay/replayer.py
+@@ -287,11 +287,31 @@ def _expand_symbols(
+     base_symbols = existing.copy()
+     rng.shuffle(base_symbols)
+ 
++    sources_by_symbol = {}
++    for record in records:
++        sources_by_symbol.setdefault(
++            record["symbol_native"], set()
++        ).add(record["source"])
++
++    sources_by_symbol = {
++        symbol: sorted(sources)
++        for symbol, sources in sources_by_symbol.items()
++    }
++
+     for i in range(1, synth_count + 1):
+         base_sym = base_symbols[(i - 1) % len(base_symbols)]
+ 
++        # Một synthetic symbol chỉ nhân bản từ một source.
++        sources = sources_by_symbol[base_sym]
++        base_source = sources[
++            ((i - 1) // len(base_symbols)) % len(sources)
++        ]
++
+         for orig in records:
+-            if orig["symbol_native"] != base_sym:
++            if (
++                orig["symbol_native"] != base_sym
++                or orig["source"] != base_source
++            ):
+                 continue
+ 
+             clone = copy.deepcopy(orig)
+@@ -300,11 +320,12 @@ def _expand_symbols(
+             src = clone["source"]
+ 
+             # Sinh symbol theo đúng định dạng của từng sàn
+-            synth_native = (
+-                f"SYNTH{i:03d}USDT"
+-                if src == "binance"
+-                else f"SYNTH{i:03d}-USD"
+-            )
++            if src == "binance":
++                synth_native = f"SYNTH{i:03d}USDT"
++            elif src == "kraken":
++                synth_native = f"SYNTH{i:03d}/USD"
++            else:
++                synth_native = f"SYNTH{i:03d}-USD"
+ 
+             synth_canon = (
+                 f"SYNTH{i:03d}-USDT"
+@@ -315,6 +336,19 @@ def _expand_symbols(
+             clone["symbol_native"] = synth_native
+             clone["symbol_canonical"] = synth_canon
+ 
++            # Đồng bộ symbol trong payload với envelope.
++            payload_symbol_key = {
++                "binance": "s",
++                "coinbase": "product_id",
++                "kraken": "symbol",
++                "vnstock": "symbol",
++            }.get(src)
++
++            if payload_symbol_key is not None:
++                payload = clone.get("payload")
++                if isinstance(payload, dict):
++                    payload[payload_symbol_key] = synth_native
++
+             clone["event_id"] = (
+                 f"{src}:{synth_native}:{clone['sequence']}"
+             )
+diff --git a/tests/test_replay.py b/tests/test_replay.py
+index 34de9ec..e59595d 100644
+--- a/tests/test_replay.py
++++ b/tests/test_replay.py
+@@ -127,6 +127,112 @@ class ReplayerTest(unittest.TestCase):
+             with self.subTest(event_id=record["event_id"]):
+                 self.assertEqual(record["event_id"], expected)
+ 
++    def test_shared_native_symbol_scaling(self):
++        records = load_raw_records(RAW_FIXTURE)
++
++        binance = next(
++            r for r in records if r["source"] == "binance"
++        )
++        coinbase = next(
++            r for r in records if r["source"] == "coinbase"
++        )
++
++        sample = [
++            dict(binance, symbol_native="SHAREDUSD"),
++            dict(coinbase, symbol_native="SHAREDUSD"),
++        ]
++
++        for scale in (10, 100, 500):
++            expanded, count = _expand_symbols(
++                sample, num_symbols=scale, seed=6
++            )
++
++            distinct = {
++                r["symbol_native"] for r in expanded
++            }
++
++            with self.subTest(scale=scale):
++                self.assertEqual(len(distinct), scale)
++                self.assertEqual(count, scale - 1)
++
++    def test_kraken_synthetic_symbol_format(self):
++        records = load_raw_records(RAW_FIXTURE)
++
++        expanded, _ = _expand_symbols(
++            records, num_symbols=100, seed=6
++        )
++
++        synthetic = [
++            r for r in expanded
++            if r["source"] == "kraken"
++            and r.get("transport", {}).get("is_synthetic")
++        ]
++
++        self.assertTrue(synthetic)
++
++        for record in synthetic:
++            with self.subTest(event_id=record["event_id"]):
++                self.assertRegex(
++                    record["symbol_native"],
++                    r"^[A-Z0-9]+/[A-Z0-9]+$",
++                )
++                self.assertEqual(
++                    record["payload"]["symbol"],
++                    record["symbol_native"],
++                )
++                self.assertEqual(
++                    record["symbol_canonical"],
++                    record["symbol_native"].replace("/", "-"),
++                )
++
++    def test_synthetic_payload_matches_native_symbol(self):
++        records = load_raw_records(RAW_FIXTURE)
++
++        symbol_keys = {
++            "binance": "s",
++            "coinbase": "product_id",
++            "kraken": "symbol",
++            "vnstock": "symbol",
++        }
++
++        for scale in (100, 500):
++            expanded, synthetic_count = _expand_symbols(
++                records,
++                num_symbols=scale,
++                seed=6,
++            )
++
++            synthetic = [
++                r for r in expanded
++                if r.get("transport", {}).get("is_synthetic")
++            ]
++
++            self.assertGreater(synthetic_count, 0)
++            self.assertTrue(synthetic)
++
++            mismatches = []
++
++            for record in synthetic:
++                key = symbol_keys.get(record["source"])
++
++                if key is None:
++                    continue
++
++                actual = record["payload"].get(key)
++                expected = record["symbol_native"]
++
++                if actual != expected:
++                    mismatches.append(
++                        (record["event_id"], actual, expected)
++                    )
++
++            with self.subTest(scale=scale):
++                self.assertEqual(
++                    len(mismatches),
++                    0,
++                    f"Payload mismatches: {mismatches[:3]}",
++                )
++
+     def test_synthetic_symbol_scaling_and_official_csv(self):
+         records = load_raw_records(RAW_FIXTURE)
+         sink = DryRunSink(capture=True)

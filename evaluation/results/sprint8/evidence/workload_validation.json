@@ -1,0 +1,44 @@
+[
+  {
+    "requested_symbols": 10,
+    "actual_symbols": 10,
+    "real_symbols": 10,
+    "synthetic_symbols": 0,
+    "total_events": 33961,
+    "synthetic_events": 0,
+    "source_mismatches": 0,
+    "duplicate_event_ids": 0,
+    "events_by_source": {
+      "binance": 21271,
+      "coinbase": 12690
+    }
+  },
+  {
+    "requested_symbols": 100,
+    "actual_symbols": 100,
+    "real_symbols": 15,
+    "synthetic_symbols": 85,
+    "total_events": 235063,
+    "synthetic_events": 198386,
+    "source_mismatches": 0,
+    "duplicate_event_ids": 0,
+    "events_by_source": {
+      "binance": 152233,
+      "coinbase": 82830
+    }
+  },
+  {
+    "requested_symbols": 500,
+    "actual_symbols": 500,
+    "real_symbols": 15,
+    "synthetic_symbols": 485,
+    "total_events": 1212417,
+    "synthetic_events": 1175740,
+    "source_mismatches": 0,
+    "duplicate_event_ids": 0,
+    "events_by_source": {
+      "binance": 764801,
+      "coinbase": 447616
+    }
+  }
+]
