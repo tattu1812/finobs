@@ -1,0 +1,193 @@
+tuning:
+- S1000_binance_stale_btc
+- S1001_coinbase_stale_btc
+- S1002_binance_stale_btc
+- S1003_coinbase_stale_btc
+- S1004_binance_stale_btc
+- S1005_coinbase_stale_btc
+- S1010_coinbase_dup_btc
+- S1011_binance_dup_btc
+- S1012_coinbase_dup_btc
+- S1013_binance_dup_btc
+- S1014_coinbase_dup_btc
+- S1015_binance_dup_btc
+- S1020_binance_replay_btc
+- S1021_coinbase_replay_btc
+- S1022_binance_replay_btc
+- S1023_coinbase_replay_btc
+- S1024_binance_replay_btc
+- S1025_coinbase_replay_btc
+- S1030_coinbase_late_btc
+- S1031_binance_late_btc
+- S1032_coinbase_late_btc
+- S1033_binance_late_btc
+- S1034_coinbase_late_btc
+- S1035_binance_late_btc
+- S1040_binance_skew_btc
+- S1041_coinbase_skew_btc
+- S1042_binance_skew_btc
+- S1043_coinbase_skew_btc
+- S1044_binance_skew_btc
+- S1045_coinbase_skew_btc
+- S1050_coinbase_schema_btc
+- S1051_binance_schema_btc
+- S1052_coinbase_schema_btc
+- S1053_binance_schema_btc
+- S1054_coinbase_schema_btc
+- S1055_binance_schema_btc
+- S1060_binance_precision_btc
+- S1061_coinbase_precision_btc
+- S1062_binance_precision_btc
+- S1063_coinbase_precision_btc
+- S1064_binance_precision_btc
+- S1065_coinbase_precision_btc
+- S1070_coinbase_x1000_btc
+- S1071_binance_x1000_btc
+- S1072_coinbase_x1000_btc
+- S1073_binance_x1000_btc
+- S1074_coinbase_x1000_btc
+- S1075_binance_x1000_btc
+- S1080_binance_mismatch_btc
+- S1081_coinbase_mismatch_btc
+- S1082_binance_mismatch_btc
+- S1083_coinbase_mismatch_btc
+- S1084_binance_mismatch_btc
+- S1085_coinbase_mismatch_btc
+- S1090_coinbase_null_btc
+- S1091_binance_null_btc
+- S1092_coinbase_null_btc
+- S1093_binance_null_btc
+- S1094_coinbase_null_btc
+- S1095_binance_null_btc
+- S1100_control_binance_btc
+- S1101_control_coinbase_btc
+- S1102_control_binance_btc
+- S1103_control_coinbase_btc
+- S1104_control_binance_btc
+- S1105_control_coinbase_btc
+- S1106_control_binance_btc
+- S1107_control_coinbase_btc
+- S1108_control_binance_btc
+- S1109_control_coinbase_btc
+- S1110_control_binance_btc
+eval:
+- S1006_binance_stale_eth
+- S1007_coinbase_stale_eth
+- S1008_binance_stale_btc
+- S1009_coinbase_stale_btc
+- S1016_coinbase_dup_btc
+- S1017_binance_dup_btc
+- S1018_coinbase_dup_eth
+- S1019_binance_dup_eth
+- S1026_binance_replay_eth
+- S1027_coinbase_replay_eth
+- S1028_binance_replay_btc
+- S1029_coinbase_replay_btc
+- S1036_coinbase_late_btc
+- S1037_binance_late_btc
+- S1038_coinbase_late_eth
+- S1039_binance_late_eth
+- S1046_binance_skew_eth
+- S1047_coinbase_skew_eth
+- S1048_binance_skew_btc
+- S1049_coinbase_skew_btc
+- S1056_coinbase_schema_btc
+- S1057_binance_schema_btc
+- S1058_coinbase_schema_eth
+- S1059_binance_schema_eth
+- S1066_binance_precision_eth
+- S1067_coinbase_precision_eth
+- S1068_binance_precision_btc
+- S1069_coinbase_precision_btc
+- S1076_coinbase_x1000_btc
+- S1077_binance_x1000_btc
+- S1078_coinbase_x1000_eth
+- S1079_binance_x1000_eth
+- S1086_binance_mismatch_eth
+- S1087_coinbase_mismatch_eth
+- S1088_binance_mismatch_btc
+- S1089_coinbase_mismatch_btc
+- S1096_coinbase_null_btc
+- S1097_binance_null_btc
+- S1098_coinbase_null_eth
+- S1099_binance_null_eth
+- S1111_control_binance_btc
+- S1112_control_coinbase_btc
+- S1113_control_binance_eth
+- S1114_control_coinbase_eth
+- S1115_control_binance_btc
+- S1116_control_coinbase_btc
+- S1117_control_binance_eth
+- S1118_control_coinbase_eth
+- S1119_control_binance_btc
+- S1120_control_coinbase_btc
+- S1121_control_binance_eth
+metadata:
+  profile: bronze_two_sources
+  seed: 6
+  minimum_records_per_minute: 1
+  policy_status: provisional_not_group_approved
+  tuning_manifest_sha256: 93e3d1724dad7fb6e35705caeb49747fe064159d6f31cc60980613c015364f5c
+  eval_manifest_sha256: 73c0f753d8f7903879b42ef66154fb585611a68ff18108bec9d4d900948056b0
+  tuning_assets:
+  - BTC
+  eval_assets:
+  - BTC
+  - ETH
+  tuning_starts_utc:
+  - '2026-12-05T11:15:00+00:00'
+  eval_starts_utc:
+  - '2026-12-06T11:15:00+00:00'
+  - '2026-12-06T11:45:00+00:00'
+  leakage_check: full 45-minute warm-up through scenario window end
+  fault_review:
+    FT01_stale_feed:
+      status: PASS
+      evidence: 10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        PASS means injectable in the reconstructed capture, not detector success.
+    FT02_volume_loss:
+      status: NOT_VERIFIED
+      evidence: '10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        Excluded: natural Binance trade-ID gaps and baseline false alerts require
+        investigation.'
+    FT03_duplicate_events:
+      status: PASS
+      evidence: 10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        PASS means injectable in the reconstructed capture, not detector success.
+    FT04_history_replay:
+      status: PASS
+      evidence: 10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        Valid only as simulated transformation of reconstructed ingest ordering; original
+        global arrival order is not verified.
+    FT05_late_out_of_order:
+      status: PASS
+      evidence: 10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        Valid only as simulated transformation of reconstructed ingest ordering; original
+        global arrival order is not verified.
+    FT06_clock_skew:
+      status: PASS
+      evidence: 10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        Valid only as simulated transformation of reconstructed ingest ordering; original
+        global arrival order is not verified.
+    FT07_schema_drift:
+      status: PASS
+      evidence: 10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        PASS means injectable in the reconstructed capture, not detector success.
+    FT08_type_precision:
+      status: PASS
+      evidence: 10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        PASS means injectable in the reconstructed capture, not detector success.
+    FT09_value_anomaly:
+      status: PASS
+      evidence: 10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        Two-source C1 attribution remains ambiguous; PASS means injectable, not detector
+        or RCA success.
+    FT10_cross_source_mismatch:
+      status: PASS
+      evidence: 10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        Two-source C1 attribution remains ambiguous; PASS means injectable, not detector
+        or RCA success.
+    FT12_null_spike:
+      status: PASS
+      evidence: 10/10 bounded probes affected actual BTC/ETH records; ../work/bronze_two_sources_injector_probe.json.
+        PASS means injectable in the reconstructed capture, not detector success.

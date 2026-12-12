@@ -126,7 +126,7 @@ Nói rõ để không hiểu nhầm "100% hợp lệ" là dữ liệu "sạch":
   Phải khử trùng theo `event_id`.
 - **Không phân biệt được trade cũ bị gửi lại không có cờ.** Giữa phiên, Coinbase gửi các message `update`
   chứa trade từ nhiều giờ trước, và những message này không có cờ snapshot.
-  Xem `docs/sprint1/report.md`.
+  Xem `docs/sprint1/ingestion-report.md`.
 - **Không đảm bảo đồng hồ đúng.** `ingest_time` theo đồng hồ máy thu, độ trễ có thể âm.
 
 ## Versioning

@@ -1,0 +1,38 @@
+scenario_version: 2
+id: S1112_control_coinbase_btc
+title: Đối chứng coinbase BTC-USD lúc 2026-12-06 11:45 (không tiêm lỗi)
+fault_type: FT09_value_anomaly
+severity: low
+description: 'Sinh tự động (Sprint 6). Cửa sổ dữ liệu thật không tiêm lỗi: bronze
+  reconstructed capture; no injection'
+tags:
+- sprint6
+- generated
+- real_data
+- control
+- eval
+- coinbase
+- bronze_reconstructed_capture
+- manifest_sha256_73c0f753d8f7903879b42ef66154fb585611a68ff18108bec9d4d900948056b0
+input:
+  mode: replay
+  dataset: data/bronze_two_sources/2026-12-06
+  sources:
+  - coinbase
+  symbols:
+  - BTC-USD
+  window:
+    start: '2026-12-06T11:45:00.000Z'
+    end: '2026-12-06T12:15:00.000Z'
+  seed: 1118
+injection: null
+ground_truth:
+  is_incident: false
+  must_not_alert:
+  - metric: close_price
+    group:
+      source: coinbase
+    note: Biến động thị trường hợp lệ không được báo động
+evaluation:
+  metrics:
+  - false_positive_count

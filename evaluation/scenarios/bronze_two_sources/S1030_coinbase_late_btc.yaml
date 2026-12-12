@@ -1,0 +1,67 @@
+scenario_version: 2
+id: S1030_coinbase_late_btc
+title: 'coinbase BTC-USD: FT05_late_out_of_order (nặng, 10 phút) trên dữ liệu thật'
+fault_type: FT05_late_out_of_order
+severity: high
+description: Sinh tự động (Sprint 6). Bản ghi BTC-USD đến trễ vài giây và đảo thứ
+  tự. Tiêm vào gói ngày thật 2026-12-05, cường độ 1.0.
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- coinbase
+- late
+- bronze_reconstructed_capture
+- manifest_sha256_93e3d1724dad7fb6e35705caeb49747fe064159d6f31cc60980613c015364f5c
+input:
+  mode: replay
+  dataset: data/bronze_two_sources/2026-12-05
+  sources:
+  - coinbase
+  symbols:
+  - BTC-USD
+  window:
+    start: '2026-12-05T11:15:00.000Z'
+    end: '2026-12-05T11:45:00.000Z'
+  seed: 1036
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.coinbase.trade
+    source: coinbase
+    symbols:
+    - BTC-USD
+  start_offset_s: 600
+  duration_s: 600
+  params:
+    fault_type: FT05_late_out_of_order
+    intensity: 1.0
+ground_truth:
+  is_incident: true
+  fault_type: FT05_late_out_of_order
+  start_offset_s: 600
+  end_offset_s: 1200
+  root_cause:
+    asset: finobs:raw.coinbase.trade
+    component: mạng / hàng đợi coinbase
+    explanation: Bản ghi BTC-USD đến trễ vài giây và đảo thứ tự.
+  affected_assets:
+  - finobs:raw.coinbase.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: ingest_delay_p95_ms
+    group:
+      source: coinbase
+    direction: up
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

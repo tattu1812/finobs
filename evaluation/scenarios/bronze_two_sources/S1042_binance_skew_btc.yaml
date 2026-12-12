@@ -1,0 +1,67 @@
+scenario_version: 2
+id: S1042_binance_skew_btc
+title: 'binance BTCUSDT: FT06_clock_skew (nặng, 10 phút) trên dữ liệu thật'
+fault_type: FT06_clock_skew
+severity: high
+description: 'Sinh tự động (Sprint 6). Đồng hồ máy thu lùi 3 s khi nhận BTCUSDT: độ
+  trễ âm. Tiêm vào gói ngày thật 2026-12-05, cường độ 1.0.'
+tags:
+- sprint6
+- generated
+- real_data
+- tuning
+- binance
+- skew
+- bronze_reconstructed_capture
+- manifest_sha256_93e3d1724dad7fb6e35705caeb49747fe064159d6f31cc60980613c015364f5c
+input:
+  mode: replay
+  dataset: data/bronze_two_sources/2026-12-05
+  sources:
+  - binance
+  symbols:
+  - BTCUSDT
+  window:
+    start: '2026-12-05T11:15:00.000Z'
+    end: '2026-12-05T11:45:00.000Z'
+  seed: 1048
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.binance.trade
+    source: binance
+    symbols:
+    - BTCUSDT
+  start_offset_s: 600
+  duration_s: 600
+  params:
+    fault_type: FT06_clock_skew
+    intensity: 1.0
+ground_truth:
+  is_incident: true
+  fault_type: FT06_clock_skew
+  start_offset_s: 600
+  end_offset_s: 1200
+  root_cause:
+    asset: finobs:raw.binance.trade
+    component: đồng hồ máy thu binance
+    explanation: 'Đồng hồ máy thu lùi 3 s khi nhận BTCUSDT: độ trễ âm.'
+  affected_assets:
+  - finobs:raw.binance.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: ingest_delay_p95_ms
+    group:
+      source: binance
+    direction: down
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

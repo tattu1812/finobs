@@ -85,7 +85,7 @@ async def clock_loop(ops: OpsLog, metrics: Metrics, every: float, stop: asyncio.
 
 def update_disk_metrics(path, metrics: Metrics) -> tuple[int, int] | None:
     """Đo dung lượng ổ chứa file raw. Trên Docker Desktop đây là đĩa của máy ảo Docker, không phải
-    ổ của Windows/macOS: ổ host đầy (sự cố 28/11) phải kiểm riêng ở host (docs/runbook-infra.md)."""
+    ổ của Windows/macOS: ổ host đầy (sự cố 28/11) phải kiểm riêng ở host (docs/infrastructure-runbook.md)."""
     if not path:
         return None
     try:

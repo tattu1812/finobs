@@ -1,4 +1,4 @@
-# Hợp đồng Giao tiếp giữa các Vai — Sprint 4 (`docs/sprint4-interfaces.md`)
+# Hợp đồng Giao tiếp giữa các Vai — Sprint 4 (`docs/sprint4/team-interfaces.md`)
 
 Tài liệu này là hợp đồng giao tiếp chính thức cho Sprint 4 giữa **5 vai**: DE, OB, PL, AI, EV.
 
@@ -6,13 +6,13 @@ Tài liệu này là hợp đồng giao tiếp chính thức cho Sprint 4 giữa
 
 ## 1. DE (Data Engineer)
 
-- **Nguồn chi tiết**: [`docs/sprint4-de-handoff.md`](sprint4-de-handoff.md)
+- **Nguồn chi tiết**: [`docs/sprint4/data-engineering-handoff.md`](data-engineering-handoff.md)
 - **Metric Store (`metric_observations`)**:
   - Gap Detection (Binance & Coinbase): `trade_id_gap_count`, `trade_id_gap_missing_total`, `trade_id_duplicate_count`, `trade_id_out_of_order_count` — nhãn `source`, `symbol`.
   - Reconciliation D+1 (Binance): `reconciliation_match_ratio`, `reconciliation_missing_trades`, `reconciliation_extra_trades`, `reconciliation_value_mismatch` — nhãn `source="binance"`, `symbol`, `date="YYYY-MM-DD"`.
 - **Data Contract YAML**:
-  - [`config/contracts/gap_detection.contract.yaml`](../config/contracts/gap_detection.contract.yaml)
-  - [`config/contracts/reconciliation.contract.yaml`](../config/contracts/reconciliation.contract.yaml)
+  - [`config/contracts/gap_detection.contract.yaml`](../../config/contracts/gap_detection.contract.yaml)
+  - [`config/contracts/reconciliation.contract.yaml`](../../config/contracts/reconciliation.contract.yaml)
 - **Báo cáo đầu ra**: `reports/reconcile/YYYY-MM-DD.{md,json}`.
 
 ---
@@ -21,10 +21,10 @@ Tài liệu này là hợp đồng giao tiếp chính thức cho Sprint 4 giữa
 
 - **Sketch Profiling (`observability/collectors/sketch_profiler.py`)**:
   - Metric: `price_sketch_p50_{1m,5m}`, `price_sketch_p95_{1m,5m}`, `size_sketch_p95_{1m,5m}`, `trade_id_hll_distinct_{1m,5m}` — nhãn `source`, `symbol_canonical`.
-  - Contract YAML: [`config/contracts/sketch_profiling.contract.yaml`](../config/contracts/sketch_profiling.contract.yaml).
+  - Contract YAML: [`config/contracts/sketch_profiling.contract.yaml`](../../config/contracts/sketch_profiling.contract.yaml).
 - **SLO Engine (`observability/slo/slo_engine.py`, `slos.yaml`)**:
   - Metric: `slo_target`, `slo_sli_current`, `slo_error_budget_remaining`, `slo_burn_rate` — nhãn `slo`, `pillar`, `source`, `symbol`.
-  - Prometheus Alert Rules sinh tự động tại: [`infra/configs/prometheus/rules/slo-burn-rate-alerts.yml`](../infra/configs/prometheus/rules/slo-burn-rate-alerts.yml).
+  - Prometheus Alert Rules sinh tự động tại: [`infra/configs/prometheus/rules/slo-burn-rate-alerts.yml`](../../infra/configs/prometheus/rules/slo-burn-rate-alerts.yml).
   - Nhãn cảnh báo bắt buộc gửi sang PL & AI: `severity`, `pillar`, `slo`, `source`, `symbol`, `service`.
 
 ---
@@ -33,7 +33,7 @@ Tài liệu này là hợp đồng giao tiếp chính thức cho Sprint 4 giữa
 
 - **Alertmanager & Telegram**:
   - Service `alertmanager` (`prom/alertmanager:v0.28.1`, cổng `9093`), tự fallback về receiver `"null"` nếu thiếu `TELEGRAM_BOT_TOKEN` hoặc `TELEGRAM_CHAT_ID`.
-  - Infra Alert Rules: [`infra/configs/prometheus/rules/infra-alerts.yml`](../infra/configs/prometheus/rules/infra-alerts.yml) (`Watchdog`, `TargetDown`, `HostLowMemory`, `HostDiskAlmostFull`, `KafkaConsumerLagGrowing`, `BronzeWriteLatencyHigh`, `ProducerSilentWindow`, `BackupStale`).
+  - Infra Alert Rules: [`infra/configs/prometheus/rules/infra-alerts.yml`](../../infra/configs/prometheus/rules/infra-alerts.yml) (`Watchdog`, `TargetDown`, `HostLowMemory`, `HostDiskAlmostFull`, `KafkaConsumerLagGrowing`, `BronzeWriteLatencyHigh`, `ProducerSilentWindow`, `BackupStale`).
 - **Định dạng Payload Cảnh báo chuyển sang AI**:
   ```json
   {
@@ -48,7 +48,7 @@ Tài liệu này là hợp đồng giao tiếp chính thức cho Sprint 4 giữa
     "summary": "..."
   }
   ```
-- **Sao lưu & Runbook**: [`infra/scripts/backup.sh`](../infra/scripts/backup.sh), [`infra/scripts/restore.sh`](../infra/scripts/restore.sh), [`docs/runbook-infra.md`](runbook-infra.md).
+- **Sao lưu & Runbook**: [`infra/scripts/backup.sh`](../../infra/scripts/backup.sh), [`infra/scripts/restore.sh`](../../infra/scripts/restore.sh), [`docs/infrastructure-runbook.md`](../infrastructure-runbook.md).
 
 ---
 
@@ -113,7 +113,7 @@ Tài liệu này là hợp đồng giao tiếp chính thức cho Sprint 4 giữa
 - **Hai baseline**:
   - `ZScoreSingleSourceDetector` (`observability/detectors/zscore_single.py`): rolling z-score đơn nguồn (hỗ trợ `robust_mad`, warm-up `min_samples`, chống ô nhiễm cửa sổ, xử lý `std == 0` và `None`).
   - `HistoricalBoundsDetector` (`observability/detectors/historical_bounds.py`): dùng `KLLSketch` học phân vị `[lower_quantile, upper_quantile]` có nới biên `margin_factor`, tách biệt `fit()` và `detect()`.
-- **Cấu hình**: [`config/detectors.yaml`](../config/detectors.yaml).
+- **Cấu hình**: [`config/detectors.yaml`](../../config/detectors.yaml).
 - **CLI**: `python observability/detectors/run_baseline.py --input <obs.json> --detector both`.
 
 ---
@@ -150,7 +150,7 @@ Tài liệu này là hợp đồng giao tiếp chính thức cho Sprint 4 giữa
 - **Baseline Runner (`evaluation/bench/run_sprint5_baseline.py`)**: kết hợp `injector_v2`, detector baseline (giao diện `DetectorAlert` của OB, tự fallback sang stub nếu OB chưa merge) và `mttd_harness.py`. Xuất `reports/bench/sprint5_baseline.{json,csv,md}` với nhãn `is_preliminary: true`.
 - **Phân tách kịch bản (`evaluation/bench/benchmark_split.yaml`)**: 11 kịch bản `tuning` và 11 kịch bản `eval` (tổng 22 kịch bản phủ 8 loại lỗi `FT01`–`FT12` + đối chứng).
 - **Ngày biến động (`evaluation/volatile_days.yaml`)**: danh sách ngày mô phỏng/lịch sử và tiêu chí chọn ngày kiểm thử cảnh báo giả.
-- **Mục tiêu M2–M6 sơ bộ**: [`docs/sprint5/targets-m2-m6.md`](sprint5/targets-m2-m6.md), quy trình thí nghiệm [`docs/sprint5/experiment-protocol.md`](sprint5/experiment-protocol.md), slide demo [`docs/sprint5/demo-slides-outline.md`](sprint5/demo-slides-outline.md).
+- **Mục tiêu M2–M6 sơ bộ**: [`docs/sprint5/targets-m2-m6.md`](../sprint5/targets-m2-m6.md), quy trình thí nghiệm [`docs/sprint5/experiment-protocol.md`](../sprint5/experiment-protocol.md), slide demo [`docs/sprint5/demo-slides-outline.md`](../sprint5/demo-slides-outline.md).
 
 # Hợp đồng Giao tiếp — Sprint 6
 

@@ -40,6 +40,18 @@ class CoverageTest(unittest.TestCase):
         self.write_manifest()
         self.splits = {"tuning": [self.doc["id"]], "eval": []}
 
+    def test_reused_intervals_preserve_independent_scenario_counts(self):
+        other = copy.deepcopy(self.doc)
+        other["id"] = "S999_binance_same_window"
+        splits = {"tuning": [self.doc["id"], other["id"]], "eval": []}
+        result = coverage_s6.scan([self.doc, other], splits, self.root, min_records=1,
+                                  max_missing_minutes=0)
+        first, second = result["scenarios"]
+        self.assertEqual(first["coverage_status"], "PASS")
+        self.assertEqual(second["coverage_status"], "PASS")
+        self.assertEqual(first["pairs"], second["pairs"])
+        self.assertIsNot(first["pairs"], second["pairs"])
+
     def tearDown(self):
         self.tmp.cleanup()
 

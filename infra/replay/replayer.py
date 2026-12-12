@@ -307,6 +307,9 @@ def _expand_symbols(
             ((i - 1) // len(base_symbols)) % len(sources)
         ]
 
+    for i in range(1, synth_count + 1):
+        base_sym = base_symbols[(i - 1) % len(base_symbols)]
+
         for orig in records:
             if (
                 orig["symbol_native"] != base_sym
@@ -326,6 +329,11 @@ def _expand_symbols(
                 synth_native = f"SYNTH{i:03d}/USD"
             else:
                 synth_native = f"SYNTH{i:03d}-USD"
+            synth_native = (
+                f"SYNTH{i:03d}USDT"
+                if src == "binance"
+                else f"SYNTH{i:03d}-USD"
+            )
 
             synth_canon = (
                 f"SYNTH{i:03d}-USDT"

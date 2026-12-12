@@ -1,0 +1,46 @@
+{
+  "FT01_stale_feed": {
+    "status": "PASS",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. PASS means injectable in the reconstructed capture, not detector success."
+  },
+  "FT02_volume_loss": {
+    "status": "NOT_VERIFIED",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. Excluded: natural Binance trade-ID gaps and baseline false alerts require investigation."
+  },
+  "FT03_duplicate_events": {
+    "status": "PASS",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. PASS means injectable in the reconstructed capture, not detector success."
+  },
+  "FT04_history_replay": {
+    "status": "PASS",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. Valid only as simulated transformation of reconstructed ingest ordering; original global arrival order is not verified."
+  },
+  "FT05_late_out_of_order": {
+    "status": "PASS",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. Valid only as simulated transformation of reconstructed ingest ordering; original global arrival order is not verified."
+  },
+  "FT06_clock_skew": {
+    "status": "PASS",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. Valid only as simulated transformation of reconstructed ingest ordering; original global arrival order is not verified."
+  },
+  "FT07_schema_drift": {
+    "status": "PASS",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. PASS means injectable in the reconstructed capture, not detector success."
+  },
+  "FT08_type_precision": {
+    "status": "PASS",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. PASS means injectable in the reconstructed capture, not detector success."
+  },
+  "FT09_value_anomaly": {
+    "status": "PASS",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. Two-source C1 attribution remains ambiguous; PASS means injectable, not detector or RCA success."
+  },
+  "FT10_cross_source_mismatch": {
+    "status": "PASS",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. Two-source C1 attribution remains ambiguous; PASS means injectable, not detector or RCA success."
+  },
+  "FT12_null_spike": {
+    "status": "PASS",
+    "evidence": "10/10 bounded probes affected actual BTC/ETH records; evaluation/results/sprint6/bronze_two_sources/bronze_two_sources_injector_probe.json. PASS means injectable in the reconstructed capture, not detector success."
+  }
+}

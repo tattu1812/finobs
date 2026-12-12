@@ -44,7 +44,7 @@ def _reach(start: str, nxt: dict[str, set[str]]) -> set[str]:
     return seen
 
 
-def rank_candidates(edges: set[tuple[str, str]], anomalies: dict[str, str], k: int = 3) -> list[dict]:
+def rank_candidates(edges: set[tuple[str, str]], anomalies: dict[str, str], k: int = 3, *, shared_ranks: bool = False) -> list[dict]:
     """edges: cạnh dataset; anomalies: {asset: thời điểm alert sớm nhất (ISO)}. Trả top-k."""
     children, parents = defaultdict(set), defaultdict(set)
     for a, b in edges:
@@ -69,10 +69,13 @@ def rank_candidates(edges: set[tuple[str, str]], anomalies: dict[str, str], k: i
 
     scored.sort()
     total = len(scored)
+    first_position = {}
+    for i, (key, _, _) in enumerate(scored):
+        first_position.setdefault(key, i + 1)
     return [
-        {"method": METHOD, "rank": i + 1, "candidate_node": asset,
+        {"method": METHOD, "rank": first_position[key] if shared_ranks else i + 1, "candidate_node": asset,
          "score": round((total - i) / total, 4), "evidence": evidence}
-        for i, (_key, asset, evidence) in enumerate(scored[:k])
+        for i, (key, asset, evidence) in enumerate(scored[:k])
     ]
 
 

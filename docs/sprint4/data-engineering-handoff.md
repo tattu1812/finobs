@@ -30,8 +30,8 @@ Tất cả metric được ghi qua `upsert_metric_observation(...)` vào DB `fin
 
 ## 2. Data Contract đầu ra (YAML)
 
-- Gap Detection: [`config/contracts/gap_detection.contract.yaml`](../config/contracts/gap_detection.contract.yaml)
-- Reconciliation: [`config/contracts/reconciliation.contract.yaml`](../config/contracts/reconciliation.contract.yaml)
+- Gap Detection: [`config/contracts/gap_detection.contract.yaml`](../../config/contracts/gap_detection.contract.yaml)
+- Reconciliation: [`config/contracts/reconciliation.contract.yaml`](../../config/contracts/reconciliation.contract.yaml)
 
 Báo cáo D+1 được xuất tại `reports/reconcile/YYYY-MM-DD.json` và `.md`. Các trường chính trong JSON:
 - `report_date`, `run_at`, `code_version`, `is_partial_day`, `window_from`, `window_to`

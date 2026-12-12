@@ -1,0 +1,2369 @@
+{
+  "source_commit": "12bb1ffd2f1cd768cac1ca0cf0b0f0994122d159",
+  "detector_sha256_lf": "d753950f42a48eba1ba24dcd0ffc81c2cd19e5f642b50724383513d4e577bcd3",
+  "rq1": [
+    {
+      "detector": "zscore_single",
+      "control_scenarios": 14,
+      "scenario_hours": 7.0,
+      "alerts": 0,
+      "alerts_per_24_scenario_hours": 0.0
+    },
+    {
+      "detector": "cross_source_c1",
+      "control_scenarios": 14,
+      "scenario_hours": 7.0,
+      "alerts": 0,
+      "alerts_per_24_scenario_hours": 0.0
+    }
+  ],
+  "rq2": [
+    {
+      "fault": "FT02_volume_loss",
+      "method": "batch_D+1",
+      "n": 4,
+      "detected": 4,
+      "recall": 1.0,
+      "median_s": 46800.0,
+      "p95_s": 46800.0
+    },
+    {
+      "fault": "FT02_volume_loss",
+      "method": "pillar_baseline",
+      "n": 4,
+      "detected": 4,
+      "recall": 1.0,
+      "median_s": 60.0,
+      "p95_s": 60.0
+    },
+    {
+      "fault": "FT03_duplicate_events",
+      "method": "batch_D+1",
+      "n": 4,
+      "detected": 0,
+      "recall": 0.0,
+      "median_s": null,
+      "p95_s": null
+    },
+    {
+      "fault": "FT03_duplicate_events",
+      "method": "pillar_baseline",
+      "n": 4,
+      "detected": 0,
+      "recall": 0.0,
+      "median_s": null,
+      "p95_s": null
+    },
+    {
+      "fault": "FT05_late_out_of_order",
+      "method": "batch_D+1",
+      "n": 4,
+      "detected": 0,
+      "recall": 0.0,
+      "median_s": null,
+      "p95_s": null
+    },
+    {
+      "fault": "FT05_late_out_of_order",
+      "method": "pillar_baseline",
+      "n": 4,
+      "detected": 4,
+      "recall": 1.0,
+      "median_s": 60.0,
+      "p95_s": 60.0
+    },
+    {
+      "fault": "FT06_clock_skew",
+      "method": "batch_D+1",
+      "n": 4,
+      "detected": 0,
+      "recall": 0.0,
+      "median_s": null,
+      "p95_s": null
+    },
+    {
+      "fault": "FT06_clock_skew",
+      "method": "pillar_baseline",
+      "n": 4,
+      "detected": 4,
+      "recall": 1.0,
+      "median_s": 60.0,
+      "p95_s": 60.0
+    },
+    {
+      "fault": "FT10_cross_source_mismatch",
+      "method": "batch_D+1",
+      "n": 4,
+      "detected": 4,
+      "recall": 1.0,
+      "median_s": 46800.0,
+      "p95_s": 46800.0
+    },
+    {
+      "fault": "FT10_cross_source_mismatch",
+      "method": "pillar_baseline",
+      "n": 4,
+      "detected": 4,
+      "recall": 1.0,
+      "median_s": 60.0,
+      "p95_s": 60.0
+    }
+  ],
+  "rq2_trials": [
+    {
+      "scenario_id": "S216_coinbase_volloss_eth",
+      "fault": "FT02_volume_loss",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "MISSING_IN_STREAM",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S216_coinbase_volloss_eth",
+      "fault": "FT02_volume_loss",
+      "arm": "batch_D+1",
+      "mttd_s": 46800.0,
+      "batch_status": "MISSING_IN_STREAM",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S217_kraken_volloss_btc",
+      "fault": "FT02_volume_loss",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "MISSING_IN_STREAM",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S217_kraken_volloss_btc",
+      "fault": "FT02_volume_loss",
+      "arm": "batch_D+1",
+      "mttd_s": 46800.0,
+      "batch_status": "MISSING_IN_STREAM",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S218_binance_volloss_doge",
+      "fault": "FT02_volume_loss",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "MISSING_IN_STREAM",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S218_binance_volloss_doge",
+      "fault": "FT02_volume_loss",
+      "arm": "batch_D+1",
+      "mttd_s": 46800.0,
+      "batch_status": "MISSING_IN_STREAM",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S219_coinbase_volloss_ada",
+      "fault": "FT02_volume_loss",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "MISSING_IN_STREAM",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S219_coinbase_volloss_ada",
+      "fault": "FT02_volume_loss",
+      "arm": "batch_D+1",
+      "mttd_s": 46800.0,
+      "batch_status": "MISSING_IN_STREAM",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S226_kraken_dup_sol",
+      "fault": "FT03_duplicate_events",
+      "arm": "pillar_baseline",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S226_kraken_dup_sol",
+      "fault": "FT03_duplicate_events",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S227_binance_dup_eth",
+      "fault": "FT03_duplicate_events",
+      "arm": "pillar_baseline",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S227_binance_dup_eth",
+      "fault": "FT03_duplicate_events",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S228_coinbase_dup_btc",
+      "fault": "FT03_duplicate_events",
+      "arm": "pillar_baseline",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S228_coinbase_dup_btc",
+      "fault": "FT03_duplicate_events",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S229_kraken_dup_doge",
+      "fault": "FT03_duplicate_events",
+      "arm": "pillar_baseline",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S229_kraken_dup_doge",
+      "fault": "FT03_duplicate_events",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S246_coinbase_late_ada",
+      "fault": "FT05_late_out_of_order",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S246_coinbase_late_ada",
+      "fault": "FT05_late_out_of_order",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S247_kraken_late_xrp",
+      "fault": "FT05_late_out_of_order",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S247_kraken_late_xrp",
+      "fault": "FT05_late_out_of_order",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S248_binance_late_sol",
+      "fault": "FT05_late_out_of_order",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S248_binance_late_sol",
+      "fault": "FT05_late_out_of_order",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S249_coinbase_late_eth",
+      "fault": "FT05_late_out_of_order",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S249_coinbase_late_eth",
+      "fault": "FT05_late_out_of_order",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S256_kraken_skew_doge",
+      "fault": "FT06_clock_skew",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S256_kraken_skew_doge",
+      "fault": "FT06_clock_skew",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S257_binance_skew_ada",
+      "fault": "FT06_clock_skew",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S257_binance_skew_ada",
+      "fault": "FT06_clock_skew",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S258_coinbase_skew_xrp",
+      "fault": "FT06_clock_skew",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S258_coinbase_skew_xrp",
+      "fault": "FT06_clock_skew",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S259_kraken_skew_sol",
+      "fault": "FT06_clock_skew",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S259_kraken_skew_sol",
+      "fault": "FT06_clock_skew",
+      "arm": "batch_D+1",
+      "mttd_s": null,
+      "batch_status": "OK",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S296_binance_mismatch_xrp",
+      "fault": "FT10_cross_source_mismatch",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "VALUE_MISMATCH",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S296_binance_mismatch_xrp",
+      "fault": "FT10_cross_source_mismatch",
+      "arm": "batch_D+1",
+      "mttd_s": 46800.0,
+      "batch_status": "VALUE_MISMATCH",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S297_coinbase_mismatch_sol",
+      "fault": "FT10_cross_source_mismatch",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "VALUE_MISMATCH",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S297_coinbase_mismatch_sol",
+      "fault": "FT10_cross_source_mismatch",
+      "arm": "batch_D+1",
+      "mttd_s": 46800.0,
+      "batch_status": "VALUE_MISMATCH",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S298_kraken_mismatch_eth",
+      "fault": "FT10_cross_source_mismatch",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "VALUE_MISMATCH",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S298_kraken_mismatch_eth",
+      "fault": "FT10_cross_source_mismatch",
+      "arm": "batch_D+1",
+      "mttd_s": 46800.0,
+      "batch_status": "VALUE_MISMATCH",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S299_binance_mismatch_btc",
+      "fault": "FT10_cross_source_mismatch",
+      "arm": "pillar_baseline",
+      "mttd_s": 60.0,
+      "batch_status": "VALUE_MISMATCH",
+      "scope": "synthetic BTC fixture"
+    },
+    {
+      "scenario_id": "S299_binance_mismatch_btc",
+      "fault": "FT10_cross_source_mismatch",
+      "arm": "batch_D+1",
+      "mttd_s": 46800.0,
+      "batch_status": "VALUE_MISMATCH",
+      "scope": "synthetic BTC fixture"
+    }
+  ],
+  "rq3": [
+    {
+      "scope": "capture_preliminary",
+      "subset": "all_incidents",
+      "method": "heuristic",
+      "n": 44,
+      "status": "measured",
+      "ac1": 0.81818,
+      "ac3": 0.97727,
+      "avg5": 0.93182,
+      "ac1_ci_low": 0.70455,
+      "ac1_ci_high": 0.93182,
+      "ac3_ci_low": 0.93182,
+      "ac3_ci_high": 1.0,
+      "avg5_ci_low": 0.87273,
+      "avg5_ci_high": 0.97727
+    },
+    {
+      "scope": "capture_preliminary",
+      "subset": "all_incidents",
+      "method": "baro",
+      "n": 44,
+      "status": "not_run",
+      "ac1": null,
+      "ac3": null,
+      "avg5": null,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "capture_preliminary",
+      "subset": "all_incidents",
+      "method": "rcd",
+      "n": 44,
+      "status": "not_run",
+      "ac1": null,
+      "ac3": null,
+      "avg5": null,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "capture_preliminary",
+      "subset": "all_incidents",
+      "method": "hybrid",
+      "n": 44,
+      "status": "not_run",
+      "ac1": null,
+      "ac3": null,
+      "avg5": null,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "capture_preliminary",
+      "subset": "all_incidents",
+      "method": "llm",
+      "n": 44,
+      "status": "not_run",
+      "ac1": null,
+      "ac3": null,
+      "avg5": null,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "capture_preliminary",
+      "subset": "archived_hard_ids",
+      "method": "heuristic",
+      "n": 9,
+      "status": "measured",
+      "ac1": 0.22222,
+      "ac3": 1.0,
+      "avg5": 0.77778,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "capture_preliminary",
+      "subset": "archived_hard_ids",
+      "method": "baro",
+      "n": 9,
+      "status": "not_run",
+      "ac1": null,
+      "ac3": null,
+      "avg5": null,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "capture_preliminary",
+      "subset": "archived_hard_ids",
+      "method": "rcd",
+      "n": 9,
+      "status": "not_run",
+      "ac1": null,
+      "ac3": null,
+      "avg5": null,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "capture_preliminary",
+      "subset": "archived_hard_ids",
+      "method": "hybrid",
+      "n": 9,
+      "status": "not_run",
+      "ac1": null,
+      "ac3": null,
+      "avg5": null,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "capture_preliminary",
+      "subset": "archived_hard_ids",
+      "method": "llm",
+      "n": 9,
+      "status": "not_run",
+      "ac1": null,
+      "ac3": null,
+      "avg5": null,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "synthetic_BTC_fixture",
+      "subset": "all_incidents",
+      "method": "heuristic",
+      "n": 44,
+      "status": "measured",
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "avg5": 1.0,
+      "ac1_ci_low": 1.0,
+      "ac1_ci_high": 1.0,
+      "ac3_ci_low": 1.0,
+      "ac3_ci_high": 1.0,
+      "avg5_ci_low": 1.0,
+      "avg5_ci_high": 1.0
+    },
+    {
+      "scope": "synthetic_BTC_fixture",
+      "subset": "all_incidents",
+      "method": "baro",
+      "n": 44,
+      "status": "measured",
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "avg5": 1.0,
+      "ac1_ci_low": 1.0,
+      "ac1_ci_high": 1.0,
+      "ac3_ci_low": 1.0,
+      "ac3_ci_high": 1.0,
+      "avg5_ci_low": 1.0,
+      "avg5_ci_high": 1.0
+    },
+    {
+      "scope": "synthetic_BTC_fixture",
+      "subset": "all_incidents",
+      "method": "rcd",
+      "n": 44,
+      "status": "measured",
+      "ac1": 0.95455,
+      "ac3": 1.0,
+      "avg5": 0.98636,
+      "ac1_ci_low": 0.88636,
+      "ac1_ci_high": 1.0,
+      "ac3_ci_low": 1.0,
+      "ac3_ci_high": 1.0,
+      "avg5_ci_low": 0.96364,
+      "avg5_ci_high": 1.0
+    },
+    {
+      "scope": "synthetic_BTC_fixture",
+      "subset": "all_incidents",
+      "method": "hybrid",
+      "n": 44,
+      "status": "measured",
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "avg5": 1.0,
+      "ac1_ci_low": 1.0,
+      "ac1_ci_high": 1.0,
+      "ac3_ci_low": 1.0,
+      "ac3_ci_high": 1.0,
+      "avg5_ci_low": 1.0,
+      "avg5_ci_high": 1.0
+    },
+    {
+      "scope": "synthetic_BTC_fixture",
+      "subset": "all_incidents",
+      "method": "llm",
+      "n": 44,
+      "status": "not_run",
+      "ac1": null,
+      "ac3": null,
+      "avg5": null,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "synthetic_BTC_fixture",
+      "subset": "archived_hard_ids",
+      "method": "heuristic",
+      "n": 9,
+      "status": "measured",
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "avg5": 1.0,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "synthetic_BTC_fixture",
+      "subset": "archived_hard_ids",
+      "method": "baro",
+      "n": 9,
+      "status": "measured",
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "avg5": 1.0,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "synthetic_BTC_fixture",
+      "subset": "archived_hard_ids",
+      "method": "rcd",
+      "n": 9,
+      "status": "measured",
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "avg5": 1.0,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "synthetic_BTC_fixture",
+      "subset": "archived_hard_ids",
+      "method": "hybrid",
+      "n": 9,
+      "status": "measured",
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "avg5": 1.0,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    },
+    {
+      "scope": "synthetic_BTC_fixture",
+      "subset": "archived_hard_ids",
+      "method": "llm",
+      "n": 9,
+      "status": "not_run",
+      "ac1": null,
+      "ac3": null,
+      "avg5": null,
+      "ac1_ci_low": null,
+      "ac1_ci_high": null,
+      "ac3_ci_low": null,
+      "ac3_ci_high": null,
+      "avg5_ci_low": null,
+      "avg5_ci_high": null
+    }
+  ],
+  "rq3_fixture_trials": [
+    {
+      "scenario_id": "S206_binance_stale_btc",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S207_coinbase_stale_doge",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S208_kraken_stale_ada",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S209_binance_stale_xrp",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S216_coinbase_volloss_eth",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S217_kraken_volloss_btc",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S218_binance_volloss_doge",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S219_coinbase_volloss_ada",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S226_kraken_dup_sol",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S227_binance_dup_eth",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S228_coinbase_dup_btc",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S229_kraken_dup_doge",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S236_binance_replay_xrp",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S237_coinbase_replay_sol",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S238_kraken_replay_eth",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S239_binance_replay_btc",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S246_coinbase_late_ada",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S247_kraken_late_xrp",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S248_binance_late_sol",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S249_coinbase_late_eth",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S256_kraken_skew_doge",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S257_binance_skew_ada",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S258_coinbase_skew_xrp",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S259_kraken_skew_sol",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S266_binance_schema_btc",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S267_coinbase_schema_doge",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S268_kraken_schema_ada",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S269_binance_schema_xrp",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S276_coinbase_precision_eth",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S277_kraken_precision_btc",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S278_binance_precision_doge",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S279_coinbase_precision_ada",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S286_kraken_x1000_sol",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S287_binance_x1000_eth",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S288_coinbase_x1000_btc",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S289_kraken_x1000_doge",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S296_binance_mismatch_xrp",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S297_coinbase_mismatch_sol",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S298_kraken_mismatch_eth",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S299_binance_mismatch_btc",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S306_coinbase_null_ada",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S307_kraken_null_xrp",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S308_binance_null_sol",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "scenario_id": "S309_coinbase_null_eth",
+      "methods": {
+        "heuristic": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rcd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hybrid": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "routing": [
+    {
+      "suppressed": "none",
+      "detected": 62,
+      "incidents": 66,
+      "recall": 0.9394,
+      "control_pages": 7,
+      "pages_per_24_scenario_hours": 42.0,
+      "split": "tuning",
+      "selected": true
+    },
+    {
+      "suppressed": "historical_bounds",
+      "detected": 56,
+      "incidents": 66,
+      "recall": 0.8485,
+      "control_pages": 3,
+      "pages_per_24_scenario_hours": 18.0,
+      "split": "tuning",
+      "selected": false
+    },
+    {
+      "suppressed": "rule_threshold",
+      "detected": 22,
+      "incidents": 66,
+      "recall": 0.3333,
+      "control_pages": 4,
+      "pages_per_24_scenario_hours": 24.0,
+      "split": "tuning",
+      "selected": false
+    },
+    {
+      "suppressed": "zscore_single",
+      "detected": 62,
+      "incidents": 66,
+      "recall": 0.9394,
+      "control_pages": 7,
+      "pages_per_24_scenario_hours": 42.0,
+      "split": "tuning",
+      "selected": false
+    },
+    {
+      "suppressed": "none",
+      "detected": 43,
+      "incidents": 44,
+      "recall": 0.9773,
+      "control_pages": 8,
+      "pages_per_24_scenario_hours": 27.4286,
+      "split": "eval",
+      "selected": true
+    },
+    {
+      "suppressed": "historical_bounds",
+      "detected": 37,
+      "incidents": 44,
+      "recall": 0.8409,
+      "control_pages": 4,
+      "pages_per_24_scenario_hours": 13.7143,
+      "split": "eval",
+      "selected": false
+    }
+  ],
+  "scalability": [
+    {
+      "symbols": 10,
+      "events": 16514,
+      "replay_eps": 2901,
+      "replay_peak_ram_mb": 0.5,
+      "observations": 236,
+      "alerts": 0,
+      "features_s": 3.6,
+      "detectors_s": 0.01,
+      "processing_s_per_data_minute": 1.206,
+      "detector_peak_ram_mb": 3.8,
+      "collector_wall_s_per_minute": 1.2,
+      "cpu_percent_measured": null,
+      "kafka_bronze_latency_s": null
+    },
+    {
+      "symbols": 100,
+      "events": 118276,
+      "replay_eps": 2884,
+      "replay_peak_ram_mb": 3.7,
+      "observations": 2372,
+      "alerts": 0,
+      "features_s": 22.35,
+      "detectors_s": 0.07,
+      "processing_s_per_data_minute": 7.474,
+      "detector_peak_ram_mb": 16.9,
+      "collector_wall_s_per_minute": 7.45,
+      "cpu_percent_measured": null,
+      "kafka_bronze_latency_s": null
+    },
+    {
+      "symbols": 500,
+      "events": 591380,
+      "replay_eps": 2855,
+      "replay_peak_ram_mb": 18.6,
+      "observations": 11860,
+      "alerts": 0,
+      "features_s": 118.39,
+      "detectors_s": 0.34,
+      "processing_s_per_data_minute": 39.576,
+      "detector_peak_ram_mb": 77.5,
+      "collector_wall_s_per_minute": 39.463,
+      "cpu_percent_measured": null,
+      "kafka_bronze_latency_s": null
+    }
+  ],
+  "scalability_fixture": [
+    {
+      "symbols": 10,
+      "events": 600,
+      "replay_eps": 20291,
+      "replay_peak_ram_mb": 0.0,
+      "observations": 240,
+      "alerts": 0,
+      "features_s": 0.02,
+      "detectors_s": 0.0,
+      "processing_s_per_data_minute": 0.006,
+      "detector_peak_ram_mb": 0.1,
+      "scope": "synthetic BTC fixture, 3 minutes",
+      "process_cpu_s": 0.047,
+      "wall_s": 0.058,
+      "one_core_cpu_pct": 81.5
+    },
+    {
+      "symbols": 100,
+      "events": 6000,
+      "replay_eps": 19572,
+      "replay_peak_ram_mb": 0.2,
+      "observations": 2400,
+      "alerts": 0,
+      "features_s": 0.17,
+      "detectors_s": 0.01,
+      "processing_s_per_data_minute": 0.06,
+      "detector_peak_ram_mb": 1.6,
+      "scope": "synthetic BTC fixture, 3 minutes",
+      "process_cpu_s": 0.641,
+      "wall_s": 0.64,
+      "one_core_cpu_pct": 100.0
+    },
+    {
+      "symbols": 500,
+      "events": 30000,
+      "replay_eps": 19427,
+      "replay_peak_ram_mb": 0.9,
+      "observations": 12000,
+      "alerts": 0,
+      "features_s": 0.86,
+      "detectors_s": 0.05,
+      "processing_s_per_data_minute": 0.304,
+      "detector_peak_ram_mb": 8.6,
+      "scope": "synthetic BTC fixture, 3 minutes",
+      "process_cpu_s": 3.156,
+      "wall_s": 3.259,
+      "one_core_cpu_pct": 96.9
+    }
+  ]
+}

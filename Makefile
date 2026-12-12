@@ -170,6 +170,7 @@ test-sprint6: $(PY_DEP)
 	  tests.test_agent_s6 tests.test_export_day tests.test_infra_robustness \
 	  tests.test_historical_replay tests.test_volatile_replay \
 	  tests.test_sprint6_artifact_audit tests.test_sprint6_coverage tests.test_sprint6_preflight -v
+	$(PY) -m unittest tests.test_bronze_two_sources -v
 
 test-sprint7: $(PY_DEP)
 	$(PY) -m unittest tests.test_bocpd tests.test_detectors_s7 tests.test_detector_runner -v
@@ -279,3 +280,24 @@ rca-s6: $(PY_DEP)
 scalability: $(PY_DEP)
 	$(PY) infra/replay/scalability.py --input $(or $(IN),$(REAL_DIR)/$(DATE)) --minutes $(or $(MINUTES_S),10) \
 	  $(if $(START),--start $(START))
+
+
+.PHONY: test-s9 api demo
+test: test-s9
+test-s9: $(PY_DEP)
+	$(PY) -m unittest tests.test_s9_api tests.test_s9_methods -v
+
+api:
+	$(COMPOSE) --profile ops up -d --build api
+
+demo: $(PY_DEP)
+	$(PY) -m uvicorn api.main:app --host 127.0.0.1 --port 8090
+
+
+.PHONY: sprint8-results test-s8-results
+sprint8-results: $(PY_DEP)
+	$(PY) -m evaluation.bench.sprint8_results
+
+test: test-s8-results
+test-s8-results: $(PY_DEP)
+	$(PY) -m unittest tests.test_sprint8_results -v

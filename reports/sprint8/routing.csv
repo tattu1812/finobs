@@ -1,0 +1,7 @@
+suppressed,detected,incidents,recall,control_pages,pages_per_24_scenario_hours,split,selected
+none,62,66,0.9394,7,42.0,tuning,True
+historical_bounds,56,66,0.8485,3,18.0,tuning,False
+rule_threshold,22,66,0.3333,4,24.0,tuning,False
+zscore_single,62,66,0.9394,7,42.0,tuning,False
+none,43,44,0.9773,8,27.4286,eval,True
+historical_bounds,37,44,0.8409,4,13.7143,eval,False
