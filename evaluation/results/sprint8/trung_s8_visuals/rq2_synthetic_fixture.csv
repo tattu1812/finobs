@@ -1,0 +1,11 @@
+fault,method,n,detected,recall,median_s,p95_s,dataset_scope,evidence
+FT02_volume_loss,batch_D+1,4,4,1.0,46800.0,46800.0,synthetic BTC fixture; n=4 per fault/method; batch latency simulated,reports/sprint8/rq2.csv
+FT02_volume_loss,pillar_baseline,4,4,1.0,60.0,60.0,synthetic BTC fixture; n=4 per fault/method; batch latency simulated,reports/sprint8/rq2.csv
+FT03_duplicate_events,batch_D+1,4,0,0.0,,,synthetic BTC fixture; n=4 per fault/method; batch latency simulated,reports/sprint8/rq2.csv
+FT03_duplicate_events,pillar_baseline,4,0,0.0,,,synthetic BTC fixture; n=4 per fault/method; batch latency simulated,reports/sprint8/rq2.csv
+FT05_late_out_of_order,batch_D+1,4,0,0.0,,,synthetic BTC fixture; n=4 per fault/method; batch latency simulated,reports/sprint8/rq2.csv
+FT05_late_out_of_order,pillar_baseline,4,4,1.0,60.0,60.0,synthetic BTC fixture; n=4 per fault/method; batch latency simulated,reports/sprint8/rq2.csv
+FT06_clock_skew,batch_D+1,4,0,0.0,,,synthetic BTC fixture; n=4 per fault/method; batch latency simulated,reports/sprint8/rq2.csv
+FT06_clock_skew,pillar_baseline,4,4,1.0,60.0,60.0,synthetic BTC fixture; n=4 per fault/method; batch latency simulated,reports/sprint8/rq2.csv
+FT10_cross_source_mismatch,batch_D+1,4,4,1.0,46800.0,46800.0,synthetic BTC fixture; n=4 per fault/method; batch latency simulated,reports/sprint8/rq2.csv
+FT10_cross_source_mismatch,pillar_baseline,4,4,1.0,60.0,60.0,synthetic BTC fixture; n=4 per fault/method; batch latency simulated,reports/sprint8/rq2.csv
