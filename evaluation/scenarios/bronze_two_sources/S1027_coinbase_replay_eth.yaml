@@ -1,0 +1,67 @@
+scenario_version: 2
+id: S1027_coinbase_replay_eth
+title: 'coinbase ETH-USD: FT04_history_replay (nặng, 5 phút) trên dữ liệu thật'
+fault_type: FT04_history_replay
+severity: high
+description: Sinh tự động (Sprint 6). Trade cũ của ETH-USD bị phát lại sau khi kết
+  nối lại. Tiêm vào gói ngày thật 2026-12-06, cường độ 1.0.
+tags:
+- sprint6
+- generated
+- real_data
+- eval
+- coinbase
+- replay
+- bronze_reconstructed_capture
+- manifest_sha256_73c0f753d8f7903879b42ef66154fb585611a68ff18108bec9d4d900948056b0
+input:
+  mode: replay
+  dataset: data/bronze_two_sources/2026-12-06
+  sources:
+  - coinbase
+  symbols:
+  - ETH-USD
+  window:
+    start: '2026-12-06T11:45:00.000Z'
+    end: '2026-12-06T12:15:00.000Z'
+  seed: 1033
+injection:
+  injector: inject_fault_window
+  target:
+    layer: source
+    asset: finobs:raw.coinbase.trade
+    source: coinbase
+    symbols:
+    - ETH-USD
+  start_offset_s: 600
+  duration_s: 300
+  params:
+    fault_type: FT04_history_replay
+    intensity: 1.0
+ground_truth:
+  is_incident: true
+  fault_type: FT04_history_replay
+  start_offset_s: 600
+  end_offset_s: 900
+  root_cause:
+    asset: finobs:raw.coinbase.trade
+    component: producer coinbase
+    explanation: Trade cũ của ETH-USD bị phát lại sau khi kết nối lại.
+  affected_assets:
+  - finobs:raw.coinbase.trade
+  - finobs:silver.trades
+  expected_signals:
+  - metric: trade_id_duplicate_count_1m
+    group:
+      source: coinbase
+    direction: up
+evaluation:
+  detect_within_s: 300
+  diagnose_within_s: 300
+  rca_top_k: 3
+  metrics:
+  - MTTD
+  - MTTDiag
+  - precision
+  - recall
+  - AC@k

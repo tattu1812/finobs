@@ -13,17 +13,21 @@ import argparse
 import hashlib
 import json
 from collections import Counter
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import yaml
 
-from evaluation.bench import generate_scenarios as gen
+from evaluation.bench import generate_scenarios as gen  # noqa: F401
+from evaluation.bench.profiles import PROFILES, get_profile
 from evaluation.scenarios.validate import check_file, load_validators
 
 
 def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: bool = False,
           verify_coverage: bool = False, min_records: int | None = None,
-          max_missing_minutes: int | None = None, progress: bool = False) -> dict:
+          max_missing_minutes: int | None = None, progress: bool = False,
+          profile_name: str = "legacy_three_sources") -> dict:
+    profile = get_profile(profile_name)
     errors: list[str] = []
     warnings: list[str] = []
     docs: dict[str, dict] = {}
@@ -56,8 +60,13 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
         if tuning and evaluation and assigned == set(docs):
             tune_end = max(docs[s]["input"]["window"]["end"] for s in tuning)
             eval_start = min(docs[s]["input"]["window"]["start"] for s in evaluation)
+            if profile.name == "bronze_two_sources":
+                eval_start = min((datetime.fromisoformat(docs[s]["input"]["window"]["start"].replace("Z", "+00:00"))
+                                  - timedelta(minutes=45)).isoformat() for s in evaluation)
+                tune_end = max(datetime.fromisoformat(docs[s]["input"]["window"]["end"].replace("Z", "+00:00")).isoformat()
+                               for s in tuning)
             if tune_end > eval_start:
-                errors.append(f"time leakage: tuning ends {tune_end} after eval starts {eval_start}")
+                errors.append(f"time leakage including warm-up: tuning ends {tune_end} after eval starts {eval_start}")
     except (OSError, ValueError, KeyError, yaml.YAMLError, TypeError) as exc:
         errors.append(f"invalid split file: {exc}")
         tuning, evaluation = [], []
@@ -79,8 +88,9 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
             if not (len(day) == 10 and day[4] == "-" and day[7] == "-"):
                 errors.append(f"invalid dataset day in {doc['id']}: {day}")
                 continue
-            # prepare() uses *all three exchanges* for a matching base asset.
-            required.setdefault(day, set()).update(gen.SOURCES)
+            if doc["input"]["sources"][0] not in profile.sources:
+                errors.append(f"target source outside profile: {doc['id']}")
+            required.setdefault(day, set()).update(profile.sources)
         except (KeyError, TypeError) as exc:
             errors.append(f"missing dataset in scenario {doc.get('id')}: {exc}")
 
@@ -99,6 +109,14 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
             continue
         try:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest_digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+            if profile.name == "bronze_two_sources":
+                if manifest.get("classification") != "bronze_reconstructed_capture":
+                    errors.append(f"invalid capture classification for {day}")
+                for doc in docs.values():
+                    if Path(doc["input"]["dataset"]).name == day and (
+                            f"manifest_sha256_{manifest_digest}" not in doc.get("tags", [])):
+                        errors.append(f"manifest provenance mismatch for {doc['id']}")
             manifest_metadata[day] = {"clock": manifest.get("clock"), "sources": {
                 source: {key: entry.get(key) for key in ("symbols", "first_event", "last_event", "gaps", "minutes_covered", "truncated_files")}
                 for source, entry in manifest.get("sources", {}).items() if isinstance(entry, dict)}}
@@ -146,6 +164,7 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
         warnings.append("captured-day files are missing; end-to-end benchmark cannot run here")
     result = {
         # This is only input presence, NOT validation of record coverage or an E2E pass.
+        "profile": profile.name, "required_sources": list(profile.sources),
         "inputs_present": not errors and not missing_data and not data_issues,
         "scenario_contract_ok": not scenario_errors,
         "scenario_count": len(docs),
@@ -177,7 +196,7 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
             min_records = 1
         result["coverage"] = scan(list(docs.values()), {"tuning": tuning, "eval": evaluation}, data_root,
                                   min_records, max_missing_minutes, progress,
-                                  sha_status if verify_sha256 else None)
+                                  sha_status if verify_sha256 else None, sources=profile.sources)
         summary = result["coverage"]["summary"]
         result["coverage_status"] = ("FAIL" if summary["fail"] else
                                      "NOT_VERIFIED" if summary["not_verified"] or not summary["total"]
@@ -189,9 +208,10 @@ def check(scenario_dir: Path, split_path: Path, data_root: Path, verify_sha256: 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scenarios", type=Path, default=gen.OUT_DIR)
-    parser.add_argument("--split-file", type=Path, default=gen.SPLIT_PATH)
-    parser.add_argument("--data", type=Path, default=gen.ROOT / "data" / "real")
+    parser.add_argument("--profile", choices=PROFILES, default="legacy_three_sources")
+    parser.add_argument("--scenarios", type=Path, default=None)
+    parser.add_argument("--split-file", type=Path, default=None)
+    parser.add_argument("--data", type=Path, default=None)
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--verify-sha256", action="store_true", help="stream and verify every capture checksum")
     parser.add_argument("--verify-coverage", action="store_true", help="stream capture data, read-only")
@@ -204,9 +224,11 @@ def main() -> int:
         parser.error("--min-records must be >= 1")
     if args.max_missing_minutes is not None and args.max_missing_minutes < 0:
         parser.error("--max-missing-minutes must be >= 0")
-    result = check(args.scenarios, args.split_file, args.data, verify_sha256=args.verify_sha256,
+    profile = get_profile(args.profile)
+    result = check(args.scenarios or profile.scenarios, args.split_file or profile.split, args.data or profile.data,
+                   verify_sha256=args.verify_sha256,
                    verify_coverage=args.verify_coverage, min_records=args.min_records,
-                   max_missing_minutes=args.max_missing_minutes, progress=args.verify_coverage)
+                   max_missing_minutes=args.max_missing_minutes, progress=args.verify_coverage, profile_name=profile.name)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:

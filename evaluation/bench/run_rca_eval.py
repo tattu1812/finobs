@@ -37,7 +37,10 @@ if str(ROOT) not in sys.path:
 from agent.tools.fake_world import FakeWorld  # noqa: E402
 from agent.tools.live_backends import alert_to_tool_format  # noqa: E402
 from agent.tools.readonly_tools import ReadOnlyToolkit  # noqa: E402
-from evaluation.bench.run_sprint6_eval import CACHE_DIR, evaluate, load_scenarios, prepared_cached  # noqa: E402
+from evaluation.bench.run_sprint6_eval import (  # noqa: E402
+    build_provenance, evaluate, load_scenarios, prepared_cached,
+)
+from evaluation.bench.profiles import PROFILES, get_profile  # noqa: E402
 from observability.detectors.features import ContractChecker, iso_ms, parse_ts  # noqa: E402
 from observability.detectors.suite import load_config  # noqa: E402
 from observability.rca.methods import diagnose, hit_at  # noqa: E402
@@ -108,38 +111,67 @@ def diagnose_agent(toolkit: ReadOnlyToolkit, incident: dict) -> dict[str, Any]:
             "tokens": res["total_tokens"], "cost_usd": res["cost_usd"]}
 
 
-def run(split: str, data_root: Path, agent_runs: int) -> dict[str, Any]:
+def run(split: str, data_root: Path, agent_runs: int, profile_name: str = "legacy_three_sources") -> dict[str, Any]:
+    profile = get_profile(profile_name)
+    if profile.name != "legacy_three_sources" and agent_runs:
+        raise ValueError("bronze profile permits offline RCA only")
     config = load_config()
     checker = ContractChecker()
     use_agent = agent_runs > 0 and bool(os.environ.get("FINOBS_LLM_API_KEY"))
     rows = []
-    for which, doc in load_scenarios(split):
+    docs = load_scenarios(split, profile.scenarios, profile.split)
+    if not docs:
+        raise ValueError("no scenarios found for profile")
+    for which, doc in docs:
         if not doc["ground_truth"]["is_incident"]:
             continue
-        prepared = prepared_cached(doc, data_root, checker, CACHE_DIR)
+        prepared = prepared_cached(doc, data_root, checker, profile.cache, profile.name)
         out = evaluate(prepared, config)
         truth = doc["ground_truth"]["root_cause"]["asset"]
         row = {"scenario_id": doc["id"], "split": which, "fault_type": doc["fault_type"], "truth": truth,
                "detected": out["row"]["detected"], "mttd_seconds": out["row"]["mttd_seconds"]}
-        if not out["row"]["detected"]:
+        if profile.name == "bronze_two_sources":
+            # Select RCA input independently of ground truth; evaluate truth only after diagnosis.
+            if not out["alerts"]:
+                rows.append(row)
+                continue
+            first = min(out["alerts"], key=lambda a: a["detected_at"])
+        elif not out["row"]["detected"]:
             rows.append(row)
             continue
-        gt = prepared["ground_truths"][0]
-        grace = prepared["detect_within_s"]
-        cutoff = parse_ts(gt["end_ts"]) + timedelta(seconds=grace)
-        matching = [a for a in out["alerts"]
-                    if a.get("source") == gt["source"]
-                    and (not a.get("asset") or a["asset"] == gt["affected_asset"])
-                    and parse_ts(gt["start_ts"]) < parse_ts(a["detected_at"]) <= cutoff]
-        if not matching:
-            raise ValueError(f"Detector reported success without a matching alert: {doc['id']}")
-        first = min(matching, key=lambda a: a["detected_at"])
+        else:
+            first = None
+        if profile.name == "legacy_three_sources":
+            gt = prepared["ground_truths"][0]
+            grace = prepared["detect_within_s"]
+            cutoff = parse_ts(gt["end_ts"]) + timedelta(seconds=grace)
+            matching = [a for a in out["alerts"]
+                        if a.get("source") == gt["source"]
+                        and (not a.get("asset") or a["asset"] == gt["affected_asset"])
+                        and parse_ts(gt["start_ts"]) < parse_ts(a["detected_at"]) <= cutoff]
+            if not matching:
+                raise ValueError(f"Detector reported success without a matching alert: {doc['id']}")
+            first = min(matching, key=lambda a: a["detected_at"])
         t = parse_ts(first["detected_at"])
         start, end = iso_ms(t - timedelta(minutes=15)), iso_ms(t + timedelta(minutes=5))
         world, violations = build_world(prepared, out["alerts"])
-        toolkit = ReadOnlyToolkit.from_world(world, jobs=JOBS, violation_store=violations)
+        raw = [f"raw.{source}.trade" for source in profile.sources]
+        jobs = JOBS if profile.name == "legacy_three_sources" else {
+            "producer": ([], raw), "bronze_trades": (raw, ["bronze.trades_raw"]),
+            "silver_gold": JOBS["silver_gold"]}
+        toolkit = ReadOnlyToolkit.from_world(world, jobs=jobs, violation_store=violations)
         h = diagnose_heuristic(toolkit, start, end)
-        row["heuristic"] = {**h, "ac1": truth in h["candidates"][:1], "ac3": truth in h["candidates"][:3]}
+        # Ground truth is consulted only after diagnosis, for scoring. A diagnosis
+        # anchored to an early or unrelated alert is not a successful RCA.
+        eligible = True
+        if profile.name == "bronze_two_sources":
+            gt_for_scoring = prepared["ground_truths"][0]
+            eligible = (parse_ts(gt_for_scoring["start_ts"]) < t <=
+                        parse_ts(gt_for_scoring["end_ts"]) + timedelta(seconds=prepared["detect_within_s"]))
+            row["rca_anchor_detected_at"] = first["detected_at"]
+            row["rca_anchor_eligible"] = eligible
+        row["heuristic"] = {**h, "ac1": eligible and truth in h["candidates"][:1],
+                            "ac3": eligible and truth in h["candidates"][:3]}
         graph = toolkit.toolbox.call("get_lineage", {"asset": "finobs:gold.ohlcv_1m", "direction": "upstream", "depth": 20})
         edges = dataset_edges((e["from"], e["to"]) for e in graph["edges"])
         obs = [o for o in prepared["history"] + prepared["window"] if start <= o["ts"] <= end
@@ -157,7 +189,11 @@ def run(split: str, data_root: Path, agent_runs: int) -> dict[str, Any]:
                                  for r in runs]
         rows.append(row)
         print(f"{doc['id']:<40} heuristic top3={h['candidates']} truth={truth}", flush=True)
-    return summarize(rows, use_agent, agent_runs)
+    summary = summarize(rows, use_agent, agent_runs)
+    summary["profile"] = profile.name
+    if profile.name == "bronze_two_sources":
+        summary["evaluation_scope"] = "RCA input anchored to first alert, independent of ground truth; scores remain conditional on matched detection"
+    return summary
 
 
 def _rate(values) -> float | None:
@@ -203,6 +239,8 @@ def summarize(rows: list[dict], use_agent: bool, agent_runs: int) -> dict[str, A
                         row.get("heuristic", {}).get("candidates", []), 1)]
                 else:
                     ranked = row.get("rankings", {}).get(name, [])
+                if row.get("rca_anchor_eligible") is False:
+                    ranked = []
                 credits.append([hit_at(ranked, row.get("truth"), k) for k in range(1, 6)])
             by_scope[scope] = {"n": len(group), "ac1": _rate(v[0] for v in credits),
                                "ac3": _rate(v[2] for v in credits), "avg5": _rate(statistics.fmean(v) for v in credits)}
@@ -227,12 +265,49 @@ def summarize(rows: list[dict], use_agent: bool, agent_runs: int) -> dict[str, A
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--split", choices=["tuning", "eval", "all"], default="eval")
-    ap.add_argument("--data", default=str(ROOT / "data" / "real"))
+    ap.add_argument("--profile", choices=PROFILES, default="legacy_three_sources")
+    ap.add_argument("--data", default=None)
     ap.add_argument("--agent-runs", type=int, default=3)
-    ap.add_argument("--out", default=str(ROOT / "reports" / "sprint6"))
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--min-records", type=int)
+    ap.add_argument("--max-missing-minutes", type=int)
     args = ap.parse_args(argv)
-    summary = run(args.split, Path(args.data), args.agent_runs)
-    out = Path(args.out)
+    profile = get_profile(args.profile)
+    data_root = Path(args.data) if args.data else profile.data
+    out = Path(args.out) if args.out else profile.reports
+    if profile.name == "bronze_two_sources":
+        legacy_out = get_profile("legacy_three_sources").reports.resolve()
+        if out.resolve() == legacy_out or legacy_out in out.resolve().parents:
+            ap.error("bronze profile cannot write legacy reports")
+        if args.agent_runs != 0:
+            ap.error("bronze profile requires --agent-runs 0; live LLM is disabled")
+        if args.min_records is None or args.max_missing_minutes is None:
+            ap.error("bronze profile requires an explicit temporary coverage policy")
+        from evaluation.bench.preflight_s6 import check
+        readiness = check(profile.scenarios, profile.split, data_root, verify_sha256=True, verify_coverage=True,
+                          min_records=args.min_records, max_missing_minutes=args.max_missing_minutes,
+                          progress=True, profile_name=profile.name)
+        if not readiness["inputs_present"] or readiness["coverage_status"] != "PASS":
+            raise ValueError("bronze profile preflight failed; RCA was not started")
+    report_path = out / f"rca_{args.split}.json"
+    if profile.name == "bronze_two_sources" and report_path.exists():
+        ap.error("RCA report exists; choose another output directory")
+    provenance_before = None
+    if profile.name == "bronze_two_sources":
+        selected = [{"scenario_id": doc["id"]} for _, doc in
+                    load_scenarios(args.split, profile.scenarios, profile.split) if doc["ground_truth"]["is_incident"]]
+        provenance_before = build_provenance(data_root, load_config(), selected, profile.name)
+        if not provenance_before["git_diff_sha256"]:
+            raise ValueError("cannot establish code provenance before RCA")
+    summary = run(args.split, data_root, args.agent_runs, profile.name)
+    if profile.name == "bronze_two_sources":
+        summary["provenance"] = build_provenance(data_root, load_config(), summary["rows"], profile.name)
+        for key in ("revision", "git_diff_sha256", "untracked_source_sha256", "manifest_sha256_by_day"):
+            if provenance_before[key] != summary["provenance"][key]:
+                raise ValueError(f"provenance changed during RCA: {key}")
+        summary["provenance"]["run_start_git_diff_sha256"] = provenance_before["git_diff_sha256"]
+        summary["provenance"].update({"coverage_verified": True, "capture_sha256_verified": True,
+                                      "coverage_policy": readiness["coverage"]["policy"]})
     out.mkdir(parents=True, exist_ok=True)
     (out / f"rca_{args.split}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, ensure_ascii=False, indent=2))

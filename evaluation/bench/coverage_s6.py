@@ -41,7 +41,7 @@ def _minutes(start, end):
 
 
 def scan(docs, splits, data_root: Path, min_records=None, max_missing_minutes=None, progress=False,
-         sha_status=None):
+         sha_status=None, sources=SOURCES):
     """Read each required source/day once; store counters only for requested windows.
 
     min_records applies separately to each pair's history and scenario window and
@@ -63,7 +63,7 @@ def scan(docs, splits, data_root: Path, min_records=None, max_missing_minutes=No
         history = start - HISTORY
         day = Path(inp["dataset"]).name
         target_source, target_symbol = inp["sources"][0], inp["symbols"][0]
-        native = natives_for(base_asset(target_symbol))
+        native = natives_for(base_asset(target_symbol), sources)
         inj = doc.get("injection")
         inj_start = start + timedelta(seconds=inj["start_offset_s"]) if inj else None
         inj_end = inj_start + timedelta(seconds=inj["duration_s"]) if inj else None
@@ -71,7 +71,7 @@ def scan(docs, splits, data_root: Path, min_records=None, max_missing_minutes=No
                  "split": "tuning" if doc["id"] in splits.get("tuning", []) else "eval"
                  if doc["id"] in splits.get("eval", []) else "unassigned",
                  "is_incident": bool(doc["ground_truth"]["is_incident"]),
-                 "required_sources": list(SOURCES), "required_symbols": native,
+                 "required_sources": list(sources), "required_symbols": native,
                  "window_start": _iso(start), "window_end": _iso(end), "history_start": _iso(history),
                  "observation_last_bucket_start": _iso((end - timedelta(minutes=1)).replace(second=0, microsecond=0)),
                  "injection_start": _iso(inj_start) if inj else None,
@@ -80,11 +80,11 @@ def scan(docs, splits, data_root: Path, min_records=None, max_missing_minutes=No
                  "coverage_status": "NOT_VERIFIED", "_start": start, "_end": end,
                  "_history": history, "_inj_start": inj_start, "_inj_end": inj_end,
                  "_target": (target_source, target_symbol)}
-        if len(native) != len(SOURCES) or native.get(target_source) != target_symbol:
+        if len(native) != len(sources) or native.get(target_source) != target_symbol:
             state["issues"].append("required source/symbol mapping is incomplete or differs from target")
         if history.date().isoformat() != day or end.date().isoformat() != day:
             state["issues"].append("runner does not support this cross-day history/window")
-        for source in SOURCES:
+        for source in sources:
             symbol = native.get(source)
             if symbol:
                 state["pairs"][source] = {"symbol": symbol, "history_records": 0, "window_records": 0,
@@ -92,6 +92,22 @@ def scan(docs, splits, data_root: Path, min_records=None, max_missing_minutes=No
                                           "minutes": Counter()}
                 needed[(day, source, symbol)].append(state)
         states.append(state)
+
+    # Many scenarios reuse the same source/symbol and time intervals. Count each
+    # distinct set of intervals once, then copy the counters to each scenario.
+    # This does not deduplicate input records: every JSONL line is still counted.
+    aliases = []
+    for key, window_states in needed.items():
+        source = key[1]
+        grouped = {}
+        for state in window_states:
+            target_injection = state["pairs"][source]["injection_records"] is not None
+            group_key = (state["_history"], state["_start"], state["_end"],
+                         state["_inj_start"] if target_injection else None,
+                         state["_inj_end"] if target_injection else None)
+            grouped.setdefault(group_key, []).append(state)
+        needed[key] = [group[0] for group in grouped.values()]
+        aliases.extend((source, group) for group in grouped.values() if len(group) > 1)
 
     issues_by_source = defaultdict(list)
     for day, source in sorted({(day, source) for day, source, _ in needed}):
@@ -142,6 +158,11 @@ def scan(docs, splits, data_root: Path, min_records=None, max_missing_minutes=No
             issues_by_source[(day, source)].append("permission denied reading manifest or capture")
         except (OSError, EOFError, UnicodeError, ValueError, TypeError, AttributeError, zlib.error) as exc:
             issues_by_source[(day, source)].append(f"unreadable or invalid manifest/capture: {type(exc).__name__}: {exc}")
+
+    for source, group in aliases:
+        representative = group[0]["pairs"][source]
+        for state in group[1:]:
+            state["pairs"][source] = {**representative, "minutes": representative["minutes"].copy()}
 
     for state in states:
         day = state["dataset_day"]

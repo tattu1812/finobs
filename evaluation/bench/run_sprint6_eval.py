@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from evaluation.bench.profiles import PROFILES, get_profile  # noqa: E402
 from evaluation.bench.mttd_harness import evaluate_mttd  # noqa: E402
 from evaluation.injector.injector_v2 import inject_fault_window  # noqa: E402
 from observability.detectors.cross_source import base_asset  # noqa: E402
@@ -109,9 +110,9 @@ def load_series(index: Path, source: str, symbol: str, start: datetime, end: dat
     return out
 
 
-def natives_for(asset: str) -> dict[str, str]:
+def natives_for(asset: str, sources: tuple[str, ...] = SOURCES) -> dict[str, str]:
     cfg = json.loads((ROOT / "config" / "symbols.json").read_text(encoding="utf-8"))
-    return {src: s for src in SOURCES for s in cfg[src] if base_asset(s) == asset}
+    return {src: s for src in sources for s in cfg[src] if base_asset(s) == asset}
 
 
 # ---------------------------------------------------------------------------- một kịch bản
@@ -125,33 +126,51 @@ class MemoChecker:
     event_id. Bản ghi có ingest_time trong khoảng tiêm (+10 s dự phòng) có thể đã bị sửa (giữ nguyên
     event_id) nên LUÔN kiểm lại đầy đủ và không ghi vào bộ nhớ."""
 
-    def __init__(self, checker: ContractChecker, fresh: tuple[datetime, datetime] | None) -> None:
+    def __init__(self, checker: ContractChecker, fresh: tuple[datetime, datetime] | None,
+                 cache_by_content: bool = False) -> None:
         self.checker, self.fresh = checker, fresh
+        self.cache_by_content = cache_by_content
 
     def is_valid(self, rec: dict) -> bool:
         if self.fresh is not None and self.fresh[0] <= parse_ts(rec["ingest_time"]) < self.fresh[1]:
             return self.checker.is_valid(rec)
-        key = str(rec.get("event_id"))
+        key = ("content:" + hashlib.sha256(json.dumps(rec, sort_keys=True, ensure_ascii=False,
+                                                       separators=(",", ":")).encode("utf-8")).hexdigest()
+               if self.cache_by_content else str(rec.get("event_id")))
         cached = _VALIDITY.get(key)
         if cached is None:
             cached = _VALIDITY[key] = self.checker.is_valid(rec)
         return cached
 
 
-def prepare(doc: dict, data_root: Path, checker: ContractChecker) -> dict[str, Any]:
+def prepare(doc: dict, data_root: Path, checker: ContractChecker,
+            sources: tuple[str, ...] = SOURCES) -> dict[str, Any]:
     """Đọc dữ liệu, tiêm lỗi, dựng observation. Kết quả cache được (không phụ thuộc tham số detector)."""
     inp = doc["input"]
     w_start, w_end = parse_ts(inp["window"]["start"]), parse_ts(inp["window"]["end"])
     h_start = w_start - HISTORY
     target_src, target_sym = inp["sources"][0], inp["symbols"][0]
+    if sources != SOURCES and target_src not in sources:
+        raise ValueError(f"scenario target {target_src} is not in profile sources")
+    mapping = natives_for(base_asset(target_sym), sources)
+    if sources != SOURCES and (len(mapping) != len(sources) or mapping.get(target_src) != target_sym):
+        raise ValueError("incomplete or inconsistent profile symbol mapping")
     day_dir = data_root / Path(inp["dataset"]).name
     if not (day_dir / "manifest.json").is_file():
         raise FileNotFoundError(f"thiếu gói ngày {day_dir} (chạy platform/batch/export_day.py)")
+    if sources != SOURCES:
+        fingerprint = hashlib.sha256((day_dir / "manifest.json").read_bytes()).hexdigest()
+        stamp = day_dir / "_index" / ".capture_manifest_sha256"
+        if (day_dir / "_index" / ".done").exists() and (not stamp.is_file() or
+                                                         stamp.read_text(encoding="utf-8") != fingerprint):
+            raise ValueError("existing capture index has unknown or stale provenance")
     index = index_day(day_dir)
+    if sources != SOURCES:
+        stamp.write_text(fingerprint, encoding="utf-8")
 
-    gt_list, n_affected = [], 0
+    gt_list, n_affected, n_eligible = [], 0, 0
     observations: list[dict] = []
-    for src, native in natives_for(base_asset(target_sym)).items():
+    for src, native in mapping.items():
         records = load_series(index, src, native, h_start, w_end)
         if src == target_src and native == target_sym and doc["injection"]:
             inj = doc["injection"]
@@ -159,8 +178,11 @@ def prepare(doc: dict, data_root: Path, checker: ContractChecker) -> dict[str, A
             end = start + timedelta(seconds=inj["duration_s"])
             out = inject_fault_window(records, fault_type=doc["fault_type"], source=src, symbol=native,
                                       start_ts=iso_ms(start), end_ts=iso_ms(end),
-                                      intensity=float(inj["params"]["intensity"]), seed=int(inp.get("seed", 42)))
-            records, n_affected = out.records, out.ground_truth["affected_records"]
+                                      intensity=float(inj["params"]["intensity"]), seed=int(inp.get("seed", 42)),
+                                      measure_actual=sources != SOURCES)
+            records = out.records
+            n_eligible = out.ground_truth.get("eligible_records", out.ground_truth["affected_records"])
+            n_affected = out.ground_truth["actual_affected_records" if sources != SOURCES else "affected_records"]
             if n_affected == 0:
                 raise ValueError(f"injection affected zero records: {doc['id']}")
         use_checker = None
@@ -170,7 +192,7 @@ def prepare(doc: dict, data_root: Path, checker: ContractChecker) -> dict[str, A
                 inj = doc["injection"]
                 f0 = w_start + timedelta(seconds=inj["start_offset_s"])
                 fresh = (f0, f0 + timedelta(seconds=inj["duration_s"] + 10))
-            use_checker = MemoChecker(checker, fresh)
+            use_checker = MemoChecker(checker, fresh, cache_by_content=sources != SOURCES)
         observations += records_to_observations(records, start=h_start, end=w_end - timedelta(minutes=1),
                                                 checker=use_checker, check_from=w_start)
 
@@ -189,6 +211,7 @@ def prepare(doc: dict, data_root: Path, checker: ContractChecker) -> dict[str, A
         "window_start": w_iso, "window_end": iso_ms(w_end),
         "detect_within_s": float(doc["evaluation"].get("detect_within_s", 300)),
         "affected_records": n_affected, "ground_truths": gt_list,
+        **({"eligible_records": n_eligible} if sources != SOURCES else {}),
         "history": [o for o in observations if o["ts"] <= w_iso],
         "window": [o for o in observations if o["ts"] > w_iso],
         "tags": doc.get("tags", []),
@@ -219,6 +242,8 @@ def evaluate(prepared: dict, config: dict) -> dict[str, Any]:
         "window_hours": (parse_ts(prepared["window_end"]) - parse_ts(prepared["window_start"])).total_seconds() / 3600,
         "tags": prepared["tags"],
     })
+    if "eligible_records" in prepared:
+        res["eligible_records"] = prepared["eligible_records"]
     return {"row": res, "alerts": alerts}
 
 
@@ -281,7 +306,8 @@ def load_scenarios(split: str, scenario_dir: Path = SCENARIO_DIR, split_path: Pa
     return docs
 
 
-def prepared_cached(doc: dict, data_root: Path, checker: ContractChecker, cache_dir: Path) -> dict:
+def prepared_cached(doc: dict, data_root: Path, checker: ContractChecker, cache_dir: Path,
+                    profile_name: str = "legacy_three_sources") -> dict:
     # Cache depends on scenario contents, captured-day manifest and capture file
     # metadata. A fixed scenario ID is not a safe cache key after regenerating
     # scenarios or replacing a day pack. Bump version when feature logic changes.
@@ -295,7 +321,8 @@ def prepared_cached(doc: dict, data_root: Path, checker: ContractChecker, cache_
         capture = day_dir / filename
         stat = capture.stat()
         captures.append((src, filename, stat.st_size, stat.st_mtime_ns))
-    payload = json.dumps({"version": 2, "doc": doc, "data_root": str(data_root.resolve()),
+    profile = get_profile(profile_name)
+    payload = json.dumps({"version": 2 if profile.name == "legacy_three_sources" else 3, "profile": profile.name, "sources": profile.sources, "doc": doc, "data_root": str(data_root.resolve()),
                           "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
                           "captures": captures}, sort_keys=True, ensure_ascii=False).encode("utf-8")
     digest = hashlib.sha256(payload).hexdigest()[:20]
@@ -303,7 +330,8 @@ def prepared_cached(doc: dict, data_root: Path, checker: ContractChecker, cache_
     if path.is_file():
         with gzip.open(path, "rt", encoding="utf-8") as fh:
             return json.load(fh)
-    prepared = prepare(doc, data_root, checker)
+    prepared = (prepare(doc, data_root, checker) if profile.name == "legacy_three_sources"
+                else prepare(doc, data_root, checker, profile.sources))
     cache_dir.mkdir(parents=True, exist_ok=True)
     with gzip.open(path, "wt", encoding="utf-8") as fh:
         json.dump(prepared, fh)
@@ -311,15 +339,22 @@ def prepared_cached(doc: dict, data_root: Path, checker: ContractChecker, cache_
 
 
 def run(split: str, data_root: Path, config: dict, cache_dir: Path = CACHE_DIR,
-        progress: bool = True) -> tuple[list[dict], dict[str, list[dict]]]:
+        progress: bool = True, profile_name: str = "legacy_three_sources") -> tuple[list[dict], dict[str, list[dict]]]:
     checker = ContractChecker()
     rows, alerts_by_id = [], {}
-    docs = load_scenarios(split)
+    profile = get_profile(profile_name)
+    docs = load_scenarios(split, profile.scenarios, profile.split)
+    if not docs:
+        raise ValueError(f"no scenarios found for profile {profile_name}; prepare and validate inputs first")
     t0 = time.perf_counter()
     for i, (which, doc) in enumerate(docs, 1):
-        prepared = prepared_cached(doc, data_root, checker, cache_dir)
+        prepared = prepared_cached(doc, data_root, checker, cache_dir, profile_name)
         out = evaluate(prepared, config)
         out["row"]["split"] = which
+        if profile.name == "bronze_two_sources":
+            out["row"]["ambiguous_c1_alerts"] = sum(
+                a.get("detector") == "cross_source_c1" and
+                a.get("evidence", {}).get("attribution") == "ambiguous_2_sources" for a in out["alerts"])
         rows.append(out["row"])
         alerts_by_id[doc["id"]] = out["alerts"]
         if progress:
@@ -330,17 +365,30 @@ def run(split: str, data_root: Path, config: dict, cache_dir: Path = CACHE_DIR,
     return rows, alerts_by_id
 
 
-def build_provenance(data_root: Path, config: dict, rows: list[dict]) -> dict:
+def build_provenance(data_root: Path, config: dict, rows: list[dict],
+                     profile_name: str = "legacy_three_sources") -> dict:
     """Identify inputs without exposing local paths or claiming coverage validation."""
     try:
         revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                                   text=True, check=True, timeout=10).stdout.strip()
-        dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True,
-                                    text=True, check=True, timeout=10).stdout.strip())
+        status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=ROOT,
+                                capture_output=True, text=True, check=True, timeout=10).stdout
+        dirty = bool(status.strip())
+        diff = subprocess.run(["git", "diff", "--binary", "HEAD"], cwd=ROOT, capture_output=True,
+                              check=True, timeout=30).stdout
+        diff_sha = hashlib.sha256(diff).hexdigest()
+        untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=ROOT,
+                                   capture_output=True, check=True, timeout=10).stdout.decode("utf-8").split("\0")
+        untracked_hashes = {}
+        for name in untracked:
+            path = ROOT / name
+            if name and path.is_file() and path.suffix in {".py", ".yaml", ".json", ".md"}:
+                untracked_hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
     except (OSError, subprocess.SubprocessError):
-        revision, dirty = None, None
+        revision, dirty, diff_sha, untracked_hashes = None, None, None, {}
+    profile = get_profile(profile_name)
     selected_ids = {row["scenario_id"] for row in rows}
-    days = sorted({Path(doc["input"]["dataset"]).name for _, doc in load_scenarios("all")
+    days = sorted({Path(doc["input"]["dataset"]).name for _, doc in load_scenarios("all", profile.scenarios, profile.split)
                    if doc["id"] in selected_ids})
     manifests = {}
     for day_dir in sorted(data_root.iterdir()) if data_root.is_dir() else []:
@@ -348,9 +396,13 @@ def build_provenance(data_root: Path, config: dict, rows: list[dict]) -> dict:
         if path.is_file():
             manifests[day_dir.name] = hashlib.sha256(path.read_bytes()).hexdigest()
     canonical = json.dumps(config, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-    return {"revision": revision, "working_tree_dirty": dirty,
+    return {"profile": profile.name, "sources": list(profile.sources),
+            "data_classification": "bronze_reconstructed_capture" if profile.name == "bronze_two_sources" else "real_capture_replayed",
+            "revision": revision, "working_tree_dirty": dirty, "git_diff_sha256": diff_sha,
+            "untracked_source_sha256": untracked_hashes,
             "run_at_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
-            "runner": "evaluation/bench/run_sprint6_eval.py", "cache_version": 2,
+            "runner": "evaluation/bench/run_sprint6_eval.py",
+            "cache_version": 2 if profile.name == "legacy_three_sources" else 3,
             "config_sha256": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
             "manifest_sha256_by_day": manifests, "scenario_days": days,
             "coverage_verified": False, "capture_sha256_verified": False}
@@ -362,7 +414,7 @@ def write_reports(rows: list[dict], out_dir: Path, config: dict, label: str,
     summary = {
         "label": label,
         "is_preliminary": True,
-        "data_source": "real_capture_replayed",
+        "data_source": (provenance or {}).get("data_classification", "real_capture_replayed"),
         "data_period": "not supplied; see manifest provenance",
         "provenance": provenance or {},
         "config_frozen": bool(config.get("frozen")),
@@ -374,6 +426,8 @@ def write_reports(rows: list[dict], out_dir: Path, config: dict, label: str,
     (out_dir / f"{label}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     fields = ["scenario_id", "split", "fault_type", "source", "symbol", "is_incident", "detected", "mttd_seconds",
               "first_detector", "alerts", "matched_alerts", "false_alert_minutes", "affected_records"]
+    if any("ambiguous_c1_alerts" in row for row in rows):
+        fields.extend(["eligible_records", "ambiguous_c1_alerts"])
     with open(out_dir / f"{label}.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
@@ -384,15 +438,56 @@ def write_reports(rows: list[dict], out_dir: Path, config: dict, label: str,
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--split", choices=["tuning", "eval", "all"], default="eval")
-    ap.add_argument("--data", default=str(ROOT / "data" / "real"))
+    ap.add_argument("--profile", choices=PROFILES, default="legacy_three_sources")
+    ap.add_argument("--data", default=None)
     ap.add_argument("--config", default=str(ROOT / "config" / "detectors.yaml"))
-    ap.add_argument("--out", default=str(ROOT / "reports" / "sprint6"))
+    ap.add_argument("--out", default=None)
     ap.add_argument("--label", default=None)
+    ap.add_argument("--min-records", type=int, help="temporary coverage policy for bronze profile")
+    ap.add_argument("--max-missing-minutes", type=int, help="temporary coverage policy for bronze profile")
     args = ap.parse_args(argv)
-    config = load_config(Path(args.config))
-    rows, _ = run(args.split, Path(args.data), config)
+    profile = get_profile(args.profile)
+    data_root = Path(args.data) if args.data else profile.data
+    out_dir = Path(args.out) if args.out else profile.reports
+    if profile.name != "legacy_three_sources":
+        legacy_out = get_profile("legacy_three_sources").reports.resolve()
+        if out_dir.resolve() == legacy_out or legacy_out in out_dir.resolve().parents:
+            ap.error("bronze profile cannot write to the legacy report directory")
+        if args.min_records is None or args.max_missing_minutes is None:
+            ap.error("bronze profile requires explicit temporary coverage policy and successful preflight")
+        from evaluation.bench.preflight_s6 import check
+        readiness = check(profile.scenarios, profile.split, data_root, verify_sha256=True, verify_coverage=True,
+                          min_records=args.min_records, max_missing_minutes=args.max_missing_minutes,
+                          progress=True, profile_name=profile.name)
+        if not readiness["inputs_present"] or readiness["coverage_status"] != "PASS":
+            raise ValueError("bronze profile preflight failed; benchmark was not started")
     label = args.label or f"bench_{args.split}"
-    summary = write_reports(rows, Path(args.out), config, label, build_provenance(Path(args.data), config, rows))
+    if Path(label).name != label:
+        ap.error("label must be a simple filename")
+    if profile.name == "bronze_two_sources" and any((out_dir / f"{label}{suffix}").exists()
+                                                     for suffix in (".json", ".csv", "_alerts.json")):
+        ap.error("report already exists; choose a new label")
+    config = load_config(Path(args.config))
+    provenance_before = None
+    if profile.name == "bronze_two_sources":
+        selected = [{"scenario_id": doc["id"]} for _, doc in
+                    load_scenarios(args.split, profile.scenarios, profile.split)]
+        provenance_before = build_provenance(data_root, config, selected, profile.name)
+        if not provenance_before["git_diff_sha256"]:
+            raise ValueError("cannot establish code provenance before benchmark")
+    rows, alerts = run(args.split, data_root, config, cache_dir=profile.cache, profile_name=profile.name)
+    provenance = build_provenance(data_root, config, rows, profile.name)
+    if profile.name == "bronze_two_sources":
+        for key in ("revision", "git_diff_sha256", "untracked_source_sha256", "manifest_sha256_by_day"):
+            if provenance_before[key] != provenance[key]:
+                raise ValueError(f"provenance changed during benchmark: {key}")
+        provenance["run_start_git_diff_sha256"] = provenance_before["git_diff_sha256"]
+        provenance.update({"coverage_verified": True, "capture_sha256_verified": True,
+                           "coverage_policy": readiness["coverage"]["policy"]})
+    summary = write_reports(rows, out_dir, config, label, provenance)
+    if profile.name == "bronze_two_sources":
+        (out_dir / f"{label}_alerts.json").write_text(json.dumps(alerts, ensure_ascii=False, indent=2),
+                                                      encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k != "results"}, ensure_ascii=False, indent=2))
     return 0
 
