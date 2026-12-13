@@ -1,0 +1,31 @@
+# Alertmanager của môi trường integration test (infra/docker-compose.it.yml).
+# Mọi alert -> webhook alert-sink trong mạng test (tools/e2e/alert_sink.py ghi ra file).
+# KHÔNG có receiver Telegram/heartbeat: test không bao giờ gửi ra kênh liên lạc thật.
+global:
+  resolve_timeout: 2m
+
+route:
+  receiver: it-sink
+  group_by: ['alertname', 'source', 'symbol', 'pillar']
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1h
+  routes:
+    - matchers:
+        - alertname="Watchdog"
+      receiver: it-sink
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 5m
+
+inhibit_rules:
+  # Kiểm tra suppression: khi cả stream dừng thì không cần báo từng triệu chứng phía sau.
+  - source_matchers: [severity="critical"]
+    target_matchers: [severity="warning"]
+    equal: ['source']
+
+receivers:
+  - name: it-sink
+    webhook_configs:
+      - url: http://alert-sink:8080/alertmanager
+        send_resolved: true

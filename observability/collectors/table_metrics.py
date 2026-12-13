@@ -12,7 +12,7 @@ còn được cập nhật khi dữ liệu trễ tới, chờ 2 phút để giá
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from observability.collectors.trade_count import iso_utc
 from observability.collectors.trino_client import TrinoClient
@@ -58,11 +58,18 @@ def _safe(trino: TrinoClient, sql: str) -> list[dict]:
         return []
 
 
-def distribution(trino: TrinoClient, now: datetime) -> list[dict]:
+def distribution(trino: TrinoClient, now: datetime, minutes: int = 1) -> list[dict]:
+    """Metric phân phối cho ``minutes`` phút đã ổn định gần nhất (mặc định 1 phút như trước).
+
+    minutes > 1 dùng cùng truy vấn nhưng lọc theo khoảng, để lấp phút bị lỡ (collector khởi động lại,
+    dữ liệu đến dồn khi replay) mà không tăng số truy vấn; ghi vào metric store là upsert nên lặp lại
+    một phút không sinh bản trùng."""
+    minutes = max(1, int(minutes))
     end = now.replace(second=0, microsecond=0) - timedelta(minutes=SETTLE_MINUTES)
-    minute = end - timedelta(minutes=1)
+    first_minute = end - timedelta(minutes=minutes)
     rows = []
 
+    # trade_size_p95_5m: chỉ mốc mới nhất (không phải đầu vào detector), như trước
     size = _safe(trino, f"""
         SELECT source, symbol_canonical, approx_percentile(CAST(qty AS double), 0.95) AS p95, count(*) AS n
         FROM iceberg.silver.trades
@@ -73,29 +80,45 @@ def distribution(trino: TrinoClient, now: datetime) -> list[dict]:
                          end, end - timedelta(minutes=5), end, r["p95"], r["n"]))
 
     returns = _safe(trino, f"""
-        SELECT c.source, c.symbol_std,
+        SELECT c.source, c.symbol_std, c.minute,
                (CAST(c.close AS double) / CAST(p.close AS double) - 1) * 10000 AS bps, c.trade_count AS n,
                CAST(c.close AS double) AS close
         FROM iceberg.gold.ohlcv_1m c
         JOIN iceberg.gold.ohlcv_1m p
           ON p.source = c.source AND p.symbol_std = c.symbol_std AND p.minute = c.minute - INTERVAL '1' MINUTE
-        WHERE c.minute = {_ts(minute)}""")
+        WHERE c.minute >= {_ts(first_minute)} AND c.minute < {_ts(end)}""")
     for r in returns:
+        m_start = _minute(r.get("minute"), end - timedelta(minutes=1))
+        m_end = m_start + timedelta(minutes=1)
         rows.append(_row("return_1m_bps", {"source": r["source"], "symbol_std": r["symbol_std"]},
-                         end, minute, end, r["bps"], r["n"]))
+                         m_end, m_start, m_end, r["bps"], r["n"]))
         # Sprint 6: giá đóng cửa cho detector C1 (lệch mức giá kéo dài giữa các sàn, vd. sai đơn vị).
         if r.get("close") is not None:
             rows.append(_row("close_price_1m", {"source": r["source"], "symbol_std": r["symbol_std"]},
-                             end, minute, end, r["close"], r["n"]))
+                             m_end, m_start, m_end, r["close"], r["n"]))
 
     spreads = _safe(trino, f"""
-        SELECT symbol_std, spread_bps, n_sources FROM iceberg.gold.cross_exchange_spread
-        WHERE minute = {_ts(minute)}""")
+        SELECT symbol_std, minute, spread_bps, n_sources FROM iceberg.gold.cross_exchange_spread
+        WHERE minute >= {_ts(first_minute)} AND minute < {_ts(end)}""")
     for r in spreads:
+        m_start = _minute(r.get("minute"), end - timedelta(minutes=1))
+        m_end = m_start + timedelta(minutes=1)
         rows.append(_row("cross_source_spread_bps", {"symbol_std": r["symbol_std"]},
-                         end, minute, end, r["spread_bps"], r["n_sources"]))
+                         m_end, m_start, m_end, r["spread_bps"], r["n_sources"]))
     return rows
 
 
-def collect(trino: TrinoClient, now: datetime) -> list[dict]:
-    return table_freshness(trino, now) + distribution(trino, now)
+def _minute(value, default: datetime) -> datetime:
+    """Trino trả TIMESTAMP dạng chuỗi 'YYYY-MM-DD HH:MM:SS.fff' (không múi giờ = UTC trong FinObs)."""
+    if value is None:
+        return default
+    if isinstance(value, datetime):
+        return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+    # bỏ hậu tố múi giờ TRƯỚC khi đổi "T" (không thì " UTC" thành " U C")
+    text = str(value).strip().removesuffix(" UTC").removesuffix("Z").replace("T", " ")
+    parsed = datetime.fromisoformat(text)
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def collect(trino: TrinoClient, now: datetime, minutes: int = 1) -> list[dict]:
+    return table_freshness(trino, now) + distribution(trino, now, minutes)

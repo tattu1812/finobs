@@ -1,0 +1,29 @@
+{
+  "profile": "laptop-dir-20261212",
+  "profile_kind": "directory",
+  "window": [
+    "2026-12-05T11:00:00+00:00",
+    "2026-12-05T12:00:00+00:00"
+  ],
+  "files_selected": 92,
+  "records_all_symbols_by_source": {
+    "binance": 489676,
+    "coinbase": 280867
+  },
+  "bytes_by_source": {
+    "binance": 11605708,
+    "coinbase": 9367626
+  },
+  "symbols": {
+    "binance": [
+      "BTCUSDT"
+    ],
+    "coinbase": [
+      "BTC-USD"
+    ]
+  },
+  "pack": "<repo>\\data\\pilot\\20261205T1100Z-laptop-dir-20261212",
+  "disk_free_gb": 11.7,
+  "note": "Số bản ghi là của MỌI mã trong các file được chọn (theo manifest); gói chỉ giữ các mã chỉ định. Profile 'directory' đọc đúng các file được chọn; profile 'archive' đọc tuần tự cả TAR (~26 GB).",
+  "convert_command": ".venv-it\\Scripts\\python -m evaluation.bench.bronze_convert --archive <THƯ MỤC CHỨA trades_raw> --index reports\\snapshot-index\\194418672198530857-laptop-dir-20261212\\active_index.csv --provenance reports\\snapshot-index\\194418672198530857-laptop-dir-20261212\\provenance.json --output <repo>\\data\\pilot\\20261205T1100Z-laptop-dir-20261212 --start 2026-12-05T11:00:00Z --end 2026-12-05T12:00:00Z --binance-symbol BTCUSDT --coinbase-symbol BTC-USD"
+}

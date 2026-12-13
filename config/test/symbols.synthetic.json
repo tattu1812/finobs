@@ -1,0 +1,7 @@
+{
+  "_comment": "CHỈ dùng cho môi trường integration test (infra/docker-compose.it.yml): đúng 4 tài sản BTC ETH SOL XRP mà tools/e2e/synthetic.py sinh ở mỗi sàn crypto, để collector không coi 6 mã còn lại của config/symbols.json là mất dữ liệu. Không dùng cho thu thật.",
+  "binance": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT"],
+  "coinbase": ["BTC-USD", "ETH-USD", "SOL-USD", "XRP-USD"],
+  "kraken": ["BTC/USD", "ETH/USD", "SOL/USD", "XRP/USD"],
+  "vnstock": ["FPT", "HPG", "VCB", "VNM"]
+}

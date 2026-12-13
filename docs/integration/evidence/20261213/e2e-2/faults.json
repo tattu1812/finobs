@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "profile": "faults",
+    "seed": 31,
+    "t0": "2026-12-13T15:14:30.000Z",
+    "start": "2026-12-13T14:59:30.000Z",
+    "end": "2026-12-13T15:23:30.000Z",
+    "eps": 4.0,
+    "assets": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "XRP"
+    ],
+    "symbols": {
+      "binance": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT",
+        "XRPUSDT"
+      ],
+      "coinbase": [
+        "BTC-USD",
+        "ETH-USD",
+        "SOL-USD",
+        "XRP-USD"
+      ],
+      "kraken": [
+        "BTC/USD",
+        "ETH/USD",
+        "SOL/USD",
+        "XRP/USD"
+      ],
+      "vnstock": [
+        "FPT",
+        "HPG",
+        "VCB",
+        "VNM"
+      ]
+    },
+    "description": "Mỗi lỗi một cặp (nguồn, mã) riêng; một cú sốc thị trường SOL -4% ở mọi sàn (đối chứng: C1 phải coi là market event, không phải sự cố dữ liệu)."
+  },
+  "generated": 31117,
+  "generated_by_source": {
+    "binance": 16192,
+    "kraken": 4712,
+    "coinbase": 10213
+  },
+  "sha256": "aa3f05d255b6a1519937cfa3f5aefd2a72c6aa4f9268d49ec35850f2412efe30",
+  "ground_truth": [
+    {
+      "fault_type": "FT07_schema_drift",
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "affected_asset": "finobs:raw.binance.trade",
+      "start_ts": "2026-12-13T15:08:30.000Z",
+      "end_ts": "2026-12-13T15:09:30.000Z",
+      "seed": 31,
+      "affected_records": 197,
+      "eligible_records": 197,
+      "actual_affected_records": 197,
+      "scenario_id": "faults-01-FT07",
+      "symbol_canonical": "ETH-USDT",
+      "intensity": 1.0,
+      "expected_detectors": [
+        "rule_threshold"
+      ],
+      "kind": "data_incident",
+      "phase": "history_burst"
+    },
+    {
+      "fault_type": "FT12_null_spike",
+      "source": "kraken",
+      "symbol": "XRP/USD",
+      "affected_asset": "finobs:raw.kraken.trade",
+      "start_ts": "2026-12-13T15:10:30.000Z",
+      "end_ts": "2026-12-13T15:11:30.000Z",
+      "seed": 32,
+      "affected_records": 47,
+      "eligible_records": 47,
+      "actual_affected_records": 47,
+      "scenario_id": "faults-02-FT12",
+      "symbol_canonical": "XRP-USD",
+      "intensity": 1.0,
+      "expected_detectors": [
+        "rule_threshold"
+      ],
+      "kind": "data_incident",
+      "phase": "history_burst"
+    },
+    {
+      "fault_type": "FT08_type_precision",
+      "source": "coinbase",
+      "symbol": "SOL-USD",
+      "affected_asset": "finobs:raw.coinbase.trade",
+      "start_ts": "2026-12-13T15:12:30.000Z",
+      "end_ts": "2026-12-13T15:13:30.000Z",
+      "seed": 33,
+      "affected_records": 80,
+      "eligible_records": 80,
+      "actual_affected_records": 80,
+      "scenario_id": "faults-03-FT08",
+      "symbol_canonical": "SOL-USD",
+      "intensity": 1.0,
+      "expected_detectors": [
+        "rule_threshold"
+      ],
+      "kind": "data_incident",
+      "phase": "history_burst"
+    },
+    {
+      "fault_type": "FT02_volume_loss",
+      "source": "binance",
+      "symbol": "XRPUSDT",
+      "affected_asset": "finobs:raw.binance.trade",
+      "start_ts": "2026-12-13T15:14:30.000Z",
+      "end_ts": "2026-12-13T15:17:30.000Z",
+      "seed": 34,
+      "affected_records": 366,
+      "eligible_records": 366,
+      "actual_affected_records": 346,
+      "scenario_id": "faults-04-FT02",
+      "symbol_canonical": "XRP-USDT",
+      "intensity": 0.95,
+      "expected_detectors": [
+        "zscore",
+        "rule_threshold"
+      ],
+      "kind": "data_incident",
+      "phase": "live"
+    },
+    {
+      "fault_type": "FT03_duplicate_events",
+      "source": "coinbase",
+      "symbol": "ETH-USD",
+      "affected_asset": "finobs:raw.coinbase.trade",
+      "start_ts": "2026-12-13T15:15:30.000Z",
+      "end_ts": "2026-12-13T15:17:30.000Z",
+      "seed": 35,
+      "affected_records": 263,
+      "eligible_records": 263,
+      "actual_affected_records": 168,
+      "scenario_id": "faults-05-FT03",
+      "symbol_canonical": "ETH-USD",
+      "intensity": 0.6,
+      "expected_detectors": [
+        "rule_threshold"
+      ],
+      "kind": "data_incident",
+      "phase": "live"
+    },
+    {
+      "fault_type": "FT05_late_out_of_order",
+      "source": "kraken",
+      "symbol": "ETH/USD",
+      "affected_asset": "finobs:raw.kraken.trade",
+      "start_ts": "2026-12-13T15:15:30.000Z",
+      "end_ts": "2026-12-13T15:18:30.000Z",
+      "seed": 36,
+      "affected_records": 163,
+      "eligible_records": 163,
+      "actual_affected_records": 163,
+      "scenario_id": "faults-06-FT05",
+      "symbol_canonical": "ETH-USD",
+      "intensity": 1.0,
+      "expected_detectors": [
+        "historical_bounds",
+        "rule_threshold"
+      ],
+      "kind": "data_incident",
+      "phase": "live"
+    },
+    {
+      "fault_type": "FT06_clock_skew",
+      "source": "binance",
+      "symbol": "SOLUSDT",
+      "affected_asset": "finobs:raw.binance.trade",
+      "start_ts": "2026-12-13T15:16:30.000Z",
+      "end_ts": "2026-12-13T15:19:30.000Z",
+      "seed": 37,
+      "affected_records": 392,
+      "eligible_records": 392,
+      "actual_affected_records": 392,
+      "scenario_id": "faults-07-FT06",
+      "symbol_canonical": "SOL-USDT",
+      "intensity": 1.0,
+      "expected_detectors": [
+        "historical_bounds"
+      ],
+      "kind": "data_incident",
+      "phase": "live"
+    },
+    {
+      "fault_type": "FT10_cross_source_mismatch",
+      "source": "coinbase",
+      "symbol": "BTC-USD",
+      "affected_asset": "finobs:raw.coinbase.trade",
+      "start_ts": "2026-12-13T15:17:30.000Z",
+      "end_ts": "2026-12-13T15:22:30.000Z",
+      "seed": 38,
+      "affected_records": 725,
+      "eligible_records": 725,
+      "actual_affected_records": 725,
+      "scenario_id": "faults-08-FT10",
+      "symbol_canonical": "BTC-USD",
+      "intensity": 0.6,
+      "expected_detectors": [
+        "cross_source_c1"
+      ],
+      "kind": "data_incident",
+      "phase": "live"
+    },
+    {
+      "fault_type": "FT01_stale_feed",
+      "source": "kraken",
+      "symbol": "SOL/USD",
+      "affected_asset": "finobs:raw.kraken.trade",
+      "start_ts": "2026-12-13T15:17:30.000Z",
+      "end_ts": "2026-12-13T15:23:30.000Z",
+      "seed": 39,
+      "affected_records": 265,
+      "eligible_records": 265,
+      "actual_affected_records": 265,
+      "scenario_id": "faults-09-FT01",
+      "symbol_canonical": "SOL-USD",
+      "intensity": 1.0,
+      "expected_detectors": [
+        "rule_threshold"
+      ],
+      "kind": "data_incident",
+      "phase": "live"
+    },
+    {
+      "fault_type": "FT04_history_replay",
+      "source": "coinbase",
+      "symbol": "XRP-USD",
+      "affected_asset": "finobs:raw.coinbase.trade",
+      "start_ts": "2026-12-13T15:18:30.000Z",
+      "end_ts": "2026-12-13T15:20:30.000Z",
+      "seed": 40,
+      "affected_records": 131,
+      "eligible_records": 131,
+      "actual_affected_records": 131,
+      "scenario_id": "faults-10-FT04",
+      "symbol_canonical": "XRP-USD",
+      "intensity": 1.0,
+      "expected_detectors": [
+        "rule_threshold"
+      ],
+      "kind": "data_incident",
+      "phase": "live"
+    },
+    {
+      "fault_type": "FT09_value_anomaly",
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "affected_asset": "finobs:raw.binance.trade",
+      "start_ts": "2026-12-13T15:19:30.000Z",
+      "end_ts": "2026-12-13T15:21:30.000Z",
+      "seed": 41,
+      "affected_records": 383,
+      "eligible_records": 383,
+      "actual_affected_records": 383,
+      "scenario_id": "faults-11-FT09",
+      "symbol_canonical": "ETH-USDT",
+      "intensity": 1.0,
+      "expected_detectors": [
+        "cross_source_c1"
+      ],
+      "kind": "data_incident",
+      "phase": "live"
+    },
+    {
+      "scenario_id": "faults-MKT-SOL",
+      "fault_type": "MARKET_EVENT",
+      "kind": "market_event",
+      "source": "all",
+      "symbol": "SOL",
+      "start_ts": "2026-12-13T15:20:30.000Z",
+      "end_ts": "2026-12-13T15:21:30.000Z",
+      "log_return": -0.04,
+      "expected_detectors": [],
+      "seed": 31,
+      "phase": "live"
+    }
+  ],
+  "send": {
+    "sent": 31117,
+    "elapsed_s": 537.918,
+    "send_rate_eps": 57.8,
+    "first_paced_record": "2026-12-13T15:14:38.752Z",
+    "max_lag_s": 0.0
+  },
+  "kafka": {
+    "sent": 31117,
+    "valid": 30793,
+    "invalid_to_dlq": 324,
+    "delivered": 31117,
+    "delivery_failed": 0,
+    "by_topic": {
+      "synth.binance.trade": 15995,
+      "synth.coinbase.trade": 10133,
+      "synth.dlq": 324,
+      "synth.kraken.trade": 4665
+    }
+  },
+  "raw_files_written": 31117
+}

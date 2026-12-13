@@ -1,0 +1,95 @@
+{
+  "ready": true,
+  "services": {
+    "kafka": {
+      "container": "Up About an hour (healthy)",
+      "ok": true
+    },
+    "minio": {
+      "container": "Up About an hour (healthy)",
+      "ok": true
+    },
+    "iceberg-rest": {
+      "container": "Up About an hour",
+      "ok": true,
+      "probe": "HTTP 200"
+    },
+    "trino": {
+      "container": "Up About an hour (healthy)",
+      "ok": true,
+      "probe": "HTTP 200"
+    },
+    "spark-master": {
+      "container": "Up About an hour",
+      "ok": true
+    },
+    "spark-worker": {
+      "container": "Up About an hour",
+      "ok": true
+    },
+    "bronze-stream": {
+      "container": "Up About an hour",
+      "ok": true,
+      "probe": "streaming query đã chạy"
+    },
+    "silver-gold": {
+      "container": "Up 36 minutes",
+      "ok": true,
+      "probe": "streaming query đã chạy"
+    },
+    "metrics-postgres": {
+      "container": "Up About an hour (healthy)",
+      "ok": true,
+      "probe": "3/3 bảng"
+    },
+    "metrics-collector": {
+      "container": "Up About an hour",
+      "ok": true
+    },
+    "detector-runner": {
+      "container": "Up About an hour",
+      "ok": true
+    },
+    "prometheus": {
+      "container": "Up About an hour",
+      "ok": true,
+      "probe": "HTTP 200"
+    },
+    "alertmanager": {
+      "container": "Up About an hour (healthy)",
+      "ok": true,
+      "probe": "HTTP 200"
+    },
+    "alert-sink": {
+      "container": "Up About an hour",
+      "ok": true,
+      "probe": "HTTP 200"
+    },
+    "kafka-init": {
+      "container": "Exited (0) 18 minutes ago",
+      "ok": true
+    },
+    "minio-init": {
+      "container": "Exited (0) About an hour ago",
+      "ok": true
+    },
+    "iceberg-init": {
+      "container": "Exited (0) About an hour ago",
+      "ok": true
+    }
+  },
+  "endpoints": {
+    "kafka": "localhost:19092",
+    "trino": "http://localhost:18081",
+    "iceberg_rest": "http://localhost:18181",
+    "minio_console": "http://localhost:29001",
+    "spark_ui": "http://localhost:18082",
+    "metric_store_dsn": "postgresql://finobs:***@localhost:15435/finobs_metrics",
+    "prometheus": "http://localhost:19090",
+    "alertmanager": "http://localhost:19093",
+    "alert_sink": "http://localhost:19094",
+    "grafana": "http://localhost:13000",
+    "marquez": "http://localhost:15000",
+    "api": "http://localhost:18090"
+  }
+}

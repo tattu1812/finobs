@@ -1,0 +1,13 @@
+scenario_id,fault_type,seed,kind,source,symbol,start_ts,end_ts,affected_records,phase,expected_detectors,actual_detectors,alert_ids,first_alert_ts,detection_latency_s,false_negative,result
+faults-01-FT07,FT07_schema_drift,23,data_incident,binance,ETHUSDT,2026-12-13T14:42:54.000Z,2026-12-13T14:43:54.000Z,190,history_burst,rule_threshold,,,,,1,FAIL
+faults-02-FT12,FT12_null_spike,24,data_incident,kraken,XRP/USD,2026-12-13T14:44:54.000Z,2026-12-13T14:45:54.000Z,39,history_burst,rule_threshold,,,,,1,FAIL
+faults-03-FT08,FT08_type_precision,25,data_incident,coinbase,SOL-USD,2026-12-13T14:46:54.000Z,2026-12-13T14:47:54.000Z,69,history_burst,rule_threshold,,,,,1,FAIL
+faults-04-FT02,FT02_volume_loss,26,data_incident,binance,XRPUSDT,2026-12-13T14:48:54.000Z,2026-12-13T14:51:54.000Z,314,live,zscore|rule_threshold,rule_threshold,AL-048ac82ca0c3d48e|AL-2096cf12349c6bdb|AL-4a8d6fdc0291545e|AL-771c9a3b61aa114b,2026-12-13T14:49:00.000Z,6.0,0,PASS
+faults-05-FT03,FT03_duplicate_events,27,data_incident,coinbase,ETH-USD,2026-12-13T14:49:54.000Z,2026-12-13T14:51:54.000Z,132,live,rule_threshold,rule_threshold,AL-1710a5e02042279e|AL-9817a29528957637,2026-12-13T14:51:00.000Z,66.0,0,PASS
+faults-06-FT05,FT05_late_out_of_order,28,data_incident,kraken,ETH/USD,2026-12-13T14:49:54.000Z,2026-12-13T14:52:54.000Z,159,live,historical_bounds|rule_threshold,rule_threshold,AL-27fc585b69fe391e,2026-12-13T14:53:00.000Z,186.0,0,PASS
+faults-07-FT06,FT06_clock_skew,29,data_incident,binance,SOLUSDT,2026-12-13T14:50:54.000Z,2026-12-13T14:53:54.000Z,489,live,historical_bounds,,,,,1,FAIL
+faults-08-FT10,FT10_cross_source_mismatch,30,data_incident,coinbase,BTC-USD,2026-12-13T14:51:54.000Z,2026-12-13T14:56:54.000Z,732,live,cross_source_c1,cross_source_c1,AL-0c78f87acd2e00b6|AL-43edc4624cdce5a5|AL-4fdb9d45e9f1cebc|AL-6d0d290ce295467b|AL-9f344aed862f6f5b,2026-12-13T14:52:00.000Z,6.0,0,PASS
+faults-09-FT01,FT01_stale_feed,31,data_incident,kraken,SOL/USD,2026-12-13T14:51:54.000Z,2026-12-13T14:57:54.000Z,253,live,rule_threshold,rule_threshold,AL-0868a503a08c016c|AL-2c1abbffd733f10a|AL-312cd477d397f5a6|AL-a192b42272f1bb2f,2026-12-13T14:55:00.000Z,186.0,0,PASS
+faults-10-FT04,FT04_history_replay,32,data_incident,coinbase,XRP-USD,2026-12-13T14:52:54.000Z,2026-12-13T14:54:54.000Z,157,live,rule_threshold,rule_threshold,AL-2023d423b8a07320|AL-8c259a1f688845c6|AL-bdd0dd8e47245e10,2026-12-13T14:53:00.000Z,6.0,0,PASS
+faults-11-FT09,FT09_value_anomaly,33,data_incident,binance,ETHUSDT,2026-12-13T14:53:54.000Z,2026-12-13T14:55:54.000Z,381,live,cross_source_c1,cross_source_c1,AL-53fa971690798a36|AL-a90a2cb1d0a4f466,2026-12-13T14:54:00.000Z,6.0,0,PASS
+faults-MKT-SOL,MARKET_EVENT,23,market_event,all,SOL,2026-12-13T14:54:54.000Z,2026-12-13T14:55:54.000Z,,live,,,,,,0,PASS

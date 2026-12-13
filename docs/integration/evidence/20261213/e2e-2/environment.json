@@ -1,0 +1,27 @@
+{
+  "run_at": "2026-12-13T15:06:32.838Z",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "git_commit": "212875d29fd6f9b08677e2230ade3bb28bc31dc0",
+  "git_branch": "claude/finobs-integration-testing-19eb2a",
+  "git_dirty_files": 30,
+  "docker": "29.9.2",
+  "compose": "5.6.1",
+  "docker_info": "4 CPU 8330461184 B",
+  "project": "finobs-it",
+  "endpoints": {
+    "kafka": "localhost:19092",
+    "trino": "http://localhost:18081",
+    "iceberg_rest": "http://localhost:18181",
+    "minio_console": "http://localhost:29001",
+    "spark_ui": "http://localhost:18082",
+    "metric_store_dsn": "postgresql://finobs:***@localhost:15435/finobs_metrics",
+    "prometheus": "http://localhost:19090",
+    "alertmanager": "http://localhost:19093",
+    "alert_sink": "http://localhost:19094",
+    "grafana": "http://localhost:13000",
+    "marquez": "http://localhost:15000",
+    "api": "http://localhost:18090"
+  },
+  "finobs_mode": "synthetic"
+}

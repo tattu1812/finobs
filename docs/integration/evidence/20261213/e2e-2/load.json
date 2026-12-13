@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "profile": "load",
+    "seed": 42,
+    "t0": "2026-01-07T01:00:00.000Z",
+    "start": "2026-01-07T00:50:00.000Z",
+    "end": "2026-01-07T01:00:00.000Z",
+    "eps": 60.0,
+    "assets": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "XRP"
+    ],
+    "symbols": {
+      "binance": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT",
+        "XRPUSDT"
+      ],
+      "coinbase": [
+        "BTC-USD",
+        "ETH-USD",
+        "SOL-USD",
+        "XRP-USD"
+      ],
+      "kraken": [
+        "BTC/USD",
+        "ETH/USD",
+        "SOL/USD",
+        "XRP/USD"
+      ],
+      "vnstock": []
+    },
+    "description": "Tải có giới hạn: ~10 phút dữ liệu gửi dồn ở tốc độ tối đa để đo thông lượng Kafka/Spark."
+  },
+  "generated": 198364,
+  "generated_by_source": {
+    "binance": 104225,
+    "kraken": 31262,
+    "coinbase": 62877
+  },
+  "sha256": "9436d128697e7117302caea712a1e35c736bfe85a6a4dafeade0256f4565f60c",
+  "ground_truth": [],
+  "send": {
+    "sent": 198364,
+    "elapsed_s": 67.507,
+    "send_rate_eps": 2938.4,
+    "first_paced_record": null,
+    "max_lag_s": 0.0
+  },
+  "kafka": {
+    "sent": 198364,
+    "valid": 198364,
+    "invalid_to_dlq": 0,
+    "delivered": 198364,
+    "delivery_failed": 0,
+    "by_topic": {
+      "synth.binance.trade": 104225,
+      "synth.coinbase.trade": 62877,
+      "synth.kraken.trade": 31262
+    }
+  },
+  "raw_files_written": 0
+}

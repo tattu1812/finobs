@@ -270,6 +270,35 @@ metrics:
     formula: "count(i where trade_id[i] < trade_id[i-1])"
     unit: events
 
+  # Sprint 9 (tích hợp): bản theo phút do metrics-collector ghi vào metric store, cùng định nghĩa với
+  # bench (observability/detectors/features._trade_id_flags); đầu vào các luật trade_id_* của detector.
+  - name: trade_id_duplicate_count_1m
+    pillar: completeness
+    description: "Số bản ghi có event_id đã thấy trước đó, theo phút đến."
+    group_by: [source, symbol_canonical]
+    required_fields: [event_id, ingest_time]
+    formula: "count(records whose event_id was already seen within keep_minutes)"
+    unit: events
+    implemented_in: observability/collectors/run_loop.py (sequence_rows)
+
+  - name: trade_id_out_of_order_count_1m
+    pillar: completeness
+    description: "Số trade ID đến muộn hơn 2 s so với lần đầu có trade ID lớn hơn, theo phút đến."
+    group_by: [source, symbol_canonical]
+    required_fields: [event_id, ingest_time]
+    formula: "features._trade_id_flags late set"
+    unit: events
+    implemented_in: observability/collectors/run_loop.py (sequence_rows)
+
+  - name: trade_id_gap_missing_1m
+    pillar: completeness
+    description: "Số trade ID bị thiếu (trên tập ID đã sắp trong cửa sổ giữ), gán cho phút của bản ghi chặn trên khoảng hở."
+    group_by: [source, symbol_canonical]
+    required_fields: [event_id, ingest_time]
+    formula: "sum(b - a - 1 for consecutive sorted ids a < b)"
+    unit: ids
+    implemented_in: observability/collectors/run_loop.py (sequence_rows)
+
   - name: reconciliation_match_ratio
     pillar: reconciliation
     description: "Tỷ lệ trade khớp hoàn toàn giữa stream bronze và file chính thức Binance D+1."

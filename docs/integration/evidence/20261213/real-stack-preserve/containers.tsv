@@ -1,0 +1,27 @@
+finobs-silver-gold	Up 49 seconds	finobs-spark:local
+finobs-metrics-collector	Up 50 seconds	finobs-app:local
+finobs-bronze-stream	Up 49 seconds	finobs-spark:local
+finobs-pipeline-exporter	Up 49 seconds	finobs-app:local
+finobs-spark-worker	Up 49 seconds	finobs-spark:local
+finobs-airflow-webserver	Up 49 seconds	finobs-airflow:local
+finobs-airflow-scheduler	Up 49 seconds	finobs-airflow:local
+finobs-airflow-init	Exited (0) 5 hours ago	finobs-airflow:local
+finobs-producer	Up 50 seconds (healthy)	finobs-app:local
+finobs-spark-master	Up 49 seconds	finobs-spark:local
+finobs-detector-runner	Up 27 seconds	finobs-app:local
+finobs-grafana	Up 49 seconds	grafana/grafana:11.6.0
+finobs-metrics-postgres	Up 50 seconds (healthy)	postgres:16
+finobs-prometheus	Up 49 seconds	e87bca20c99b
+finobs-alertmanager	Up 49 seconds (healthy)	2d847069a829
+finobs-airflow-postgres	Up 49 seconds (healthy)	postgres:16
+finobs-marquez-api	Up 26 seconds	7535e6131841
+finobs-api-1	Up 49 seconds (healthy)	d9b1dfb125bc
+finobs-minio	Up 49 seconds (healthy)	dappros/minio:RELEASE.2025-09-07T16-13-09Z
+finobs-trino	Up 50 seconds (unhealthy)	60806a19b024
+finobs-iceberg-rest	Up 49 seconds	tabulario/iceberg-rest:1.6.0
+finobs-marquez-postgres	Up 49 seconds (healthy)	postgres:16
+finobs-timesync	Up 49 seconds	alpine:3.20
+finobs-kafka-init	Exited (0) 5 hours ago	apache/kafka:3.9.1
+finobs-kafka	Up 49 seconds (health: starting)	apache/kafka:3.9.1
+finobs-minio-init	Exited (0) 5 hours ago	dappros/minio:RELEASE.2025-09-07T16-13-09Z
+finobs-iceberg-init	Exited (0) 5 hours ago	alpine:3.20

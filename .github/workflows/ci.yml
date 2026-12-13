@@ -91,6 +91,9 @@ jobs:
       - name: Test Sprint 8 experiment reports
         run: make test-s8-results PY=python
 
+      - name: Test integration tooling (synthetic, Kafka sink, live RCA/API, preflight)
+        run: make test-integration-tooling PY=python
+
       - name: Prepare environment
         run: cp .env.example .env
 

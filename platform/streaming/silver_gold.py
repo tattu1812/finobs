@@ -232,8 +232,14 @@ def spread(ohlcv_rows: DataFrame) -> DataFrame:
 
 
 def recompute_gold(spark: SparkSession, lo: datetime, hi: datetime) -> None:
-    """Tính lại gold cho mọi phút trong [floor(lo), floor(hi) + 1 phút) từ silver."""
+    """Tính lại gold cho mọi phút trong [floor(lo), floor(hi) + 1 phút) từ silver.
+
+    ``spark`` phải là session vừa MERGE silver (trong stream: session của micro-batch). Catalog Iceberg của
+    mỗi session cache bảng (CachingCatalog, hết hạn 30 s tính từ lần truy cập cuối): đọc silver từ session
+    khác với trigger < 30 s sẽ thấy snapshot cũ mãi và gold ngừng cập nhật (BUG-19). Làm mới bảng trước khi đọc
+    để cũng thấy commit của tác vụ khác (rebuild/reconcile)."""
     start, end = minute_floor(lo), minute_floor(hi) + timedelta(minutes=1)
+    spark.catalog.refreshTable(SILVER)
     silver = spark.table(SILVER).where(f"event_ts >= TIMESTAMP '{_ts(start)}' AND event_ts < TIMESTAMP '{_ts(end)}'")
     ohlcv(silver).createOrReplaceTempView("ohlcv_batch")
     spark.sql(f"""
@@ -302,6 +308,26 @@ def iceberg_stream(spark: SparkSession, table: str, checkpoint: str) -> DataFram
 
 
 # ---------------------------------------------------------------------- chế độ chạy
+def process_bronze_batch(batch: DataFrame, exporter) -> tuple[datetime, datetime] | None:
+    """Một micro-batch bronze: MERGE silver, rồi tính lại gold cho đúng các phút vừa đổi.
+    Gold tính ngay trong cùng batch (không đọc silver bằng stream thứ hai): MERGE vào silver
+    có thể tạo snapshot loại overwrite mà stream Iceberg bỏ qua. Mọi đọc/ghi dùng CÙNG session của batch."""
+    session = batch.sparkSession
+    rows, stats = clean(parse_bronze(batch))
+    for row in stats.collect():
+        exporter.inc(f"finobs_silver_{row['_drop']}_rows_total", row["count"], source=row["source"])
+    rows = rows.cache()
+    for row in rows.groupBy("source").count().collect():
+        exporter.inc("finobs_silver_candidate_rows_total", row["count"], source=row["source"])
+    bounds = merge_silver(session, rows)
+    rows.unpersist()
+    if bounds:
+        recompute_gold(session, *bounds)
+        exporter.set("finobs_gold_last_minute_timestamp_seconds",
+                     minute_floor(bounds[1]).replace(tzinfo=timezone.utc).timestamp())
+    return bounds
+
+
 def run_stream() -> None:
     spark = session("finobs-silver-gold")
     refresh_symbol_map(spark)
@@ -313,21 +339,7 @@ def run_stream() -> None:
                              outputs=["gold.ohlcv_1m", "gold.cross_exchange_spread"], streaming=True)
 
     def micro_batch(batch: DataFrame, batch_id: int) -> None:
-        """Một micro-batch bronze: MERGE silver, rồi tính lại gold cho đúng các phút vừa đổi.
-        Gold tính ngay trong cùng batch (không đọc silver bằng stream thứ hai): MERGE vào silver
-        có thể tạo snapshot loại overwrite mà stream Iceberg bỏ qua."""
-        rows, stats = clean(parse_bronze(batch))
-        for row in stats.collect():
-            exporter.inc(f"finobs_silver_{row['_drop']}_rows_total", row["count"], source=row["source"])
-        rows = rows.cache()
-        for row in rows.groupBy("source").count().collect():
-            exporter.inc("finobs_silver_candidate_rows_total", row["count"], source=row["source"])
-        bounds = merge_silver(spark, rows)
-        rows.unpersist()
-        if bounds:
-            recompute_gold(spark, *bounds)
-            exporter.set("finobs_gold_last_minute_timestamp_seconds",
-                         minute_floor(bounds[1]).replace(tzinfo=timezone.utc).timestamp())
+        process_bronze_batch(batch, exporter)
 
     checkpoint = f"{CHECKPOINT_ROOT}/silver_gold"
     (iceberg_stream(spark, BRONZE, checkpoint).writeStream.queryName("silver_gold")

@@ -1,0 +1,1133 @@
+[
+  {
+    "step": "preflight",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "checks": [
+        {
+          "name": ".env.it",
+          "status": "OK",
+          "detail": "<repo>\\.env.it",
+          "fix": ""
+        },
+        {
+          "name": "python",
+          "status": "OK",
+          "detail": "3.12.10 (<repo>\\.venv-it\\Scripts\\python.exe)",
+          "fix": ""
+        },
+        {
+          "name": "venv",
+          "status": "OK",
+          "detail": "<repo>\\.venv-it",
+          "fix": ""
+        },
+        {
+          "name": "python packages",
+          "status": "OK",
+          "detail": "đủ",
+          "fix": ""
+        },
+        {
+          "name": "UTF-8",
+          "status": "OK",
+          "detail": "UTF-8 mode bật",
+          "fix": ""
+        },
+        {
+          "name": "docker daemon",
+          "status": "OK",
+          "detail": "server 29.9.2",
+          "fix": ""
+        },
+        {
+          "name": "docker compose",
+          "status": "OK",
+          "detail": "5.6.1",
+          "fix": ""
+        },
+        {
+          "name": "docker VM",
+          "status": "OK",
+          "detail": "4 CPU, 7.8 GB RAM",
+          "fix": ""
+        },
+        {
+          "name": "images bắt buộc",
+          "status": "OK",
+          "detail": "đủ",
+          "fix": ""
+        },
+        {
+          "name": "port 19092 (KAFKA_PORT)",
+          "status": "OK",
+          "detail": "đang dùng bởi stack test (finobs-it-kafka)",
+          "fix": ""
+        },
+        {
+          "name": "port 29000 (MINIO_API_PORT)",
+          "status": "OK",
+          "detail": "đang dùng bởi stack test (finobs-it-minio)",
+          "fix": ""
+        },
+        {
+          "name": "port 29001 (MINIO_CONSOLE_PORT)",
+          "status": "OK",
+          "detail": "đang dùng bởi stack test (finobs-it-minio)",
+          "fix": ""
+        },
+        {
+          "name": "port 18082 (SPARK_UI_PORT)",
+          "status": "OK",
+          "detail": "đang dùng bởi stack test (finobs-it-spark-master)",
+          "fix": ""
+        },
+        {
+          "name": "port 15435 (METRICS_DB_PORT)",
+          "status": "OK",
+          "detail": "đang dùng bởi stack test (finobs-it-metrics-postgres)",
+          "fix": ""
+        },
+        {
+          "name": "port 19093 (ALERTMANAGER_PORT)",
+          "status": "OK",
+          "detail": "đang dùng bởi stack test (finobs-it-alertmanager)",
+          "fix": ""
+        },
+        {
+          "name": "port 18181 (IT_ICEBERG_PORT)",
+          "status": "OK",
+          "detail": "đang dùng bởi stack test (finobs-it-iceberg-rest)",
+          "fix": ""
+        },
+        {
+          "name": "port 18081 (IT_TRINO_PORT)",
+          "status": "OK",
+          "detail": "đang dùng bởi stack test (finobs-it-trino)",
+          "fix": ""
+        },
+        {
+          "name": "port 19090 (IT_PROMETHEUS_PORT)",
+          "status": "OK",
+          "detail": "đang dùng bởi stack test (finobs-it-prometheus)",
+          "fix": ""
+        },
+        {
+          "name": "port 19094 (IT_ALERT_SINK_PORT)",
+          "status": "OK",
+          "detail": "đang dùng bởi stack test (finobs-it-alert-sink)",
+          "fix": ""
+        },
+        {
+          "name": "port 18090 (IT_API_PORT)",
+          "status": "OK",
+          "detail": "trống",
+          "fix": ""
+        },
+        {
+          "name": "port 13000 (IT_GRAFANA_PORT)",
+          "status": "OK",
+          "detail": "trống",
+          "fix": ""
+        },
+        {
+          "name": "port 15000 (IT_MARQUEZ_PORT)",
+          "status": "OK",
+          "detail": "trống",
+          "fix": ""
+        },
+        {
+          "name": "port 18080 (AIRFLOW_PORT)",
+          "status": "OK",
+          "detail": "trống",
+          "fix": ""
+        },
+        {
+          "name": "disk C:\\",
+          "status": "WARN",
+          "detail": "trống 9.9 GB (Docker Desktop/WSL vhdx nằm ở C:)",
+          "fix": "Giải phóng tới >= 10 GB trước khi chạy Docker"
+        },
+        {
+          "name": "disk D:\\",
+          "status": "OK",
+          "detail": "trống 11.7 GB",
+          "fix": ""
+        },
+        {
+          "name": "project test",
+          "status": "OK",
+          "detail": "finobs-it",
+          "fix": ""
+        },
+        {
+          "name": "dữ liệu thật",
+          "status": "OK",
+          "detail": "A:\\finobs-data: có (chỉ kiểm tra tồn tại, KHÔNG đọc/ghi)",
+          "fix": ""
+        }
+      ],
+      "docker": {
+        "ncpu": 4,
+        "mem_gb": 7.8,
+        "running_projects": {
+          "finobs-it": 14
+        }
+      },
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+    },
+    "at": "2026-12-13T15:06:53.089Z"
+  },
+  {
+    "step": "stack test sẵn sàng",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "ready": true,
+      "services": {
+        "kafka": {
+          "container": "Up About an hour (healthy)",
+          "ok": true
+        },
+        "minio": {
+          "container": "Up About an hour (healthy)",
+          "ok": true
+        },
+        "iceberg-rest": {
+          "container": "Up About an hour",
+          "ok": true,
+          "probe": "HTTP 200"
+        },
+        "trino": {
+          "container": "Up About an hour (healthy)",
+          "ok": true,
+          "probe": "HTTP 200"
+        },
+        "spark-master": {
+          "container": "Up About an hour",
+          "ok": true
+        },
+        "spark-worker": {
+          "container": "Up About an hour",
+          "ok": true
+        },
+        "bronze-stream": {
+          "container": "Up About an hour",
+          "ok": true,
+          "probe": "streaming query đã chạy"
+        },
+        "silver-gold": {
+          "container": "Up 36 minutes",
+          "ok": true,
+          "probe": "streaming query đã chạy"
+        },
+        "metrics-postgres": {
+          "container": "Up About an hour (healthy)",
+          "ok": true,
+          "probe": "3/3 bảng"
+        },
+        "metrics-collector": {
+          "container": "Up About an hour",
+          "ok": true
+        },
+        "detector-runner": {
+          "container": "Up About an hour",
+          "ok": true
+        },
+        "prometheus": {
+          "container": "Up About an hour",
+          "ok": true,
+          "probe": "HTTP 200"
+        },
+        "alertmanager": {
+          "container": "Up About an hour (healthy)",
+          "ok": true,
+          "probe": "HTTP 200"
+        },
+        "alert-sink": {
+          "container": "Up About an hour",
+          "ok": true,
+          "probe": "HTTP 200"
+        },
+        "kafka-init": {
+          "container": "Exited (0) 18 minutes ago",
+          "ok": true
+        },
+        "minio-init": {
+          "container": "Exited (0) About an hour ago",
+          "ok": true
+        },
+        "iceberg-init": {
+          "container": "Exited (0) About an hour ago",
+          "ok": true
+        }
+      },
+      "endpoints": {
+        "kafka": "localhost:19092",
+        "trino": "http://localhost:18081",
+        "iceberg_rest": "http://localhost:18181",
+        "minio_console": "http://localhost:29001",
+        "spark_ui": "http://localhost:18082",
+        "metric_store_dsn": "postgresql://finobs:***@localhost:15435/finobs_metrics",
+        "prometheus": "http://localhost:19090",
+        "alertmanager": "http://localhost:19093",
+        "alert_sink": "http://localhost:19094",
+        "grafana": "http://localhost:13000",
+        "marquez": "http://localhost:15000",
+        "api": "http://localhost:18090"
+      }
+    },
+    "at": "2026-12-13T15:06:57.588Z"
+  },
+  {
+    "step": "golden: producer -> Kafka",
+    "status": "PASS",
+    "note": "sinh 1087, giao 1087, DLQ 2",
+    "evidence": {
+      "kafka": {
+        "sent": 1087,
+        "valid": 1085,
+        "invalid_to_dlq": 2,
+        "delivered": 1087,
+        "delivery_failed": 0,
+        "by_topic": {
+          "synth.binance.trade": 520,
+          "synth.coinbase.trade": 351,
+          "synth.dlq": 2,
+          "synth.kraken.trade": 173,
+          "synth.vnstock.trade": 41
+        }
+      },
+      "published": {
+        "synth.binance.trade": 520,
+        "synth.coinbase.trade": 351,
+        "synth.kraken.trade": 173,
+        "synth.vnstock.trade": 41,
+        "synth.dlq": 2
+      }
+    },
+    "at": "2026-12-13T15:07:15.582Z"
+  },
+  {
+    "step": "golden: Kafka -> Bronze (đủ, không trùng offset)",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "bronze": 1085,
+      "expected": 1085,
+      "waited_s": 25.8
+    },
+    "at": "2026-12-13T15:07:41.404Z"
+  },
+  {
+    "step": "golden: Bronze schema/payload/metadata",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "duplicate_offsets": 0,
+      "payload_envelope_ok": 1085,
+      "timestamps_ok": 1085,
+      "vnstock_bronze": 41,
+      "vnstock_expected": 41
+    },
+    "at": "2026-12-13T15:07:44.328Z"
+  },
+  {
+    "step": "golden: Bronze -> Silver (khử trùng, bỏ trễ, chỉ crypto)",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "silver": 1039,
+      "expected": 1039,
+      "late_dropped_expected": 2,
+      "duplicates_dropped_expected": 3,
+      "waited_s": 0.1
+    },
+    "at": "2026-12-13T15:07:44.475Z"
+  },
+  {
+    "step": "golden: Silver đúng quy tắc",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "duplicate_keys": 0,
+      "late_rows_in_silver": 0,
+      "vnstock_rows_in_silver": 0
+    },
+    "at": "2026-12-13T15:07:45.059Z"
+  },
+  {
+    "step": "golden: Gold OHLCV/VWAP khớp đáp án độc lập",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "rows": 30,
+      "expected_rows": 30,
+      "mismatches": []
+    },
+    "at": "2026-12-13T15:07:45.220Z"
+  },
+  {
+    "step": "golden: Gold cross-exchange spread",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "rows": 10,
+      "expected": 10,
+      "mismatches": []
+    },
+    "at": "2026-12-13T15:07:45.377Z"
+  },
+  {
+    "step": "faults: cách ly thời gian với lần chạy trước",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "previous_last_event": "2026-12-13T14:57:53.981Z",
+      "history_minutes": 15,
+      "waited_s": 390.0
+    },
+    "at": "2026-12-13T15:14:16.112Z"
+  },
+  {
+    "step": "faults: producer synthetic -> Kafka + file raw",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "generated": 31117,
+      "kafka": {
+        "sent": 31117,
+        "valid": 30793,
+        "invalid_to_dlq": 324,
+        "delivered": 31117,
+        "delivery_failed": 0,
+        "by_topic": {
+          "synth.binance.trade": 15995,
+          "synth.coinbase.trade": 10133,
+          "synth.dlq": 324,
+          "synth.kraken.trade": 4665
+        }
+      },
+      "published": {
+        "synth.binance.trade": 15995,
+        "synth.coinbase.trade": 10133,
+        "synth.kraken.trade": 4665,
+        "synth.vnstock.trade": 0,
+        "synth.dlq": 324
+      },
+      "raw_files_written": 31117,
+      "send": {
+        "sent": 31117,
+        "elapsed_s": 537.918,
+        "send_rate_eps": 57.8,
+        "first_paced_record": "2026-12-13T15:14:38.752Z",
+        "max_lag_s": 0.0
+      }
+    },
+    "at": "2026-12-13T15:23:51.137Z"
+  },
+  {
+    "step": "faults: Bronze nhận đủ",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "bronze": 30793,
+      "kafka_valid": 30793
+    },
+    "at": "2026-12-13T15:24:12.864Z"
+  },
+  {
+    "step": "faults: collector bắt kịp cửa sổ",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "latest_trade_count_1m": "2026-12-13 15:23:00+00:00",
+      "latest_close_price_1m": "2026-12-13 15:21:00+00:00",
+      "waited_s": 0.2
+    },
+    "at": "2026-12-13T15:24:13.114Z"
+  },
+  {
+    "step": "faults: Metric Store có metric của lần chạy",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "metric_counts": {
+        "close_price_1m:ok": 271,
+        "contract_violation_count_1m:ok": 75,
+        "contract_violation_count_1m:source_unavailable": 3,
+        "contract_violation_rate_1m:ok": 75,
+        "contract_violation_rate_1m:source_unavailable": 3,
+        "cross_source_spread_bps:ok": 96,
+        "ingest_delay_p95_ms:no_data": 18,
+        "ingest_delay_p95_ms:ok": 294,
+        "last_live_trade_age_seconds:ok": 312,
+        "return_1m_bps:ok": 271,
+        "table_freshness_seconds:no_data": 47,
+        "table_freshness_seconds:ok": 188,
+        "trade_count_1m:ok": 300,
+        "trade_count_1m:source_unavailable": 12,
+        "trade_id_duplicate_count_1m:ok": 312,
+        "trade_id_gap_missing_1m:ok": 312,
+        "trade_id_out_of_order_count_1m:ok": 312,
+        "trade_size_p95_5m:ok": 164,
+        "trading_freshness_seconds:no_data": 260
+      },
+      "missing": []
+    },
+    "at": "2026-12-13T15:25:33.364Z"
+  },
+  {
+    "step": "faults: detector phát hiện lỗi tiêm",
+    "status": "FAIL",
+    "note": "10/11 loại lỗi có alert khớp; 166 alert không khớp ground truth (trong cửa sổ: 0, trước khi chạy: 166, feed dừng sau khi kết thúc: 0)",
+    "evidence": {
+      "detected": 10,
+      "total": 11,
+      "false_positive_alerts": 166,
+      "unmatched_by_class": {
+        "pre_run": 166,
+        "post_end": 0,
+        "in_window": 0
+      }
+    },
+    "at": "2026-12-13T15:25:33.842Z"
+  },
+  {
+    "step": "RCA tất định trên alert/metric/lineage của lần chạy",
+    "status": "PASS",
+    "note": "lineage tĩnh (Marquez không chạy trong profile lõi)",
+    "evidence": {
+      "incidents": 2,
+      "alerts": 202,
+      "lineage_source": "static",
+      "diagnosis_latency_ms": 602.0,
+      "AC@1": 0.6364,
+      "AC@3": 1.0,
+      "Avg@5": 0.9273,
+      "evaluated": 11
+    },
+    "at": "2026-12-13T15:25:34.950Z"
+  },
+  {
+    "step": "RCA khi Marquez không khả dụng",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "lineage_source": "static_fallback",
+      "error": "MarquezError('Không kết nối được Marquez ở http://127.0.0.1:9: [WinError 10061] No connection could be made because the target machine actively refused it')",
+      "incidents": 2
+    },
+    "at": "2026-12-13T15:25:37.438Z"
+  },
+  {
+    "step": "RCA trên cửa sổ không có alert",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "incidents": 0
+    },
+    "at": "2026-12-13T15:25:37.490Z"
+  },
+  {
+    "step": "FastAPI live mode (đọc metric store test)",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "health": {
+        "status": "ok",
+        "mode": "live",
+        "backend": "metric_store ok, 693 alerts"
+      },
+      "incidents": 2,
+      "first_incident": {
+        "id": "INC-C68C5AC0",
+        "detected_at": "2026-12-13T14:00:00.000Z",
+        "detector": "cross_source_c1,historical_bounds,rule_threshold,zscore_single",
+        "alert_evidence": {
+          "first_alert": {
+            "alert_id": "AL-597032a6648e7997",
+            "detector": "rule_threshold",
+            "metric": "contract_violation_count_1m",
+            "source": "binance",
+            "symbol": "all",
+            "asset": "finobs:raw.binance.trade",
+            "anomaly_ts": "2026-12-13T14:00:00.000Z",
+            "detected_at": "2026-12-13T14:00:00.000Z",
+            "severity": "high",
+            "score": 178.0,
+            "observed": 178.0,
+            "baseline": null
+          },
+          "evidence": {
+            "rule": "contract_violation_count_1m > 0",
+            "value": 178.0
+          },
+          "alert_count": 247,
+          "lineage_source": "static",
+          "grouping_reasons": [
+            "same_source:binance",
+            "same_symbol:BTC-USDT",
+            "same_symbol:ETH-USDT",
+            "same_symbol:ETH/USD",
+            "same_symbol:SOL-USDT",
+            "same_symbol:XRP-USDT",
+            "within_window:600s"
+          ]
+        },
+        "candidates": [
+          {
+            "candidate_node": "finobs:raw.binance.trade",
+            "rank": 1,
+            "score": 0.048651507139,
+            "evidence": [
+              "baro rank=2",
+              "rcd rank=2",
+              "heuristic rank=1"
+            ]
+          },
+          {
+            "candidate_node": "finobs:raw.coinbase.trade",
+            "rank": 2,
+            "score": 0.032266458496,
+            "evidence": [
+              "baro rank=1",
+              "rcd rank=3"
+            ]
+          },
+          {
+            "candidate_node": "finobs:raw.kraken.trade",
+            "rank": 2,
+            "score": 0.032266458496,
+            "evidence": [
+              "baro rank=3",
+              "rcd rank=1"
+            ]
+          }
+        ]
+      },
+      "unknown_status": 404,
+      "k0_status": 422,
+      "trust": [
+        {
+          "source": "binance",
+          "ts": "2026-12-13T15:21:00.000Z",
+          "trust_score": 0.3
+        },
+        {
+          "source": "coinbase",
+          "ts": "2026-12-13T15:22:00.000Z",
+          "trust_score": 0.306411
+        }
+      ],
+      "slo_count": 7
+    },
+    "at": "2026-12-13T15:25:44.413Z"
+  },
+  {
+    "step": "FastAPI snapshot mode vẫn giữ nguyên",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "mode": "synthetic_replay"
+    },
+    "at": "2026-12-13T15:25:44.499Z"
+  },
+  {
+    "step": "Agent tools đọc backend live (list_alerts, query_metric)",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "list_alerts_count": 200,
+      "query_metric_keys": [
+        "end",
+        "metric",
+        "series",
+        "start",
+        "unit"
+      ],
+      "get_lineage_without_marquez": "backend_unavailable"
+    },
+    "at": "2026-12-13T15:25:47.688Z"
+  },
+  {
+    "step": "ReAct Agent (fake LLM) trên backend live",
+    "status": "SIMULATED",
+    "note": "LLM giả lập (ScriptedFakeLLM); LLM thật NOT RUN (không gọi API trả phí)",
+    "evidence": {
+      "status": "completed",
+      "steps": 3,
+      "hypotheses": [
+        {
+          "rank": 1,
+          "root_cause": "FT07_schema_drift tại nguồn binance gây vi phạm data contract",
+          "suspected_asset": "finobs:raw.binance.trade",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "call_id": "call_001",
+              "tool": "read_incident",
+              "excerpt": "binance"
+            }
+          ],
+          "suggested_remediation_text": "Kiểm tra mapping schema nguồn Binance ở adapter trước khi cast vào bronze.trades_raw.",
+          "verified": true
+        }
+      ],
+      "verification_errors": [
+        "Hypothesis #1: excerpt 'finobs:raw.binance.trade' không khớp observation của 'call_002'"
+      ],
+      "tokens": 390,
+      "llm_model": "ScriptedFakeLLM"
+    },
+    "at": "2026-12-13T15:25:49.805Z"
+  },
+  {
+    "step": "Prometheus scrape target của stack test",
+    "status": "PASS",
+    "note": "7/9 up (producer thật không chạy -> down là đúng)",
+    "evidence": {
+      "targets": {
+        "airflow@pipeline-exporter:8001": "down",
+        "alertmanager@alertmanager:9093": "up",
+        "detector-runner@detector-runner:8002": "up",
+        "producer@producer:8000": "down",
+        "prometheus@prometheus:9090": "up",
+        "spark-master@spark-master:8080": "up",
+        "spark-streaming@bronze-stream:9108": "up",
+        "spark-streaming@silver-gold:9108": "up",
+        "spark-worker@spark-worker:8081": "up"
+      }
+    },
+    "at": "2026-12-13T15:25:49.912Z"
+  },
+  {
+    "step": "Prometheus có metric pipeline",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "series": 2
+    },
+    "at": "2026-12-13T15:25:49.930Z"
+  },
+  {
+    "step": "Alert rule -> Alertmanager -> receiver test cục bộ",
+    "status": "PASS",
+    "note": "Không có receiver Telegram trong cấu hình test",
+    "evidence": {
+      "prometheus_alerts": [
+        "ProducerDown:firing",
+        "TargetDown:firing",
+        "Watchdog:firing"
+      ],
+      "alertmanager_active": [
+        "ProducerDown",
+        "TargetDown",
+        "Watchdog"
+      ],
+      "sink_notifications": 47,
+      "sink_statuses": [
+        "firing",
+        "resolved"
+      ]
+    },
+    "at": "2026-12-13T15:25:52.079Z"
+  },
+  {
+    "step": "recovery: cách ly thời gian với lần chạy trước",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "previous_last_event": "2026-12-13T15:23:29.969Z",
+      "history_minutes": 4,
+      "waited_s": 180.0
+    },
+    "at": "2026-12-13T15:28:53.077Z"
+  },
+  {
+    "step": "Recovery: restart bronze-stream giữa luồng (checkpoint, exactly-once)",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "kafka_valid": 2773,
+      "bronze": 2773,
+      "duplicate_offsets": 0,
+      "restart_seconds": 15.9,
+      "catch_up_wait_s": 13.4
+    },
+    "at": "2026-12-13T15:32:20.152Z"
+  },
+  {
+    "step": "Recovery: PostgreSQL tạm mất kết nối",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "rows_for_outage_minutes": 12,
+      "recovered_after_s": 60.4,
+      "collector_logged_db_error": true,
+      "detector_logged_error": true
+    },
+    "at": "2026-12-13T15:34:33.727Z"
+  },
+  {
+    "step": "Recovery: restart silver-gold (MERGE idempotent)",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "duplicate_silver_keys": 0,
+      "back_up_after_s": 21.7
+    },
+    "at": "2026-12-13T15:35:23.693Z"
+  },
+  {
+    "step": "Performance: load qua Kafka -> Bronze -> Silver -> Gold",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "rows": [
+        {
+          "metric": "generator+KafkaSink send rate (events/s)",
+          "value": 2938.4,
+          "n": 198364,
+          "note": "tốc độ gửi của producer synthetic (gồm kiểm contract), không phải pipeline"
+        },
+        {
+          "metric": "Kafka published (events)",
+          "value": 198364,
+          "n": 198364,
+          "note": "{\"synth.binance.trade\": 104225, \"synth.coinbase.trade\": 62877, \"synth.kraken.trade\": 31262, \"synth.vnstock.trade\": 0, \"synth.dlq\": 0}"
+        },
+        {
+          "metric": "Kafka->Bronze latency p50 (ms)",
+          "value": 6445,
+          "n": 198364,
+          "note": "bronze_ts - kafka_ts"
+        },
+        {
+          "metric": "Kafka->Bronze latency p95 (ms)",
+          "value": 20222,
+          "n": 198364,
+          "note": ""
+        },
+        {
+          "metric": "Kafka->Bronze latency p99 (ms)",
+          "value": 22253,
+          "n": 198364,
+          "note": ""
+        },
+        {
+          "metric": "Bronze end-to-end throughput (events/s)",
+          "value": 2726.5,
+          "n": 198364,
+          "note": "số bản ghi / (bronze_ts cuối - kafka_ts đầu), trigger 10 s"
+        },
+        {
+          "metric": "Bronze catch-up wait (s)",
+          "value": 20.5,
+          "n": 198364,
+          "note": "poll Trino"
+        },
+        {
+          "metric": "Bronze->Silver latency p50 (ms)",
+          "value": 48606,
+          "n": 198364,
+          "note": "silver_ts - bronze_ts"
+        },
+        {
+          "metric": "Bronze->Silver latency p95 (ms)",
+          "value": 61974,
+          "n": 198364,
+          "note": ""
+        },
+        {
+          "metric": "Bronze->Silver latency p99 (ms)",
+          "value": 61974,
+          "n": 198364,
+          "note": ""
+        },
+        {
+          "metric": "Silver->Gold latency p50 (ms)",
+          "value": 10197,
+          "n": 120,
+          "note": "updated_at - max(silver_ts) của phút"
+        },
+        {
+          "metric": "Silver->Gold latency p95 (ms)",
+          "value": 10197,
+          "n": 120,
+          "note": ""
+        },
+        {
+          "metric": "Silver rows (load run)",
+          "value": 198364,
+          "n": 198364,
+          "note": "chờ 17.5 s"
+        },
+        {
+          "metric": "Detector suite time (ms, offline, 1 chu kỳ)",
+          "value": 1636.6,
+          "n": 4320,
+          "note": "observability.detectors.suite trên 180 phút x 16 chuỗi"
+        },
+        {
+          "metric": "docker finobs-it-silver-gold",
+          "value": "2.20%",
+          "n": null,
+          "note": "700.1MiB / 1.5GiB"
+        },
+        {
+          "metric": "docker finobs-it-bronze-stream",
+          "value": "0.33%",
+          "n": null,
+          "note": "616.2MiB / 1GiB"
+        },
+        {
+          "metric": "docker finobs-it-trino",
+          "value": "82.51%",
+          "n": null,
+          "note": "1.287GiB / 1.5GiB"
+        },
+        {
+          "metric": "docker finobs-it-iceberg-rest",
+          "value": "0.78%",
+          "n": null,
+          "note": "160.2MiB / 512MiB"
+        },
+        {
+          "metric": "docker finobs-it-spark-worker",
+          "value": "98.04%",
+          "n": null,
+          "note": "1.909GiB / 2.5GiB"
+        },
+        {
+          "metric": "docker finobs-it-metrics-collector",
+          "value": "14.06%",
+          "n": null,
+          "note": "148.6MiB / 640MiB"
+        },
+        {
+          "metric": "docker finobs-it-detector-runner",
+          "value": "0.01%",
+          "n": null,
+          "note": "47.29MiB / 256MiB"
+        },
+        {
+          "metric": "docker finobs-it-metrics-postgres",
+          "value": "26.71%",
+          "n": null,
+          "note": "36.07MiB / 256MiB"
+        },
+        {
+          "metric": "docker finobs-it-alert-sink",
+          "value": "0.01%",
+          "n": null,
+          "note": "8.379MiB / 7.758GiB"
+        },
+        {
+          "metric": "docker finobs-it-spark-master",
+          "value": "0.09%",
+          "n": null,
+          "note": "105.4MiB / 512MiB"
+        },
+        {
+          "metric": "docker finobs-it-kafka",
+          "value": "45.42%",
+          "n": null,
+          "note": "456.2MiB / 768MiB"
+        },
+        {
+          "metric": "docker finobs-it-prometheus",
+          "value": "0.00%",
+          "n": null,
+          "note": "98.74MiB / 512MiB"
+        },
+        {
+          "metric": "docker finobs-it-alertmanager",
+          "value": "0.66%",
+          "n": null,
+          "note": "39.37MiB / 128MiB"
+        },
+        {
+          "metric": "docker finobs-it-minio",
+          "value": "17.76%",
+          "n": null,
+          "note": "387MiB / 512MiB"
+        }
+      ],
+      "docker_stats": [
+        {
+          "name": "finobs-it-silver-gold",
+          "cpu": "2.20%",
+          "mem": "700.1MiB / 1.5GiB"
+        },
+        {
+          "name": "finobs-it-bronze-stream",
+          "cpu": "0.33%",
+          "mem": "616.2MiB / 1GiB"
+        },
+        {
+          "name": "finobs-it-trino",
+          "cpu": "82.51%",
+          "mem": "1.287GiB / 1.5GiB"
+        },
+        {
+          "name": "finobs-it-iceberg-rest",
+          "cpu": "0.78%",
+          "mem": "160.2MiB / 512MiB"
+        },
+        {
+          "name": "finobs-it-spark-worker",
+          "cpu": "98.04%",
+          "mem": "1.909GiB / 2.5GiB"
+        },
+        {
+          "name": "finobs-it-metrics-collector",
+          "cpu": "14.06%",
+          "mem": "148.6MiB / 640MiB"
+        },
+        {
+          "name": "finobs-it-detector-runner",
+          "cpu": "0.01%",
+          "mem": "47.29MiB / 256MiB"
+        },
+        {
+          "name": "finobs-it-metrics-postgres",
+          "cpu": "26.71%",
+          "mem": "36.07MiB / 256MiB"
+        },
+        {
+          "name": "finobs-it-alert-sink",
+          "cpu": "0.01%",
+          "mem": "8.379MiB / 7.758GiB"
+        },
+        {
+          "name": "finobs-it-spark-master",
+          "cpu": "0.09%",
+          "mem": "105.4MiB / 512MiB"
+        },
+        {
+          "name": "finobs-it-kafka",
+          "cpu": "45.42%",
+          "mem": "456.2MiB / 768MiB"
+        },
+        {
+          "name": "finobs-it-prometheus",
+          "cpu": "0.00%",
+          "mem": "98.74MiB / 512MiB"
+        },
+        {
+          "name": "finobs-it-alertmanager",
+          "cpu": "0.66%",
+          "mem": "39.37MiB / 128MiB"
+        },
+        {
+          "name": "finobs-it-minio",
+          "cpu": "17.76%",
+          "mem": "387MiB / 512MiB"
+        }
+      ]
+    },
+    "at": "2026-12-13T15:37:51.581Z"
+  },
+  {
+    "step": "golden2: producer -> Kafka",
+    "status": "PASS",
+    "note": "sinh 1087, giao 1087, DLQ 2",
+    "evidence": {
+      "kafka": {
+        "sent": 1087,
+        "valid": 1085,
+        "invalid_to_dlq": 2,
+        "delivered": 1087,
+        "delivery_failed": 0,
+        "by_topic": {
+          "synth.binance.trade": 520,
+          "synth.coinbase.trade": 351,
+          "synth.dlq": 2,
+          "synth.kraken.trade": 173,
+          "synth.vnstock.trade": 41
+        }
+      },
+      "published": {
+        "synth.binance.trade": 520,
+        "synth.coinbase.trade": 351,
+        "synth.kraken.trade": 173,
+        "synth.vnstock.trade": 41,
+        "synth.dlq": 2
+      }
+    },
+    "at": "2026-12-13T15:38:09.732Z"
+  },
+  {
+    "step": "golden2: Kafka -> Bronze (đủ, không trùng offset)",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "bronze": 1085,
+      "expected": 1085,
+      "waited_s": 12.3
+    },
+    "at": "2026-12-13T15:38:22.004Z"
+  },
+  {
+    "step": "golden2: Bronze schema/payload/metadata",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "duplicate_offsets": 0,
+      "payload_envelope_ok": 1085,
+      "timestamps_ok": 1085,
+      "vnstock_bronze": 41,
+      "vnstock_expected": 41
+    },
+    "at": "2026-12-13T15:38:27.832Z"
+  },
+  {
+    "step": "golden2: Bronze -> Silver (khử trùng, bỏ trễ, chỉ crypto)",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "silver": 1039,
+      "expected": 1039,
+      "late_dropped_expected": 2,
+      "duplicates_dropped_expected": 3,
+      "waited_s": 0.6
+    },
+    "at": "2026-12-13T15:38:28.435Z"
+  },
+  {
+    "step": "golden2: Silver đúng quy tắc",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "duplicate_keys": 0,
+      "late_rows_in_silver": 0,
+      "vnstock_rows_in_silver": 0
+    },
+    "at": "2026-12-13T15:38:31.685Z"
+  },
+  {
+    "step": "golden2: Gold OHLCV/VWAP khớp đáp án độc lập",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "rows": 30,
+      "expected_rows": 30,
+      "mismatches": []
+    },
+    "at": "2026-12-13T15:38:31.823Z"
+  },
+  {
+    "step": "golden2: Gold cross-exchange spread",
+    "status": "PASS",
+    "note": "",
+    "evidence": {
+      "rows": 10,
+      "expected": 10,
+      "mismatches": []
+    },
+    "at": "2026-12-13T15:38:32.006Z"
+  }
+]

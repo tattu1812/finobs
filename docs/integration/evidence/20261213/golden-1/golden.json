@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "profile": "golden",
+    "anchor": "2026-01-06T02:30:00.000Z",
+    "end": "2026-01-06T02:46:40.000Z",
+    "seed": 20260106,
+    "cases": {
+      "duplicate": [
+        "coinbase:BTC-USD:537713826",
+        "binance:BTCUSDT:238681030",
+        "binance:BTCUSDT:238680992"
+      ],
+      "late": [
+        "kraken:BTC/USD:210325260",
+        "coinbase:BTC-USD:542713794"
+      ],
+      "out_of_order": [
+        "kraken:BTC/USD:211325286",
+        "binance:BTCUSDT:244681188"
+      ],
+      "invalid": [
+        "binance:BTCUSDT:245680894",
+        "binance:BTCUSDT:245680895"
+      ],
+      "minute_boundary": [
+        "binance:BTCUSDT:246680894"
+      ]
+    },
+    "symbols": {
+      "binance": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "coinbase": [
+        "BTC-USD",
+        "ETH-USD"
+      ],
+      "kraken": [
+        "BTC/USD",
+        "ETH/USD"
+      ],
+      "vnstock": [
+        "FPT",
+        "HPG"
+      ]
+    },
+    "expected": {
+      "generated": 1087,
+      "dlq": 2,
+      "bronze": 1085,
+      "vnstock_bronze": 41,
+      "silver_late_dropped": 2,
+      "silver_duplicates_dropped": 3,
+      "silver": 1039,
+      "gold_ohlcv_rows": 30,
+      "gold_spread_rows": 10,
+      "by_source": {
+        "binance": {
+          "generated": 522,
+          "bronze": 520,
+          "dlq": 2,
+          "silver": 518
+        },
+        "coinbase": {
+          "generated": 351,
+          "bronze": 351,
+          "late": 1,
+          "silver": 349
+        },
+        "kraken": {
+          "generated": 173,
+          "bronze": 173,
+          "late": 1,
+          "silver": 172
+        },
+        "vnstock": {
+          "generated": 41,
+          "bronze": 41
+        }
+      }
+    }
+  },
+  "generated": 1087,
+  "generated_by_source": {
+    "binance": 522,
+    "kraken": 173,
+    "coinbase": 351,
+    "vnstock": 41
+  },
+  "sha256": "ce8644227bc7460a143bace0a4d1d5c8d6fdeb001b30d25ec7abf2a386d081ac",
+  "ground_truth": [],
+  "send": {
+    "sent": 1087,
+    "elapsed_s": 0.288,
+    "send_rate_eps": 3769.2,
+    "first_paced_record": null,
+    "max_lag_s": 0.0
+  },
+  "kafka": {
+    "sent": 1087,
+    "valid": 1085,
+    "invalid_to_dlq": 2,
+    "delivered": 1087,
+    "delivery_failed": 0,
+    "by_topic": {
+      "synth.binance.trade": 520,
+      "synth.coinbase.trade": 351,
+      "synth.dlq": 2,
+      "synth.kraken.trade": 173,
+      "synth.vnstock.trade": 41
+    }
+  },
+  "raw_files_written": 0
+}

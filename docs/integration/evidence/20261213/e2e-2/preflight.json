@@ -1,0 +1,175 @@
+{
+  "checks": [
+    {
+      "name": ".env.it",
+      "status": "OK",
+      "detail": "<repo>\\.env.it",
+      "fix": ""
+    },
+    {
+      "name": "python",
+      "status": "OK",
+      "detail": "3.12.10 (<repo>\\.venv-it\\Scripts\\python.exe)",
+      "fix": ""
+    },
+    {
+      "name": "venv",
+      "status": "OK",
+      "detail": "<repo>\\.venv-it",
+      "fix": ""
+    },
+    {
+      "name": "python packages",
+      "status": "OK",
+      "detail": "đủ",
+      "fix": ""
+    },
+    {
+      "name": "UTF-8",
+      "status": "OK",
+      "detail": "UTF-8 mode bật",
+      "fix": ""
+    },
+    {
+      "name": "docker daemon",
+      "status": "OK",
+      "detail": "server 29.9.2",
+      "fix": ""
+    },
+    {
+      "name": "docker compose",
+      "status": "OK",
+      "detail": "5.6.1",
+      "fix": ""
+    },
+    {
+      "name": "docker VM",
+      "status": "OK",
+      "detail": "4 CPU, 7.8 GB RAM",
+      "fix": ""
+    },
+    {
+      "name": "images bắt buộc",
+      "status": "OK",
+      "detail": "đủ",
+      "fix": ""
+    },
+    {
+      "name": "port 19092 (KAFKA_PORT)",
+      "status": "OK",
+      "detail": "đang dùng bởi stack test (finobs-it-kafka)",
+      "fix": ""
+    },
+    {
+      "name": "port 29000 (MINIO_API_PORT)",
+      "status": "OK",
+      "detail": "đang dùng bởi stack test (finobs-it-minio)",
+      "fix": ""
+    },
+    {
+      "name": "port 29001 (MINIO_CONSOLE_PORT)",
+      "status": "OK",
+      "detail": "đang dùng bởi stack test (finobs-it-minio)",
+      "fix": ""
+    },
+    {
+      "name": "port 18082 (SPARK_UI_PORT)",
+      "status": "OK",
+      "detail": "đang dùng bởi stack test (finobs-it-spark-master)",
+      "fix": ""
+    },
+    {
+      "name": "port 15435 (METRICS_DB_PORT)",
+      "status": "OK",
+      "detail": "đang dùng bởi stack test (finobs-it-metrics-postgres)",
+      "fix": ""
+    },
+    {
+      "name": "port 19093 (ALERTMANAGER_PORT)",
+      "status": "OK",
+      "detail": "đang dùng bởi stack test (finobs-it-alertmanager)",
+      "fix": ""
+    },
+    {
+      "name": "port 18181 (IT_ICEBERG_PORT)",
+      "status": "OK",
+      "detail": "đang dùng bởi stack test (finobs-it-iceberg-rest)",
+      "fix": ""
+    },
+    {
+      "name": "port 18081 (IT_TRINO_PORT)",
+      "status": "OK",
+      "detail": "đang dùng bởi stack test (finobs-it-trino)",
+      "fix": ""
+    },
+    {
+      "name": "port 19090 (IT_PROMETHEUS_PORT)",
+      "status": "OK",
+      "detail": "đang dùng bởi stack test (finobs-it-prometheus)",
+      "fix": ""
+    },
+    {
+      "name": "port 19094 (IT_ALERT_SINK_PORT)",
+      "status": "OK",
+      "detail": "đang dùng bởi stack test (finobs-it-alert-sink)",
+      "fix": ""
+    },
+    {
+      "name": "port 18090 (IT_API_PORT)",
+      "status": "OK",
+      "detail": "trống",
+      "fix": ""
+    },
+    {
+      "name": "port 13000 (IT_GRAFANA_PORT)",
+      "status": "OK",
+      "detail": "trống",
+      "fix": ""
+    },
+    {
+      "name": "port 15000 (IT_MARQUEZ_PORT)",
+      "status": "OK",
+      "detail": "trống",
+      "fix": ""
+    },
+    {
+      "name": "port 18080 (AIRFLOW_PORT)",
+      "status": "OK",
+      "detail": "trống",
+      "fix": ""
+    },
+    {
+      "name": "disk C:\\",
+      "status": "WARN",
+      "detail": "trống 9.9 GB (Docker Desktop/WSL vhdx nằm ở C:)",
+      "fix": "Giải phóng tới >= 10 GB trước khi chạy Docker"
+    },
+    {
+      "name": "disk D:\\",
+      "status": "OK",
+      "detail": "trống 11.7 GB",
+      "fix": ""
+    },
+    {
+      "name": "project test",
+      "status": "OK",
+      "detail": "finobs-it",
+      "fix": ""
+    },
+    {
+      "name": "dữ liệu thật",
+      "status": "OK",
+      "detail": "A:\\finobs-data: có (chỉ kiểm tra tồn tại, KHÔNG đọc/ghi)",
+      "fix": ""
+    }
+  ],
+  "docker": {
+    "ncpu": 4,
+    "mem_gb": 7.8,
+    "running_projects": {
+      "finobs-it": 14
+    }
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+}

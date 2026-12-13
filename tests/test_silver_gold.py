@@ -125,3 +125,69 @@ class SilverGoldTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(HAS_SPARK, "cần pyspark + Iceberg runtime (image finobs-spark)")
+class GoldFreshAcrossSessionsTest(unittest.TestCase):
+    """BUG-19: stream chạy foreachBatch trên session clone; gold từng đọc silver bằng session NGOÀI, có cache
+    Iceberg riêng -> với trigger < 30 s gold thấy snapshot silver cũ mãi và ngừng cập nhật."""
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+
+        cls.tmp = tempfile.mkdtemp(prefix="finobs-gold-fresh-")
+        cls.spark = (SparkSession.builder.master("local[1]").appName("test-silver-gold")
+                     .config("spark.sql.session.timeZone", "UTC")
+                     .config("spark.sql.defaultCatalog", "spark_catalog")
+                     .config("spark.sql.shuffle.partitions", "2").getOrCreate())
+        cls.spark.conf.set("spark.sql.catalog.itest", "org.apache.iceberg.spark.SparkCatalog")
+        cls.spark.conf.set("spark.sql.catalog.itest.type", "hadoop")
+        cls.spark.conf.set("spark.sql.catalog.itest.warehouse", f"file://{cls.tmp}")
+
+    @classmethod
+    def tearDownClass(cls):
+        import shutil
+
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def bronze(self, session, envelopes):
+        rows = [(e["source"], e["symbol_native"], e["symbol_canonical"], e["event_id"], ts(e["event_time"]),
+                 ts(e["ingest_time"]), json.dumps(e), f"raw.{e['source']}.trade", 0, i)
+                for i, e in enumerate(envelopes)]
+        return session.createDataFrame(rows, "source string, symbol string, symbol_canonical string, "
+                                             "event_id string, event_ts timestamp, ingest_ts timestamp, "
+                                             "payload string, kafka_topic string, kafka_partition int, "
+                                             "kafka_offset bigint")
+
+    def test_gold_follows_every_batch_when_outer_session_cached_silver(self):
+        from unittest import mock
+
+        names = {"SILVER": "itest.silver.trades", "OHLCV": "itest.gold.ohlcv_1m",
+                 "SPREAD": "itest.gold.cross_exchange_spread"}
+        with mock.patch.multiple(sg, **names):
+            for ns in ("itest.silver", "itest.gold"):
+                self.spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {ns}")
+            for table, ddl in sg.DDL.items():
+                if table != sg.SYMBOL_MAP:
+                    self.spark.sql(ddl.replace("iceberg.", "itest."))
+            envs = fixture("binance")
+            minutes = sorted({e["event_time"][:16] for e in envs})
+            self.assertGreaterEqual(len(minutes), 2, "fixture cần >= 2 phút")
+            first = [e for e in envs if e["event_time"][:16] == minutes[0]]
+            later = [e for e in envs if e["event_time"][:16] > minutes[0]]
+            exporter = mock.Mock()
+            stream_session = self.spark.newSession()  # như session clone của foreachBatch
+            stream_session.conf.set("spark.sql.catalog.itest", "org.apache.iceberg.spark.SparkCatalog")
+            stream_session.conf.set("spark.sql.catalog.itest.type", "hadoop")
+            stream_session.conf.set("spark.sql.catalog.itest.warehouse", f"file://{self.tmp}")
+            sg.process_bronze_batch(self.bronze(stream_session, first), exporter)
+            # Cơ chế lỗi: session ngoài đã nạp bảng (lúc DDL) và giữ snapshot cũ dù session stream đã ghi
+            self.assertLess(self.spark.table(names["SILVER"]).count(), len(first))
+            sg.process_bronze_batch(self.bronze(stream_session, later), exporter)
+            got = {r["minute"].strftime("%Y-%m-%dT%H:%M")
+                   for r in stream_session.table(names["OHLCV"]).select("minute").collect()}
+            self.assertEqual(got, set(minutes))
+            silver_total = stream_session.table(names["SILVER"]).count()
+            gold_trades = stream_session.table(names["OHLCV"]).groupBy().sum("trade_count").first()[0]
+            self.assertEqual(gold_trades, silver_total)

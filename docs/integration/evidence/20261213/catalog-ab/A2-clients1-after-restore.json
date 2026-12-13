@@ -1,0 +1,13 @@
+{
+  "catalog_clients": "1",
+  "threads": 6,
+  "commits_per_thread": 25,
+  "attempted": 150,
+  "succeeded": 150,
+  "failed": 0,
+  "errors": {},
+  "cleanup_errors": [],
+  "sqlite_busy_log_lines": 0,
+  "elapsed_s": 87.0,
+  "since": "2026-12-13T15:52:18Z"
+}

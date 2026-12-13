@@ -107,6 +107,98 @@ class JsonlSink:
         self._fh.close()
 
 
+class KafkaSink:
+    """Gửi sự kiện phát lại / synthetic vào Kafka THẬT của môi trường thử nghiệm.
+
+    An toàn:
+      - Topic đích luôn là ``<namespace>.<source>.trade`` do ``topic_for_replay`` dựng, nên vẫn
+        chịu ``validate_namespace``: không thể ghi vào ``raw.*`` (topic thu thật).
+      - Topic truyền vào ``write`` phải nằm trong đúng namespace này, khác thì từ chối.
+      - Kiểm contract giống producer thật (``platform/ingest/sinks.ContractGate``): hợp lệ ->
+        topic nguồn, vi phạm -> ``<namespace>.dlq`` kèm header ``finobs.errors``.
+      - Đếm giao hàng bằng callback; ``close()`` ném lỗi nếu còn bản ghi chưa giao hoặc giao lỗi,
+        không nuốt lỗi im lặng.
+    """
+
+    def __init__(self, bootstrap: str, namespace: str, *, producer=None, gate=None,
+                 flush_timeout_s: float = 60.0):
+        self.namespace = validate_namespace(namespace)
+        self.dlq_topic = f"{self.namespace}.dlq"
+        if producer is None:
+            from confluent_kafka import Producer
+
+            producer = Producer({
+                "bootstrap.servers": bootstrap,
+                "enable.idempotence": True,
+                "acks": "all",
+                "linger.ms": 20,
+                "compression.type": "lz4",
+                "client.id": f"finobs-{self.namespace}-sink",
+            })
+        if gate is None:
+            ingest = str(ROOT / "platform" / "ingest")
+            if ingest not in sys.path:
+                sys.path.insert(0, ingest)
+            from sinks import ContractGate  # platform/ingest/sinks.py (file bronze bị khóa: chỉ dùng, không sửa)
+
+            gate = ContractGate()
+        self.producer = producer
+        self.gate = gate
+        self.flush_timeout_s = flush_timeout_s
+        self.count = 0
+        self.valid = 0
+        self.invalid = 0
+        self.delivered = 0
+        self.failed = 0
+        self.by_topic: dict[str, int] = {}
+        self.errors: list[str] = []
+
+    def _on_delivery(self, err, _msg) -> None:
+        if err is None:
+            self.delivered += 1
+        else:
+            self.failed += 1
+            if len(self.errors) < 20:
+                self.errors.append(str(err))
+
+    def write(self, record: dict, topic: str | None = None) -> None:
+        source = str(record.get("source", ""))
+        expected = topic_for_replay(self.namespace, source) if source else None
+        if topic is not None and topic != expected:
+            raise ReplayNamespaceError(f"Topic '{topic}' nằm ngoài namespace '{self.namespace}'.")
+        problems = self.gate.errors(record)
+        value = json.dumps(record, separators=(",", ":"), ensure_ascii=False).encode()
+        key = str(record.get("symbol_native", "")).encode()
+        if problems or expected is None:
+            target = self.dlq_topic
+            headers = [("finobs.errors", json.dumps(problems or ["thiếu source"], ensure_ascii=False).encode())]
+            self.invalid += 1
+        else:
+            target, headers = expected, None
+            self.valid += 1
+        while True:
+            try:
+                self.producer.produce(target, value=value, key=key, headers=headers, on_delivery=self._on_delivery)
+                break
+            except BufferError:  # hàng đợi cục bộ đầy: chờ giao bớt rồi gửi lại, không bỏ bản ghi
+                self.producer.poll(0.5)
+        self.by_topic[target] = self.by_topic.get(target, 0) + 1
+        self.count += 1
+        self.producer.poll(0)
+
+    def close(self) -> None:
+        remaining = self.producer.flush(self.flush_timeout_s)
+        if remaining or self.failed:
+            raise RuntimeError(
+                f"KafkaSink: {remaining} bản ghi chưa giao sau {self.flush_timeout_s}s, "
+                f"{self.failed} bản ghi giao lỗi: {self.errors[:3]}")
+
+    def summary(self) -> dict:
+        return {"sent": self.count, "valid": self.valid, "invalid_to_dlq": self.invalid,
+                "delivered": self.delivered, "delivery_failed": self.failed,
+                "by_topic": dict(sorted(self.by_topic.items()))}
+
+
 @dataclass
 class ReplayConfig:
     namespace: str = "replay"
@@ -265,6 +357,10 @@ def load_official_csv_records(
     )
 
 
+# Khóa mã trong payload từng nguồn; giữ đồng bộ với platform/contracts/validate.PAYLOAD_KEYS (file đóng băng).
+PAYLOAD_SYMBOL_KEYS = {"binance": "s", "coinbase": "product_id", "kraken": "symbol", "vnstock": "symbol"}
+
+
 def _expand_symbols(
     records: list[dict],
     num_symbols: int | None,
@@ -300,11 +396,11 @@ def _expand_symbols(
             src = clone["source"]
 
             # Sinh symbol theo đúng định dạng của từng sàn
-            synth_native = (
-                f"SYNTH{i:03d}USDT"
-                if src == "binance"
-                else f"SYNTH{i:03d}-USD"
-            )
+            synth_native = {
+                "binance": f"SYNTH{i:03d}USDT",
+                "kraken": f"SYNTH{i:03d}/USD",   # Kraken WS v2: BASE/QUOTE
+                "vnstock": f"SYNTH{i:03d}",
+            }.get(src, f"SYNTH{i:03d}-USD")
 
             synth_canon = (
                 f"SYNTH{i:03d}-USDT"
@@ -314,18 +410,25 @@ def _expand_symbols(
 
             clone["symbol_native"] = synth_native
             clone["symbol_canonical"] = synth_canon
+            # contract kiểm chéo mã trong payload với symbol_native (platform/contracts/validate.PAYLOAD_KEYS)
+            sym_key = PAYLOAD_SYMBOL_KEYS.get(src)
+            if sym_key and isinstance(clone.get("payload"), dict) and sym_key in clone["payload"]:
+                clone["payload"][sym_key] = synth_native
 
             clone["event_id"] = (
                 f"{src}:{synth_native}:{clone['sequence']}"
             )
 
-            clone.setdefault("transport", {})[
-                "is_synthetic"
-            ] = True
-
+            # Đánh dấu synthetic bằng tiền tố mã SYNTH (is_synthetic_record), KHÔNG thêm trường: envelope và
+            # transport có additionalProperties=false, trường lạ làm bản ghi rơi vào DLQ khi gửi qua Kafka.
             expanded.append(clone)
 
     return expanded, synth_count
+
+
+def is_synthetic_record(record: dict) -> bool:
+    """Bản ghi nhân bản bởi _expand_symbols (mã SYNTHnnn...)."""
+    return str(record.get("symbol_native", "")).startswith("SYNTH")
 
 
 def _load_checkpoint(path: Path | None) -> int:
@@ -461,6 +564,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--num-symbols", type=int, default=None, help="Mở rộng/giới hạn số mã (10, 100, 500)")
     parser.add_argument("--seed", type=int, default=42, help="Seed tái lập")
     parser.add_argument("--out", default=None, help="Ghi ra file JSONL cục bộ thay vì dry-run")
+    parser.add_argument("--kafka", default=None,
+                        help="Gửi vào Kafka THỬ NGHIỆM (bootstrap), topic <namespace>.<source>.trade")
     parser.add_argument("--checkpoint", default=None, help="File checkpoint để pause/resume")
     parser.add_argument("--resume", action="store_true", help="Tiếp tục từ checkpoint")
     parser.add_argument("--stop-after", type=int, default=None, help="Dừng sau N sự kiện (test pause)")
@@ -481,11 +586,16 @@ def main(argv: list[str] | None = None) -> int:
         symbols=[s.strip() for s in args.symbols.split(",")] if args.symbols else None,
         num_symbols=args.num_symbols,
         seed=args.seed,
-        dry_run=(args.out is None),
+        dry_run=(args.out is None and args.kafka is None),
         checkpoint_path=Path(args.checkpoint) if args.checkpoint else None,
         resume=args.resume,
     )
-    sink: ReplaySink = JsonlSink(Path(args.out)) if args.out else DryRunSink()
+    if args.out and args.kafka:
+        parser.error("Chọn một trong --out hoặc --kafka")
+    if args.kafka:
+        sink: ReplaySink = KafkaSink(args.kafka, args.namespace)
+    else:
+        sink = JsonlSink(Path(args.out)) if args.out else DryRunSink()
     try:
         res = replay_records(records, cfg, sink=sink, stop_after=args.stop_after)
     finally:
@@ -495,6 +605,8 @@ def main(argv: list[str] | None = None) -> int:
         "namespace": res.namespace,
         "target_topics": res.target_topics,
         "dry_run": res.dry_run,
+        "sink": type(sink).__name__,
+        "kafka": sink.summary() if isinstance(sink, KafkaSink) else None,
         "seed": res.seed,
         "metrics": res.metrics.as_dict(),
     }, ensure_ascii=False, indent=2))

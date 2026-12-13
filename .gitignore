@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.it.example
 
 # Python
 __pycache__/
@@ -30,3 +31,10 @@ data/
 /bench/
 # reports/bench/: kết quả baseline Sprint 5 sinh lại được
 /reports/bench/
+
+# Venv riêng cho integration test (scripts/finobs.ps1)
+.venv-*/
+# Báo cáo runtime của integration test (sinh lại được)
+/reports/integration/
+# active index snapshot thật (13,8 MB/CSV); checksum + provenance đăng ký trong evaluation/bench/snapshot_profiles.json
+/reports/snapshot-index/

@@ -301,3 +301,67 @@ sprint8-results: $(PY_DEP)
 test: test-s8-results
 test-s8-results: $(PY_DEP)
 	$(PY) -m unittest tests.test_sprint8_results -v
+
+
+# ---------------------------------------------------------------- Integration test cách ly (project finobs-it)
+# Chỉ chạm stack test: -p finobs-it, .env.it, infra/docker-compose.it.yml. Không producer sàn thật, không Telegram.
+# Trên Windows dùng .\scripts\finobs.ps1 <lệnh> (cùng tên lệnh).
+.PHONY: preflight up-test health seed-test test-unit test-integration test-e2e test-faults test-recovery \
+	test-performance test-all ops-check catalog-stress stop-test demo-it logs-test down-test \
+	test-integration-tooling
+IT_PY ?= $(PY)
+
+preflight: $(PY_DEP)
+	$(IT_PY) tools/e2e/preflight.py $(if $(wildcard .env.it),,--fix)
+
+up-test: preflight
+	$(IT_PY) tools/e2e/stack.py up $(if $(OPS),--ops)
+	$(IT_PY) tools/e2e/stack.py health --wait 900
+
+health: $(PY_DEP)
+	$(IT_PY) tools/e2e/stack.py health $(if $(WAIT),--wait $(WAIT))
+
+seed-test: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite smoke
+
+test-integration-tooling: $(PY_DEP)
+	$(IT_PY) -m unittest tests.test_integration_tooling -v
+
+test-unit: $(PY_DEP)
+	$(IT_PY) -m ruff check .
+	$(MAKE) test validate-contracts validate-slo test-integration-tooling
+
+test-integration: test-spark test-airflow
+
+test-e2e: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite e2e --seed $(or $(SEED),7)
+
+test-faults: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite faults --seed $(or $(SEED),7)
+
+test-recovery: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite recovery
+
+test-performance: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite performance
+
+test-all: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite all --seed $(or $(SEED),7)
+
+ops-check: $(PY_DEP)
+	$(IT_PY) tools/e2e/ops_check.py --out reports/integration/ops/ops-check.json
+
+catalog-stress: $(PY_DEP)
+	$(IT_PY) tools/e2e/catalog_stress.py --threads 6 --commits 25 --out reports/integration/catalog/stress.json
+
+stop-test: $(PY_DEP)
+	$(IT_PY) tools/e2e/stack.py stop
+
+demo-it: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite smoke --seed $(or $(SEED),7)
+
+logs-test: $(PY_DEP)
+	$(IT_PY) tools/e2e/stack.py logs $(SERVICE)
+
+down-test: $(PY_DEP)
+	$(IT_PY) tools/e2e/stack.py down $(if $(VOLUMES),--volumes)

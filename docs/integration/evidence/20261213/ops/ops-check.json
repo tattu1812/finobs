@@ -1,0 +1,120 @@
+[
+  {
+    "check": "Grafana health",
+    "status": "PASS",
+    "detail": {
+      "database": "ok",
+      "version": "11.6.0",
+      "commit": "d2fdff9ee4d75c74bfd3a97c18a0b8e4d029f06e"
+    }
+  },
+  {
+    "check": "Grafana datasources",
+    "status": "PASS",
+    "detail": [
+      [
+        "Prometheus",
+        "prometheus"
+      ]
+    ]
+  },
+  {
+    "check": "Grafana dashboards",
+    "status": "PASS",
+    "detail": [
+      "FinObs - C1 Cross-Source Diagnostics",
+      "FinObs - Infrastructure Monitoring",
+      "FinObs - Ingest (producer)",
+      "FinObs - Pipeline Health",
+      "FinObs - Stream Completeness & C2"
+    ]
+  },
+  {
+    "check": "Marquez namespaces + jobs (lineage)",
+    "status": "PASS",
+    "detail": {
+      "namespaces": [
+        "default",
+        "finobs"
+      ],
+      "jobs": {
+        "default": [],
+        "finobs": [
+          "bronze_trades",
+          "gold_ohlcv",
+          "silver_trades"
+        ]
+      }
+    }
+  },
+  {
+    "check": "Airflow health (metadb + scheduler)",
+    "status": "PASS",
+    "detail": {
+      "dag_processor": {
+        "latest_dag_processor_heartbeat": null,
+        "status": null
+      },
+      "metadatabase": {
+        "status": "healthy"
+      },
+      "scheduler": {
+        "latest_scheduler_heartbeat": "2026-12-13T15:58:38.865065+00:00",
+        "status": "healthy"
+      },
+      "triggerer": {
+        "latest_triggerer_heartbeat": null,
+        "status": null
+      }
+    }
+  },
+  {
+    "check": "Airflow DAG nạp không lỗi",
+    "status": "PASS",
+    "detail": {
+      "dags": [
+        [
+          "binance_official_daily",
+          "paused"
+        ],
+        [
+          "binance_reconcile_daily",
+          "paused"
+        ],
+        [
+          "iceberg_maintenance",
+          "paused"
+        ]
+      ],
+      "import_errors": 0
+    }
+  },
+  {
+    "check": "API container /health",
+    "status": "PASS",
+    "detail": {
+      "status": "ok",
+      "mode": "live",
+      "backend": "metric_store ok, 1030 alerts"
+    }
+  },
+  {
+    "check": "API container /incidents (live)",
+    "status": "PASS",
+    "detail": {
+      "incidents": 2,
+      "sample": [
+        {
+          "id": "INC-AAE5F696",
+          "detected_at": "2026-12-13T14:00:00.000Z",
+          "detector": "cross_source_c1,historical_bounds,rule_threshold,zscore_single"
+        },
+        {
+          "id": "INC-C31A3AA5",
+          "detected_at": "2026-12-13T14:02:00.000Z",
+          "detector": "cross_source_c1,historical_bounds,rule_threshold"
+        }
+      ]
+    }
+  }
+]

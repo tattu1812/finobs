@@ -1,0 +1,51 @@
+{
+  "snapshot_id": "194418672198530857",
+  "sequence_number": 26191,
+  "snapshot_timestamp": "2026-12-07T08:56:17.272000+00:00",
+  "metadata_file": "31434-ac6ff1d9-7d3d-4fe2-a571-8cd8da3f7dce.metadata.json",
+  "metadata_sha256": "f698c96e8714069c37d62de2718bf1dd9a595a1246a53d49fada675ce309b106",
+  "manifest_list": "snap-194418672198530857-1-e0e375aa-f39d-4a43-a53b-9dd5f72f9049.avro",
+  "manifest_list_sha256": "8a0ce85e143eeb7d3d9f70f7196887e5dd594ef01a22516f7a8f04dad9a44650",
+  "manifests": 26191,
+  "missing_manifests": [],
+  "data_files": 52634,
+  "records": 123535902,
+  "summary_total_data_files": 52634,
+  "summary_total_records": 123535902,
+  "records_by_source": {
+    "coinbase": 33239615,
+    "binance": 90296287
+  },
+  "files_by_source": {
+    "coinbase": 26424,
+    "binance": 26210
+  },
+  "duplicate_paths": [],
+  "duplicate_count": 0,
+  "problems": {},
+  "missing_sample": [],
+  "source_kind": "directory",
+  "archive_format": null,
+  "archive_sha256": null,
+  "archive_bytes": null,
+  "consistent": true,
+  "dataset_profile": "laptop-dir-20261212",
+  "index_file": "active_index.csv",
+  "index_sha256": "e7eb312086cdb8711130e5f3d40a803c96c67adad89d468e41f27334e7908fb3",
+  "index_fields": [
+    "path",
+    "source",
+    "ingest_min",
+    "ingest_max",
+    "present_in_archive",
+    "event_min",
+    "event_max",
+    "record_count",
+    "file_size_in_bytes",
+    "problem"
+  ],
+  "tool": "evaluation/bench/snapshot_index.py",
+  "tool_version": "1.0.0",
+  "generated_at": "2026-12-13T14:16:54+00:00",
+  "bounds_source": "manifest lower/upper bounds (không đọc Parquet)"
+}

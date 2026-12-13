@@ -289,6 +289,12 @@ services:
       # WAL + busy_timeout: S3 có nhiều job commit đồng thời (bronze, silver-gold MERGE, bảo trì);
       # SQLite mặc định báo SQLITE_BUSY ngay -> commit lỗi 500. Có busy_timeout thì commit sau chờ tối đa 30 s.
       CATALOG_URI: jdbc:sqlite:/var/lib/iceberg/catalog.db?journal_mode=WAL&busy_timeout=30000
+      # busy_timeout KHÔNG cứu được SQLITE_BUSY_SNAPSHOT: ở WAL, một connection đã mở snapshot đọc rồi muốn ghi
+      # mà connection KHÁC trong pool vừa ghi xong thì SQLite trả lỗi ngay, không gọi busy handler -> REST 500
+      # -> CommitStateUnknownException -> bronze/silver-gold chết và restart liên tục (2026-12-13: 356 + 538
+      # lần). SQLite chỉ có một writer: pool JDBC 1 connection (property `clients`) xếp hàng mọi truy cập
+      # catalog trong tiến trình iceberg-rest, nên không còn hai connection tranh nhau.
+      CATALOG_CLIENTS: "1"
     volumes:
       - iceberg_catalog_data:/var/lib/iceberg
     restart: unless-stopped
