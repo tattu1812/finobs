@@ -1,0 +1,11 @@
+# FinObs Streamlit dashboard (Python 3.12). Versions tested 2026-12-14.
+streamlit==1.68.0
+plotly==6.9.0
+pandas==2.3.3
+pydantic==2.14.4
+httpx==0.29.0
+PyYAML==6.0.4
+# Snapshot mode runs api/main.py in-process (FINOBS_API_MODE=snapshot): same deps as requirements-api.txt,
+# without psycopg (live mode of the API is not used by the dashboard).
+fastapi==0.168.0
+uvicorn==0.56.0
