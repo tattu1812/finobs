@@ -1,5 +1,7 @@
 # Bàn giao FinObs ngày 14/12/2026
 
+**Cập nhật sau pilot.** Đã xử lý toàn bộ 123.535.902 dòng bằng DuckDB, có [dashboard và báo cáo toàn bộ lịch sử](full-history.md). Trạng thái bên dưới mô tả riêng đợt replay Kafka trước đó.
+
 **Pilot dữ liệu thật một giờ đạt đối soát. API sẵn sàng cho Streamlit đọc dữ liệu pilot. Chưa đủ điều kiện nhập toàn bộ hoặc xác nhận detector live.**
 
 Nhánh `feature/real-data-validation` xuất phát từ `finobs-e2e2-checkpoint` tại `9d31a53843029628b8e2d79ae416050a33541dfe`. Dùng worktree do Codex quản lý trên C, truy cập qua `D:\ki1\Big Data\finobs-real-data`. Không thay đổi main và checkout tích hợp. Commit bàn giao tra bằng `git log -1 --format=%H -- docs/integration/real-data/final-status.md` trên nhánh này. Không push hoặc merge.

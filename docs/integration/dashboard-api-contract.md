@@ -2,6 +2,10 @@
 
 Ứng dụng Streamlit chạy trên máy chủ Windows gọi **GET** tại [http://127.0.0.1:18090](http://127.0.0.1:18090) của `finobs-it`. Xem [OpenAPI](http://127.0.0.1:18090/openapi.json) hoặc [Swagger UI](http://127.0.0.1:18090/docs) khi dịch vụ đang chạy. Nếu Streamlit chạy trong cùng mạng Compose, dùng `http://api:8000`. Chỉ truy vấn dữ liệu qua API.
 
+## Xem toàn bộ snapshot trên máy
+
+Bản [lịch sử đầy đủ](real-data/full-history.md) có [API cổng 18091](http://127.0.0.1:18091/docs) và [Market Data](http://127.0.0.1:8501/market_data). Chọn Live API để UI kết nối HTTP. Các trang dữ liệu kho này trả `mode=historical`, `backend=duckdb`. Xem tổng tại `/history/summary`. Cửa sổ mặc định là 11–12 UTC ngày 05/12/2026, dùng biên tròn phút. Đây là dịch vụ riêng, có phạm vi khác các endpoint live của finobs-it bên dưới.
+
 ## Chọn đúng nguồn dữ liệu
 
 | Màn hình | Endpoint | Cách đọc |

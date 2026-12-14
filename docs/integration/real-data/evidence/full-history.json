@@ -1,0 +1,133 @@
+{
+  "snapshot_id": "194418672198530857",
+  "mode": "historical",
+  "backend": "duckdb",
+  "verified_groups": 589,
+  "sources": {
+    "coinbase": {
+      "bronze": 33239615,
+      "silver": 32973250,
+      "duplicates": 91492,
+      "late": 174873,
+      "ohlcv": 112786
+    },
+    "binance": {
+      "bronze": 90296287,
+      "silver": 90271397,
+      "duplicates": 0,
+      "late": 24890,
+      "ohlcv": 131336
+    }
+  },
+  "totals": {
+    "bronze": 123535902,
+    "silver": 123244647,
+    "duplicates": 91492,
+    "late": 199763,
+    "ohlcv": 244122,
+    "spread": 100784,
+    "non_snapshot_silver": 123232414
+  },
+  "published_at": "2026-12-14T04:34:03.721648+00:00",
+  "verification_seconds": 75.25,
+  "signals": {
+    "config_sha256": "d753950f42a48eba1ba24dcd0ffc81c2cd19e5f642b50724383513d4e577bcd3",
+    "days": 12,
+    "first": "2026-11-26",
+    "last": "2026-12-07",
+    "observations": 1062269,
+    "alerts": 50736,
+    "by_detector": {
+      "rule_threshold": 45196,
+      "cross_source_c1": 494,
+      "historical_bounds": 5046
+    },
+    "seconds": 105.5
+  },
+  "gold_check": {
+    "symbols": 13,
+    "trades": 123244647,
+    "distinct_candles": 244122,
+    "first_minute": "2026-11-26 07:56:00+00:00",
+    "last_minute": "2026-12-07 08:55:00+00:00"
+  },
+  "spread_errors": 0,
+  "api": {
+    "totals": {
+      "bronze": 123535902,
+      "gold": 244122,
+      "silver": 123244647
+    },
+    "metrics": {
+      "trade_count_1m": 1200,
+      "ingest_delay_p95_ms": 1200,
+      "last_live_trade_age_seconds": 1200,
+      "cross_source_spread_bps": 354,
+      "close_price_1m": 873
+    },
+    "btc_hour": {
+      "bars": 112,
+      "trades": 507870
+    },
+    "btc_day": {
+      "bars": 2665,
+      "trades": 10373467
+    },
+    "alerts_hour": 175
+  },
+  "streamlit": {
+    "kpis": {
+      "Candles": "112",
+      "Sources": "2",
+      "Trades in candles": "507,870",
+      "Missing minutes": "8"
+    },
+    "market_charts": 3,
+    "quality_charts": 2,
+    "exceptions": 0
+  },
+  "pilot": {
+    "binance": {
+      "expected": 281023,
+      "joined": 281023,
+      "extra": 0,
+      "missing": 0,
+      "differences": 0
+    },
+    "coinbase": {
+      "expected": 223704,
+      "joined": 223704,
+      "extra": 0,
+      "missing": 0,
+      "differences": 0
+    }
+  },
+  "btc_boundary": {
+    "binance": {
+      "event_hour": 284189,
+      "received_earlier": 0,
+      "received_after": 4477,
+      "received_inside": 279712,
+      "max_ingest": "2026-12-05 12:01:16.361000+00:00"
+    },
+    "coinbase": {
+      "event_hour": 223681,
+      "received_earlier": 0,
+      "received_after": 17,
+      "received_inside": 223664,
+      "max_ingest": "2026-12-05 12:00:00.102000+00:00"
+    }
+  },
+  "processing": {
+    "seconds": 687.28,
+    "rows_per_second": 179746.1,
+    "samples": 50,
+    "sample_start": "2026-12-14T04:22:35.8333174Z",
+    "sample_end": "2026-12-14T04:32:38.4407070Z",
+    "peak_worker_rss_bytes": 516849664,
+    "min_host_free_kib": 582252,
+    "silver_file_bytes": 1918036409,
+    "db_bytes": 29896704,
+    "db_sha256": "0a9d13394ea216ccd86bc9840df5f74acdbd805aea1a8d4989feacf0fd349c25"
+  }
+}
