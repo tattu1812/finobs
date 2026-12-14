@@ -4,6 +4,8 @@
 
 ## Xem toàn bộ snapshot trên máy
 
+Bản [Spark Batch và Iceberg](real-data/spark-batch.md) có [API cổng 18092](http://127.0.0.1:18092/docs) và [Market Data cổng 8502](http://127.0.0.1:8502/market_data). Chọn Live API để kết nối HTTP, dữ liệu vẫn là lịch sử. Hai endpoint `/ohlcv` và `/layers/stats` trả `mode=historical` và `backend=trino` khi đọc Iceberg thành công. Nếu Trino không khả dụng và truy vấn chuyển sang bản đối soát, trang kết quả ghi `backend=duckdb`. Kiểm tra trường này trên từng trang. Metric, cảnh báo và trust vẫn lấy từ kho lịch sử dự phòng. Hai cổng lịch sử không cung cấp giám sát live.
+
 Bản [lịch sử đầy đủ](real-data/full-history.md) có [API cổng 18091](http://127.0.0.1:18091/docs) và [Market Data](http://127.0.0.1:8501/market_data). Chọn Live API để UI kết nối HTTP. Các trang dữ liệu kho này trả `mode=historical`, `backend=duckdb`. Xem tổng tại `/history/summary`. Cửa sổ mặc định là 11–12 UTC ngày 05/12/2026, dùng biên tròn phút. Đây là dịch vụ riêng, có phạm vi khác các endpoint live của finobs-it bên dưới.
 
 ## Chọn đúng nguồn dữ liệu

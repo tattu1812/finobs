@@ -1,7 +1,8 @@
-"""Read-only local API for the verified Bronze archive. No Docker connections."""
+"""Read-only local API for the verified Bronze archive. Optional verified Iceberg queries."""
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 import json
+import os
 from typing import Generic, Literal, TypeVar
 
 import duckdb
@@ -21,7 +22,33 @@ T = TypeVar("T")
 
 class HistoryPage(Page[T], Generic[T]):
     mode: Literal["historical"]
-    backend: Literal["duckdb"]
+    backend: Literal["duckdb", "trino"]
+
+
+def batch_available(app):
+    from tools.e2e.batch_check import REPORT, URL, TrinoClient, file_hash, snapshots
+
+    if os.getenv("TRINO_URL") != URL or not REPORT.is_file():
+        return False
+    report = json.loads(REPORT.read_bytes())
+    if (report.get("status") != "PASS" or report.get("snapshot_id") != app.state.summary["snapshot_id"]
+            or report.get("totals") != app.state.summary["totals"] or report.get("duckdb_sha256") != file_hash(DB)):
+        return False
+    try:
+        return snapshots(TrinoClient(URL, timeout=20)) == report["snapshots"]
+    except (OSError, RuntimeError):
+        return False
+
+
+def lake(request, handler, *args):
+    if request.app.state.batch:
+        try:
+            page = handler(*args)
+            return {**page, "mode": "historical"}
+        except HTTPException as exc:
+            if exc.status_code != 503:
+                raise
+    return None
 
 
 @asynccontextmanager
@@ -29,6 +56,7 @@ async def lifespan(app):
     with duckdb.connect(str(DB), read_only=True, config={"threads": 2, "memory_limit": "192MB"}) as db:
         app.state.db = db
         app.state.summary = json.loads(db.sql("SELECT report FROM summary").fetchone()[0])
+        app.state.batch = os.getenv("FINOBS_HISTORY_BACKEND") == "trino" and batch_available(app)
         yield
 
 
@@ -39,11 +67,16 @@ for path, handler in (("/historical", historical), ("/pilots", pilots), ("/histo
 
 @app.get("/health")
 def health(request: Request):
+    if request.app.state.batch:
+        return {"status": "ok", "mode": "historical", "backend": "Trino · Iceberg + DuckDB",
+                "primary": ["/ohlcv", "/layers/stats"], "fallback": "duckdb"}
     return {"status": "ok", "mode": "historical", "backend": "DuckDB · Bronze " + request.app.state.summary["snapshot_id"]}
 
 
 @app.get("/history/summary")
 def summary(request: Request):
+    if request.app.state.batch:
+        return {**request.app.state.summary, "backend": "trino", "reference": "duckdb"}
     return request.app.state.summary
 
 
@@ -97,6 +130,11 @@ def where(w, **filters):
 @app.get("/ohlcv")
 def candles(request: Request, w: Window = Depends(bounds), page: Pagination = Depends(),
             source: Source = None, symbol_std: Symbol = None) -> HistoryPage[Candle]:
+    from api.dashboard import ohlcv
+
+    result = lake(request, ohlcv, w, page, source, symbol_std)
+    if result is not None:
+        return result
     clause, params = where(w, source=source, symbol_std=symbol_std)
     return query(request, page, f"""SELECT minute,source,symbol_std,symbol_canonical,open,high,low,close,
                  volume,trade_count FROM bars WHERE {clause}
@@ -106,6 +144,11 @@ def candles(request: Request, w: Window = Depends(bounds), page: Pagination = De
 @app.get("/layers/stats")
 def layers(request: Request, w: Window = Depends(bounds), page: Pagination = Depends(),
            source: Source = None, symbol_canonical: Symbol = None) -> HistoryPage[Layer]:
+    from api.dashboard import layers as lake_layers
+
+    result = lake(request, lake_layers, w, page, source, symbol_canonical)
+    if result is not None:
+        return result
     clause, params = where(w, source=source, symbol_canonical=symbol_canonical)
     return query(request, page, f"""
         WITH totals AS (

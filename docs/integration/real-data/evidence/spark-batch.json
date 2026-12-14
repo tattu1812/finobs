@@ -1,0 +1,232 @@
+{
+  "snapshot_id": "194418672198530857",
+  "totals": {
+    "bronze": 123535902,
+    "late": 199763,
+    "silver": 123244647,
+    "ohlcv": 244122,
+    "spread": 100784,
+    "duplicates": 91492,
+    "non_snapshot_silver": 123232414
+  },
+  "days": [
+    {
+      "bronze": 24,
+      "late": 24,
+      "day": "2026-11-23",
+      "silver": 0,
+      "snapshots": 0,
+      "ohlcv": 0,
+      "spread": 0,
+      "max_abs_error_bps": 0.0
+    },
+    {
+      "bronze": 342,
+      "late": 342,
+      "day": "2026-11-24",
+      "silver": 0,
+      "snapshots": 0,
+      "ohlcv": 0,
+      "spread": 0,
+      "max_abs_error_bps": 0.0
+    },
+    {
+      "bronze": 673,
+      "late": 673,
+      "day": "2026-11-25",
+      "silver": 0,
+      "snapshots": 0,
+      "ohlcv": 0,
+      "spread": 0,
+      "max_abs_error_bps": 0.0
+    },
+    {
+      "bronze": 4353575,
+      "late": 67722,
+      "day": "2026-11-26",
+      "silver": 4278481,
+      "snapshots": 1340,
+      "ohlcv": 13555,
+      "spread": 5697,
+      "max_abs_error_bps": 7.105427357601002e-15
+    },
+    {
+      "bronze": 9971723,
+      "late": 84191,
+      "day": "2026-11-27",
+      "silver": 9883267,
+      "snapshots": 711,
+      "ohlcv": 22112,
+      "spread": 9159,
+      "max_abs_error_bps": 7.105427357601002e-15
+    },
+    {
+      "bronze": 5405974,
+      "late": 3415,
+      "day": "2026-11-28",
+      "silver": 5398136,
+      "snapshots": 49,
+      "ohlcv": 22645,
+      "spread": 9334,
+      "max_abs_error_bps": 3.552713678800501e-15
+    },
+    {
+      "bronze": 7985146,
+      "late": 3756,
+      "day": "2026-11-29",
+      "silver": 7979069,
+      "snapshots": 34,
+      "ohlcv": 22334,
+      "spread": 9472,
+      "max_abs_error_bps": 3.552713678800501e-15
+    },
+    {
+      "bronze": 10681283,
+      "late": 5523,
+      "day": "2026-11-30",
+      "silver": 10670710,
+      "snapshots": 285,
+      "ohlcv": 22420,
+      "spread": 9542,
+      "max_abs_error_bps": 7.105427357601002e-15
+    },
+    {
+      "bronze": 10990757,
+      "late": 7618,
+      "day": "2026-12-01",
+      "silver": 10974567,
+      "snapshots": 403,
+      "ohlcv": 23187,
+      "spread": 9509,
+      "max_abs_error_bps": 7.105427357601002e-15
+    },
+    {
+      "bronze": 9135415,
+      "late": 9774,
+      "day": "2026-12-02",
+      "silver": 9109273,
+      "snapshots": 575,
+      "ohlcv": 22857,
+      "spread": 9372,
+      "max_abs_error_bps": 7.105427357601002e-15
+    },
+    {
+      "bronze": 15694146,
+      "late": 9423,
+      "day": "2026-12-03",
+      "silver": 15660410,
+      "snapshots": 3145,
+      "ohlcv": 21049,
+      "spread": 8350,
+      "max_abs_error_bps": 2.842170943040401e-14
+    },
+    {
+      "bronze": 17367946,
+      "late": 3129,
+      "day": "2026-12-04",
+      "silver": 17357975,
+      "snapshots": 4592,
+      "ohlcv": 20926,
+      "spread": 8246,
+      "max_abs_error_bps": 2.842170943040401e-14
+    },
+    {
+      "bronze": 16589427,
+      "late": 2840,
+      "day": "2026-12-05",
+      "silver": 16579852,
+      "snapshots": 945,
+      "ohlcv": 21249,
+      "spread": 8529,
+      "max_abs_error_bps": 2.842170943040401e-14
+    },
+    {
+      "bronze": 11328070,
+      "late": 843,
+      "day": "2026-12-06",
+      "silver": 11323788,
+      "snapshots": 75,
+      "ohlcv": 23039,
+      "spread": 9855,
+      "max_abs_error_bps": 7.105427357601002e-15
+    },
+    {
+      "bronze": 4031401,
+      "late": 490,
+      "day": "2026-12-07",
+      "silver": 4029119,
+      "snapshots": 79,
+      "ohlcv": 8749,
+      "spread": 3719,
+      "max_abs_error_bps": 7.105427357601002e-15
+    }
+  ],
+  "snapshots": {
+    "silver.trades": "3653111715887920833",
+    "gold.ohlcv_1m": "233194565047234719",
+    "gold.cross_exchange_spread": "5890385187115986662",
+    "bronze.trades_raw": "6086332954965550779"
+  },
+  "tables": {
+    "bronze.trades_raw": {
+      "commits": 15,
+      "files": 127,
+      "n": 123535902,
+      "bytes": 3241849189
+    },
+    "silver.trades": {
+      "commits": 12,
+      "files": 108,
+      "n": 123244647,
+      "bytes": 1940457472
+    },
+    "gold.ohlcv_1m": {
+      "commits": 12,
+      "files": 12,
+      "n": 244122,
+      "bytes": 12160182
+    },
+    "gold.cross_exchange_spread": {
+      "commits": 12,
+      "files": 12,
+      "n": 100784,
+      "bytes": 2606798
+    }
+  },
+  "duckdb_sha256": "0a9d13394ea216ccd86bc9840df5f74acdbd805aea1a8d4989feacf0fd349c25",
+  "seconds": 139.17,
+  "status": "PASS",
+  "spark_version": "3.5.3",
+  "master": "local[3]",
+  "trino_version": "477",
+  "active_files": 52634,
+  "spark_silver_gold_seconds": 1898.78,
+  "spark_bronze_seconds": 348.66,
+  "observed_silver_gold": {
+    "samples": 33,
+    "max_cpu_pct": 392.76,
+    "max_spark_gib": 3.617,
+    "vhdx_bytes_at_end": 50698649600
+  },
+  "repeat": {
+    "snapshots_unchanged": true,
+    "daily_stats_equal": true,
+    "bronze_manifests_equal": true
+  },
+  "streamlit": {
+    "kpis": {
+      "Candles": "112",
+      "Sources": "2",
+      "Trades in candles": "507,870",
+      "Missing minutes": "8"
+    },
+    "market_charts": 3,
+    "quality_charts": 2,
+    "exceptions": 0
+  },
+  "api": {
+    "trino_candles": 112,
+    "trino_layer_rows": 60,
+    "simulated_outage_match": true
+  }
+}

@@ -3,7 +3,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$DashboardRoot,
     [ValidateRange(1024,65535)][int]$ApiPort=18091,
-    [ValidateRange(1024,65535)][int]$Port=8501
+    [ValidateRange(1024,65535)][int]$Port=8501,
+    [switch]$Batch
 )
 
 $ErrorActionPreference = "Stop"
@@ -25,6 +26,11 @@ if (Test-HistoryListener $Port) { throw "Port $Port already in use" }
 $Run = Join-Path $Root ("reports\integration\bulk\ui-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $Run | Out-Null
 $env:PYTHONUTF8 = "1"
+$env:FINOBS_HISTORY_BACKEND = "duckdb"
+if ($Batch) {
+    $env:FINOBS_HISTORY_BACKEND = "trino"
+    $env:TRINO_URL = "http://127.0.0.1:18083"
+}
 $env:PYTHONDONTWRITEBYTECODE = "1"
 if (-not (Test-HistoryListener $ApiPort)) {
     $api = Start-Process -WindowStyle Hidden -FilePath $Python -WorkingDirectory $Root -PassThru `
@@ -39,6 +45,9 @@ if (-not (Test-HistoryListener $ApiPort)) {
 $summary = Invoke-RestMethod -Uri "$Url/history/summary" -TimeoutSec 10
 if ($summary.snapshot_id -ne "194418672198530857" -or $summary.totals.bronze -ne 123535902) {
     throw "Unexpected backend at $Url"
+}
+if ($Batch -and $summary.backend -ne "trino") {
+    throw "Trino verification unavailable. Check the batch report and restart this API."
 }
 # Streamlit resolves page paths relative to its entry point. Stage the unchanged views beside it.
 Copy-Item -LiteralPath "$App\views" -Destination "$Run\views" -Recurse
