@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-14T00:39:53.031259+00:00",
+  "rows": {
+    "bronze": 504754,
+    "silver": 504727,
+    "ohlcv": 114,
+    "spread": 53
+  },
+  "bronze_batch": 266,
+  "silver_batch": 188,
+  "checks": {
+    "watermarks_unchanged": true,
+    "bronze_caught_up": true,
+    "silver_matches_bronze": true,
+    "same_snapshots": true,
+    "same_counts": true
+  },
+  "ready": true,
+  "services_ok": 17,
+  "broker_id_unchanged": true,
+  "real_stack_running": false,
+  "storage": {
+    "status": "PASS",
+    "at": "2026-12-14T00:42:08.263456+00:00",
+    "seconds": 30.968,
+    "matches_previous": true,
+    "files": 75
+  }
+}

@@ -325,7 +325,7 @@ seed-test: $(PY_DEP)
 	$(IT_PY) tools/e2e/run_e2e.py --suite smoke
 
 test-integration-tooling: $(PY_DEP)
-	$(IT_PY) -m unittest tests.test_integration_tooling -v
+	$(IT_PY) -m unittest tests.test_integration_tooling tests.test_pilot_historical tests.test_real_audit -v
 
 test-unit: $(PY_DEP)
 	$(IT_PY) -m ruff check .

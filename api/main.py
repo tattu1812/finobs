@@ -18,6 +18,7 @@ import yaml
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
+from api.dashboard import router as dashboard
 from api.replay import snapshot
 
 
@@ -141,6 +142,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="FinObs", lifespan=lifespan)
+app.include_router(dashboard)
 
 
 @app.get("/health")

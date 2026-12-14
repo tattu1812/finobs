@@ -244,7 +244,7 @@ def convert(archive: Path, index: Path, output: Path, start: datetime, end: date
                 "sorting": "ingest_time ascending; ties by archive member path then parquet row number",
                 "limitations": ["reconstructed ordering, not original global producer or Kafka order",
                                 "duplicate records preserved", "coverage policy and scenario readiness not established",
-                                "snapshot also references missing files outside selected window"],
+                                *(["snapshot also references missing files outside selected window"] if known_missing else [])],
                 "records_per_minute": {"|".join(k): v for k, v in sorted(minutes.items())},
             }
             (pack / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -1,0 +1,287 @@
+{
+  "status": "PASS",
+  "window_rows": {
+    "bronze": 504754,
+    "silver": 504727,
+    "ohlcv": 114,
+    "spread": 53
+  },
+  "expected": {
+    "bronze": 504754,
+    "silver": 504727,
+    "ohlcv": 114,
+    "spread": 53
+  },
+  "event_window": [
+    "2026-12-05T10:59:00+00:00",
+    "2026-12-05T12:00:00+00:00"
+  ],
+  "kafka": {
+    "partitions": [
+      {
+        "topic": "synth.binance.trade",
+        "partition": 0,
+        "start": 108913,
+        "end": 389936,
+        "lag": 0
+      },
+      {
+        "topic": "synth.coinbase.trade",
+        "partition": 2,
+        "start": 57681,
+        "end": 281412,
+        "lag": 0
+      }
+    ],
+    "lag": 0,
+    "lag_basis": "pilot_end_minus_contiguous_bronze_next_offset",
+    "producer": {
+      "sent": 504754,
+      "valid": 504754,
+      "invalid_to_dlq": 0,
+      "delivered": 504754,
+      "delivery_failed": 0,
+      "by_topic": {
+        "synth.binance.trade": 281023,
+        "synth.coinbase.trade": 223731
+      }
+    },
+    "published": {
+      "synth.binance.trade": 281023,
+      "synth.coinbase.trade": 223731,
+      "synth.kraken.trade": 0,
+      "synth.vnstock.trade": 0,
+      "synth.dlq": 0
+    },
+    "valid": true
+  },
+  "sources": {
+    "binance": {
+      "symbol": "BTCUSDT",
+      "input": 281023,
+      "duplicate_event_ids": 0,
+      "late": 0,
+      "duplicates_dropped": 0,
+      "event_range": [
+        "2026-12-05 10:59:38.644000+00:00",
+        "2026-12-05 11:59:34.130000+00:00"
+      ],
+      "ingest_range": [
+        "2026-12-05 11:00:00.015000+00:00",
+        "2026-12-05 11:59:59.994000+00:00"
+      ],
+      "kafka_range": [
+        "2026-12-14 00:28:07.452000+00:00",
+        "2026-12-14 00:32:33.902000+00:00"
+      ],
+      "kafka": {
+        "actual": 281023,
+        "duplicate_event_ids": 0,
+        "payload_bytes": 132222952,
+        "errors": {}
+      },
+      "bronze": {
+        "expected": 281023,
+        "actual": 281023,
+        "missing": 0,
+        "null_rows": 0,
+        "duplicate_keys": 0,
+        "duplicate_offsets": 0,
+        "errors": {}
+      },
+      "silver": {
+        "expected": 281023,
+        "actual": 281023,
+        "missing": 0,
+        "null_rows": 0,
+        "duplicate_keys": 0,
+        "duplicate_offsets": 0,
+        "errors": {}
+      },
+      "valid": true
+    },
+    "coinbase": {
+      "symbol": "BTC-USD",
+      "input": 223731,
+      "duplicate_event_ids": 27,
+      "late": 0,
+      "duplicates_dropped": 27,
+      "event_range": [
+        "2026-12-05 10:59:59.766000+00:00",
+        "2026-12-05 11:59:59.668000+00:00"
+      ],
+      "ingest_range": [
+        "2026-12-05 11:00:00.033000+00:00",
+        "2026-12-05 11:59:59.954000+00:00"
+      ],
+      "kafka_range": [
+        "2026-12-14 00:28:08.121000+00:00",
+        "2026-12-14 00:32:35.338000+00:00"
+      ],
+      "kafka": {
+        "actual": 223731,
+        "duplicate_event_ids": 27,
+        "payload_bytes": 111120765,
+        "errors": {}
+      },
+      "bronze": {
+        "expected": 223731,
+        "actual": 223731,
+        "missing": 0,
+        "null_rows": 0,
+        "duplicate_keys": 27,
+        "duplicate_offsets": 0,
+        "errors": {}
+      },
+      "silver": {
+        "expected": 223704,
+        "actual": 223704,
+        "missing": 0,
+        "null_rows": 0,
+        "duplicate_keys": 0,
+        "duplicate_offsets": 0,
+        "errors": {}
+      },
+      "valid": true
+    }
+  },
+  "gold": {
+    "ohlcv": {
+      "expected": 114,
+      "actual": 114,
+      "missing": 0,
+      "errors": {},
+      "mismatches": [],
+      "max_abs_error": {}
+    },
+    "spread": {
+      "expected": 53,
+      "actual": 53,
+      "missing": 0,
+      "errors": {},
+      "mismatches": [],
+      "max_abs_error": {}
+    }
+  },
+  "iceberg": {
+    "bronze": {
+      "snapshot_id": "6578201095673928542",
+      "snapshots": 267,
+      "fields": {
+        "source": "string",
+        "symbol": "string",
+        "symbol_canonical": "string",
+        "event_id": "string",
+        "event_ts": "timestamptz",
+        "ingest_ts": "timestamptz",
+        "payload": "string",
+        "kafka_topic": "string",
+        "kafka_partition": "int",
+        "kafka_offset": "long",
+        "kafka_ts": "timestamptz",
+        "bronze_ts": "timestamptz"
+      },
+      "partition": [
+        "identity(source)",
+        "day(event_ts)"
+      ],
+      "format_version": 2,
+      "valid": true,
+      "total-records": 834683,
+      "total-files-size": 33960257,
+      "total-data-files": 773,
+      "total-delete-files": 0,
+      "delta_records": 504754
+    },
+    "silver": {
+      "snapshot_id": "7931105542717019796",
+      "snapshots": 189,
+      "fields": {
+        "source": "string",
+        "symbol": "string",
+        "symbol_canonical": "string",
+        "symbol_std": "string",
+        "quote_asset": "string",
+        "trade_id": "long",
+        "price": "decimal(38,18)",
+        "qty": "decimal(38,18)",
+        "side": "string",
+        "is_snapshot": "boolean",
+        "event_id": "string",
+        "event_ts": "timestamptz",
+        "ingest_ts": "timestamptz",
+        "kafka_topic": "string",
+        "kafka_partition": "int",
+        "kafka_offset": "long",
+        "silver_ts": "timestamptz"
+      },
+      "partition": [
+        "day(event_ts)"
+      ],
+      "format_version": 2,
+      "valid": true,
+      "total-records": 830207,
+      "total-files-size": 17377482,
+      "total-data-files": 186,
+      "total-delete-files": 0,
+      "delta_records": 504727
+    },
+    "ohlcv": {
+      "snapshot_id": "150385251767928266",
+      "snapshots": 189,
+      "fields": {
+        "source": "string",
+        "symbol_std": "string",
+        "symbol_canonical": "string",
+        "minute": "timestamptz",
+        "open": "decimal(38,18)",
+        "high": "decimal(38,18)",
+        "low": "decimal(38,18)",
+        "close": "decimal(38,18)",
+        "volume": "decimal(38,18)",
+        "quote_volume": "decimal(38,6)",
+        "vwap": "decimal(38,18)",
+        "trade_count": "long",
+        "first_trade_id": "long",
+        "last_trade_id": "long",
+        "updated_at": "timestamptz"
+      },
+      "partition": [
+        "day(minute)"
+      ],
+      "format_version": 2,
+      "valid": true,
+      "total-records": 1294,
+      "total-files-size": 126106,
+      "total-data-files": 9,
+      "total-delete-files": 0,
+      "delta_records": 114
+    },
+    "spread": {
+      "snapshot_id": "6149022551244835549",
+      "snapshots": 189,
+      "fields": {
+        "symbol_std": "string",
+        "minute": "timestamptz",
+        "price_binance": "decimal(38,18)",
+        "price_coinbase": "decimal(38,18)",
+        "price_kraken": "decimal(38,18)",
+        "n_sources": "int",
+        "median_price": "decimal(38,18)",
+        "spread_bps": "double",
+        "updated_at": "timestamptz"
+      },
+      "partition": [
+        "day(minute)"
+      ],
+      "format_version": 2,
+      "valid": true,
+      "total-records": 451,
+      "total-files-size": 54978,
+      "total-data-files": 12,
+      "total-delete-files": 0,
+      "delta_records": 53
+    }
+  },
+  "at": "2026-12-14T00:34:37.380744+00:00"
+}

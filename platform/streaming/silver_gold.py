@@ -189,6 +189,32 @@ def minute_floor(value: datetime) -> datetime:
 
 
 def ohlcv(silver: DataFrame) -> DataFrame:
+    # Spark rút DECIMAL(38,18) * DECIMAL(38,18) về scale 6 trước SUM.
+    # Tách tích đúng thành 3 phần cơ số 10^18 để SUM vẫn gộp từng phần
+    # trên executor, không gom mọi giao dịch của phút vào bộ nhớ.
+    from decimal import Decimal, ROUND_HALF_UP, localcontext
+
+    @F.udf("struct<units:decimal(38,0),hi:decimal(38,0),lo:decimal(38,0)>")
+    def product(price, qty):
+        if price is None or qty is None:
+            return None
+        with localcontext() as ctx:
+            ctx.prec = 80
+            units, frac = divmod(int((price * qty).scaleb(36)), 10**36)
+            hi, lo = divmod(frac, 10**18)
+            return Decimal(units), Decimal(hi), Decimal(lo)
+
+    @F.udf("struct<quote:decimal(38,6),vwap:decimal(38,18)>")
+    def amounts(units, hi, lo, volume):
+        if None in (units, hi, lo):
+            return None
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_HALF_UP
+            total = units + hi.scaleb(-18) + lo.scaleb(-36)
+            return total.quantize(Decimal("1e-6")), (total / volume).quantize(Decimal("1e-18")) if volume else None
+
+    silver = silver.withColumn("_product", product("price", "qty"))
     order = F.struct("event_ts", "trade_id")
     agg = (
         silver.groupBy("source", "symbol_std", "symbol_canonical",
@@ -197,15 +223,16 @@ def ohlcv(silver: DataFrame) -> DataFrame:
             F.min_by("price", order).alias("open"), F.max("price").alias("high"),
             F.min("price").alias("low"), F.max_by("price", order).alias("close"),
             F.sum("qty").alias("volume"),
-            F.sum(F.col("price") * F.col("qty")).cast("decimal(38,6)").alias("quote_volume"),
+            F.sum("_product.units").alias("_units"), F.sum("_product.hi").alias("_hi"),
+            F.sum("_product.lo").alias("_lo"),
             F.count(F.lit(1)).alias("trade_count"),
             F.min("trade_id").alias("first_trade_id"), F.max("trade_id").alias("last_trade_id"),
         )
     )
+    agg = agg.withColumn("_amounts", amounts("_units", "_hi", "_lo", "volume"))
     return agg.select(
         "source", "symbol_std", "symbol_canonical", "minute", "open", "high", "low", "close",
-        "volume", "quote_volume",
-        (F.col("quote_volume") / F.col("volume")).cast(DEC).alias("vwap"),
+        "volume", F.col("_amounts.quote").alias("quote_volume"), F.col("_amounts.vwap").alias("vwap"),
         "trade_count", "first_trade_id", "last_trade_id",
         F.current_timestamp().alias("updated_at"),
     )

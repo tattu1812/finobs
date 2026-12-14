@@ -704,6 +704,7 @@ class SnapshotProfileTest(unittest.TestCase):
         self.assertEqual(manifest["dataset_profile"], "dir-profile")
         self.assertIsNone(manifest["archive_sha256"])
         self.assertEqual(len(manifest["data_file_sha256"]), 2)
+        self.assertFalse(any("missing files" in s for s in manifest["limitations"]))
         from evaluation.bench.generate_bronze_scenarios import provenance_ok
 
         self.assertTrue(provenance_ok(manifest, registry))
@@ -774,6 +775,58 @@ class RealPilotTest(unittest.TestCase):
                 real_pilot.verify(self._pack(Path(td), tamper=True))
             with self.assertRaises(PermissionError):
                 real_pilot.replay(Path(td), confirm=False, run_dir=Path(td))
+
+    def test_bounded_pack_matches_golden_and_replayer_order(self):
+        import tempfile
+
+        from tools.e2e import real_pilot
+
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td)
+            pack = self._pack(folder)
+            records = list(real_pilot.iter_pack(pack))
+            self.assertEqual(real_pilot.load_pack(pack)[1], records)
+            ref = synthetic.expected_layers(records, GATE)
+            got = real_pilot.verify(pack)["expected"]
+            self.assertEqual(got, {k: ref[k] for k in got})
+            with real_pilot.ordered_pack(pack, folder) as ordered:
+                self.assertEqual(list(ordered), sorted(records, key=lambda r: (r["event_time"], int(r["sequence"]))))
+            self.assertEqual(list(folder.iterdir()), [pack])
+
+    def test_reconcile_waits_for_trade_count_and_spread(self):
+        import tempfile
+
+        from tools.e2e.real_pilot import reconcile
+
+        with tempfile.TemporaryDirectory() as td, mock.patch("tools.e2e.run_e2e.Env") as env, \
+                mock.patch("tools.e2e.run_e2e.time.sleep"):
+            folder = Path(td)
+            data = {"expected": {"bronze": 3, "silver": 3, "gold_ohlcv_rows": 2, "gold_spread_rows": 1, "dlq": 0},
+                    "event_time_range": ["2026-12-05T11:00:01Z", "2026-12-05T11:00:10Z"]}
+            state = {"returncode": 0, "before": {"synth.dlq": {"0": 5}, "synth.binance.trade": {"0": 1}},
+                     "after": {"synth.dlq": {"0": 5}, "synth.binance.trade": {"0": 4}}}
+            (folder / "verify.json").write_text(json.dumps(data))
+            (folder / "replay-state.json").write_text(json.dumps(state))
+            env.return_value.q1.side_effect = [3, 3, 0, 1]
+            env.return_value.q.side_effect = [[{"bars": 2, "trades": 2}], [{"bars": 2, "trades": 3}]]
+            self.assertEqual(reconcile(folder, 5)["status"], "PASS")
+            self.assertEqual(env.return_value.q.call_count, 2)
+            self.assertEqual(env.return_value.q1.call_count, 4)
+
+    def test_pilot_replay_requires_unchanged_baseline(self):
+        from tools.e2e import real_pilot
+
+        env = mock.Mock(run_dir=ROOT)
+        base = {"status": "PASS", "watermarks": {"synth.dlq": {"0": 3}}, "manifest_sha256": "one"}
+        current = dict(base, watermarks={"synth.dlq": {0: 3}})
+        with mock.patch("tools.e2e.real_audit.read_json", return_value=base), \
+                mock.patch("tools.e2e.real_audit.validate_pack"), \
+                mock.patch("tools.e2e.real_audit.baseline", return_value=current):
+            self.assertEqual(real_pilot.check_baseline(ROOT, env), current["watermarks"])
+            for change in ({"status": "FAIL"}, {"manifest_sha256": "two"}, {"watermarks": {}}):
+                with mock.patch("tools.e2e.real_audit.baseline", return_value={**current, **change}):
+                    with self.assertRaises(PermissionError):
+                        real_pilot.check_baseline(ROOT, env)
 
     def test_symbol_std(self):
         from tools.e2e.real_pilot import _std

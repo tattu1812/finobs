@@ -109,6 +109,17 @@ class SilverGoldTest(unittest.TestCase):
         self.assertEqual((bar["trade_count"], bar["volume"]), (3, Decimal(5)))
         self.assertEqual(bar["vwap"], Decimal(520) / Decimal(5))
 
+    def test_ohlcv_round_only_after_sum_and_divide_before_rounding(self):
+        minute = datetime(2026, 12, 5, 11, 0)
+        rows = [("coinbase", "BTC/USD", "BTC-USD", minute, tid, Decimal(price), Decimal("0.00000001"))
+                for tid, price in [(3, "100040.01"), (1, "100040.02"), (2, "100041.00")]]
+        df = self.spark.createDataFrame(rows, f"source string, symbol_std string, symbol_canonical string, "
+                                              f"event_ts timestamp, trade_id bigint, price {sg.DEC}, qty {sg.DEC}")
+        bar = sg.ohlcv(df).first()
+        self.assertEqual((bar.open, bar.close), (Decimal("100040.02"), Decimal("100040.01")))
+        self.assertEqual(bar.quote_volume, Decimal("0.003001"))
+        self.assertEqual(bar.vwap, Decimal("100040.343333333333333333"))
+
     def test_spread_three_and_two_sources(self):
         minute = datetime(2026, 11, 25, 10, 0)
         rows = [("binance", "BTC/USD", minute, Decimal("100.0")), ("coinbase", "BTC/USD", minute, Decimal("100.5")),

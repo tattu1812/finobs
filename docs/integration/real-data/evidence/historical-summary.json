@@ -1,0 +1,1027 @@
+{
+  "dataset_profile": "laptop-dir-20261212",
+  "snapshot_id": "194418672198530857",
+  "provenance_sha256": "88fae7956219944199e6192309ef6976d82222994dcdb2a4209dd769e5bcce78",
+  "index_sha256": "e7eb312086cdb8711130e5f3d40a803c96c67adad89d468e41f27334e7908fb3",
+  "manifest_sha256": "6833a27cdddac99d2dbf4fb417efb159eb49911765ed143a4c7e77cba4f174ff",
+  "detectors_sha256": "d753950f42a48eba1ba24dcd0ffc81c2cd19e5f642b50724383513d4e577bcd3",
+  "grouping_sha256": "b3959e0ee13783a725d80f426d3e8d1f7411d65373029731a3255c0703ae8780",
+  "start": "2026-12-05T11:00:00.000Z",
+  "end": "2026-12-05T12:00:00.000Z",
+  "warmup_end": "2026-12-05T11:40:00.000Z",
+  "clock": "event_time",
+  "injection_clock": "original_ingest_time",
+  "injection_window": [
+    "2026-12-05T11:45:00.000Z",
+    "2026-12-05T11:50:00.000Z"
+  ],
+  "intensity": 0.5,
+  "seed": 37,
+  "coverage": {
+    "binance": {
+      "read": 281023,
+      "snapshots": 0,
+      "outside_event_window": 1311,
+      "eligible": 19839
+    },
+    "coinbase": {
+      "read": 223731,
+      "snapshots": 0,
+      "outside_event_window": 40,
+      "eligible": 21660
+    }
+  },
+  "control_alerts": {
+    "binance.trade_id_gap_missing_1m": 7,
+    "coinbase.close_price": 1,
+    "coinbase.ingest_delay_p95_ms": 4,
+    "binance.close_price": 1
+  },
+  "control_incidents": [
+    {
+      "start": "2026-12-05T11:43:00.000Z",
+      "end": "2026-12-05T11:59:00.000Z",
+      "alerts": 8,
+      "reasons": [
+        "same_source:binance",
+        "same_symbol:BTCUSDT",
+        "within_window:600s"
+      ],
+      "sources": [
+        "binance"
+      ],
+      "top": {
+        "baro": [
+          "finobs:raw.binance.trade"
+        ],
+        "rcd": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "hybrid": [
+          "finobs:raw.binance.trade"
+        ]
+      }
+    },
+    {
+      "start": "2026-12-05T11:49:00.000Z",
+      "end": "2026-12-05T11:52:00.000Z",
+      "alerts": 5,
+      "reasons": [
+        "same_source:coinbase",
+        "same_symbol:BTC-USD",
+        "within_window:600s"
+      ],
+      "sources": [
+        "coinbase"
+      ],
+      "top": {
+        "baro": [
+          "finobs:raw.binance.trade"
+        ],
+        "rcd": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "hybrid": [
+          "finobs:raw.coinbase.trade"
+        ]
+      }
+    }
+  ],
+  "scenarios": {
+    "FT01_stale_feed.binance": {
+      "changed_records": 19839,
+      "expected": [
+        "rule_threshold",
+        "last_live_trade_age_seconds"
+      ],
+      "alerts": 14,
+      "delta_by_signal": {
+        "binance.rule_threshold.last_live_trade_age_seconds": 1,
+        "binance.rule_threshold.trade_id_gap_missing_1m": 1
+      },
+      "new_alerts": 2,
+      "matches": 1,
+      "first_match": "2026-12-05T11:48:00.000Z",
+      "ambiguous": 0,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 9,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:49:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 5,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "PASS"
+    },
+    "FT02_volume_loss.binance": {
+      "changed_records": 9910,
+      "expected": [
+        "rule_threshold",
+        "trade_id_gap_missing_1m"
+      ],
+      "alerts": 16,
+      "delta_by_signal": {
+        "binance.rule_threshold.trade_id_gap_missing_1m": 3
+      },
+      "new_alerts": 3,
+      "matches": 3,
+      "first_match": "2026-12-05T11:46:00.000Z",
+      "ambiguous": 0,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 11,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:49:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 5,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "PASS"
+    },
+    "FT03_duplicate_events.binance": {
+      "changed_records": 9910,
+      "expected": [
+        "rule_threshold",
+        "trade_id_duplicate_count_1m"
+      ],
+      "alerts": 18,
+      "delta_by_signal": {
+        "binance.rule_threshold.trade_id_duplicate_count_1m": 5
+      },
+      "new_alerts": 5,
+      "matches": 4,
+      "first_match": "2026-12-05T11:46:00.000Z",
+      "ambiguous": 0,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 13,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.binance.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:49:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 5,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "PASS"
+    },
+    "FT06_clock_skew.binance": {
+      "changed_records": 19839,
+      "expected": [
+        "historical_bounds",
+        "ingest_delay_p95_ms"
+      ],
+      "alerts": 13,
+      "delta_by_signal": {},
+      "new_alerts": 0,
+      "matches": 0,
+      "first_match": null,
+      "ambiguous": 0,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 8,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:49:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 5,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "FAIL"
+    },
+    "FT07_schema_drift.binance": {
+      "changed_records": 19839,
+      "expected": [
+        "rule_threshold",
+        "contract_violation_count_1m"
+      ],
+      "alerts": 19,
+      "delta_by_signal": {
+        "binance.rule_threshold.contract_violation_count_1m": 5,
+        "binance.rule_threshold.last_live_trade_age_seconds": 1,
+        "binance.rule_threshold.trade_id_gap_missing_1m": 1
+      },
+      "new_alerts": 7,
+      "matches": 4,
+      "first_match": "2026-12-05T11:46:00.000Z",
+      "ambiguous": 0,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 14,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.binance.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:49:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 5,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "PASS"
+    },
+    "FT10_cross_source_mismatch.binance": {
+      "changed_records": 19839,
+      "expected": [
+        "cross_source_c1",
+        "close_price"
+      ],
+      "alerts": 17,
+      "delta_by_signal": {
+        "binance.cross_source_c1.close_price": 4
+      },
+      "new_alerts": 4,
+      "matches": 3,
+      "first_match": "2026-12-05T11:46:00.000Z",
+      "ambiguous": 3,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 12,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:49:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 5,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "PASS"
+    },
+    "FT01_stale_feed.coinbase": {
+      "changed_records": 21660,
+      "expected": [
+        "rule_threshold",
+        "last_live_trade_age_seconds"
+      ],
+      "alerts": 14,
+      "delta_by_signal": {
+        "coinbase.rule_threshold.last_live_trade_age_seconds": 2,
+        "coinbase.rule_threshold.trade_id_gap_missing_1m": 1
+      },
+      "new_alerts": 3,
+      "matches": 2,
+      "first_match": "2026-12-05T11:48:00.000Z",
+      "ambiguous": 0,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 8,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:48:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 6,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "PASS"
+    },
+    "FT02_volume_loss.coinbase": {
+      "changed_records": 10846,
+      "expected": [
+        "rule_threshold",
+        "trade_id_gap_missing_1m"
+      ],
+      "alerts": 19,
+      "delta_by_signal": {
+        "coinbase.rule_threshold.trade_id_gap_missing_1m": 6
+      },
+      "new_alerts": 6,
+      "matches": 5,
+      "first_match": "2026-12-05T11:46:00.000Z",
+      "ambiguous": 0,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 8,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:45:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 11,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "PASS"
+    },
+    "FT03_duplicate_events.coinbase": {
+      "changed_records": 10846,
+      "expected": [
+        "rule_threshold",
+        "trade_id_duplicate_count_1m"
+      ],
+      "alerts": 18,
+      "delta_by_signal": {
+        "coinbase.rule_threshold.trade_id_duplicate_count_1m": 5
+      },
+      "new_alerts": 5,
+      "matches": 5,
+      "first_match": "2026-12-05T11:46:00.000Z",
+      "ambiguous": 0,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 8,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:46:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 10,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "PASS"
+    },
+    "FT06_clock_skew.coinbase": {
+      "changed_records": 21660,
+      "expected": [
+        "historical_bounds",
+        "ingest_delay_p95_ms"
+      ],
+      "alerts": 12,
+      "delta_by_signal": {},
+      "new_alerts": 0,
+      "matches": 0,
+      "first_match": null,
+      "ambiguous": 0,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 8,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:49:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 4,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "FAIL"
+    },
+    "FT07_schema_drift.coinbase": {
+      "changed_records": 21660,
+      "expected": [
+        "rule_threshold",
+        "contract_violation_count_1m"
+      ],
+      "alerts": 20,
+      "delta_by_signal": {
+        "coinbase.rule_threshold.contract_violation_count_1m": 6,
+        "coinbase.rule_threshold.last_live_trade_age_seconds": 2,
+        "coinbase.rule_threshold.trade_id_gap_missing_1m": 1
+      },
+      "new_alerts": 9,
+      "matches": 5,
+      "first_match": "2026-12-05T11:46:00.000Z",
+      "ambiguous": 0,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 8,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:45:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 12,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.coinbase.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "PASS"
+    },
+    "FT10_cross_source_mismatch.coinbase": {
+      "changed_records": 21660,
+      "expected": [
+        "cross_source_c1",
+        "close_price"
+      ],
+      "alerts": 17,
+      "delta_by_signal": {
+        "coinbase.cross_source_c1.close_price": 4
+      },
+      "new_alerts": 4,
+      "matches": 3,
+      "first_match": "2026-12-05T11:46:00.000Z",
+      "ambiguous": 3,
+      "incidents": [
+        {
+          "start": "2026-12-05T11:43:00.000Z",
+          "end": "2026-12-05T11:59:00.000Z",
+          "alerts": 8,
+          "reasons": [
+            "same_source:binance",
+            "same_symbol:BTCUSDT",
+            "within_window:600s"
+          ],
+          "sources": [
+            "binance"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.binance.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.binance.trade"
+            ]
+          }
+        },
+        {
+          "start": "2026-12-05T11:45:00.000Z",
+          "end": "2026-12-05T11:52:00.000Z",
+          "alerts": 9,
+          "reasons": [
+            "same_source:coinbase",
+            "same_symbol:BTC-USD",
+            "within_window:600s"
+          ],
+          "sources": [
+            "coinbase"
+          ],
+          "top": {
+            "baro": [
+              "finobs:raw.binance.trade"
+            ],
+            "rcd": [
+              "finobs:raw.binance.trade"
+            ],
+            "hybrid": [
+              "finobs:raw.coinbase.trade"
+            ]
+          }
+        }
+      ],
+      "result": "PASS"
+    }
+  },
+  "alg01": {
+    "binance": {
+      "control_points": 17,
+      "fault_points": 4,
+      "prior_flags": [],
+      "original": {
+        "samples": 35,
+        "bounds_ms": [
+          -123770.0,
+          248227.0
+        ],
+        "control_alerts": 0,
+        "fault_alerts": 0
+      },
+      "contaminated": {
+        "samples": 35,
+        "bounds_ms": [
+          -127506.0,
+          250095.0
+        ],
+        "control_alerts": 0,
+        "fault_alerts": 0
+      },
+      "exclude_prior_alerts": {
+        "samples": 35,
+        "bounds_ms": [
+          -127506.0,
+          250095.0
+        ],
+        "control_alerts": 0,
+        "fault_alerts": 0
+      }
+    },
+    "coinbase": {
+      "control_points": 20,
+      "fault_points": 5,
+      "prior_flags": [
+        "2026-12-05T11:21:00.000Z",
+        "2026-12-05T11:22:00.000Z"
+      ],
+      "original": {
+        "samples": 40,
+        "bounds_ms": [
+          -2824.0,
+          6551.0
+        ],
+        "control_alerts": 4,
+        "fault_alerts": 1
+      },
+      "contaminated": {
+        "samples": 40,
+        "bounds_ms": [
+          -8686.0,
+          9482.0
+        ],
+        "control_alerts": 2,
+        "fault_alerts": 1
+      },
+      "exclude_prior_alerts": {
+        "samples": 38,
+        "bounds_ms": [
+          -7150.0,
+          8714.0
+        ],
+        "control_alerts": 2,
+        "fault_alerts": 1
+      }
+    }
+  },
+  "metric_rows": 5766,
+  "control": {
+    "binance": {
+      "nonempty_minutes": 52,
+      "unique": 279712,
+      "missing_ids": 388580,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "contract_invalid": 0,
+      "null_price": 0,
+      "ingest_delay_p95_ms": {
+        "samples": 52,
+        "min": 229.0,
+        "max": 209745.0
+      },
+      "last_live_trade_age_seconds": {
+        "samples": 60,
+        "min": 0.005,
+        "max": 166.047
+      },
+      "source_trust_score": {
+        "samples": 51,
+        "min": 0.348835,
+        "max": 0.999749
+      }
+    },
+    "coinbase": {
+      "nonempty_minutes": 60,
+      "unique": 223664,
+      "missing_ids": 0,
+      "duplicates": 27,
+      "out_of_order": 0,
+      "contract_invalid": 0,
+      "null_price": 0,
+      "ingest_delay_p95_ms": {
+        "samples": 60,
+        "min": 301.0,
+        "max": 14661.0
+      },
+      "last_live_trade_age_seconds": {
+        "samples": 60,
+        "min": 0.001,
+        "max": 0.332
+      },
+      "source_trust_score": {
+        "samples": 51,
+        "min": 0.348835,
+        "max": 0.999749
+      }
+    }
+  },
+  "hybrid_hit_at_1": {
+    "FT01_stale_feed.binance": 1.0,
+    "FT02_volume_loss.binance": 1.0,
+    "FT03_duplicate_events.binance": 1.0,
+    "FT06_clock_skew.binance": 0.0,
+    "FT07_schema_drift.binance": 1.0,
+    "FT10_cross_source_mismatch.binance": 1.0,
+    "FT01_stale_feed.coinbase": 1.0,
+    "FT02_volume_loss.coinbase": 1.0,
+    "FT03_duplicate_events.coinbase": 1.0,
+    "FT06_clock_skew.coinbase": 0.0,
+    "FT07_schema_drift.coinbase": 1.0,
+    "FT10_cross_source_mismatch.coinbase": 1.0
+  },
+  "execution": {
+    "started_utc": "2026-12-14T00:28:23.4292823Z",
+    "elapsed_seconds": 329.928,
+    "exit_code": 1,
+    "pack_sha256_before_equals_after": true,
+    "report_sha256": "73bb2b9761c08793a1aaf9643ec72c9763b4c066db2593c473bc369be9981b6a"
+  }
+}

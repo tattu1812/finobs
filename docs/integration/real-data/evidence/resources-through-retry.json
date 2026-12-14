@@ -1,0 +1,11 @@
+{
+  "start": "2026-12-14T00:17:46.4575982Z",
+  "end": "2026-12-14T00:39:43.4398686Z",
+  "sample_count": 103,
+  "peak_sum_it_mib": 6418.2,
+  "minimum_host_free_mib": 332.6,
+  "minimum_c_free_bytes": 17959403520,
+  "peak_host_cpu_pct": 51,
+  "final_free_c_bytes": 18265202688,
+  "final_host_free_mib": 1844.7
+}

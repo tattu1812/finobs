@@ -26,6 +26,7 @@ temp/
 
 # Local data
 data/
+*.parquet
 
 # Đầu ra injector (make bench)
 /bench/

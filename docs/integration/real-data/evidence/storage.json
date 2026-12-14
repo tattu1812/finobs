@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "at": "2026-12-14T00:35:11.803420+00:00",
+  "layers": {
+    "bronze": {
+      "files": 54,
+      "bytes": 12473368,
+      "smallest": 7323,
+      "largest": 1144478,
+      "rows": 504754
+    },
+    "silver": {
+      "files": 16,
+      "bytes": 7633786,
+      "smallest": 79008,
+      "largest": 2448217,
+      "rows": 504727
+    },
+    "ohlcv": {
+      "files": 1,
+      "bytes": 12563,
+      "smallest": 12563,
+      "largest": 12563,
+      "rows": 114,
+      "trade_count": 504727
+    },
+    "spread": {
+      "files": 4,
+      "bytes": 13699,
+      "smallest": 2928,
+      "largest": 4659,
+      "rows": 53
+    }
+  },
+  "bronze_batch": 266,
+  "silver_batch": 188,
+  "lag_by_partition": {
+    "synth.binance.trade": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+    },
+    "synth.coinbase.trade": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+    },
+    "synth.kraken.trade": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+    },
+    "synth.vnstock.trade": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+    }
+  },
+  "silver_offset": {
+    "version": 1,
+    "snapshot_id": 6578201095673928542,
+    "position": 2,
+    "scan_all_files": false
+  },
+  "latest_bronze_snapshot": true
+}

@@ -1,0 +1,42 @@
+{
+  "kafka_mount": {
+    "before": 4,
+    "after": 4,
+    "delta": 0
+  },
+  "kafka_logs": {
+    "before": 53364,
+    "after": 78384,
+    "delta": 25020
+  },
+  "checkpoint_bronze": {
+    "before": 1652,
+    "after": 1652,
+    "delta": 0
+  },
+  "checkpoint_silver_gold": {
+    "before": 1656,
+    "after": 1656,
+    "delta": 0
+  },
+  "warehouse_bronze": {
+    "before": 59244,
+    "after": 76324,
+    "delta": 17080
+  },
+  "warehouse_silver": {
+    "before": 31768,
+    "after": 41832,
+    "delta": 10064
+  },
+  "warehouse_gold": {
+    "before": 49204,
+    "after": 54892,
+    "delta": 5688
+  },
+  "catalog": {
+    "before": 5108,
+    "after": 5408,
+    "delta": 300
+  }
+}

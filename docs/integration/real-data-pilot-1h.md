@@ -1,36 +1,8 @@
-# Quy trình pilot dữ liệu thật — 1 giờ (chưa chạy)
+# Quy trình pilot dữ liệu thật một giờ
 
-Mục tiêu: lần đầu đưa **1 giờ dữ liệu thật** (snapshot ghim `194418672198530857`) qua pipeline **test**
-`finobs-it` và đối soát từng tầng với đáp án tính độc lập. Không đụng stack thật, không ghi vào
-`A:\finobs-data`. Mỗi bước do bạn chạy và xem kết quả trước khi sang bước sau; không bước nào tự gọi bước kế.
+Đã chạy ngày 14/12/2026 với snapshot `194418672198530857` và profile `laptop-dir-20261212`. [Kết quả](real-data/pilot-1h-results.md) đạt đối soát dữ liệu. [Đánh giá hồi cứu](real-data/observability-evaluation.md) còn hai ca FT06 chưa đạt.
 
-| | Giá trị đề xuất |
-|---|---|
-| Cửa sổ | `2026-12-05T11:00:00Z` → `2026-12-05T12:00:00Z` (ngày có mật độ đều: 2 200 file trong ngày) |
-| Mã | binance `BTCUSDT`, coinbase `BTC-USD` |
-| Profile | `laptop-dir-20261212` (thư mục đã giải nén: chỉ đọc đúng 92 file được chọn, ~21 MB Parquet). Thay bằng `laptop-tar-20261212` nếu muốn đọc từ TAR (đọc tuần tự cả 26 GB, ~2–5 phút) |
-| Gói ra | `data\pilot\20261205T1100Z-laptop-dir-20261212\` (gitignore) |
-| Báo cáo | `reports\integration\pilot-20261205T1100Z-laptop-dir-20261212\` |
-| Thời gian | chuyển đổi 1–3 phút; verify < 1 phút; replay 1–2 phút; đối soát ≤ 15 phút |
-| Tài nguyên | stack test lõi (~4,5–5,5 GB RAM, không bật `-Ops`); C: hiện 8,7 GB (dưới mức khuyên 10 GB — gói pilot ghi vào D:, chỉ ~vài chục MB); D: ≥ 2 GB |
-
-## Bước 0 — Điều kiện
-
-Stack test đã được dừng (giữ dữ liệu) cuối phiên 2026-12-13; bật lại (~3–5 phút, tự chờ health):
-
-```powershell
-.\scripts\finobs.ps1 up-test
-```
-
-```powershell
-.\scripts\finobs.ps1 health
-```
-
-Phải `ready: true`. Stack thật `finobs` vẫn dừng. Không có lần chạy E2E nào đang phát.
-
-```powershell
-New-Item -ItemType Directory -Force data\pilot
-```
+**Không phát lại vào stack hiện có.** Xem [runbook](real-data/runbook.md) để chuẩn bị, kiểm tra cách ly và đọc kết quả. Các bước dưới đây mô tả lệnh cho lần chạy mới trong môi trường thử nghiệm đã chuẩn bị riêng. Mỗi bước phải có mã thoát 0 trước khi tiếp tục. Cửa sổ lấy theo thời gian nhận UTC ngày 05/12/2026, từ 11:00 đến trước 12:00, gồm Binance BTCUSDT và Coinbase BTC-USD.
 
 ## Bước 1 — Lập kế hoạch (chỉ đọc index, không mở Parquet)
 
@@ -41,7 +13,7 @@ New-Item -ItemType Directory -Force data\pilot
 Kết quả đã chạy thử (2026-12-13): **92 file**, binance 489 676 + coinbase 280 867 bản ghi (mọi mã trong
 các file đó; gói chỉ giữ BTC), 11,6 MB + 9,4 MB. File: `reports\integration\pilot-20261205T1100Z\plan.json`.
 
-## Bước 2 — Chuyển đổi (ĐỌC dữ liệu thật — bước cần bạn quyết định)
+## Bước 2 — Chuyển đổi thư mục nguồn chỉ đọc
 
 ```powershell
 .venv-it\Scripts\python -m evaluation.bench.bronze_convert --archive A:\finobs-data\bronze_snapshot_final --index reports\snapshot-index\194418672198530857-laptop-dir-20261212\active_index.csv --provenance reports\snapshot-index\194418672198530857-laptop-dir-20261212\provenance.json --output data\pilot\20261205T1100Z-laptop-dir-20261212 --start 2026-12-05T11:00:00Z --end 2026-12-05T12:00:00Z --binance-symbol BTCUSDT --coinbase-symbol BTC-USD
@@ -57,8 +29,16 @@ ghi `manifest.json` (SHA-256 từng file Parquet đã đọc, `dataset_profile`,
 .venv-it\Scripts\python tools\e2e\real_pilot.py verify --pack data\pilot\20261205T1100Z-laptop-dir-20261212
 ```
 
-Xem `verify.json`: `contract_invalid` phải = 0; ghi lại `expected` (bronze, silver, gold_ohlcv_rows…) — đây là
-đáp án tính bằng Python/Decimal, cùng hàm với bộ golden.
+Xác nhận `contract_invalid=0` và lưu đáp án số lượng trước replay. Đối chiếu payload đầu vào và ghi trạng thái ban đầu.
+
+```powershell
+$pack = "data/pilot/20261205T1100Z-laptop-dir-20261212"
+$py = ".\.venv-it\Scripts\python.exe"
+& $py tools/e2e/pilot_input.py --pack $pack --provenance reports/snapshot-index/194418672198530857-laptop-dir-20261212/provenance.json
+& $py tools/e2e/real_audit.py baseline --pack $pack
+```
+
+Cả `input.json` và `baseline.json` phải PASS. Bốn bảng phải rỗng trong cửa sổ sự kiện mở rộng từ 10:59 UTC.
 
 ## Bước 4 — Phát vào Kafka test (cần cờ xác nhận)
 
@@ -75,19 +55,11 @@ Ghi watermark Kafka trước/sau vào `replay-state.json` để đối soát đ�
 .venv-it\Scripts\python tools\e2e\real_pilot.py reconcile --pack data\pilot\20261205T1100Z-laptop-dir-20261212
 ```
 
-Poll (không sleep cố định) tới khi Bronze/Silver/Gold đạt đáp án hoặc hết 15 phút. `reconcile.csv`:
-Kafka, DLQ, Bronze (theo offset), Silver, Gold OHLCV — Expected vs Actual. Exit 0 chỉ khi mọi dòng PASS.
+Yêu cầu 7 dòng PASS trong `reconcile.csv`. Chờ Silver/Gold commit batch cuối. Kiểm tra tiếp các giá trị bằng Python Decimal, Trino, MinIO và checkpoint Spark.
 
-## Diễn giải và giới hạn
+```powershell
+& $py tools/e2e/real_audit.py check --pack $pack
+& $py tools/e2e/pilot_storage.py --pack $pack
+```
 
-- Thứ tự phát là thứ tự tái dựng theo `ingest_time` (manifest ghi rõ), không phải thứ tự Kafka gốc.
-- Event time của gói là 05/12: **metric/detector live không đánh giá được** trên pilot này (collector tính theo
-  thời gian thực; detector cần lịch sử liên tục). Pilot này kiểm **đường dữ liệu** và đúng đắn Silver/Gold
-  trên dữ liệu thật; đánh giá detector trên dữ liệu thật thuộc benchmark FinObs-Bench (gói ngày → kịch bản).
-- Bản trùng trong dữ liệu thật được giữ ở Bronze và khử ở Silver — số trùng nằm trong `verify.json`.
-- Sai lệch nào cũng phải giải thích bằng bản ghi cụ thể trước khi mở rộng sang nhiều giờ/nhiều mã.
-
-## Dọn sau pilot (chỉ dữ liệu test)
-
-Gói `data\pilot\...` có thể xóa tay khi không cần. Dữ liệu đã phát nằm trong volume `finobs-it_*`;
-`.\scripts\finobs.ps1 down-test -Volumes` xóa **chỉ** volume test.
+Gói theo thời gian nhận, phát lại theo thời gian sự kiện rồi sequence. Bronze giữ trùng và Silver khử trùng. Đọc [báo cáo đối soát](real-data/reconciliation-report.md) để phân biệt số lượng theo hai đồng hồ. Giữ nguyên container Kafka, volume và checkpoint. Khi cần dừng, xem [hướng dẫn vận hành](real-data/runbook.md).

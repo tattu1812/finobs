@@ -222,6 +222,8 @@ services:
     container_name: finobs-it-api
     environment:
       FINOBS_API_MODE: live
+      TRINO_URL: http://trino:8080
+      PROMETHEUS_URL: http://prometheus:9090
       FINOBS_METRIC_DSN: postgresql://finobs:${METRICS_DB_PASSWORD}@metrics-postgres:5432/finobs_metrics
     ports: !override
       - "127.0.0.1:${IT_API_PORT:-18090}:8000"

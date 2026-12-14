@@ -1,0 +1,104 @@
+{
+  "report_sha256": "73bb2b9761c08793a1aaf9643ec72c9763b4c066db2593c473bc369be9981b6a",
+  "peak_working_set_kib": 391772,
+  "peak_commit_kib": 392732,
+  "memory_samples": 20,
+  "interval_seconds": 15,
+  "clock": "event_time UTC end of minute",
+  "windows": {
+    "binance": {
+      "2026-12-05T11:46:00.000Z": {
+        "delay_ms": 55601.0,
+        "delay_ms_alerts": 0,
+        "ft06_delay_ms": 52601.0,
+        "ft06_delay_ms_alerts": 0,
+        "trust": 0.964344,
+        "ft10_trust": 0.486521,
+        "ft01_age_s": 60.776
+      },
+      "2026-12-05T11:47:00.000Z": {
+        "delay_ms": 84767.0,
+        "delay_ms_alerts": 0,
+        "ft06_delay_ms": 81767.0,
+        "ft06_delay_ms_alerts": 0,
+        "trust": 0.906504,
+        "ft10_trust": 0.47911,
+        "ft01_age_s": 120.776
+      },
+      "2026-12-05T11:48:00.000Z": {
+        "delay_ms": 6697.0,
+        "delay_ms_alerts": 0,
+        "ft06_delay_ms": 3697.0,
+        "ft06_delay_ms_alerts": 0,
+        "trust": 0.908652,
+        "ft10_trust": 0.486828,
+        "ft01_age_s": 180.776
+      },
+      "2026-12-05T11:49:00.000Z": {
+        "delay_ms": 209745.0,
+        "delay_ms_alerts": 0,
+        "ft06_delay_ms": 209745.0,
+        "ft06_delay_ms_alerts": 0,
+        "trust": 0.374468,
+        "ft10_trust": 0.69971,
+        "ft01_age_s": 46.047
+      },
+      "2026-12-05T11:50:00.000Z": {
+        "delay_ms": null,
+        "delay_ms_alerts": null,
+        "ft06_delay_ms": null,
+        "ft06_delay_ms_alerts": null,
+        "trust": null,
+        "ft10_trust": null,
+        "ft01_age_s": 106.047
+      }
+    },
+    "coinbase": {
+      "2026-12-05T11:46:00.000Z": {
+        "delay_ms": 388.0,
+        "delay_ms_alerts": 0,
+        "ft06_delay_ms": -2612.0,
+        "ft06_delay_ms_alerts": 0,
+        "trust": 0.96842,
+        "ft10_trust": 0.482431,
+        "ft01_age_s": 60.294
+      },
+      "2026-12-05T11:47:00.000Z": {
+        "delay_ms": 679.0,
+        "delay_ms_alerts": 0,
+        "ft06_delay_ms": -2321.0,
+        "ft06_delay_ms_alerts": 0,
+        "trust": 0.908596,
+        "ft10_trust": 0.486256,
+        "ft01_age_s": 120.294
+      },
+      "2026-12-05T11:48:00.000Z": {
+        "delay_ms": 326.0,
+        "delay_ms_alerts": 0,
+        "ft06_delay_ms": -2674.0,
+        "ft06_delay_ms_alerts": 0,
+        "trust": 0.919934,
+        "ft10_trust": 0.472454,
+        "ft01_age_s": 180.294
+      },
+      "2026-12-05T11:49:00.000Z": {
+        "delay_ms": 8162.0,
+        "delay_ms_alerts": 1,
+        "ft06_delay_ms": 5162.0,
+        "ft06_delay_ms_alerts": 0,
+        "trust": 0.398782,
+        "ft10_trust": 0.550726,
+        "ft01_age_s": 240.294
+      },
+      "2026-12-05T11:50:00.000Z": {
+        "delay_ms": 14661.0,
+        "delay_ms_alerts": 1,
+        "ft06_delay_ms": 11661.0,
+        "ft06_delay_ms_alerts": 1,
+        "trust": null,
+        "ft10_trust": null,
+        "ft01_age_s": 0.009
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "minute": "2026-12-05T11:06:00Z",
+  "input": 17242,
+  "duplicate_ids": 8,
+  "attempts": [
+    {
+      "silver": 17234,
+      "ohlcv": 2,
+      "spread": 1
+    },
+    {
+      "silver": 17234,
+      "ohlcv": 2,
+      "spread": 1
+    }
+  ],
+  "differences": 0,
+  "excluded": [
+    "silver_ts",
+    "updated_at"
+  ],
+  "catalog": "temporary local"
+}

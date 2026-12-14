@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-14T00:47:04.913483+00:00",
+  "routes": [
+    "/alerts",
+    "/health",
+    "/historical",
+    "/historical/scenarios",
+    "/incidents",
+    "/incidents/{id}",
+    "/layers/stats",
+    "/metrics",
+    "/ohlcv",
+    "/pilots",
+    "/pipeline/health",
+    "/slo",
+    "/sources/trust"
+  ],
+  "pilot": {
+    "pilot": "pilot-20261205T1100Z-laptop-dir-20261212",
+    "reconciliation": "PASS",
+    "audit": "PASS",
+    "kafka_lag": 0,
+    "has_historical": true
+  },
+  "scenarios": 12,
+  "passed": 10,
+  "candles": [
+    112,
+    114
+  ],
+  "trade_counts": [
+    503376,
+    504727
+  ],
+  "complete_pages": true
+}

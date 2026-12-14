@@ -61,7 +61,7 @@ $UnitModules = @(
     "tests.test_historical_replay", "tests.test_volatile_replay", "tests.test_sprint6_artifact_audit",
     "tests.test_sprint6_coverage", "tests.test_sprint6_preflight", "tests.test_bronze_two_sources",
     "tests.test_bocpd", "tests.test_detectors_s7", "tests.test_s9_api", "tests.test_s9_methods",
-    "tests.test_sprint8_results", "tests.test_integration_tooling"
+    "tests.test_sprint8_results", "tests.test_integration_tooling", "tests.test_pilot_historical", "tests.test_real_audit"
 )
 
 function Invoke-Checked([string]$Exe, [string[]]$Arguments) {

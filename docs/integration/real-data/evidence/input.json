@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "sources": {
+    "binance": {
+      "files": 46,
+      "symbols": {
+        "DOGEUSDT": 15380,
+        "SOLUSDT": 28444,
+        "ADAUSDT": 2918,
+        "XRPUSDT": 19424,
+        "ONEUSDT": 366,
+        "CELRUSDT": 112,
+        "ZILUSDT": 121,
+        "BTCUSDT": 284793,
+        "ETHUSDT": 135834,
+        "ALGOUSDT": 2284
+      },
+      "matched": 281023,
+      "missing": 0,
+      "extra": 0,
+      "gzip_bytes": 4118515,
+      "sha256": "b047ca2696d9960442375256afb2c30e044df1e49edcb55468c4635bbbd2b46e"
+    },
+    "coinbase": {
+      "files": 46,
+      "symbols": {
+        "ETH-USD": 21184,
+        "XRP-USD": 13126,
+        "ADA-USD": 1946,
+        "DOGE-USD": 2377,
+        "SOL-USD": 13191,
+        "BTC-USD": 228064,
+        "ALGO-USD": 922,
+        "CTSI-USD": 8,
+        "SKL-USD": 44,
+        "BAND-USD": 5
+      },
+      "matched": 223731,
+      "missing": 0,
+      "extra": 0,
+      "gzip_bytes": 4163482,
+      "sha256": "e90f88842d8deaf1057ff7f4b3b7da3d0419dbf98c84e20ee8026a576e349885"
+    }
+  },
+  "files": 92,
+  "manifest_sha256": "6833a27cdddac99d2dbf4fb417efb159eb49911765ed143a4c7e77cba4f174ff",
+  "profile": "laptop-dir-20261212"
+}
