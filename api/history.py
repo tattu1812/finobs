@@ -13,6 +13,7 @@ from api.dashboard import (
     historical, pilots, scenarios,
 )
 from api.main import Slo, Trust
+from api.market_demo import router as market_router
 from tools.e2e.bulk_history import ROOT
 from tools.e2e.history_publish import DB
 import yaml
@@ -61,6 +62,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="FinObs · Historical Parquet", lifespan=lifespan)
+app.include_router(market_router)
 for path, handler in (("/historical", historical), ("/pilots", pilots), ("/historical/scenarios", scenarios)):
     app.add_api_route(path, handler, methods=["GET"])
 

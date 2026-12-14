@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory=$true)][string]$DashboardRoot,
     [ValidateRange(1024,65535)][int]$ApiPort=18091,
     [ValidateRange(1024,65535)][int]$Port=8501,
-    [switch]$Batch
+    [switch]$Batch,
+    [switch]$FourSources
 )
 
 $ErrorActionPreference = "Stop"
@@ -49,6 +50,10 @@ if ($summary.snapshot_id -ne "194418672198530857" -or $summary.totals.bronze -ne
 if ($Batch -and $summary.backend -ne "trino") {
     throw "Trino verification unavailable. Check the batch report and restart this API."
 }
+if ($FourSources) {
+    $spec = Invoke-RestMethod -Uri "$Url/openapi.json" -TimeoutSec 10
+    if (-not $spec.paths.'/demo/overview') { throw "Restart the historical API for four-source support" }
+}
 # Streamlit resolves page paths relative to its entry point. Stage the unchanged views beside it.
 Copy-Item -LiteralPath "$App\views" -Destination "$Run\views" -Recurse
 @'
@@ -61,8 +66,13 @@ import streamlit as st
 if "_history_default" not in st.session_state:
     st.session_state.update(_history_default=True, mode="live", tz="UTC", window_preset="custom",
                             custom_date=date(2026, 12, 5), custom_time=time(11), custom_hours=1.0)
-runpy.run_path(os.environ["FINOBS_HISTORY_APP"], run_name="__main__")
+if os.environ.get("FINOBS_MARKET_APP") and "classic" not in st.query_params and not st.session_state.get("_classic"):
+    runpy.run_path(os.environ["FINOBS_MARKET_APP"], run_name="__main__")
+else:
+    st.session_state["_classic"] = True
+    runpy.run_path(os.environ["FINOBS_HISTORY_APP"], run_name="__main__")
 '@ | Set-Content -LiteralPath "$Run\history_ui.py" -Encoding ascii
+$env:FINOBS_MARKET_APP = if ($FourSources) { Join-Path $Root "dashboards/market_demo/app.py" } else { "" }
 $env:FINOBS_HISTORY_APP = "$App\app.py"
 $env:FINOBS_DASHBOARD_MODE = "live"
 $env:FINOBS_DASHBOARD_TZ = "UTC"

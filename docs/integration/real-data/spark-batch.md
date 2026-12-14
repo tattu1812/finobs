@@ -20,6 +20,8 @@ Dành cho snapshot `194418672198530857` của profile `laptop-dir-20261212`. Dù
 - Chạy lại Bronze rồi chạy Silver và Gold đọc từ Iceberg giữ nguyên cả bốn snapshot ID và thống kê ngày. Đã giải phóng 651 tệp Parquet trung gian sau kiểm chứng, vẫn giữ manifest, nguồn, DuckDB, Iceberg. Khi chỉ kiểm tra chạy lại trên catalog đầy đủ, bỏ qua bước gom tệp. Nếu cần tái tạo staging trên máy này, dùng `--reserve-gib 3` khi đủ chỗ.
 - 18 kiểm thử Python và 8 kiểm thử Spark qua. Cửa sổ BTC 11–12 UTC ngày 05/12/2026 có 112 nến và 507.870 giao dịch, thiếu 8 phút trên Binance. Kiểm thử Streamlit thấy ba biểu đồ thị trường và hai biểu đồ chất lượng. Đã so khớp API nến và 60 dòng thống kê của giờ demo ở cả hai cổng. Kiểm thử giả lập lỗi kết nối Trino trả dữ liệu DuckDB khớp API dự phòng. Còn cảnh báo tương thích NumPy của biểu đồ và cảnh báo thư viện kiểm thử.
 
+Để chạy giao diện đã tích hợp thêm Kraken và VNStock, dùng [hướng dẫn bốn nguồn](four-markets.md). Các bước dưới đây dành cho chế độ phân tích ban đầu.
+
 ## Mở lại bản đã chạy trên laptop
 
 Trong PowerShell tại gốc worktree, dùng cả hai tệp Compose dưới đây. Lệnh `start` dùng lại đúng container và mount đang có.

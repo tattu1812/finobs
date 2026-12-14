@@ -9,7 +9,7 @@ Lượt ghi trực tiếp từ 13 giờ 30 phút 34 giây đến 13 giờ 35 ph�
 
 - Cả hai nguồn có dữ liệu của 10 mã. BAND/USD, CELR/USD và CTSI/USD chỉ có snapshot. VIC gặp một lần hết thời gian chờ lúc 13 giờ 33 phút 58 giây, sau đó nhận thêm 8 lệnh trực tiếp. Dữ liệu có phạm vi khác nhau tùy mã, không đại diện cho toàn phiên.
 - Kiểm tra schema Kraken, vỏ sự kiện chung của VNStock, mã, ID, giá, lượng và thời gian VCI. Khử trùng theo ID gồm nguồn, mã và số thứ tự. Giữ bản trực tiếp nếu cùng xuất hiện trong snapshot. Không áp bộ lọc trễ của Silver. Giữ giá Kraken bằng USD và giá VCI bằng VND.
-- Bảng riêng `iceberg.supplemental.trades_20261214_1330` có snapshot `3624804241104038026`. Spark đọc các bản ghi đã kiểm tra, để trống các trường Kafka vì dữ liệu đến trực tiếp từ recorder. Đã đọc lại 12.285 dòng qua Trino và so khớp ID, mã, hai mốc thời gian và SHA-256 của từng vỏ sự kiện. Bốn snapshot lịch sử và SHA-256 DuckDB giữ nguyên. Dashboard lịch sử chưa truy vấn bảng bổ sung.
+- Bảng riêng `iceberg.supplemental.trades_20261214_1330` có snapshot `3624804241104038026`. Spark đọc các bản ghi đã kiểm tra, để trống các trường Kafka vì dữ liệu đến trực tiếp từ recorder. Đã đọc lại 12.285 dòng qua Trino và so khớp ID, mã, hai mốc thời gian và SHA-256 của từng vỏ sự kiện. Bốn snapshot lịch sử và SHA-256 DuckDB giữ nguyên. [Dashboard bốn nguồn](four-markets.md) đọc riêng bảng này qua API thị trường.
 - Thư mục máy `data/extra-20261214-1330/` có các thư mục `raw`, `snapshots`, `earlier` và `verified`. Bản xuất gồm `trades.csv`, `trades.parquet`, `symbols.csv`, `summary.json` và các vỏ dữ liệu `envelopes.txt`. Mọi tệp dữ liệu nằm ngoài Git.
 
 ## Truy vấn Trino

@@ -1,0 +1,25 @@
+# Local demo only. Keep schedulers away from other working trees.
+x-demo-airflow: &local-airflow
+  environment:
+    AIRFLOW__SCHEDULER__USE_JOB_SCHEDULE: "false"
+    AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+    AIRFLOW__WEBSERVER__WORKERS: "1"
+    AIRFLOW__CORE__PARALLELISM: "2"
+    PYTHONDONTWRITEBYTECODE: "1"
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags:ro
+
+services:
+  airflow-webserver:
+    <<: *local-airflow
+    ports: !override ["127.0.0.1:${AIRFLOW_PORT:-18080}:8080"]
+  airflow-scheduler:
+    <<: *local-airflow
+  airflow-init:
+    <<: *local-airflow
+  grafana:
+    ports: !override ["127.0.0.1:${IT_GRAFANA_PORT:-13000}:3000"]
+    environment:
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"

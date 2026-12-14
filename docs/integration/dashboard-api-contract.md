@@ -2,6 +2,17 @@
 
 Ứng dụng Streamlit chạy trên máy chủ Windows gọi **GET** tại [http://127.0.0.1:18090](http://127.0.0.1:18090) của `finobs-it`. Xem [OpenAPI](http://127.0.0.1:18090/openapi.json) hoặc [Swagger UI](http://127.0.0.1:18090/docs) khi dịch vụ đang chạy. Nếu Streamlit chạy trong cùng mạng Compose, dùng `http://api:8000`. Chỉ truy vấn dữ liệu qua API.
 
+## Bốn nguồn đã ghi nhận
+
+Xem [hướng dẫn trình diễn](real-data/four-markets.md). Dùng GET trên cổng 18092 hoặc 18091. Cả hai endpoint trả `mode=historical`, `backend=trino|duckdb` và `items`. Kiểm tra backend từng phản hồi. Trino truy vấn Gold và bảng bổ sung riêng, DuckDB dùng các nến đã xác thực và tệp Parquet bổ sung. Chỉ hai nguồn mới có số lượng snapshot riêng ở đây.
+
+| Endpoint | Tham số và kết quả |
+|---|---|
+| [`/demo/overview`](http://127.0.0.1:18092/demo/overview) | Một dòng mỗi mã. Có `source`, `symbol`, `symbol_canonical`, `quote`, `first_minute`, `last_minute`, `close`, `candle_count`, `trade_count`, `snapshot_count` và `sparkline` (tối đa 20 giá đóng cửa gần nhất theo thứ tự thời gian). |
+| [`/demo/candles`](http://127.0.0.1:18092/demo/candles?source=kraken&symbol=BTC%2FUSD) | Bắt buộc `source` và mã gốc `symbol`, như `binance/BTCUSDT`, `coinbase/BTC-USD`, `kraken/BTC%2FUSD`, `vnstock/FPT`. Có thể gửi cả `start`, `end` kèm múi giờ, khoảng nửa mở. `limit` từ 1 tới 1500, mặc định 120. Lấy các nến có lệnh gần nhất trong khoảng, trả tăng dần UTC. Mỗi nến có `minute`, `open`, `high`, `low`, `close`, `volume`, `trade_count`, `snapshot_count`. |
+
+Giá và khối lượng là chuỗi decimal, đơn vị giá theo `quote`, khối lượng theo tài sản gốc hoặc cổ phiếu. Khoảng trống trả danh sách rỗng. Sai mã hoặc thời gian trả 422. Không đọc được bản đối soát khi Trino lỗi trả 503. Tổng quan lưu đệm tối đa 120 giây ở API và 90 giây trong Streamlit. Không phát sinh nến giả cho khoảng trống.
+
 ## Xem toàn bộ snapshot trên máy
 
 Bản [Spark Batch và Iceberg](real-data/spark-batch.md) có [API cổng 18092](http://127.0.0.1:18092/docs) và [Market Data cổng 8502](http://127.0.0.1:8502/market_data). Chọn Live API để kết nối HTTP, dữ liệu vẫn là lịch sử. Hai endpoint `/ohlcv` và `/layers/stats` trả `mode=historical` và `backend=trino` khi đọc Iceberg thành công. Nếu Trino không khả dụng và truy vấn chuyển sang bản đối soát, trang kết quả ghi `backend=duckdb`. Kiểm tra trường này trên từng trang. Metric, cảnh báo và trust vẫn lấy từ kho lịch sử dự phòng. Hai cổng lịch sử không cung cấp giám sát live.
