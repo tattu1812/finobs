@@ -10,8 +10,14 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$App = Join-Path (Resolve-Path -LiteralPath $DashboardRoot).Path "streamlit_app"
+$App = Join-Path $Root "streamlit_app"
+if (-not (Test-Path -LiteralPath "$App\app.py")) {
+    $App = Join-Path (Resolve-Path -LiteralPath $DashboardRoot).Path "streamlit_app"
+}
 $UiPython = Join-Path $DashboardRoot ".venv-streamlit\Scripts\python.exe"
+if (Test-Path -LiteralPath "$Root\.venv-streamlit\Scripts\python.exe") {
+    $UiPython = "$Root\.venv-streamlit\Scripts\python.exe"
+}
 $Python = Join-Path $Root ".venv-it\Scripts\python.exe"
 $Db = Join-Path $Root "data\history-194418672198530857\dashboard.duckdb"
 $Url = "http://127.0.0.1:$ApiPort"
@@ -33,12 +39,16 @@ if ($Batch) {
     $env:TRINO_URL = "http://127.0.0.1:18083"
 }
 $env:PYTHONDONTWRITEBYTECODE = "1"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+$env:NUMEXPR_NUM_THREADS = "1"
 if (-not (Test-HistoryListener $ApiPort)) {
     $api = Start-Process -WindowStyle Hidden -FilePath $Python -WorkingDirectory $Root -PassThru `
         -ArgumentList @("-m","uvicorn","api.history:app","--host","127.0.0.1","--port",$ApiPort,"--no-access-log") `
         -RedirectStandardOutput "$Run\api.log" -RedirectStandardError "$Run\api-errors.log"
     Write-Output "API PID $($api.Id)"
-    for ($i=0; $i -lt 60 -and -not (Test-HistoryListener $ApiPort); $i++) {
+    for ($i=0; $i -lt 200 -and -not (Test-HistoryListener $ApiPort); $i++) {
         if ($api.HasExited) { throw "API stopped, see $Run" }
         Start-Sleep -Milliseconds 500
     }

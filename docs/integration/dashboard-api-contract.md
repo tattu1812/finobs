@@ -130,3 +130,11 @@ Cả ba endpoint trả `mode=historical`, `backend=report`. Mỗi phần tử c�
 | 503 | Ví dụ `{"detail":"Trino unavailable"}` hoặc `{"detail":"Live mode required"}`. Báo nguồn đang thiếu, thử lại có giới hạn. Không thay bằng dữ liệu demo. |
 
 Chưa có endpoint riêng cho lag từng partition theo thời gian, kết quả đạt SLO thực đo, chuỗi VWAP, spread hoặc streaming WebSocket. Các trang dùng HTTP GET. Cần tải lại khi đổi bộ lọc và đặt lại `offset=0`. Các endpoint và schema trên có trong [api/main.py](../../api/main.py) và [api/dashboard.py](../../api/dashboard.py). Kết quả kiểm tra trên máy xem [báo cáo pilot](real-data/final-status.md).
+
+## Điều tra tại API lịch sử trên laptop
+
+Phần mở rộng trong [api/demo_ai.py](../../api/demo_ai.py) dành cho hai dịch vụ lịch sử 18091 và 18092. Các API theo dõi trên 18090 giữ nguyên. Xem [kịch bản demo](real-data/agent-demo.md).
+
+- GET `/demo/ai` trả cases, model, llm_ready, benchmark và recent trong bộ nhớ tiến trình. llm_ready chỉ cho biết đã có khóa cục bộ chưa hết hạn. API không gửi khóa cho trình duyệt.
+- POST `/demo/ai/investigate` từ máy chủ Streamlit trên loopback, header `X-FinObs-Demo: 1`, JSON `{"case_id":"BTC-GAP","mode":"local"}`. BTC-GAP, BTC-DEDUP và IT-CONTRACT nhận local hoặc llm. INC-S002 chỉ nhận replay. Mỗi tiến trình xử lý tối đa một cuộc điều tra cùng lúc. Không nhận SQL, đường dẫn file hoặc URL từ máy khách.
+- Kết quả gồm status, mode, actions, sources, hypotheses, verification_errors và thời gian. Mỗi trích dẫn có call_id, tool, path và excerpt. Kiểm tra trạng thái trong nội dung kể cả khi HTTP 200. partial cho biết thiếu một phần nguồn hoặc công cụ. rate_limited có thể có retry_after_s. rejected_unverified nghĩa là giả thuyết không đủ bằng chứng. HTTP 403 chặn yêu cầu ngoài phạm vi, 409 khi bận hoặc chưa bật Groq, 422 khi sai ca hoặc chế độ, 503 khi nguồn không đọc được hoặc đối chiếu thất bại.

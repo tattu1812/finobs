@@ -2,6 +2,7 @@
 import json
 import os
 import runpy
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -47,6 +48,53 @@ def check_services():
     st.session_state["checked_services"] = checker["check"]()
 
 
+def ai_catalog():
+    """Keep market data available even if the RCA extension is unavailable."""
+    try:
+        with urllib.request.urlopen(f"{API}/demo/ai", timeout=5) as response:
+            catalog = json.load(response)
+        if isinstance(catalog, dict) and isinstance(catalog.get("cases"), list):
+            return catalog
+    except (OSError, ValueError):
+        pass
+    return {"cases": [], "llm_ready": False}
+
+
+def investigate():
+    """Only an explicit frontend button click can trigger an investigation."""
+    choice = st.session_state.get(KEY, {}).get("investigate")
+    if not isinstance(choice, dict):
+        return
+    case_id, mode = choice.get("case_id"), choice.get("mode")
+    catalog = ai_catalog()
+    case = next((c for c in catalog["cases"] if c["id"] == case_id), None)
+    if case is None:
+        st.session_state["ai_result"] = dict(case_id=case_id, status="unavailable", mode=mode)
+        return
+    allowed = ("replay",) if case["kind"] == "synthetic" else ("local", "llm")
+    if mode not in allowed or (mode == "llm" and catalog.get("llm_ready") is not True):
+        st.session_state["ai_result"] = dict(case_id=case_id, status="unavailable", mode=mode)
+        return
+    payload = json.dumps({"case_id": case_id, "mode": mode}).encode("utf-8")
+    request = urllib.request.Request(f"{API}/demo/ai/investigate", data=payload,
+                                     headers={"Content-Type": "application/json", "X-FinObs-Demo": "1"})
+    try:
+        with urllib.request.urlopen(request, timeout=230) as response:
+            result = json.load(response)
+        if not isinstance(result, dict) or result.get("case_id") != case_id or result.get("mode") != mode:
+            raise ValueError("Unexpected response")
+    except urllib.error.HTTPError as exc:
+        status = {429: "rate_limited", 409: "busy", 503: "unavailable"}.get(exc.code, "provider_error")
+        result = dict(case_id=case_id, mode=mode, status=status)
+        wait = (exc.headers or {}).get("Retry-After", "")
+        if wait.isdigit():
+            result["retry_after_s"] = int(wait)
+    except (TimeoutError, OSError, ValueError) as exc:
+        status = "timeout" if isinstance(exc, TimeoutError) else "unavailable"
+        result = dict(case_id=case_id, mode=mode, status=status)
+    st.session_state["ai_result"] = result
+
+
 def render():
     st.markdown("""<style>
     [data-testid="stHeader"],[data-testid="stToolbar"],#MainMenu,footer{display:none!important}
@@ -83,11 +131,15 @@ def render():
         st.link_button("Mở bản dự phòng", "http://127.0.0.1:8501/market_data")
         return
     view = component((HERE / "market.css").read_text(encoding="utf-8"),
-                     (HERE / "market.js").read_text(encoding="utf-8"))
+                     (HERE / "market.js").read_text(encoding="utf-8") + "\n" +
+                     (HERE / "investigation.js").read_text(encoding="utf-8"))
     view(key=KEY, data=dict(overview=overview, candles=candles, api=API,
                             totals=summary["totals"], snapshot=summary["snapshot_id"], pilot=pilot,
+                            ai=ai_catalog(), ai_result=st.session_state.get("ai_result"),
+                            open_ai=st.query_params.get("view") == "ai",
                             health=st.session_state.get("checked_services"), revision=st.session_state.get("revision", 0)),
-         on_choice_change=lambda: None, on_refresh_change=refresh, on_check_change=check_services)
+         on_choice_change=lambda: None, on_refresh_change=refresh, on_check_change=check_services,
+         on_investigate_change=investigate)
 
 
 def main():

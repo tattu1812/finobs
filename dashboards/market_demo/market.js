@@ -1,12 +1,13 @@
 export default function render({parentElement, data, setStateValue, setTriggerValue}) {
   const root=parentElement.querySelector('#market');
-  const state=root.view || (root.view={page:'markets',count:60,style:'candle',vn:true,offset:0});
+  const state=root.view || (root.view={page:data.open_ai?'ai':'markets',count:60,style:'candle',vn:true,offset:0});
   const {overview,candles,totals}=data, {source,symbol,quote}=candles;
   const sources=['binance','coinbase','kraken','vnstock'];
   const label={binance:'Binance',coinbase:'Coinbase',kraken:'Kraken',vnstock:'VNStock'};
   const primary={binance:'BTCUSDT',coinbase:'BTC-USD',kraken:'BTC/USD',vnstock:'FPT'};
   const colors={binance:'#f8bc28',coinbase:'#548aff',kraken:'#ac83ff',vnstock:'#31d19c'};
   const paths={
+    inspect:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6M6 10h2l1-3 2 6 1-3h2',
     refresh:'M20 11a8 8 0 1 0-2 6M20 4v7h-7',
     download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
     check:'m5 12 4 4L19 6', external:'M13 4h7v7M20 4 10 14M9 5H4v15h15v-5',
@@ -55,23 +56,24 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     return `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".24"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="2,${h} ${pts.join(' ')} ${w-2},${h}" fill="url(#${id})"/><polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   };
   function header(){
-    const pages={markets:'Thị trường',coverage:'Nguồn dữ liệu',system:'Hệ thống'};
-    const titles={markets:'Tổng quan thị trường',coverage:'Phạm vi dữ liệu',system:'Trạng thái hệ thống'};
+    const pages={markets:'Thị trường',coverage:'Nguồn dữ liệu',ai:'Điều tra AI',system:'Hệ thống'};
+    const titles={markets:'Tổng quan thị trường',coverage:'Phạm vi dữ liệu',ai:'Điều tra nguyên nhân sự cố',system:'Trạng thái hệ thống'};
     const byline={
       markets:'4 nguồn  ·  '+overview.items.length+' mã  ·  '+int(sum(overview.items,'trade_count'))+' giao dịch',
       coverage:'Mỗi nguồn có khoảng thời gian riêng. Chọn một mã để xem biểu đồ.',
+      ai:'Đối chiếu cảnh báo và bằng chứng từng bước với FinObs Agent',
       system:'Kết nối đến kho dữ liệu và kết quả xử lý theo lô'
     };
     return `<header class="top"><div class="wrap">
       <button class="brand" data-page="markets">${brand}<span>Fin<i>Obs</i></span></button>
-      <nav>${Object.keys(pages).map(p=>`<button class="nav${key(state.page,p)}" data-page="${p}">${pages[p]}</button>`).join('')}</nav>
+      <nav>${Object.keys(pages).map(p=>`<button class="nav${key(state.page,p)}" data-page="${p}">${p==='ai'?icon('inspect',17):''}${pages[p]}</button>`).join('')}</nav>
       <div class="tools right"><span class="status"><i class="dot ${activeEngine==='trino'?'':'warn'}"></i>${engine(activeEngine)}</span>
       <span class="vrule"></span><a class="action classic" href="/?classic=1" target="_blank" rel="noopener">Phân tích nâng cao ${icon('external',14)}</a>
       <button class="iconbtn" data-act="refresh" aria-label="Tải lại" title="Tải lại dữ liệu">${icon('refresh')}</button></div>
     </div></header><main class="wrap">
       <div class="titlebar row between"><div><h1>${titles[state.page]}</h1><p class="subtitle">${byline[state.page]}</p></div>
-      <div class="tools"><span class="chip">${icon('history')}Dữ liệu lịch sử</span><button class="chip" data-act="tz" title="Đổi múi giờ">${icon('time')}${state.vn?'Giờ Việt Nam · UTC+7':'Giờ quốc tế · UTC'}</button></div></div>
-      ${activeEngine==='trino'?'':'<div class="note attention">Đang dùng bản dự phòng cho một phần hoặc toàn bộ dữ liệu. Xem chi tiết ở Hệ thống.</div>'}`;
+      <div class="tools"><span class="chip">${icon('history')}${state.page==='ai'?'Phân tích chỉ đọc':'Dữ liệu lịch sử'}</span><button class="chip" data-act="tz" title="Đổi múi giờ">${icon('time')}${state.vn?'Giờ Việt Nam · UTC+7':'Giờ quốc tế · UTC'}</button></div></div>
+      ${activeEngine==='trino'||state.page==='ai'?'':'<div class="note attention">Đang dùng bản dự phòng cho một phần hoặc toàn bộ dữ liệu. Xem chi tiết ở Hệ thống.</div>'}`;
   }
   function cards(){
     return '<div class="cards">'+sources.map((s,i)=>{
@@ -180,6 +182,9 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     <section class="panel item"><h2>Công cụ</h2><p class="explain">Các truy vấn có thể dùng bộ nhớ đệm. Khi Trino không khả dụng, API đọc bản đối soát DuckDB và Parquet. Bản phân tích nâng cao dùng phạm vi lịch sử ban đầu.</p>
     <div class="tools">${[[data.api+'/docs','FastAPI'],['http://127.0.0.1:18083','Trino'],['/?classic=1','Phân tích nâng cao'],['http://127.0.0.1:8501/market_data','Bản dự phòng']].map(([url,title])=>`<a class="action" href="${escape(url)}" target="_blank" rel="noopener">${title} ${icon('external',14)}</a>`).join('')}</div></section></div>`;
   }
+  function ai(){
+    return renderInvestigation({data,state,key,icon,escape,int,numeric,when});
+  }
   let observer;
   function draw(){
     const box=root.querySelector('#plot');
@@ -244,7 +249,7 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     observer?.disconnect();
     root.dataset.revision=String(data.revision);
     root.classList.remove('refreshing');
-    root.innerHTML=header()+({markets:market,coverage,system}[state.page])()+`<div class="row between footer"><span>FinObs · Dữ liệu lịch sử · ${state.vn?'UTC+7':'UTC'}</span><a class="textaction" href="/?classic=1" target="_blank" rel="noopener">Phân tích nâng cao ${icon('external',13)}</a></div></main>`;
+    root.innerHTML=header()+({markets:market,coverage,ai,system}[state.page])()+`<div class="row between footer"><span>FinObs · Dữ liệu lịch sử · ${state.vn?'UTC+7':'UTC'}</span><a class="textaction" href="/?classic=1" target="_blank" rel="noopener">Phân tích nâng cao ${icon('external',13)}</a></div></main>`;
     const plot=root.querySelector('#plot');
     if(plot){observer=new ResizeObserver(draw);observer.observe(plot);draw()}
   }
@@ -259,6 +264,15 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     const btn=e.target.closest('button');
     if(!btn||btn.disabled)return;
     const a=btn.dataset;
+    if(a.caseId){state.aiCase=a.caseId;state.aiTab='cases'}
+    if(a.aiTab)state.aiTab=a.aiTab;
+    if(a.mode){
+      const case_id=state.aiCase;
+      root.classList.add('refreshing');
+      root.querySelectorAll('[data-mode]').forEach(b=>{b.disabled=true});
+      root.insertAdjacentHTML('beforeend','<div class="loading" role="status">Đang '+(a.mode==='llm'?'điều tra bằng AI':a.mode==='replay'?'mở báo cáo':'kiểm tra dữ liệu')+'…</div>');
+      setTriggerValue('investigate',{case_id,mode:a.mode});return;
+    }
     if(a.page){state.page=a.page;state.offset=0}
     if(a.source||a.sym){
       const s=a.source||source;

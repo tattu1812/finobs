@@ -6,7 +6,7 @@ import json
 import unittest
 
 from agent.llm.provider import LLMResponse, ScriptedFakeLLM
-from agent.react_agent import AgentConfig, ReActAgent
+from agent.react_agent import AgentConfig, ReActAgent, verify_evidence
 from agent.tools.readonly_tools import ReadOnlyToolkit
 
 
@@ -15,11 +15,29 @@ class ReActAgentTest(unittest.TestCase):
         agent = ReActAgent(toolkit=ReadOnlyToolkit(), llm=ScriptedFakeLLM())
         res = agent.diagnose({"incident_id": "INC-S002", "source": "binance"})
         self.assertEqual(res["status"], "completed")
-        self.assertEqual(res["prompt_version"], "v1.1.0")
+        self.assertEqual(res["prompt_version"], "v1.3.0")
         self.assertEqual(len(res["hypotheses"]), 1)
         hyp = res["hypotheses"][0]
         self.assertEqual(hyp["suspected_asset"], "finobs:raw.binance.trade")
         self.assertTrue(hyp["verified"])
+
+    def test_field_citation_extracts_original_value(self):
+        citation = {"call_id": "c", "tool": "read_incident", "path": ["items", 0, "message"]}
+        obs = {"c": json.dumps({"items": [{"message": "missing p", "count": 12}]})}
+        verified, errors = verify_evidence([{"evidence": [citation]}], obs, {"c": "read_incident"})
+        self.assertFalse(errors)
+        self.assertEqual(verified[0]["evidence"][0]["excerpt"], '"missing p"')
+
+    def test_reject_invalid_field_citations(self):
+        obs = {"c": '{"items": ["missing p"]}'}
+        citation = {"call_id": "c", "tool": "read_incident", "path": ["items", 0]}
+        for change in ({"path": ["items"]}, {"path": ["items", -1]}, {"path": ["items", 1]},
+                       {"path": ["missing"]}, {"tool": "query_table"}, {"excerpt": "invented"}):
+            with self.subTest(change=change):
+                hyp = {"evidence": [{**citation, **change}]}
+                verified, errors = verify_evidence([hyp], obs, {"c": "read_incident"})
+                self.assertFalse(verified)
+                self.assertTrue(errors)
 
     def test_verifier_rejects_fabricated_call_id_or_excerpt(self):
         bad_llm = ScriptedFakeLLM([

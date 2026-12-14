@@ -10,7 +10,7 @@ $env:PYTHONIOENCODING = "utf-8"
 $root = Split-Path -Parent $PSScriptRoot
 $store = "D:\ki1\Big Data\finobs-it-batch-warehouse-194418672198530857"
 
-function Wait-DemoEndpoint([string]$Url, [int]$Seconds = 150) {
+function Wait-DemoEndpoint([string]$Url, [int]$Seconds = 600) {
     $end = (Get-Date).AddSeconds($Seconds)
     do {
         try {
@@ -52,7 +52,7 @@ function Start-DemoUI([int]$ApiPort, [int]$WebPort, [switch]$Batch) {
         & "$PSScriptRoot\run-history.ps1" -DashboardRoot $DashboardRoot -ApiPort $ApiPort -Port $WebPort -FourSources -Batch:$Batch
     }
     $null = Wait-DemoEndpoint "http://127.0.0.1:$WebPort/_stcore/health"
-    $overview = Invoke-RestMethod -Uri "$base/demo/overview" -TimeoutSec 45
+    $overview = Invoke-RestMethod -Uri "$base/demo/overview" -TimeoutSec 85
     if ($overview.items.Count -ne 40 -or ($overview.items.source | Sort-Object -Unique).Count -ne 4) {
         throw "Incomplete overview at $base"
     }

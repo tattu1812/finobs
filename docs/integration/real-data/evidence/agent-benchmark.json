@@ -1,0 +1,116 @@
+{
+  "scope": "synthetic_fixture",
+  "n_scenarios": 1,
+  "scenario_id": "S002_binance_schema_drift",
+  "truth": "finobs:raw.binance.trade",
+  "fault_type": "FT07_schema_drift",
+  "rows": [
+    {
+      "method": "heuristic",
+      "n": 1,
+      "correct": 1,
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "top1": [
+        "finobs:raw.binance.trade"
+      ],
+      "status": "completed",
+      "model": null,
+      "prompt_version": null,
+      "verified_citations": null,
+      "elapsed_seconds": null,
+      "tokens": null
+    },
+    {
+      "method": "baro",
+      "n": 1,
+      "correct": 1,
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "top1": [
+        "finobs:raw.binance.trade"
+      ],
+      "status": "completed",
+      "model": null,
+      "prompt_version": null,
+      "verified_citations": null,
+      "elapsed_seconds": null,
+      "tokens": null
+    },
+    {
+      "method": "rcd",
+      "n": 1,
+      "correct": 1,
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "top1": [
+        "finobs:raw.binance.trade"
+      ],
+      "status": "completed",
+      "model": null,
+      "prompt_version": null,
+      "verified_citations": null,
+      "elapsed_seconds": null,
+      "tokens": null
+    },
+    {
+      "method": "hybrid",
+      "n": 1,
+      "correct": 1,
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "top1": [
+        "finobs:raw.binance.trade"
+      ],
+      "status": "completed",
+      "model": null,
+      "prompt_version": null,
+      "verified_citations": null,
+      "elapsed_seconds": null,
+      "tokens": null
+    },
+    {
+      "method": "agent",
+      "n": 1,
+      "correct": 0,
+      "ac1": 0.0,
+      "ac3": 0.0,
+      "top1": [],
+      "status": "rejected_unverified",
+      "model": "openai/gpt-oss-120b",
+      "prompt_version": "v1.1.0",
+      "verified_citations": 0,
+      "elapsed_seconds": 4.6077,
+      "tokens": 7320,
+      "cost_usd": null,
+      "rejected_citations": 3,
+      "failed_tools": [],
+      "fault_type_hit": false,
+      "sha256": "59b2cee02930db55cbfaea7f4df9a99288dcc0606b9378a8e43d6eb5a6270f03"
+    },
+    {
+      "method": "agent",
+      "n": 1,
+      "correct": 1,
+      "ac1": 1.0,
+      "ac3": 1.0,
+      "top1": [
+        "finobs:raw.binance.trade"
+      ],
+      "status": "completed",
+      "model": "openai/gpt-oss-120b",
+      "prompt_version": "v1.2.0",
+      "verified_citations": 3,
+      "elapsed_seconds": 3.7912,
+      "tokens": 8131,
+      "cost_usd": null,
+      "rejected_citations": 0,
+      "failed_tools": [
+        "read_config"
+      ],
+      "fault_type_hit": true,
+      "sha256": "359205cddb4aca1b4d251423e3ce127d29e8734f1180c334add7946aba266adf"
+    }
+  ],
+  "note": "Một sự cố Binance mô phỏng có nhãn. Hai lượt điều tra bằng Groq dùng hai phiên bản prompt và có gợi ý nguồn Binance. AC@1 chấm tài sản gốc, mỗi phiên bản chỉ có một lần chạy. Kết quả chưa đại diện cho độ chính xác trên dữ liệu thật."
+}

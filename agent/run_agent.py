@@ -71,10 +71,13 @@ def main(argv: list[str] | None = None) -> int:
         out_p = Path(args.out)
         out_p.parent.mkdir(parents=True, exist_ok=True)
         out_p.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Đã ghi chẩn đoán ra {out_p} (status={result['status']}, tokens={result['total_tokens']}, "
+        print(f"Đã ghi kết quả vào {out_p} (status={result['status']}, tokens={result['total_tokens']}, "
               f"cost_usd={result['cost_usd']})")
     else:
         print(json.dumps(result, ensure_ascii=False, indent=2))
+    if result.get("error"):
+        print(result["error"], file=sys.stderr)
+        return 1
     return 0
 
 

@@ -13,6 +13,7 @@ from api.dashboard import (
     historical, pilots, scenarios,
 )
 from api.main import Slo, Trust
+from api.demo_ai import router as ai_router
 from api.market_demo import router as market_router
 from tools.e2e.bulk_history import ROOT
 from tools.e2e.history_publish import DB
@@ -36,7 +37,7 @@ def batch_available(app):
             or report.get("totals") != app.state.summary["totals"] or report.get("duckdb_sha256") != file_hash(DB)):
         return False
     try:
-        return snapshots(TrinoClient(URL, timeout=20)) == report["snapshots"]
+        return snapshots(TrinoClient(URL, timeout=70)) == report["snapshots"]
     except (OSError, RuntimeError):
         return False
 
@@ -63,6 +64,7 @@ async def lifespan(app):
 
 app = FastAPI(title="FinObs · Historical Parquet", lifespan=lifespan)
 app.include_router(market_router)
+app.include_router(ai_router)
 for path, handler in (("/historical", historical), ("/pilots", pilots), ("/historical/scenarios", scenarios)):
     app.add_api_route(path, handler, methods=["GET"])
 
