@@ -1,5 +1,7 @@
 # Những phép đo cần đầu vào bổ sung
 
+> Bảng dưới ghi nhận tình trạng tại thời điểm bàn giao Sprint 9. [Kết quả bổ sung ngày 15/12/2026](../integration/real-data/research-results.md) đã có quan sát C1 trên 12 ngày, C2 hồi cứu trên 10 ngày BTCUSDT và C3 với Groq trên 8 ca tiêm lỗi. M3 trực tiếp cùng phép đo trên đúng 44 sự cố cũ vẫn cần dữ liệu bổ sung.
+
 | Phép đo hoặc thao tác | Trạng thái và nguyên nhân | Điều kiện để thực hiện |
 |---|---|---|
 | NFR-01, thu liên tục ≥14 ngày | Chưa đo. Capture S6 dùng được khoảng một ngày, snapshot là một thời điểm. | Máy thu đủ dung lượng, heartbeat độc lập, đồng bộ thời gian và nhật ký liên tục cho từng nguồn. |

@@ -1,5 +1,7 @@
 # Bàn giao FinObs ngày 14/12/2026
 
+**Cập nhật ngày 15/12/2026.** Xem [kết quả C1–C3](research-results.md), [kho Spark Batch, Iceberg, Trino](spark-batch.md) và [dashboard bốn nguồn](four-markets.md) trên nhánh `codex/hoàn-thiện-90%-dự-án`.
+
 **Cập nhật sau pilot.** Đã xử lý toàn bộ 123.535.902 dòng bằng DuckDB, có [dashboard và báo cáo toàn bộ lịch sử](full-history.md). Trạng thái bên dưới mô tả riêng đợt replay Kafka trước đó.
 
 **Pilot dữ liệu thật một giờ đạt đối soát. API sẵn sàng cho Streamlit đọc dữ liệu pilot. Chưa đủ điều kiện nhập toàn bộ hoặc xác nhận detector live.**

@@ -1,0 +1,5 @@
+# Python 3.12, offline C1–C3 benchmarks and optional Groq evaluation
+-r requirements-history.txt
+-r requirements-eval.txt
+numpy==2.5.5
+pyarrow==26.0.1

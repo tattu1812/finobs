@@ -17,6 +17,7 @@ Mở [FinObs](http://127.0.0.1:8502/) hoặc [bản dự phòng](http://127.0.0.
 2. Chọn Binance rồi **Xem giờ BTC 05/12** để xem 52 nến của giờ 11–12 UTC. Coinbase cùng giờ có 60 nến. Tổng cộng 507.870 giao dịch. Biểu đồ giá dùng giá mở cửa đầu và giá đóng cửa cuối của các nến đang xem để tính phần trăm.
 3. Chọn Kraken rồi BTC/USD để xem 404 giao dịch. BAND/USD, CELR/USD và CTSI/USD chỉ có snapshot. Chọn VNStock rồi FPT để xem 1.231 giao dịch. Hàng giá là từng phút có lệnh, khoảng trống được thu gọn. Chạm hoặc rê chuột lên biểu đồ để xem OHLC và khối lượng, đổi múi giờ hoặc xuất CSV có timestamp UTC.
 4. **Nguồn dữ liệu** hiển thị mốc đầu cuối và số bản ghi của từng mã. **Hệ thống → Kiểm tra dịch vụ** truy vấn 14 địa chỉ nội bộ theo yêu cầu. Mở [Phân tích nâng cao](http://127.0.0.1:8502/?classic=1) để dùng giao diện gốc với các metric, cảnh báo và chất lượng lịch sử của hai nguồn ban đầu.
+5. Chọn **Thực nghiệm** để xem [C1, C2 và C3](research-results.md). Trong C2, chọn ô ở cột 11, hàng 05/12 của biểu đồ theo giờ UTC. Dùng **Tải JSON** ở mỗi trang để lấy số liệu đối chiếu. Báo cáo C3 đã lưu có thể mở khi phiên Groq hết hạn.
 
 ## Khởi động lại môi trường đã cài đặt
 

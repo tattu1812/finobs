@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 import urllib.error
@@ -40,6 +41,42 @@ class MarketInvestigationTest(unittest.TestCase):
         self.state["market_view"] = {"investigate": dict(case_id=case_id, mode=mode)}
         self.app["investigate"]()
         return self.state["ai_result"]
+
+    def test_published_studies_belong_to_the_historical_snapshot(self):
+        read = self.app["research_reports"]
+        reports = read("194418672198530857")
+        self.assertEqual(set(reports), {"c1", "c2", "c3"})
+        self.assertEqual(read("other"), {})
+        self.assertEqual(read(None), {})
+        self.open.assert_not_called()
+        c1, c2, c3 = (reports[k] for k in ("c1", "c2", "c3"))
+        for method in ("baseline", "c1"):
+            trial = c1["controlled"][method]
+            self.assertAlmostEqual(trial["recall"], trial["fault"] / c1["controlled"]["fault_trials"], places=5)
+        for day in c2["days"]:
+            for field in ("stream_count", "official_count"):
+                self.assertEqual(sum(h[field] for h in day["hourly_volume"]), day[field])
+            self.assertEqual(day["matched"] + day["mismatch"] + day["missing"], day["official_count"])
+            self.assertEqual(day["matched"] + day["mismatch"] + day["extra"], day["stream_count"])
+        for score in c3["rows"]:
+            rows = [row for c in c3["cases"] for row in c["rows"] if row["method"] == score["method"]]
+            self.assertEqual(score["n"], len(rows))
+            self.assertAlmostEqual(score["ac1"], sum(r["ac1"] for r in rows) / len(rows))
+        self.assertEqual(c3["order_check"]["paired"], c3["n_scenarios"])
+
+    def test_damaged_or_missing_report_does_not_hide_other_studies(self):
+        read = self.app["research_reports"]
+        snapshot = "194418672198530857"
+        reports = read(snapshot)
+        with TemporaryDirectory() as temp, patch.dict(read.__globals__, EVIDENCE=Path(temp)):
+            (Path(temp) / "real-c1.json").write_text(json.dumps(reports["c1"]), encoding="utf-8")
+            (Path(temp) / "real-c3.json").write_bytes(b"{")
+            self.assertEqual(list(read(snapshot)), ["c1"])
+            reports["c2"]["days"][0]["hourly_volume"].pop()
+            (Path(temp) / "real-c2.json").write_text(json.dumps(reports["c2"]), encoding="utf-8")
+            (Path(temp) / "real-c3.json").write_text(json.dumps(reports["c1"]), encoding="utf-8")
+            self.assertEqual(list(read(snapshot)), ["c1"])
+        self.open.assert_not_called()
 
     def test_no_invocation_on_rerun(self):
         self.app["investigate"]()

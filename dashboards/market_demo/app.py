@@ -48,6 +48,47 @@ def check_services():
     st.session_state["checked_services"] = checker["check"]()
 
 
+EVIDENCE = HERE.parents[1] / "docs/integration/real-data/evidence"
+STUDIES = ("c1", "c2", "c3")
+
+
+def _report_matches(study, report, snapshot):
+    """Keep invalid, incomplete or unrelated artifacts out of the dashboard."""
+    if not snapshot or not isinstance(report, dict) or report.get("snapshot_id") != snapshot:
+        return False
+    if study == "c1":
+        controlled = report["controlled"]
+        return (0 < len(report["by_day"]) == report["days"]
+                and sum(row["alerts"] for row in report["by_day"]) == report["alerts"]
+                and sum(report["by_symbol"].values()) == report["alerts"]
+                and isinstance(report["aligned"]["market_timestamps"], list)
+                and all(isinstance(controlled[k], dict) for k in ("baseline", "c1")))
+    if study == "c2":
+        days, totals = report["days"], report["totals"]
+        return (report["symbol"] == "BTCUSDT" and 0 < len(days) == report["verified_days"]
+                and all([h["hour_utc"] for h in day["hourly_volume"]] == list(range(24)) for day in days)
+                and all(sum(row[k] for row in days) == totals[k]
+                        for k in ("stream_count", "official_count", "matched", "missing", "mismatch", "extra")))
+    methods = {"heuristic", "baro", "rcd", "hybrid", "agent"}
+    return (report["scope"] == "real_capture_injected"
+            and 0 < len(report["cases"]) == report["n_scenarios"]
+            and {row["method"] for row in report["rows"]} == methods
+            and all({row["method"] for row in case["rows"]} == methods for case in report["cases"]))
+
+
+def research_reports(snapshot):
+    """Read only pinned, aggregate reports. A missing study cannot block other tabs."""
+    reports = {}
+    for key in STUDIES:
+        try:
+            report = json.loads((EVIDENCE / f"real-{key}.json").read_bytes())
+            if _report_matches(key, report, snapshot):
+                reports[key] = report
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return reports
+
+
 def ai_catalog():
     """Keep market data available even if the RCA extension is unavailable."""
     try:
@@ -130,13 +171,17 @@ def render():
             st.rerun()
         st.link_button("Mở bản dự phòng", "http://127.0.0.1:8501/market_data")
         return
-    view = component((HERE / "market.css").read_text(encoding="utf-8"),
+    study = st.query_params.get("view")
+    view = component((HERE / "market.css").read_text(encoding="utf-8") + "\n" +
+                     (HERE / "research.css").read_text(encoding="utf-8"),
                      (HERE / "market.js").read_text(encoding="utf-8") + "\n" +
-                     (HERE / "investigation.js").read_text(encoding="utf-8"))
+                     (HERE / "investigation.js").read_text(encoding="utf-8") + "\n" +
+                     (HERE / "research.js").read_text(encoding="utf-8"))
     view(key=KEY, data=dict(overview=overview, candles=candles, api=API,
                             totals=summary["totals"], snapshot=summary["snapshot_id"], pilot=pilot,
                             ai=ai_catalog(), ai_result=st.session_state.get("ai_result"),
-                            open_ai=st.query_params.get("view") == "ai",
+                            open_ai=study == "ai", open_study=study if study in STUDIES else None,
+                            research=research_reports(summary["snapshot_id"]),
                             health=st.session_state.get("checked_services"), revision=st.session_state.get("revision", 0)),
          on_choice_change=lambda: None, on_refresh_change=refresh, on_check_change=check_services,
          on_investigate_change=investigate)

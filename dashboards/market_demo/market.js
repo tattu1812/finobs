@@ -1,6 +1,6 @@
 export default function render({parentElement, data, setStateValue, setTriggerValue}) {
   const root=parentElement.querySelector('#market');
-  const state=root.view || (root.view={page:data.open_ai?'ai':'markets',count:60,style:'candle',vn:true,offset:0});
+  const state=root.view || (root.view={study:data.open_study||'c1',page:data.open_study?'research':data.open_ai?'ai':'markets',count:60,style:'candle',vn:true,offset:0});
   const {overview,candles,totals}=data, {source,symbol,quote}=candles;
   const sources=['binance','coinbase','kraken','vnstock'];
   const label={binance:'Binance',coinbase:'Coinbase',kraken:'Kraken',vnstock:'VNStock'};
@@ -56,12 +56,13 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     return `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".24"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="2,${h} ${pts.join(' ')} ${w-2},${h}" fill="url(#${id})"/><polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   };
   function header(){
-    const pages={markets:'Thị trường',coverage:'Nguồn dữ liệu',ai:'Điều tra AI',system:'Hệ thống'};
-    const titles={markets:'Tổng quan thị trường',coverage:'Phạm vi dữ liệu',ai:'Điều tra nguyên nhân sự cố',system:'Trạng thái hệ thống'};
+    const pages={markets:'Thị trường',coverage:'Nguồn dữ liệu',ai:'Điều tra AI',research:'Thực nghiệm',system:'Hệ thống'};
+    const titles={markets:'Tổng quan thị trường',coverage:'Phạm vi dữ liệu',ai:'Điều tra nguyên nhân sự cố',research:'Kết quả thực nghiệm',system:'Trạng thái hệ thống'};
     const byline={
       markets:'4 nguồn  ·  '+overview.items.length+' mã  ·  '+int(sum(overview.items,'trade_count'))+' giao dịch',
       coverage:'Mỗi nguồn có khoảng thời gian riêng. Chọn một mã để xem biểu đồ.',
       ai:'Đối chiếu cảnh báo và bằng chứng từng bước với FinObs Agent',
+      research:'Quan sát lịch sử, đối soát độc lập và thử nghiệm có nhãn',
       system:'Kết nối đến kho dữ liệu và kết quả xử lý theo lô'
     };
     return `<header class="top"><div class="wrap">
@@ -72,8 +73,8 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
       <button class="iconbtn" data-act="refresh" aria-label="Tải lại" title="Tải lại dữ liệu">${icon('refresh')}</button></div>
     </div></header><main class="wrap">
       <div class="titlebar row between"><div><h1>${titles[state.page]}</h1><p class="subtitle">${byline[state.page]}</p></div>
-      <div class="tools"><span class="chip">${icon('history')}${state.page==='ai'?'Phân tích chỉ đọc':'Dữ liệu lịch sử'}</span><button class="chip" data-act="tz" title="Đổi múi giờ">${icon('time')}${state.vn?'Giờ Việt Nam · UTC+7':'Giờ quốc tế · UTC'}</button></div></div>
-      ${activeEngine==='trino'||state.page==='ai'?'':'<div class="note attention">Đang dùng bản dự phòng cho một phần hoặc toàn bộ dữ liệu. Xem chi tiết ở Hệ thống.</div>'}`;
+      <div class="tools"><span class="chip">${icon('history')}${state.page==='research'?'Báo cáo đã lưu':state.page==='ai'?'Phân tích chỉ đọc':'Dữ liệu lịch sử'}</span>${state.page==='research'?'<span class="chip">Ngày UTC</span>':`<button class="chip" data-act="tz" title="Đổi múi giờ">${icon('time')}${state.vn?'Giờ Việt Nam · UTC+7':'Giờ quốc tế · UTC'}</button>`}</div></div>
+      ${activeEngine==='trino'||state.page==='ai'||state.page==='research'?'':'<div class="note attention">Đang dùng bản dự phòng cho một phần hoặc toàn bộ dữ liệu. Xem chi tiết ở Hệ thống.</div>'}`;
   }
   function cards(){
     return '<div class="cards">'+sources.map((s,i)=>{
@@ -249,7 +250,7 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     observer?.disconnect();
     root.dataset.revision=String(data.revision);
     root.classList.remove('refreshing');
-    root.innerHTML=header()+({markets:market,coverage,ai,system}[state.page])()+`<div class="row between footer"><span>FinObs · Dữ liệu lịch sử · ${state.vn?'UTC+7':'UTC'}</span><a class="textaction" href="/?classic=1" target="_blank" rel="noopener">Phân tích nâng cao ${icon('external',13)}</a></div></main>`;
+    root.innerHTML=header()+({markets:market,coverage,ai,research:()=>renderResearch({data,state,key,icon,escape,int,numeric}),system}[state.page])()+`<div class="row between footer"><span>FinObs · Dữ liệu lịch sử · ${state.page==='research'?'UTC':state.vn?'UTC+7':'UTC'}</span><a class="textaction" href="/?classic=1" target="_blank" rel="noopener">Phân tích nâng cao ${icon('external',13)}</a></div></main>`;
     const plot=root.querySelector('#plot');
     if(plot){observer=new ResizeObserver(draw);observer.observe(plot);draw()}
   }
@@ -265,6 +266,13 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     if(!btn||btn.disabled)return;
     const a=btn.dataset;
     if(a.caseId){state.aiCase=a.caseId;state.aiTab='cases'}
+    if(a.study)state.study=a.study;
+    if(a.hour){
+      root.querySelector('[data-hour][aria-pressed=true]')?.setAttribute('aria-pressed','false');
+      btn.setAttribute('aria-pressed','true');
+      root.querySelector('[data-hour-detail]').textContent=a.hour;
+      return;
+    }
     if(a.aiTab)state.aiTab=a.aiTab;
     if(a.mode){
       const case_id=state.aiCase;
@@ -293,6 +301,13 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
       case 'tz':state.vn=!state.vn;break;
       case 'next':state.offset+=8;break;
       case 'prev':state.offset=Math.max(0,state.offset-8);break;
+      case 'report':{
+        const report=data.research?.[state.study];
+        if(!report)return;
+        const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+        const link=document.createElement('a');link.href=url;link.download='finobs-'+state.study+'.json';
+        link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);return;
+      }
       case 'csv':{
         const fields=['minute','open','high','low','close','volume','trade_count','snapshot_count'];
         const csv=['source,symbol,quote,'+fields.join(','),...bars().map(b=>[source,symbol,quote,...fields.map(f=>b[f])].join(','))].join('\r\n');

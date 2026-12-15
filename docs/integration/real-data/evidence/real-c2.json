@@ -1,0 +1,1771 @@
+{
+  "symbol": "BTCUSDT",
+  "start": "2026-11-27",
+  "end": "2026-12-06",
+  "planned_days": 10,
+  "verified_days": 10,
+  "snapshot_id": "194418672198530857",
+  "config_sha256": "d4c8b252988bf038d43eb83e1ffcef04010432943e1a4fc7ff1459e79d323cf0",
+  "totals": {
+    "official_count": 71872580,
+    "stream_count": 47829104,
+    "matched": 47829104,
+    "missing": 24043476,
+    "extra": 0,
+    "mismatch": 0,
+    "price_mismatch": 0,
+    "qty_mismatch": 0,
+    "time_mismatch": 0,
+    "detected_missing": 24012234,
+    "match_ratio": 0.6654708095910846,
+    "detection_coverage": 0.9987006038561147,
+    "active_minutes": 13644,
+    "late": 9782,
+    "stream_duplicates": 0,
+    "official_duplicates": 0,
+    "skipped_rows": 0,
+    "undetected_edges": 31242,
+    "equal_volume_hours": 151
+  },
+  "days": [
+    {
+      "official_count": 5007203,
+      "stream_count": 4599941,
+      "matched": 4599941,
+      "missing": 407262,
+      "extra": 0,
+      "mismatch": 0,
+      "price_mismatch": 0,
+      "qty_mismatch": 0,
+      "time_mismatch": 0,
+      "detected_missing": 407262,
+      "match_ratio": 0.9186647715301337,
+      "detection_coverage": 1.0,
+      "status": "MISSING_IN_STREAM",
+      "date": "2026-11-27",
+      "checksum": "80761d9bc58e00755e663da4f534fa580ab9f12455521f3b83f4a7d451639273",
+      "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-11-27.zip",
+      "active_minutes": 1383,
+      "late": 9782,
+      "elapsed_seconds": 11.531,
+      "hourly_volume": [
+        {
+          "hour_utc": 0,
+          "stream_count": 162260,
+          "official_count": 162260,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 1,
+          "stream_count": 159883,
+          "official_count": 159883,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 2,
+          "stream_count": 437533,
+          "official_count": 437533,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 3,
+          "stream_count": 282915,
+          "official_count": 282915,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 4,
+          "stream_count": 134073,
+          "official_count": 134073,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 5,
+          "stream_count": 263031,
+          "official_count": 263031,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 6,
+          "stream_count": 211644,
+          "official_count": 211644,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 7,
+          "stream_count": 156838,
+          "official_count": 156838,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 8,
+          "stream_count": 141097,
+          "official_count": 141097,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 9,
+          "stream_count": 80320,
+          "official_count": 80320,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 10,
+          "stream_count": 125185,
+          "official_count": 125185,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 11,
+          "stream_count": 195378,
+          "official_count": 195378,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 12,
+          "stream_count": 167068,
+          "official_count": 167068,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 13,
+          "stream_count": 214111,
+          "official_count": 214111,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 14,
+          "stream_count": 540910,
+          "official_count": 540910,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 15,
+          "stream_count": 451429,
+          "official_count": 590746,
+          "volume_delta": 139317
+        },
+        {
+          "hour_utc": 16,
+          "stream_count": 90677,
+          "official_count": 358622,
+          "volume_delta": 267945
+        },
+        {
+          "hour_utc": 17,
+          "stream_count": 224717,
+          "official_count": 224717,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 18,
+          "stream_count": 149883,
+          "official_count": 149883,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 19,
+          "stream_count": 96612,
+          "official_count": 96612,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 20,
+          "stream_count": 91980,
+          "official_count": 91980,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 21,
+          "stream_count": 66593,
+          "official_count": 66593,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 22,
+          "stream_count": 96398,
+          "official_count": 96398,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 23,
+          "stream_count": 59406,
+          "official_count": 59406,
+          "volume_delta": 0
+        }
+      ],
+      "stream_duplicates": 0,
+      "official_duplicates": 0,
+      "skipped_rows": 0,
+      "undetected_edges": 0
+    },
+    {
+      "official_count": 2430800,
+      "stream_count": 2430800,
+      "matched": 2430800,
+      "missing": 0,
+      "extra": 0,
+      "mismatch": 0,
+      "price_mismatch": 0,
+      "qty_mismatch": 0,
+      "time_mismatch": 0,
+      "detected_missing": 0,
+      "match_ratio": 1.0,
+      "detection_coverage": null,
+      "status": "OK",
+      "date": "2026-11-28",
+      "checksum": "c75ccb8ccb102e8d462650a716c5e7df371ce89fd29c5dd9e7a7b39e327f6672",
+      "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-11-28.zip",
+      "active_minutes": 1440,
+      "late": 0,
+      "elapsed_seconds": 6.422,
+      "hourly_volume": [
+        {
+          "hour_utc": 0,
+          "stream_count": 66833,
+          "official_count": 66833,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 1,
+          "stream_count": 92609,
+          "official_count": 92609,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 2,
+          "stream_count": 80760,
+          "official_count": 80760,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 3,
+          "stream_count": 55273,
+          "official_count": 55273,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 4,
+          "stream_count": 57870,
+          "official_count": 57870,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 5,
+          "stream_count": 164810,
+          "official_count": 164810,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 6,
+          "stream_count": 134041,
+          "official_count": 134041,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 7,
+          "stream_count": 275453,
+          "official_count": 275453,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 8,
+          "stream_count": 91519,
+          "official_count": 91519,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 9,
+          "stream_count": 60600,
+          "official_count": 60600,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 10,
+          "stream_count": 137031,
+          "official_count": 137031,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 11,
+          "stream_count": 90933,
+          "official_count": 90933,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 12,
+          "stream_count": 100819,
+          "official_count": 100819,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 13,
+          "stream_count": 162481,
+          "official_count": 162481,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 14,
+          "stream_count": 117160,
+          "official_count": 117160,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 15,
+          "stream_count": 122533,
+          "official_count": 122533,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 16,
+          "stream_count": 116141,
+          "official_count": 116141,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 17,
+          "stream_count": 102846,
+          "official_count": 102846,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 18,
+          "stream_count": 61221,
+          "official_count": 61221,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 19,
+          "stream_count": 69184,
+          "official_count": 69184,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 20,
+          "stream_count": 53489,
+          "official_count": 53489,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 21,
+          "stream_count": 71885,
+          "official_count": 71885,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 22,
+          "stream_count": 78363,
+          "official_count": 78363,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 23,
+          "stream_count": 66946,
+          "official_count": 66946,
+          "volume_delta": 0
+        }
+      ],
+      "stream_duplicates": 0,
+      "official_duplicates": 0,
+      "skipped_rows": 0,
+      "undetected_edges": 0
+    },
+    {
+      "official_count": 3860454,
+      "stream_count": 3860321,
+      "matched": 3860321,
+      "missing": 133,
+      "extra": 0,
+      "mismatch": 0,
+      "price_mismatch": 0,
+      "qty_mismatch": 0,
+      "time_mismatch": 0,
+      "detected_missing": 133,
+      "match_ratio": 0.9999655480935662,
+      "detection_coverage": 1.0,
+      "status": "MISSING_IN_STREAM",
+      "date": "2026-11-29",
+      "checksum": "5954a49a8d92d6a492c208d0a61646e908e604f676feb045a58aba228f64985a",
+      "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-11-29.zip",
+      "active_minutes": 1440,
+      "late": 0,
+      "elapsed_seconds": 80.765,
+      "hourly_volume": [
+        {
+          "hour_utc": 0,
+          "stream_count": 48873,
+          "official_count": 48873,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 1,
+          "stream_count": 61220,
+          "official_count": 61220,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 2,
+          "stream_count": 65959,
+          "official_count": 65959,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 3,
+          "stream_count": 44641,
+          "official_count": 44641,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 4,
+          "stream_count": 42355,
+          "official_count": 42355,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 5,
+          "stream_count": 77626,
+          "official_count": 77626,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 6,
+          "stream_count": 59360,
+          "official_count": 59360,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 7,
+          "stream_count": 55199,
+          "official_count": 55199,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 8,
+          "stream_count": 273562,
+          "official_count": 273562,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 9,
+          "stream_count": 174323,
+          "official_count": 174323,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 10,
+          "stream_count": 203251,
+          "official_count": 203251,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 11,
+          "stream_count": 160543,
+          "official_count": 160543,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 12,
+          "stream_count": 171567,
+          "official_count": 171567,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 13,
+          "stream_count": 385084,
+          "official_count": 385084,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 14,
+          "stream_count": 284636,
+          "official_count": 284636,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 15,
+          "stream_count": 170972,
+          "official_count": 170972,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 16,
+          "stream_count": 129402,
+          "official_count": 129402,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 17,
+          "stream_count": 104783,
+          "official_count": 104916,
+          "volume_delta": 133
+        },
+        {
+          "hour_utc": 18,
+          "stream_count": 223402,
+          "official_count": 223402,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 19,
+          "stream_count": 117998,
+          "official_count": 117998,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 20,
+          "stream_count": 115849,
+          "official_count": 115849,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 21,
+          "stream_count": 311905,
+          "official_count": 311905,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 22,
+          "stream_count": 158295,
+          "official_count": 158295,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 23,
+          "stream_count": 419516,
+          "official_count": 419516,
+          "volume_delta": 0
+        }
+      ],
+      "stream_duplicates": 0,
+      "official_duplicates": 0,
+      "skipped_rows": 0,
+      "undetected_edges": 0
+    },
+    {
+      "official_count": 5222427,
+      "stream_count": 5222427,
+      "matched": 5222427,
+      "missing": 0,
+      "extra": 0,
+      "mismatch": 0,
+      "price_mismatch": 0,
+      "qty_mismatch": 0,
+      "time_mismatch": 0,
+      "detected_missing": 0,
+      "match_ratio": 1.0,
+      "detection_coverage": null,
+      "status": "OK",
+      "date": "2026-11-30",
+      "checksum": "cca85d6631267b09fad0bc3fa22fc5ba97e7539f6a61ad644584fa2ea05a5447",
+      "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-11-30.zip",
+      "active_minutes": 1440,
+      "late": 0,
+      "elapsed_seconds": 105.829,
+      "hourly_volume": [
+        {
+          "hour_utc": 0,
+          "stream_count": 267696,
+          "official_count": 267696,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 1,
+          "stream_count": 323969,
+          "official_count": 323969,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 2,
+          "stream_count": 235949,
+          "official_count": 235949,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 3,
+          "stream_count": 163953,
+          "official_count": 163953,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 4,
+          "stream_count": 107159,
+          "official_count": 107159,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 5,
+          "stream_count": 175464,
+          "official_count": 175464,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 6,
+          "stream_count": 142415,
+          "official_count": 142415,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 7,
+          "stream_count": 162157,
+          "official_count": 162157,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 8,
+          "stream_count": 207305,
+          "official_count": 207305,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 9,
+          "stream_count": 198381,
+          "official_count": 198381,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 10,
+          "stream_count": 177107,
+          "official_count": 177107,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 11,
+          "stream_count": 144730,
+          "official_count": 144730,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 12,
+          "stream_count": 286734,
+          "official_count": 286734,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 13,
+          "stream_count": 261475,
+          "official_count": 261475,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 14,
+          "stream_count": 547724,
+          "official_count": 547724,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 15,
+          "stream_count": 454237,
+          "official_count": 454237,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 16,
+          "stream_count": 325325,
+          "official_count": 325325,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 17,
+          "stream_count": 178766,
+          "official_count": 178766,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 18,
+          "stream_count": 206521,
+          "official_count": 206521,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 19,
+          "stream_count": 153276,
+          "official_count": 153276,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 20,
+          "stream_count": 151715,
+          "official_count": 151715,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 21,
+          "stream_count": 101549,
+          "official_count": 101549,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 22,
+          "stream_count": 113343,
+          "official_count": 113343,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 23,
+          "stream_count": 135477,
+          "official_count": 135477,
+          "volume_delta": 0
+        }
+      ],
+      "stream_duplicates": 0,
+      "official_duplicates": 0,
+      "skipped_rows": 0,
+      "undetected_edges": 0
+    },
+    {
+      "official_count": 5059112,
+      "stream_count": 5058833,
+      "matched": 5058833,
+      "missing": 279,
+      "extra": 0,
+      "mismatch": 0,
+      "price_mismatch": 0,
+      "qty_mismatch": 0,
+      "time_mismatch": 0,
+      "detected_missing": 279,
+      "match_ratio": 0.9999448519819288,
+      "detection_coverage": 1.0,
+      "status": "MISSING_IN_STREAM",
+      "date": "2026-12-01",
+      "checksum": "5aed3c62a78b58bc0eaea008699b92a0bfadf77089e1547e6c06c43ddd8a83ed",
+      "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-12-01.zip",
+      "active_minutes": 1440,
+      "late": 0,
+      "elapsed_seconds": 104.765,
+      "hourly_volume": [
+        {
+          "hour_utc": 0,
+          "stream_count": 151775,
+          "official_count": 151775,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 1,
+          "stream_count": 173661,
+          "official_count": 173661,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 2,
+          "stream_count": 336303,
+          "official_count": 336303,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 3,
+          "stream_count": 256354,
+          "official_count": 256354,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 4,
+          "stream_count": 167513,
+          "official_count": 167513,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 5,
+          "stream_count": 160957,
+          "official_count": 160957,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 6,
+          "stream_count": 160928,
+          "official_count": 160928,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 7,
+          "stream_count": 142219,
+          "official_count": 142219,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 8,
+          "stream_count": 220881,
+          "official_count": 220881,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 9,
+          "stream_count": 281709,
+          "official_count": 281709,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 10,
+          "stream_count": 180759,
+          "official_count": 180759,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 11,
+          "stream_count": 175831,
+          "official_count": 175831,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 12,
+          "stream_count": 155260,
+          "official_count": 155260,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 13,
+          "stream_count": 297172,
+          "official_count": 297172,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 14,
+          "stream_count": 593192,
+          "official_count": 593192,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 15,
+          "stream_count": 463937,
+          "official_count": 463937,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 16,
+          "stream_count": 253742,
+          "official_count": 253742,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 17,
+          "stream_count": 152678,
+          "official_count": 152678,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 18,
+          "stream_count": 164004,
+          "official_count": 164283,
+          "volume_delta": 279
+        },
+        {
+          "hour_utc": 19,
+          "stream_count": 114173,
+          "official_count": 114173,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 20,
+          "stream_count": 118024,
+          "official_count": 118024,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 21,
+          "stream_count": 105792,
+          "official_count": 105792,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 22,
+          "stream_count": 122469,
+          "official_count": 122469,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 23,
+          "stream_count": 109500,
+          "official_count": 109500,
+          "volume_delta": 0
+        }
+      ],
+      "stream_duplicates": 0,
+      "official_duplicates": 0,
+      "skipped_rows": 0,
+      "undetected_edges": 0
+    },
+    {
+      "official_count": 4673960,
+      "stream_count": 4522548,
+      "matched": 4522548,
+      "missing": 151412,
+      "extra": 0,
+      "mismatch": 0,
+      "price_mismatch": 0,
+      "qty_mismatch": 0,
+      "time_mismatch": 0,
+      "detected_missing": 151412,
+      "match_ratio": 0.9676051998733408,
+      "detection_coverage": 1.0,
+      "status": "MISSING_IN_STREAM",
+      "date": "2026-12-02",
+      "checksum": "04a0be609424dd6bb3de7fe9f43414a39cfd1c29bf1ac92903e8aab1f34fd2b7",
+      "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-12-02.zip",
+      "active_minutes": 1437,
+      "late": 0,
+      "elapsed_seconds": 68.313,
+      "hourly_volume": [
+        {
+          "hour_utc": 0,
+          "stream_count": 199819,
+          "official_count": 199819,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 1,
+          "stream_count": 211896,
+          "official_count": 211896,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 2,
+          "stream_count": 230068,
+          "official_count": 230068,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 3,
+          "stream_count": 197070,
+          "official_count": 197070,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 4,
+          "stream_count": 184165,
+          "official_count": 184165,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 5,
+          "stream_count": 146037,
+          "official_count": 146037,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 6,
+          "stream_count": 104258,
+          "official_count": 104258,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 7,
+          "stream_count": 127393,
+          "official_count": 127393,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 8,
+          "stream_count": 250985,
+          "official_count": 250985,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 9,
+          "stream_count": 175805,
+          "official_count": 175805,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 10,
+          "stream_count": 154904,
+          "official_count": 154904,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 11,
+          "stream_count": 147285,
+          "official_count": 147285,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 12,
+          "stream_count": 166334,
+          "official_count": 166334,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 13,
+          "stream_count": 256495,
+          "official_count": 256495,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 14,
+          "stream_count": 309368,
+          "official_count": 387178,
+          "volume_delta": 77810
+        },
+        {
+          "hour_utc": 15,
+          "stream_count": 326509,
+          "official_count": 339394,
+          "volume_delta": 12885
+        },
+        {
+          "hour_utc": 16,
+          "stream_count": 285059,
+          "official_count": 310773,
+          "volume_delta": 25714
+        },
+        {
+          "hour_utc": 17,
+          "stream_count": 201033,
+          "official_count": 201033,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 18,
+          "stream_count": 110949,
+          "official_count": 110949,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 19,
+          "stream_count": 117303,
+          "official_count": 117303,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 20,
+          "stream_count": 125325,
+          "official_count": 125325,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 21,
+          "stream_count": 177777,
+          "official_count": 195655,
+          "volume_delta": 17878
+        },
+        {
+          "hour_utc": 22,
+          "stream_count": 111101,
+          "official_count": 111101,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 23,
+          "stream_count": 205610,
+          "official_count": 222735,
+          "volume_delta": 17125
+        }
+      ],
+      "stream_duplicates": 0,
+      "official_duplicates": 0,
+      "skipped_rows": 0,
+      "undetected_edges": 0
+    },
+    {
+      "official_count": 14813248,
+      "stream_count": 5826068,
+      "matched": 5826068,
+      "missing": 8987180,
+      "extra": 0,
+      "mismatch": 0,
+      "price_mismatch": 0,
+      "qty_mismatch": 0,
+      "time_mismatch": 0,
+      "detected_missing": 8987180,
+      "match_ratio": 0.393301185533382,
+      "detection_coverage": 1.0,
+      "status": "MISSING_IN_STREAM",
+      "date": "2026-12-03",
+      "checksum": "891a23ae01f71b1ef12ae21b7e5f70153758164c0ca23606dbcd74100b1bb772",
+      "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-12-03.zip",
+      "active_minutes": 1225,
+      "late": 0,
+      "elapsed_seconds": 40.265,
+      "hourly_volume": [
+        {
+          "hour_utc": 0,
+          "stream_count": 187817,
+          "official_count": 187817,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 1,
+          "stream_count": 249310,
+          "official_count": 249310,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 2,
+          "stream_count": 147323,
+          "official_count": 147323,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 3,
+          "stream_count": 180691,
+          "official_count": 180691,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 4,
+          "stream_count": 247481,
+          "official_count": 247481,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 5,
+          "stream_count": 269672,
+          "official_count": 697332,
+          "volume_delta": 427660
+        },
+        {
+          "hour_utc": 6,
+          "stream_count": 295858,
+          "official_count": 789809,
+          "volume_delta": 493951
+        },
+        {
+          "hour_utc": 7,
+          "stream_count": 310528,
+          "official_count": 636625,
+          "volume_delta": 326097
+        },
+        {
+          "hour_utc": 8,
+          "stream_count": 376925,
+          "official_count": 527770,
+          "volume_delta": 150845
+        },
+        {
+          "hour_utc": 9,
+          "stream_count": 184471,
+          "official_count": 1320077,
+          "volume_delta": 1135606
+        },
+        {
+          "hour_utc": 10,
+          "stream_count": 259584,
+          "official_count": 933972,
+          "volume_delta": 674388
+        },
+        {
+          "hour_utc": 11,
+          "stream_count": 334496,
+          "official_count": 809441,
+          "volume_delta": 474945
+        },
+        {
+          "hour_utc": 12,
+          "stream_count": 164259,
+          "official_count": 1176119,
+          "volume_delta": 1011860
+        },
+        {
+          "hour_utc": 13,
+          "stream_count": 187149,
+          "official_count": 971899,
+          "volume_delta": 784750
+        },
+        {
+          "hour_utc": 14,
+          "stream_count": 133857,
+          "official_count": 1092311,
+          "volume_delta": 958454
+        },
+        {
+          "hour_utc": 15,
+          "stream_count": 262143,
+          "official_count": 932418,
+          "volume_delta": 670275
+        },
+        {
+          "hour_utc": 16,
+          "stream_count": 312026,
+          "official_count": 680059,
+          "volume_delta": 368033
+        },
+        {
+          "hour_utc": 17,
+          "stream_count": 323444,
+          "official_count": 623044,
+          "volume_delta": 299600
+        },
+        {
+          "hour_utc": 18,
+          "stream_count": 272873,
+          "official_count": 748072,
+          "volume_delta": 475199
+        },
+        {
+          "hour_utc": 19,
+          "stream_count": 313752,
+          "official_count": 588663,
+          "volume_delta": 274911
+        },
+        {
+          "hour_utc": 20,
+          "stream_count": 203551,
+          "official_count": 437697,
+          "volume_delta": 234146
+        },
+        {
+          "hour_utc": 21,
+          "stream_count": 205949,
+          "official_count": 413997,
+          "volume_delta": 208048
+        },
+        {
+          "hour_utc": 22,
+          "stream_count": 203046,
+          "official_count": 203046,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 23,
+          "stream_count": 199863,
+          "official_count": 218275,
+          "volume_delta": 18412
+        }
+      ],
+      "stream_duplicates": 0,
+      "official_duplicates": 0,
+      "skipped_rows": 0,
+      "undetected_edges": 0
+    },
+    {
+      "official_count": 14141335,
+      "stream_count": 7118743,
+      "matched": 7118743,
+      "missing": 7022592,
+      "extra": 0,
+      "mismatch": 0,
+      "price_mismatch": 0,
+      "qty_mismatch": 0,
+      "time_mismatch": 0,
+      "detected_missing": 7008921,
+      "match_ratio": 0.5033996436687201,
+      "detection_coverage": 0.99805328289042,
+      "status": "MISSING_IN_STREAM",
+      "date": "2026-12-04",
+      "checksum": "7fc5d8442730c97b22db12f51a7d08a2840e8b0b911af6f4c9ddc0e310ed7464",
+      "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-12-04.zip",
+      "active_minutes": 1199,
+      "late": 0,
+      "elapsed_seconds": 34.047,
+      "hourly_volume": [
+        {
+          "hour_utc": 0,
+          "stream_count": 362756,
+          "official_count": 531860,
+          "volume_delta": 169104
+        },
+        {
+          "hour_utc": 1,
+          "stream_count": 391866,
+          "official_count": 659152,
+          "volume_delta": 267286
+        },
+        {
+          "hour_utc": 2,
+          "stream_count": 372426,
+          "official_count": 651722,
+          "volume_delta": 279296
+        },
+        {
+          "hour_utc": 3,
+          "stream_count": 409697,
+          "official_count": 566738,
+          "volume_delta": 157041
+        },
+        {
+          "hour_utc": 4,
+          "stream_count": 370784,
+          "official_count": 552960,
+          "volume_delta": 182176
+        },
+        {
+          "hour_utc": 5,
+          "stream_count": 370722,
+          "official_count": 595029,
+          "volume_delta": 224307
+        },
+        {
+          "hour_utc": 6,
+          "stream_count": 319248,
+          "official_count": 554549,
+          "volume_delta": 235301
+        },
+        {
+          "hour_utc": 7,
+          "stream_count": 321451,
+          "official_count": 682769,
+          "volume_delta": 361318
+        },
+        {
+          "hour_utc": 8,
+          "stream_count": 298557,
+          "official_count": 721169,
+          "volume_delta": 422612
+        },
+        {
+          "hour_utc": 9,
+          "stream_count": 434760,
+          "official_count": 605526,
+          "volume_delta": 170766
+        },
+        {
+          "hour_utc": 10,
+          "stream_count": 366630,
+          "official_count": 647064,
+          "volume_delta": 280434
+        },
+        {
+          "hour_utc": 11,
+          "stream_count": 413651,
+          "official_count": 600573,
+          "volume_delta": 186922
+        },
+        {
+          "hour_utc": 12,
+          "stream_count": 355074,
+          "official_count": 671610,
+          "volume_delta": 316536
+        },
+        {
+          "hour_utc": 13,
+          "stream_count": 326375,
+          "official_count": 702228,
+          "volume_delta": 375853
+        },
+        {
+          "hour_utc": 14,
+          "stream_count": 289540,
+          "official_count": 775217,
+          "volume_delta": 485677
+        },
+        {
+          "hour_utc": 15,
+          "stream_count": 275853,
+          "official_count": 765396,
+          "volume_delta": 489543
+        },
+        {
+          "hour_utc": 16,
+          "stream_count": 323159,
+          "official_count": 528146,
+          "volume_delta": 204987
+        },
+        {
+          "hour_utc": 17,
+          "stream_count": 255297,
+          "official_count": 275320,
+          "volume_delta": 20023
+        },
+        {
+          "hour_utc": 18,
+          "stream_count": 161256,
+          "official_count": 506213,
+          "volume_delta": 344957
+        },
+        {
+          "hour_utc": 19,
+          "stream_count": 233809,
+          "official_count": 372190,
+          "volume_delta": 138381
+        },
+        {
+          "hour_utc": 20,
+          "stream_count": 115893,
+          "official_count": 568505,
+          "volume_delta": 452612
+        },
+        {
+          "hour_utc": 21,
+          "stream_count": 189298,
+          "official_count": 362528,
+          "volume_delta": 173230
+        },
+        {
+          "hour_utc": 22,
+          "stream_count": 138777,
+          "official_count": 548097,
+          "volume_delta": 409320
+        },
+        {
+          "hour_utc": 23,
+          "stream_count": 21864,
+          "official_count": 696774,
+          "volume_delta": 674910
+        }
+      ],
+      "stream_duplicates": 0,
+      "official_duplicates": 0,
+      "skipped_rows": 0,
+      "undetected_edges": 13671
+    },
+    {
+      "official_count": 11739772,
+      "stream_count": 4798512,
+      "matched": 4798512,
+      "missing": 6941260,
+      "extra": 0,
+      "mismatch": 0,
+      "price_mismatch": 0,
+      "qty_mismatch": 0,
+      "time_mismatch": 0,
+      "detected_missing": 6923689,
+      "match_ratio": 0.40873979494661394,
+      "detection_coverage": 0.9974686152081899,
+      "status": "MISSING_IN_STREAM",
+      "date": "2026-12-05",
+      "checksum": "5095bf3e2ae6f83e489b049d743153c6bccfbc80e7e77a4761bf317e79ace797",
+      "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-12-05.zip",
+      "active_minutes": 1228,
+      "late": 0,
+      "elapsed_seconds": 29.907,
+      "hourly_volume": [
+        {
+          "hour_utc": 0,
+          "stream_count": 85468,
+          "official_count": 920153,
+          "volume_delta": 834685
+        },
+        {
+          "hour_utc": 1,
+          "stream_count": 110333,
+          "official_count": 947461,
+          "volume_delta": 837128
+        },
+        {
+          "hour_utc": 2,
+          "stream_count": 170184,
+          "official_count": 813182,
+          "volume_delta": 642998
+        },
+        {
+          "hour_utc": 3,
+          "stream_count": 221841,
+          "official_count": 473191,
+          "volume_delta": 251350
+        },
+        {
+          "hour_utc": 4,
+          "stream_count": 237650,
+          "official_count": 385542,
+          "volume_delta": 147892
+        },
+        {
+          "hour_utc": 5,
+          "stream_count": 249837,
+          "official_count": 362675,
+          "volume_delta": 112838
+        },
+        {
+          "hour_utc": 6,
+          "stream_count": 289323,
+          "official_count": 343448,
+          "volume_delta": 54125
+        },
+        {
+          "hour_utc": 7,
+          "stream_count": 270855,
+          "official_count": 287839,
+          "volume_delta": 16984
+        },
+        {
+          "hour_utc": 8,
+          "stream_count": 351516,
+          "official_count": 442632,
+          "volume_delta": 91116
+        },
+        {
+          "hour_utc": 9,
+          "stream_count": 389583,
+          "official_count": 510847,
+          "volume_delta": 121264
+        },
+        {
+          "hour_utc": 10,
+          "stream_count": 199193,
+          "official_count": 942452,
+          "volume_delta": 743259
+        },
+        {
+          "hour_utc": 11,
+          "stream_count": 284189,
+          "official_count": 673840,
+          "volume_delta": 389651
+        },
+        {
+          "hour_utc": 12,
+          "stream_count": 123973,
+          "official_count": 953713,
+          "volume_delta": 829740
+        },
+        {
+          "hour_utc": 13,
+          "stream_count": 122048,
+          "official_count": 676690,
+          "volume_delta": 554642
+        },
+        {
+          "hour_utc": 14,
+          "stream_count": 166645,
+          "official_count": 570964,
+          "volume_delta": 404319
+        },
+        {
+          "hour_utc": 15,
+          "stream_count": 202760,
+          "official_count": 525127,
+          "volume_delta": 322367
+        },
+        {
+          "hour_utc": 16,
+          "stream_count": 171997,
+          "official_count": 396162,
+          "volume_delta": 224165
+        },
+        {
+          "hour_utc": 17,
+          "stream_count": 161776,
+          "official_count": 416222,
+          "volume_delta": 254446
+        },
+        {
+          "hour_utc": 18,
+          "stream_count": 219591,
+          "official_count": 285675,
+          "volume_delta": 66084
+        },
+        {
+          "hour_utc": 19,
+          "stream_count": 173885,
+          "official_count": 191556,
+          "volume_delta": 17671
+        },
+        {
+          "hour_utc": 20,
+          "stream_count": 155982,
+          "official_count": 155982,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 21,
+          "stream_count": 171852,
+          "official_count": 187692,
+          "volume_delta": 15840
+        },
+        {
+          "hour_utc": 22,
+          "stream_count": 143592,
+          "official_count": 143592,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 23,
+          "stream_count": 124439,
+          "official_count": 133135,
+          "volume_delta": 8696
+        }
+      ],
+      "stream_duplicates": 0,
+      "official_duplicates": 0,
+      "skipped_rows": 0,
+      "undetected_edges": 17571
+    },
+    {
+      "official_count": 4924269,
+      "stream_count": 4390911,
+      "matched": 4390911,
+      "missing": 533358,
+      "extra": 0,
+      "mismatch": 0,
+      "price_mismatch": 0,
+      "qty_mismatch": 0,
+      "time_mismatch": 0,
+      "detected_missing": 533358,
+      "match_ratio": 0.8916878830137022,
+      "detection_coverage": 1.0,
+      "status": "MISSING_IN_STREAM",
+      "date": "2026-12-06",
+      "checksum": "86fe4228823524182c49cacc673f21515cd05104c4ed9a4235c40173303633ca",
+      "source_url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-12-06.zip",
+      "active_minutes": 1412,
+      "late": 0,
+      "elapsed_seconds": 27.828,
+      "hourly_volume": [
+        {
+          "hour_utc": 0,
+          "stream_count": 253249,
+          "official_count": 260588,
+          "volume_delta": 7339
+        },
+        {
+          "hour_utc": 1,
+          "stream_count": 296619,
+          "official_count": 335175,
+          "volume_delta": 38556
+        },
+        {
+          "hour_utc": 2,
+          "stream_count": 193430,
+          "official_count": 217685,
+          "volume_delta": 24255
+        },
+        {
+          "hour_utc": 3,
+          "stream_count": 233333,
+          "official_count": 301166,
+          "volume_delta": 67833
+        },
+        {
+          "hour_utc": 4,
+          "stream_count": 207170,
+          "official_count": 218534,
+          "volume_delta": 11364
+        },
+        {
+          "hour_utc": 5,
+          "stream_count": 170912,
+          "official_count": 170912,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 6,
+          "stream_count": 268050,
+          "official_count": 268050,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 7,
+          "stream_count": 265250,
+          "official_count": 271510,
+          "volume_delta": 6260
+        },
+        {
+          "hour_utc": 8,
+          "stream_count": 202683,
+          "official_count": 202683,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 9,
+          "stream_count": 271347,
+          "official_count": 288062,
+          "volume_delta": 16715
+        },
+        {
+          "hour_utc": 10,
+          "stream_count": 249873,
+          "official_count": 274736,
+          "volume_delta": 24863
+        },
+        {
+          "hour_utc": 11,
+          "stream_count": 307230,
+          "official_count": 336351,
+          "volume_delta": 29121
+        },
+        {
+          "hour_utc": 12,
+          "stream_count": 174330,
+          "official_count": 370491,
+          "volume_delta": 196161
+        },
+        {
+          "hour_utc": 13,
+          "stream_count": 180724,
+          "official_count": 243116,
+          "volume_delta": 62392
+        },
+        {
+          "hour_utc": 14,
+          "stream_count": 148150,
+          "official_count": 156363,
+          "volume_delta": 8213
+        },
+        {
+          "hour_utc": 15,
+          "stream_count": 149692,
+          "official_count": 167396,
+          "volume_delta": 17704
+        },
+        {
+          "hour_utc": 16,
+          "stream_count": 124494,
+          "official_count": 134445,
+          "volume_delta": 9951
+        },
+        {
+          "hour_utc": 17,
+          "stream_count": 98144,
+          "official_count": 98144,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 18,
+          "stream_count": 104957,
+          "official_count": 104957,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 19,
+          "stream_count": 97304,
+          "official_count": 103854,
+          "volume_delta": 6550
+        },
+        {
+          "hour_utc": 20,
+          "stream_count": 124168,
+          "official_count": 124168,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 21,
+          "stream_count": 68407,
+          "official_count": 68407,
+          "volume_delta": 0
+        },
+        {
+          "hour_utc": 22,
+          "stream_count": 107544,
+          "official_count": 113625,
+          "volume_delta": 6081
+        },
+        {
+          "hour_utc": 23,
+          "stream_count": 93851,
+          "official_count": 93851,
+          "volume_delta": 0
+        }
+      ],
+      "stream_duplicates": 0,
+      "official_duplicates": 0,
+      "skipped_rows": 0,
+      "undetected_edges": 0
+    }
+  ],
+  "index_sha256": "e7eb312086cdb8711130e5f3d40a803c96c67adad89d468e41f27334e7908fb3",
+  "pilot": {
+    "date": "2026-12-05",
+    "hour_utc": 11,
+    "official_count": 673840,
+    "stream_count": 284189,
+    "matched": 284189,
+    "missing": 389651,
+    "extra": 0,
+    "mismatch": 0,
+    "price_mismatch": 0,
+    "qty_mismatch": 0,
+    "time_mismatch": 0,
+    "detected_missing": 389651,
+    "match_ratio": 0.4217455182239107,
+    "detection_coverage": 1.0,
+    "missing_minutes_utc": [
+      "11:03",
+      "11:07",
+      "11:13",
+      "11:17",
+      "11:37",
+      "11:41",
+      "11:49",
+      "11:50"
+    ],
+    "trades_in_missing_minutes": 107818
+  },
+  "note": "Đối chiếu theo ngày UTC của sự kiện. Khoảng hở ID đo hồi cứu, chưa đo độ trễ phát hiện trực tiếp."
+}
