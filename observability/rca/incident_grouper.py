@@ -130,16 +130,38 @@ def group_alerts(
         if ri != rj:
             parent[max(ri, rj)] = min(ri, rj)
 
-    for i in range(n):
-        for j in range(i + 1, n):
-            reasons = _should_group(ordered[i], ordered[j], window_seconds, lineage_graph)
-            if reasons:
-                union(i, j)
-                edge_reasons[(i, j)] = reasons
+    if lineage_graph:
+        for i in range(n):
+            for j in range(i + 1, n):
+                reasons = _should_group(ordered[i], ordered[j], window_seconds, lineage_graph)
+                if reasons:
+                    union(i, j)
+                    edge_reasons[(i, j)] = reasons
+    else:
+        # Consecutive occurrences of each key connect the same components as all
+        # pairs within the window, including transitive links. A day may have
+        # thousands of alerts. Avoid a quadratic scan for this common case.
+        latest = {}
+        for j in sorted(range(n), key=lambda i: _parse_ts(ordered[i]["detected_at"])):
+            row = ordered[j]
+            for kind, key in (("source", _alert_source(row)), ("symbol", _alert_symbol(row))):
+                if not key or (kind == "symbol" and key == "all"):
+                    continue
+                i = latest.get((kind, key))
+                latest[kind, key] = j
+                if i is not None:
+                    reasons = _should_group(ordered[i], row, window_seconds, None)
+                    if reasons:
+                        union(i, j)
+                        edge_reasons[(i, j)] = reasons
 
     clusters: dict[int, list[int]] = {}
     for i in range(n):
         clusters.setdefault(find(i), []).append(i)
+
+    reasons_by_root: dict[int, set[str]] = {}
+    for (i, _), reasons in edge_reasons.items():
+        reasons_by_root.setdefault(find(i), set()).update(reasons)
 
     incidents: list[Incident] = []
     for root_idx in sorted(clusters):
@@ -158,10 +180,7 @@ def group_alerts(
             key=lambda s: _SEV_ORDER.get(s, 0),
         )
 
-        reasons_set: set[str] = set()
-        for idx_pos, i in enumerate(idxs):
-            for j in idxs[idx_pos + 1:]:
-                reasons_set.update(edge_reasons.get((i, j), []))
+        reasons_set = reasons_by_root.get(root_idx, set())
 
         impacted: list[dict] = []
         if lineage_graph and assets:

@@ -7,6 +7,7 @@ from html import escape
 import streamlit as st
 
 from streamlit_app.components.status import label_badge, status_badge
+from streamlit_app.utils.vi import label
 
 
 @dataclass
@@ -24,14 +25,14 @@ class Kpi:
 def kpi_html(k: Kpi) -> str:
     badge = ""
     if k.status:
-        badge = status_badge(k.status, k.status_text or k.status.upper())
+        badge = status_badge(k.status, label(k.status_text or k.status))
     elif k.data_label:
         badge = label_badge(k.data_label)
-    unit = f'<span class="fo-card-unit">{escape(k.unit)}</span>' if k.unit else ""
+    unit = f'<span class="fo-card-unit">{escape(label(k.unit))}</span>' if k.unit else ""
     title = f' title="{escape(k.help)}"' if k.help else ""
-    return (f'<div class="fo-card"{title}><div class="fo-card-label"><span>{escape(k.label)}</span>{badge}</div>'
-            f'<div class="fo-card-value">{escape(k.value)}{unit}</div>'
-            f'<div class="fo-card-ctx">{escape(k.context)}</div></div>')
+    return (f'<div class="fo-card"{title}><div class="fo-card-label"><span>{escape(label(k.label))}</span>{badge}</div>'
+            f'<div class="fo-card-value">{escape(label(k.value))}{unit}</div>'
+            f'<div class="fo-card-ctx">{escape(label(k.context))}</div></div>')
 
 
 def kpi_row(kpis: list[Kpi], columns: int | None = None) -> None:
@@ -49,5 +50,5 @@ def fmt_num(value, digits: int = 0, dash: str = "—") -> str:
     except (TypeError, ValueError):
         return str(value)
     if digits == 0 and number.is_integer():
-        return f"{int(number):,}"
-    return f"{number:,.{digits}f}"
+        return f"{int(number):,}".replace(",", ".")
+    return f"{number:,.{digits}f}".translate(str.maketrans(".,", ",."))

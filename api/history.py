@@ -6,14 +6,15 @@ import os
 from typing import Generic, Literal, TypeVar
 
 import duckdb
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 
 from api.dashboard import (
     CATALOG, Alert, Candle, Layer, Metric, Page, Pagination, Source, Symbol, Window,
     historical, pilots, scenarios,
 )
-from api.main import Slo, Trust
+from api.main import Incident, IncidentSummary, Slo, Trust
 from api.demo_ai import router as ai_router
+from api.live_market import router as live_router
 from api.market_demo import router as market_router
 from tools.e2e.bulk_history import ROOT
 from tools.e2e.history_publish import DB
@@ -65,6 +66,7 @@ async def lifespan(app):
 app = FastAPI(title="FinObs · Historical Parquet", lifespan=lifespan)
 app.include_router(market_router)
 app.include_router(ai_router)
+app.include_router(live_router)
 for path, handler in (("/historical", historical), ("/pilots", pilots), ("/historical/scenarios", scenarios)):
     app.add_api_route(path, handler, methods=["GET"])
 
@@ -84,20 +86,35 @@ def summary(request: Request):
     return request.app.state.summary
 
 
+@app.get("/history/quality")
+def quality(request: Request):
+    """Eligible minutes start at each pair's first actual receipt and end at its last."""
+    config = yaml.safe_load((ROOT / "observability/slo/slos.yaml").read_text(encoding="utf-8"))
+    targets = {s["name"]: s["sli"] for s in config["slos"]}
+    age_limit = targets["live_freshness_crypto"]["threshold"]
+    min_trades = targets["ingest_volume_availability"]["threshold"]
+    with request.app.state.db.cursor() as db:
+        db.execute("SET TimeZone='UTC'")
+        rows = db.execute("""
+            SELECT (observed_at - INTERVAL 1 MINUTE)::DATE AS day, source, count(*) AS minutes,
+                countif(age <= ?) AS fresh, countif(coalesce(n, 0) >= ?) AS active
+            FROM receipt WHERE source IN ('binance', 'coinbase')
+            GROUP BY day, source ORDER BY day, source
+        """, [age_limit, min_trades]).fetchall()
+    return dict(mode="historical", backend="duckdb", snapshot_id=request.app.state.summary["snapshot_id"],
+                age_limit=age_limit, min_trades=min_trades,
+                days=[dict(day=d, source=s, minutes=n, fresh=f, active=a) for d, s, n, f, a in rows])
+
+
 @app.get("/slo")
 def slo() -> list[Slo]:
     return yaml.safe_load((ROOT / "observability/slo/slos.yaml").read_text(encoding="utf-8"))["slos"]
 
 
-@app.get("/incidents")
 @app.get("/pipeline/health")
-def unavailable():
-    raise HTTPException(503, "Live monitoring unavailable on historical archive")
-
-
-@app.get("/incidents/{incident_id}")
-def unavailable_incident(incident_id: str):
-    return unavailable()
+def historical_pipeline(page: Pagination = Depends()):
+    # Prometheus is live. There are no per-instance gauges stored in this archive.
+    return {**page.page("report", []), "available": False, "reason": "no_archived_gauges"}
 
 
 def bounds(window: Window = Depends()):
@@ -147,10 +164,10 @@ def candles(request: Request, w: Window = Depends(bounds), page: Pagination = De
 
 @app.get("/layers/stats")
 def layers(request: Request, w: Window = Depends(bounds), page: Pagination = Depends(),
-           source: Source = None, symbol_canonical: Symbol = None) -> HistoryPage[Layer]:
+           source: Source = None, symbol_canonical: Symbol = None, rollup: bool = False) -> HistoryPage[Layer]:
     from api.dashboard import layers as lake_layers
 
-    result = lake(request, lake_layers, w, page, source, symbol_canonical)
+    result = None if rollup else lake(request, lake_layers, w, page, source, symbol_canonical)
     if result is not None:
         return result
     clause, params = where(w, source=source, symbol_canonical=symbol_canonical)
@@ -229,6 +246,48 @@ def signal_days(request, start, end):
             raise HTTPException(503, "Detector report and archive differ")
         yield from report["alerts"]
         day += timedelta(days=1)
+
+
+def archive_incidents(request: Request, w: Window):
+    from observability.rca.incident_grouper import group_alerts
+
+    alerts = [dict(a, detected_at=a["ts"], anomaly_ts=a["ts"])
+              for a in signal_days(request, w.start, w.end)
+              if w.start <= datetime.fromisoformat(a["ts"]) < w.end]
+    return group_alerts(alerts)
+
+
+def incident_fields(group):
+    return dict(id=group.incident_id, detected_at=group.started_at,
+                detector=",".join(sorted({a["detector"] for a in group.alerts})))
+
+
+@app.get("/incidents")
+def incidents(request: Request, w: Window = Depends(bounds)) -> list[IncidentSummary]:
+    return [IncidentSummary(**incident_fields(g)) for g in reversed(archive_incidents(request, w))]
+
+
+@app.get("/incidents/{incident_id}")
+def incident(incident_id: str, request: Request, w: Window = Depends(bounds),
+             k: int = Query(5, ge=1, le=50)) -> Incident:
+    from observability.rca.heuristic import rank_candidates
+    from observability.rca.live_rca import static_lineage_edges
+
+    for group in archive_incidents(request, w):
+        if group.incident_id != incident_id:
+            continue
+        first = group.alerts[0]
+        anomalies = {}
+        for alert in group.alerts:
+            if alert["asset"]:
+                anomalies.setdefault(alert["asset"], alert["ts"])
+        evidence = dict(first_alert=first, alert_count=len(group.alerts), severity=group.severity,
+                        sources=group.sources, symbols=group.symbols, ended_at=group.ended_at,
+                        grouping_reasons=group.grouping_reasons, lineage_source="static",
+                        method="heuristic", status="historical")
+        return Incident(**incident_fields(group), alert_evidence=evidence,
+                        candidates=rank_candidates(static_lineage_edges(), anomalies, k=k))
+    raise HTTPException(404, "Unknown incident in selected archive window")
 
 
 @app.get("/alerts")

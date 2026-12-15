@@ -71,12 +71,14 @@ class ApiProvider:
         self.paged_endpoints = paged_endpoints
         self.stale_after_s = stale_after_s
         self.max_rows = max_rows
+        # Provider instances are local to a rerun. Never share a user's chosen
+        # archive window via the cached HTTP client.
+        self.archive_window: TimeWindow | None = None
 
     # ------------------------------------------------------------------ capabilities
     def capabilities(self) -> dict[str, str | None]:
         reason = None if self.paged_endpoints else (
-            "The snapshot API (api/main.py at this checkpoint) only serves /health, /incidents, "
-            "/sources/trust and /slo.")
+            "Bản mô phỏng chỉ có sự cố, độ tin cậy của nguồn và mục tiêu dịch vụ.")
         return {"incidents": None, "rca": None, "trust": None, "slo": None, "metrics": reason, "alerts": reason,
                 "layer_stats": reason, "ohlcv": reason, "pipeline_health": reason, "pilots": reason,
                 "historical": reason}
@@ -105,19 +107,24 @@ class ApiProvider:
         mode = self._mode()
         if not resp.ok:
             return failed(origin, resp.error, latency_ms=resp.latency_ms, mode=mode)
-        note = None if mode else "Mode not confirmed: /health did not answer."
+        note = None if mode else "Chưa xác nhận chế độ do dịch vụ không phản hồi."
         return Result(data=data, label=label_for_mode(mode) if mode else DataLabel.DISCONNECTED, origin=origin,
                       mode=mode, fetched_at=resp.fetched_at, latency_ms=resp.latency_ms, note=note)
 
     def incidents(self) -> Result:
-        return self._compat("/incidents", list[m.IncidentSummary])
+        params = self.archive_window.params() if self.archive_window else {}
+        return self._compat("/incidents", list[m.IncidentSummary], normalize_params(params))
 
     def incident(self, incident_id: str, k: int = 5) -> Result:
         path = f"/incidents/{quote(incident_id, safe='')}"
-        return self._compat(path, m.Incident, normalize_params({"k": k}), origin=f"GET {path}?k={k}")
+        params = self.archive_window.params() if self.archive_window else {}
+        return self._compat(path, m.Incident, normalize_params({**params, "k": k}), origin=f"GET {path}?k={k}")
 
     def trust(self) -> Result:
         return self._compat("/sources/trust", list[m.Trust])
+
+    def archive_quality(self) -> Result:
+        return self._compat("/history/quality", m.ArchiveQuality)
 
     def slo(self) -> Result:
         return self._compat("/slo", list[m.Slo])
@@ -140,7 +147,7 @@ class ApiProvider:
         result = Result(data=page.items, label=label_for_mode(page.mode), origin=origin, mode=page.mode,
                         backend=page.backend, fetched_at=page.fetched_at, truncated=page.truncated,
                         latency_ms=page.latency_ms,
-                        note=(f"Showing the first {self.max_rows} rows; narrow the filters." if page.truncated
+                        note=(f"Chỉ hiển thị {self.max_rows} dòng đầu tiên. Hãy thu hẹp khoảng thời gian hoặc bộ lọc." if page.truncated
                               else None))
         if ts_field and window is not None:
             # Staleness only makes sense for a window that ends now; a past window is old by design.
@@ -161,13 +168,17 @@ class ApiProvider:
                                        "severity": severity, "status": status}, window, "alerts")
 
     def layer_stats(self, window: TimeWindow, *, source=None, symbol_canonical=None) -> Result:
-        return self._paged("/layers/stats", {"source": source, "symbol_canonical": symbol_canonical}, window,
-                           "layer_stats")
+        params = {"source": source, "symbol_canonical": symbol_canonical}
+        if self.archive_window:
+            params["rollup"] = True
+        return self._paged("/layers/stats", params, window, "layer_stats")
 
     def ohlcv(self, window: TimeWindow, *, source=None, symbol_std=None) -> Result:
         return self._paged("/ohlcv", {"source": source, "symbol_std": symbol_std}, window, "ohlcv")
 
     def pipeline_health(self, at: datetime | None = None) -> Result:
+        if self.archive_window:
+            return unavailable("GET /pipeline/health", "Kho lịch sử chỉ lưu số lượng từng tầng.")
         return self._paged("/pipeline/health", {"at": at}, None, "pipeline_health")
 
     def pilots(self, window: TimeWindow | None = None, *, pilot=None) -> Result:

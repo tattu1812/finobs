@@ -28,14 +28,14 @@ class DataLabel(str, Enum):
 
 
 LABEL_HELP = {
-    DataLabel.LIVE: "Read now from the running finobs-it API (mode=live).",
-    DataLabel.HISTORICAL: "Stored report or verified evidence from a past run; not the current state.",
-    DataLabel.SYNTHETIC: "Deterministic synthetic replay (api/replay.py), the API's offline demo snapshot.",
-    DataLabel.SNAPSHOT: "API serves a snapshot file; see the mode string reported by /health.",
-    DataLabel.SIMULATED: "Component simulated for testing (e.g. fake LLM); not a measurement.",
-    DataLabel.STALE: "Connected, but the newest record is older than the staleness threshold.",
-    DataLabel.DISCONNECTED: "The API or one of its backends did not answer; no data is shown in its place.",
-    DataLabel.UNAVAILABLE: "Not provided by this mode or by the backend yet (see api-requirements.md).",
+    DataLabel.LIVE: "Hệ thống đang đọc dữ liệu trực tiếp từ API.",
+    DataLabel.HISTORICAL: "Số liệu đã lưu của giai đoạn trước.",
+    DataLabel.SYNTHETIC: "Dữ liệu mô phỏng để minh họa quy trình xử lý.",
+    DataLabel.SNAPSHOT: "Dữ liệu chụp tại một thời điểm.",
+    DataLabel.SIMULATED: "Thành phần được mô phỏng để kiểm thử.",
+    DataLabel.STALE: "Thời điểm có bản ghi mới nhất đã vượt ngưỡng cho phép.",
+    DataLabel.DISCONNECTED: "Không nhận được phản hồi từ dịch vụ.",
+    DataLabel.UNAVAILABLE: "Không có thông tin này trong chế độ đang chọn.",
 }
 
 
@@ -103,7 +103,7 @@ class Result(Generic[T]):
             from streamlit_app.utils.timefmt import humanize_seconds
 
             return replace(self, label=DataLabel.STALE, newest_ts=newest_ts,
-                           note=f"Newest record is {humanize_seconds(age)} old (threshold "
+                           note=f"Bản ghi gần nhất cách đây {humanize_seconds(age)} (ngưỡng "
                                 f"{humanize_seconds(stale_after_s)}).")
         return replace(self, newest_ts=newest_ts)
 

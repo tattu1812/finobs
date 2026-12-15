@@ -53,6 +53,22 @@ class TestBFSImpact(unittest.TestCase):
 
 
 class TestGroupingAndPriority(unittest.TestCase):
+    def test_fast_grouping_matches_pairwise_on_overlapping_windows(self):
+        from datetime import datetime, timedelta, timezone
+        from random import Random
+
+        rng = Random(5)
+        day = datetime(2026, 12, 5, tzinfo=timezone.utc)
+        alerts = [dict(alert_id=f"alert-{i}", source=rng.choice(("", "binance", "kraken", "coinbase")),
+                       symbol=rng.choice(("BTC", "ETH", "all", "")), severity=rng.choice(("low", "high")),
+                       detected_at=(day + timedelta(seconds=rng.randrange(7200))).isoformat())
+                  for i in range(90)]
+        # Without assets, the graph path checks all pairs with the exact same
+        # source / symbol rules. Compare every reason and the stable ID too.
+        for sec in (0, 60, 600):
+            self.assertEqual(group_alerts(alerts, window_seconds=sec),
+                             group_alerts(alerts, {"nodes": [], "edges": []}, sec))
+
     def test_group_related_and_separate_noise(self):
         alerts = [
             {

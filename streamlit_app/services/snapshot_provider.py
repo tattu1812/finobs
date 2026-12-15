@@ -73,9 +73,8 @@ def synthetic_ohlcv() -> list[m.Ohlcv]:
 class SnapshotProvider(ApiProvider):
     def __init__(self, fetcher: Fetcher | None = None, *, client: FinObsApiClient | None = None, **kwargs):
         client = client or make_snapshot_client()
-        super().__init__("snapshot:in-process", "Snapshot (offline demo)",
-                         "FastAPI app of this repository in snapshot mode (deterministic synthetic replay), "
-                         "run in-process. Works without Docker or network.",
+        super().__init__("snapshot:in-process", "Mô phỏng ngoại tuyến",
+                         "Dữ liệu mô phỏng chạy trực tiếp trên máy. Không yêu cầu Docker hoặc kết nối mạng.",
                          fetcher or DirectFetcher(client), base_url="in-process api.main:app",
                          paged_endpoints=False, **kwargs)
 
@@ -95,4 +94,4 @@ class SnapshotProvider(ApiProvider):
         rows.sort(key=lambda r: r.minute, reverse=True)  # same order as the live endpoint
         return Result(data=rows, label=DataLabel.SYNTHETIC, origin=FIXTURE_ORIGIN, mode="synthetic_replay",
                       backend="fixture",
-                      note="Deterministic fixture: one trade per source per minute; no trade size (volume n/a).")
+                      note="Mỗi nguồn có một giao dịch mô phỏng mỗi phút, không có khối lượng.")

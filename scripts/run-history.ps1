@@ -74,8 +74,10 @@ from datetime import date, time
 import streamlit as st
 
 if "_history_default" not in st.session_state:
-    st.session_state.update(_history_default=True, mode="live", tz="UTC", window_preset="custom",
-                            custom_date=date(2026, 12, 5), custom_time=time(11), custom_hours=1.0)
+    st.session_state.update(_history_default=True, mode="live", tz="Asia/Ho_Chi_Minh", window_preset="custom",
+                            custom_date=date(2026, 12, 5), custom_time=time(18), custom_hours=1.0)
+if "view" in st.query_params and "classic" not in st.query_params:
+    st.session_state.pop("_classic", None)
 if os.environ.get("FINOBS_MARKET_APP") and "classic" not in st.query_params and not st.session_state.get("_classic"):
     runpy.run_path(os.environ["FINOBS_MARKET_APP"], run_name="__main__")
 else:
@@ -85,7 +87,8 @@ else:
 $env:FINOBS_MARKET_APP = if ($FourSources) { Join-Path $Root "dashboards/market_demo/app.py" } else { "" }
 $env:FINOBS_HISTORY_APP = "$App\app.py"
 $env:FINOBS_DASHBOARD_MODE = "live"
-$env:FINOBS_DASHBOARD_TZ = "UTC"
+$env:FINOBS_DASHBOARD_TZ = "Asia/Ho_Chi_Minh"
+$env:FINOBS_HTTP_TIMEOUT_S = "35"
 $env:FINOBS_API_URL = $Url
 $dash = Start-Process -WindowStyle Hidden -FilePath $UiPython -WorkingDirectory $App -PassThru `
     -ArgumentList @("-m","streamlit","run",('"' + $Run + '\history_ui.py"'),"--server.port",$Port,

@@ -53,7 +53,7 @@ def _live_client(url: str, timeout_s: float, retries: int) -> FinObsApiClient:
     return FinObsApiClient(url, timeout_s=timeout_s, retries=retries)
 
 
-@st.cache_resource(show_spinner="Starting the in-process snapshot API…")
+@st.cache_resource(show_spinner="Đang mở bản mô phỏng…")
 def _snapshot_client(timeout_s: float) -> FinObsApiClient:
     return make_snapshot_client(timeout_s)
 
@@ -62,7 +62,7 @@ def live_provider(settings: Settings = SETTINGS, url: str | None = None) -> ApiP
     url = (url or settings.live_url).rstrip("/")
     client = _live_client(url, settings.timeout_s, settings.retries)
     key = f"live:{url}"
-    return ApiProvider(key, "Live API (finobs-it)", f"Read-only FinObs API at {url}.", CachedFetcher(client, key),
+    return ApiProvider(key, "Kết nối API", f"Truy vấn dữ liệu FinObs tại {url}.", CachedFetcher(client, key),
                        base_url=url, stale_after_s=settings.stale_after_s, max_rows=settings.max_rows)
 
 

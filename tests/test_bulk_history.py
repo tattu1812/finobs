@@ -78,6 +78,48 @@ class ArchiveTest(unittest.TestCase):
             self.assertEqual(client.get("/alerts").status_code, 200)
             self.assertEqual(client.get("/sources/trust").json(), [])
 
+    def test_archive_query_uses_only_window_alerts_and_rollups(self):
+        from fastapi.testclient import TestClient
+        import api.history as hist
+
+        report = self.publisher.publish(self.base, self.keys)
+        folder = self.base / "signals"
+        folder.mkdir()
+        stamp = "2026-12-05T11:00:00Z"
+        alerts = [dict(alert_id=f"alarm-{i}", detector="rule_threshold", metric="trade_count_1m",
+                       source="binance", symbol="BTC-USDT", asset="finobs:raw.binance.trade",
+                       ts=f"2026-12-05T11:{i:02d}:00Z", severity="high", status="historical")
+                  for i in (0, 10, 20, 31)]
+        (folder / "2026-12-05.json").write_text(json.dumps(dict(published_at=report["published_at"],
+                                                               alerts=alerts)))
+        with patch.object(hist, "DB", self.base / "dashboard.duckdb"), TestClient(hist.app) as client:
+            params = {"start": stamp, "end": "2026-12-05T11:31:00Z"}
+            groups = client.get("/incidents", params=params).json()
+            self.assertEqual(len(groups), 1)
+            self.assertEqual(groups[0]["detected_at"], stamp)
+            path = "/incidents/" + groups[0]["id"]
+            result = client.get(path, params={**params, "k": 1}).json()
+            self.assertEqual(result["alert_evidence"]["alert_count"], 3)
+            self.assertEqual(result["alert_evidence"]["method"], "heuristic")
+            self.assertEqual(result["candidates"][0]["candidate_node"], "finobs:raw.binance.trade")
+            self.assertEqual(client.get(path, params={"k": 0}).status_code, 422)
+            self.assertEqual(client.get(path, params={**params, "end": "2026-12-05T11:10:00Z"}).status_code, 404)
+            self.assertEqual(len(client.get("/incidents").json()), 2)
+            self.assertEqual(client.get("/incidents?start=" + stamp).status_code, 422)
+            self.assertFalse(client.get("/pipeline/health").json()["available"])
+            quality = client.get("/history/quality").json()
+            self.assertEqual(quality["snapshot_id"], report["snapshot_id"])
+            self.assertEqual(quality["age_limit"], 30)
+            self.assertEqual({d["source"] for d in quality["days"]}, {"binance", "coinbase"})
+            self.assertEqual(sum(d["minutes"] for d in quality["days"]), 2)
+            self.assertEqual(sum(d["active"] for d in quality["days"]), 2)
+            with patch.object(hist, "lake", side_effect=AssertionError("unexpected scan")):
+                layers = client.get("/layers/stats?rollup=true").json()
+            self.assertEqual(layers["backend"], "duckdb")
+            self.assertEqual(sum(x["row_count"] for x in layers["items"] if x["layer"] == "bronze"), 8)
+            (folder / "2026-12-05.json").write_text(json.dumps(dict(published_at="changed", alerts=alerts)))
+            self.assertEqual(client.get("/incidents").status_code, 503)
+
     def test_no_partial_publish(self):
         with self.assertRaisesRegex(ValueError, "Totals mismatch"):
             self.publisher.publish(self.base, self.keys[:1])

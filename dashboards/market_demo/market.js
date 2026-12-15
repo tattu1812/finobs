@@ -1,6 +1,6 @@
 export default function render({parentElement, data, setStateValue, setTriggerValue}) {
   const root=parentElement.querySelector('#market');
-  const state=root.view || (root.view={study:data.open_study||'c1',page:data.open_study?'research':data.open_ai?'ai':'markets',count:60,style:'candle',vn:true,offset:0});
+  const state=root.view || (root.view={study:data.open_study||'c1',page:data.open_live?'live':data.open_study?'research':data.open_ai?'ai':'markets',count:60,style:'candle',vn:true,offset:0});
   const {overview,candles,totals}=data, {source,symbol,quote}=candles;
   const sources=['binance','coinbase','kraken','vnstock'];
   const label={binance:'Binance',coinbase:'Coinbase',kraken:'Kraken',vnstock:'VNStock'};
@@ -56,10 +56,11 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     return `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".24"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="2,${h} ${pts.join(' ')} ${w-2},${h}" fill="url(#${id})"/><polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   };
   function header(){
-    const pages={markets:'Thị trường',coverage:'Nguồn dữ liệu',ai:'Điều tra AI',research:'Thực nghiệm',system:'Hệ thống'};
-    const titles={markets:'Tổng quan thị trường',coverage:'Phạm vi dữ liệu',ai:'Điều tra nguyên nhân sự cố',research:'Kết quả thực nghiệm',system:'Trạng thái hệ thống'};
+    const pages={markets:'Thị trường',live:'Trực tiếp',coverage:'Nguồn dữ liệu',ai:'Điều tra AI',research:'Thực nghiệm',system:'Hệ thống'};
+    const titles={markets:'Tổng quan thị trường',live:'Bảng giá trực tiếp',coverage:'Phạm vi dữ liệu',ai:'Điều tra nguyên nhân sự cố',research:'Kết quả thực nghiệm',system:'Trạng thái hệ thống'};
     const byline={
       markets:'4 nguồn  ·  '+overview.items.length+' mã  ·  '+int(sum(overview.items,'trade_count'))+' giao dịch',
+      live:'4 nguồn · 40 mã · Lấy giá mới mỗi 3 giây',
       coverage:'Mỗi nguồn có khoảng thời gian riêng. Chọn một mã để xem biểu đồ.',
       ai:'Đối chiếu cảnh báo và bằng chứng từng bước với FinObs Agent',
       research:'Quan sát lịch sử, đối soát độc lập và thử nghiệm có nhãn',
@@ -68,13 +69,13 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     return `<header class="top"><div class="wrap">
       <button class="brand" data-page="markets">${brand}<span>Fin<i>Obs</i></span></button>
       <nav>${Object.keys(pages).map(p=>`<button class="nav${key(state.page,p)}" data-page="${p}">${p==='ai'?icon('inspect',17):''}${pages[p]}</button>`).join('')}</nav>
-      <div class="tools right"><span class="status"><i class="dot ${activeEngine==='trino'?'':'warn'}"></i>${engine(activeEngine)}</span>
+      <div class="tools right"><span class="status"><i class="dot ${state.page==='live'?(feed?.state==='running'&&!failed?'':'warn'):activeEngine==='trino'?'':'warn'}"></i>${state.page==='live'?'API thị trường':engine(activeEngine)}</span>
       <span class="vrule"></span><a class="action classic" href="/?classic=1" target="_blank" rel="noopener">Phân tích nâng cao ${icon('external',14)}</a>
       <button class="iconbtn" data-act="refresh" aria-label="Tải lại" title="Tải lại dữ liệu">${icon('refresh')}</button></div>
     </div></header><main class="wrap">
       <div class="titlebar row between"><div><h1>${titles[state.page]}</h1><p class="subtitle">${byline[state.page]}</p></div>
-      <div class="tools"><span class="chip">${icon('history')}${state.page==='research'?'Báo cáo đã lưu':state.page==='ai'?'Phân tích chỉ đọc':'Dữ liệu lịch sử'}</span>${state.page==='research'?'<span class="chip">Ngày UTC</span>':`<button class="chip" data-act="tz" title="Đổi múi giờ">${icon('time')}${state.vn?'Giờ Việt Nam · UTC+7':'Giờ quốc tế · UTC'}</button>`}</div></div>
-      ${activeEngine==='trino'||state.page==='ai'||state.page==='research'?'':'<div class="note attention">Đang dùng bản dự phòng cho một phần hoặc toàn bộ dữ liệu. Xem chi tiết ở Hệ thống.</div>'}`;
+      <div class="tools"><span class="chip">${icon('history')}${state.page==='live'?'Phiên thu riêng':state.page==='research'?'Báo cáo đã lưu':state.page==='ai'?'Phân tích chỉ đọc':'Dữ liệu lịch sử'}</span>${state.page==='research'?'<span class="chip">Ngày UTC</span>':`<button class="chip" data-act="tz" title="Đổi múi giờ">${icon('time')}${state.vn?'Giờ Việt Nam · UTC+7':'Giờ quốc tế · UTC'}</button>`}</div></div>
+      ${activeEngine==='trino'||state.page==='live'||state.page==='ai'||state.page==='research'?'':'<div class="note attention">Đang dùng bản dự phòng cho một phần hoặc toàn bộ dữ liệu. Xem chi tiết ở Hệ thống.</div>'}`;
   }
   function cards(){
     return '<div class="cards">'+sources.map((s,i)=>{
@@ -157,7 +158,7 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
       <button class="action" data-act="check">${icon('refresh')}${health?'Kiểm tra lại':'Kiểm tra dịch vụ'}</button></div>
       ${health?`<div class="note">Đã kiểm tra lúc ${when(health.checked)} · ${health.items.filter(v=>v.ok).length}/${health.items.length} dịch vụ sẵn sàng</div>
         <div class="tabular"><table><thead><tr><th>Dịch vụ</th><th>Phản hồi</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
-      <div class="note">Kafka và Spark Streaming chạy ở môi trường thử nghiệm riêng. Producer trực tiếp đã tắt nên Prometheus có thể báo thiếu đích này. Các biểu đồ thị trường chỉ đọc dữ liệu thật đã lưu.</div>
+      <div class="note">Tab Trực tiếp đọc phiên thu riêng qua API. Đích producer trong Prometheus thuộc luồng Kafka thử nghiệm, độc lập với bộ thu bảng giá.</div>
     </section>`;
   }
   function system(){
@@ -181,17 +182,64 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     <section class="panel item"><h2>Dữ liệu bổ sung · Kraken và VNStock</h2>
     <p class="explain">${int(sum(extra,'trade_count'))} giao dịch riêng biệt, gồm ${int(sum(extra,'trade_count')-sum(extra,'snapshot_count'))} giao dịch thu trực tiếp và ${int(sum(extra,'snapshot_count'))} giao dịch từ lịch sử sàn. API tính nến theo phút khi truy vấn bảng Iceberg bổ sung. Dữ liệu này nằm ngoài snapshot gốc.</p></section>
     <section class="panel item"><h2>Công cụ</h2><p class="explain">Các truy vấn có thể dùng bộ nhớ đệm. Khi Trino không khả dụng, API đọc bản đối soát DuckDB và Parquet. Bản phân tích nâng cao dùng phạm vi lịch sử ban đầu.</p>
-    <div class="tools">${[[data.api+'/docs','FastAPI'],['http://127.0.0.1:18083','Trino'],['/?classic=1','Phân tích nâng cao'],['http://127.0.0.1:8501/market_data','Bản dự phòng']].map(([url,title])=>`<a class="action" href="${escape(url)}" target="_blank" rel="noopener">${title} ${icon('external',14)}</a>`).join('')}</div></section></div>`;
+    <div class="tools">${[[data.api+'/docs','FastAPI'],[data.api+'/demo/live','API trực tiếp'],['http://127.0.0.1:18094/metrics','Số liệu bộ thu'],['http://127.0.0.1:18083','Trino'],['/?classic=1','Phân tích nâng cao'],['http://127.0.0.1:8501/market_data','Bản dự phòng']].map(([url,title])=>`<a class="action" href="${escape(url)}" target="_blank" rel="noopener">${title} ${icon('external',14)}</a>`).join('')}</div></section></div>`;
   }
   function ai(){
     return renderInvestigation({data,state,key,icon,escape,int,numeric,when});
   }
-  let observer;
+  let observer, liveTimer, liveRequest, feed, failed=false, disposed=false;
+  function live(){
+    return renderLive({feed,failed,state,sources,primary,label,colors,badge,icon,escape,base,fmt,int,line,clock,when,key});
+  }
+  function stopLive(){
+    clearTimeout(liveTimer);
+    liveTimer=null;
+    liveRequest?.abort();
+    liveRequest=null;
+  }
+  async function syncLive(){
+    if(disposed||liveRequest||state.page!=='live')return;
+    clearTimeout(liveTimer);
+    const controller=new AbortController();
+    liveRequest=controller;
+    const timeout=setTimeout(()=>controller.abort(),6000);
+    try{
+      const response=await fetch(data.api+'/demo/live',{signal:controller.signal,cache:'no-store',credentials:'omit'});
+      if(!response.ok)throw Error();
+      const next=await response.json();
+      if(liveRequest!==controller)return;
+      feed=next;
+      failed=false;
+    }catch{failed=true}
+    finally{
+      clearTimeout(timeout);
+      if(!disposed&&liveRequest===controller&&state.page==='live'){
+        liveRequest=null;
+        root.querySelector('.top .status .dot')?.classList.toggle('warn',failed||feed?.state!=='running');
+        const panel=root.querySelector('#live-feed');
+        if(panel){
+          const focused=panel.contains(panel.getRootNode().activeElement)?panel.getRootNode().activeElement:null;
+          const marker=focused?.dataset?['feed','ticker','style','count','act'].find(k=>focused.dataset[k]):null;
+          observer?.disconnect();
+          panel.innerHTML=live();
+          if(marker)panel.querySelector('[data-'+marker+'="'+CSS.escape(focused.dataset[marker])+'"]')?.focus({preventScroll:true});
+          watchChart();
+        }
+        liveTimer=setTimeout(syncLive,document.hidden?12000:3000);
+      }
+    }
+  }
+  function watchChart(){
+    const plot=root.querySelector('#plot');
+    if(plot){observer=new ResizeObserver(draw);observer.observe(plot);draw()}
+  }
   function draw(){
+    const liveRow=state.page==='live'?feed?.publication?.items.find(x=>x.source===(state.liveSource||'binance')&&
+      x.symbol===(state.liveSymbol||primary[state.liveSource||'binance'])):null;
     const box=root.querySelector('#plot');
     if(!box)return;
     const svg=box.querySelector('svg'), tip=box.querySelector('#tip');
-    const w=box.clientWidth,h=box.clientHeight, ar=bars(), n=ar.length;
+    const w=box.clientWidth,h=box.clientHeight, ar=liveRow?liveRow.candles.slice(-state.count):bars(), n=ar.length;
     if(w<120||!h||!n)return;
     tip.hidden=true;
     const lo=Math.min(...ar.map(b=>+b.low)),hi=Math.max(...ar.map(b=>+b.high));
@@ -216,7 +264,7 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
       if(n===1&&k)break;
       html+=grid(x(i),y0,x(i),bottom,'#1d2635')+txt(x(i),h-6,dates?when(ar[i].minute):clock(ar[i].minute),n===1?'middle':k===0?'start':k===ticks-1?'end':'middle');
     }
-    html+=grid(x0,bottom,x1,bottom)+txt(x0,y1+19,'Khối lượng · '+(source==='vnstock'?'CP':escape(base(current))));
+    html+=grid(x0,bottom,x1,bottom)+txt(x0,y1+19,'Khối lượng · '+((liveRow||current).source==='vnstock'?'CP':escape(base(liveRow||current))));
     let linePoints=[],bw=Math.max(.8,Math.min(18,step*.66));
     ar.forEach((r,i)=>{
       const a=x(i), t=y(r.open), b=y(r.close),color=col(r), vol=(bottom-y1-25)*r.volume/volume;
@@ -242,17 +290,20 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
       guide.lastChild.setAttribute('cy',y(r.close));
       tip.style.left=(x(i)>w/2?6:w-189)+'px';
       tip.hidden=false;
-      tip.innerHTML='<strong>'+when(r.minute)+' · '+quote+'</strong>'+[['Mở cửa',r.open],['Cao nhất',r.high],['Thấp nhất',r.low],['Đóng cửa',r.close],['Khối lượng',r.volume],['Giao dịch',r.trade_count]].map(([t,v])=>'<div class="row between">'+t+'<b>'+numeric(v,12)+'</b></div>').join('');
+      tip.innerHTML='<strong>'+when(r.minute)+' · '+escape(liveRow?.quote||quote)+'</strong>'+[['Mở cửa',r.open],['Cao nhất',r.high],['Thấp nhất',r.low],['Đóng cửa',r.close],['Khối lượng',r.volume],['Giao dịch',r.trade_count]].map(([t,v])=>'<div class="row between">'+t+'<b>'+numeric(v,12)+'</b></div>').join('');
     };
     svg.onpointerleave=()=>{guide.style.display='none';tip.hidden=true};
   }
   function paint(){
     observer?.disconnect();
+    if(state.page!=='live')stopLive();
     root.dataset.revision=String(data.revision);
     root.classList.remove('refreshing');
-    root.innerHTML=header()+({markets:market,coverage,ai,research:()=>renderResearch({data,state,key,icon,escape,int,numeric}),system}[state.page])()+`<div class="row between footer"><span>FinObs · Dữ liệu lịch sử · ${state.page==='research'?'UTC':state.vn?'UTC+7':'UTC'}</span><a class="textaction" href="/?classic=1" target="_blank" rel="noopener">Phân tích nâng cao ${icon('external',13)}</a></div></main>`;
-    const plot=root.querySelector('#plot');
-    if(plot){observer=new ResizeObserver(draw);observer.observe(plot);draw()}
+    root.innerHTML=header()+({markets:market,live:()=>'<div id="live-feed">'+live()+'</div>',coverage,ai,research:()=>renderResearch({data,state,key,icon,escape,int,numeric}),system}[state.page])()+`<div class="row between footer"><span>FinObs · ${state.page==='live'?'Phiên thu riêng':'Dữ liệu lịch sử'} · ${state.page==='research'?'UTC':state.vn?'UTC+7':'UTC'}</span><a class="textaction" href="/?classic=1" target="_blank" rel="noopener">Phân tích nâng cao ${icon('external',13)}</a></div></main>`;
+    watchChart();
+    if(state.page==='live'&&!liveTimer)syncLive();
+    const nav=root.querySelector('nav'), active=nav?.querySelector('.active');
+    if(active&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=active.offsetLeft-nav.offsetLeft-30;
   }
   function choose(src,sym,pilot=false){
     state.offset=0;state.page='markets';
@@ -267,6 +318,9 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     const a=btn.dataset;
     if(a.caseId){state.aiCase=a.caseId;state.aiTab='cases'}
     if(a.study)state.study=a.study;
+    if(a.feed){state.liveSource=a.feed;state.liveSymbol=primary[a.feed]}
+    if(a.ticker)state.liveSymbol=a.ticker;
+    if(a.act==='sync'||(a.act==='refresh'&&state.page==='live')){syncLive();return}
     if(a.hour){
       root.querySelector('[data-hour][aria-pressed=true]')?.setAttribute('aria-pressed','false');
       btn.setAttribute('aria-pressed','true');
@@ -281,7 +335,10 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
       root.insertAdjacentHTML('beforeend','<div class="loading" role="status">Đang '+(a.mode==='llm'?'điều tra bằng AI':a.mode==='replay'?'mở báo cáo':'kiểm tra dữ liệu')+'…</div>');
       setTriggerValue('investigate',{case_id,mode:a.mode});return;
     }
-    if(a.page){state.page=a.page;state.offset=0}
+    if(a.page){
+      if((a.page==='live')!==(state.page==='live'))state.count=60;
+      state.page=a.page;state.offset=0;
+    }
     if(a.source||a.sym){
       const s=a.source||source;
       if(state.page==='coverage')root.scrollIntoView({block:'start'});
@@ -318,5 +375,5 @@ export default function render({parentElement, data, setStateValue, setTriggerVa
     paint();
   };
   paint();
-  return ()=>{observer?.disconnect();root.onclick=null};
+  return ()=>{disposed=true;stopLive();observer?.disconnect();root.onclick=null};
 }

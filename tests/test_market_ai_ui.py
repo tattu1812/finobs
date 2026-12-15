@@ -78,6 +78,20 @@ class MarketInvestigationTest(unittest.TestCase):
             self.assertEqual(list(read(snapshot)), ["c1"])
         self.open.assert_not_called()
 
+    def test_live_service_is_checked_separately_from_kafka(self):
+        with patch("runpy.run_path", return_value={"check": lambda: {"items": []}}):
+            def check(data):
+                self.open.side_effect = [io.BytesIO(json.dumps(data).encode())]
+                self.app["check_services"]()
+                self.assertEqual(self.open.call_args.args[0], BASE + "/demo/live")
+                return self.state["checked_services"]["items"][-1]
+
+            active = check({"state": "running", "publication": {
+                "sources": {"binance": {"status": "live"}, "vnstock": {"status": "closed"}}}})
+            self.assertTrue(active["ok"])
+            self.assertIn("1 ngoài phiên", active["note"])
+            self.assertFalse(check({"state": "expired"})["ok"])
+
     def test_no_invocation_on_rerun(self):
         self.app["investigate"]()
         self.open.assert_not_called()

@@ -56,15 +56,15 @@ def age_seconds(value: str | datetime | None, now: datetime | None = None) -> fl
 def humanize_seconds(seconds: float | None) -> str:
     if seconds is None:
         return "—"
-    sign = "-" if seconds < 0 else ""
-    s = abs(seconds)
-    if s < 90:
-        return f"{sign}{s:.0f} s"
-    if s < 90 * 60:
-        return f"{sign}{s / 60:.1f} min"
-    if s < 48 * 3600:
-        return f"{sign}{s / 3600:.1f} h"
-    return f"{sign}{s / 86400:.1f} d"
+    if abs(seconds) < 90:
+        return f"{seconds:.0f} giây"
+    if abs(seconds) < 90 * 60:
+        divisor, unit = 60, "phút"
+    elif abs(seconds) < 48 * 3600:
+        divisor, unit = 3600, "giờ"
+    else:
+        divisor, unit = 86400, "ngày"
+    return f"{seconds / divisor:.1f} {unit}".replace(".", ",")
 
 
 def newest(values) -> str | None:

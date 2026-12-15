@@ -44,16 +44,16 @@ def test_every_page_renders_offline(mode, page):
 def test_overview_header_and_kpis_snapshot():
     at = app("snapshot")
     body = texts(at)
-    assert "SYNTHETIC" in body and "FinObs" in body
-    assert "Incidents" in body and "SLO compliance" in body and "Not measured" in body
+    assert "Dữ liệu mô phỏng" in body and "FinObs" in body
+    assert "Sự cố" in body and "Tuân thủ SLO" in body and "Chưa đo" in body
 
 
 def test_live_unreachable_shows_error_without_fallback():
     at = app("live", api_url_override=DEAD_URL)
-    assert any("Live API unreachable" in e.value for e in at.error)
+    assert any("Mất kết nối với API" in e.value for e in at.error)
     assert "demo-001" not in texts(at)  # no snapshot data substituted
     at.switch_page("views/incidents.py").run()
-    assert not at.exception and any("DISCONNECTED" in e.value for e in at.error)
+    assert not at.exception and any("Mất kết nối" in e.value for e in at.error)
 
 
 def test_switch_to_snapshot_button_after_failure():
@@ -73,7 +73,7 @@ def test_incident_drill_down_historical():
     at.switch_page("views/incidents.py").run()
     assert not at.exception
     body = texts(at)
-    assert "Incident `INC-25E40E61`" in body and "Linked RCA candidates" in body
+    assert "Sự cố `INC-25E40E61`" in body and "Các nguyên nhân khả dĩ" in body
 
 
 def test_analyze_root_cause_keeps_mode_and_window():
@@ -85,16 +85,16 @@ def test_analyze_root_cause_keeps_mode_and_window():
     assert at.session_state["mode"] == "historical"
     assert at.session_state["tz"] == "Asia/Ho_Chi_Minh"
     assert at.session_state["selected_incident"] == "INC-FFAE0C29"
-    assert "HISTORICAL" in texts(at) and "Root Cause Analysis" in texts(at)
+    assert "Lịch sử" in texts(at) and "Phân tích nguyên nhân" in texts(at)
 
 
 def test_incident_search_filter():
     at = app("historical")
     at.switch_page("views/incidents.py").run()
     at.text_input(key="inc_search").set_value("FFAE0C29").run()
-    assert any("1 of 2 incidents" in c.value for c in at.caption)
+    assert any("1 / 2 sự cố" in c.value for c in at.caption)
     at.text_input(key="inc_search").set_value("no-such-thing").run()
-    assert any("0 of 2 incidents" in c.value for c in at.caption)
+    assert any("0 / 2 sự cố" in c.value for c in at.caption)
 
 
 def test_rca_top_k_limits_candidates():
@@ -105,7 +105,7 @@ def test_rca_top_k_limits_candidates():
     frames = [df.value for df in at.dataframe if "candidate" in df.value.columns]
     assert frames and (frames[0]["rank"] <= 1).all()
     body = texts(at)
-    assert "TEMPLATE" in body and "not probabilities" in body and "NOT RUN" in body
+    assert "DIỄN GIẢI THEO MẪU" in body and "Không thể diễn giải điểm này thành xác suất" in body and "CHƯA CHẠY" in body
 
 
 def test_rca_snapshot_demo_incident():
@@ -124,7 +124,29 @@ def test_experiments_shows_failures():
     at = app("historical")
     at.switch_page("views/experiments.py").run()
     body = texts(at)
-    assert "FAIL" in body and "SIMULATED" in body and "ALG-01" in body
+    assert "Không đạt" in body and "Mô phỏng" in body and "ALG-01" in body
+
+
+ARCHIVE_URL = os.getenv("FINOBS_TEST_ARCHIVE_URL")
+
+
+@pytest.mark.skipif(not ARCHIVE_URL, reason="set FINOBS_TEST_ARCHIVE_URL to probe the demo archive")
+@pytest.mark.parametrize("page", ["overview", "incidents", "data_quality", "slo"])
+def test_historical_monitor_pages(page):
+    from datetime import date, time
+
+    at = app("live", api_url_override=ARCHIVE_URL, window_preset="custom", custom_date=date(2026, 12, 5),
+             custom_time=time(18), custom_hours=1.0, tz="Asia/Ho_Chi_Minh")
+    at.switch_page(f"views/{page}.py").run()
+    assert not at.exception and not at.error
+    assert "Đã kết nối" in texts(at) and "HTTP 503" not in texts(at)
+    if page == "overview":
+        assert "Độ mới toàn kho" in texts(at) and "72,56%" in texts(at)
+    if page == "incidents":
+        assert "2 / 2 sự cố" in texts(at)
+    if page == "slo":
+        assert "Toàn bộ 12 ngày" in texts(at)
+        assert {"317.675", "72,56%", "78,77%"} <= {m.value for m in at.metric}
 
 
 LIVE_URL = os.getenv("FINOBS_TEST_LIVE_URL")
@@ -139,4 +161,4 @@ def test_every_page_renders_live(page):
              custom_time=time(14, 50), custom_hours=2.0)
     at.switch_page(page).run()
     assert not at.exception, at.exception[0].value if at.exception else ""
-    assert not any("Live API unreachable" in e.value for e in at.error)
+    assert not any("Mất kết nối với API" in e.value for e in at.error)

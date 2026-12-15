@@ -3,23 +3,23 @@ from __future__ import annotations
 
 import streamlit as st
 
-BG = "#0f1217"
-PANEL = "#161b22"
+BG = "#0a0e16"
+PANEL = "#111722"
 PANEL_2 = "#1c222b"
-BORDER = "#2a313c"
-TEXT = "#d8dee9"
-MUTED = "#8b949e"
-ACCENT = "#3d8bfd"
+BORDER = "#242c3c"
+TEXT = "#f1f4fb"
+MUTED = "#9caac0"
+ACCENT = "#aca1ff"
 
 SEVERITY_COLORS = {"critical": "#f2495c", "high": "#ff9830", "medium": "#e0b400", "low": "#5794f2",
-                   "info": "#8b949e", None: "#8b949e"}
+                   "info": "#9caac0", None: "#9caac0"}
 SEVERITY_ORDER = ["critical", "high", "medium", "low"]
-STATUS_COLORS = {"ok": "#3fb950", "warn": "#e0b400", "error": "#f2495c", "unknown": "#8b949e", "info": "#5794f2"}
-LABEL_COLORS = {"LIVE": "#3fb950", "HISTORICAL": "#a371f7", "SYNTHETIC": "#39c5cf", "SNAPSHOT": "#39c5cf",
-                "SIMULATED": "#d2a8ff", "STALE": "#e0b400", "DISCONNECTED": "#f2495c", "UNAVAILABLE": "#8b949e"}
+STATUS_COLORS = {"ok": "#39dab0", "warn": "#e0b400", "error": "#f2495c", "unknown": "#9caac0", "info": "#5794f2"}
+LABEL_COLORS = {"LIVE": "#39dab0", "HISTORICAL": "#ac83ff", "SYNTHETIC": "#39c5cf", "SNAPSHOT": "#39c5cf",
+                "SIMULATED": "#d2a8ff", "STALE": "#e0b400", "DISCONNECTED": "#f2495c", "UNAVAILABLE": "#9caac0"}
 # Categorical series colors (sources first: Binance / Coinbase / Kraken / VNStock stay stable everywhere).
-SOURCE_COLORS = {"binance": "#f0b90b", "coinbase": "#3d8bfd", "kraken": "#a371f7", "vnstock": "#3fb950"}
-SERIES = ["#3d8bfd", "#f0b90b", "#a371f7", "#3fb950", "#39c5cf", "#ff9830", "#f2495c", "#8b949e"]
+SOURCE_COLORS = {"binance": "#f8bc28", "coinbase": "#548aff", "kraken": "#ac83ff", "vnstock": "#39dab0"}
+SERIES = ["#548aff", "#f8bc28", "#ac83ff", "#39dab0", "#39c5cf", "#ff9830", "#f2495c", "#9caac0"]
 
 CSS = f"""
 <style>
@@ -49,6 +49,49 @@ CSS = f"""
   .fo-muted {{ color:{MUTED}; }}
   div[data-testid="stMetricValue"] {{ font-size: 1.4rem; }}
   [data-testid="stDataFrame"] {{ border:1px solid {BORDER}; border-radius:6px; }}
+  .stApp, [data-testid="stAppViewContainer"] {{ background:{BG}; color:{TEXT}; }}
+  [data-testid="stSidebar"] {{ background:#0d131d; border-right:1px solid {BORDER}; }}
+  [data-testid="stHeader"] {{ background:transparent; height:2.5rem; }}
+  [data-testid="stToolbarActions"],[data-testid="stDecoration"],#MainMenu,footer {{display:none}}
+  [data-testid="stSidebarNavLink"] {{border-radius:.65rem;padding:.38rem .7rem}}
+  [data-testid="stSidebarNavLink"][aria-current="page"] {{background:#23243d;border-left:3px solid {ACCENT};}}
+  [data-testid="stSidebarNavLink"][aria-current="page"] span {{color:#c4bcff}}
+  a.fo-link {{color:#c1b9ff;text-decoration:none;display:inline-flex;gap:.4rem;align-items:center;
+              font-weight:550;padding:.35rem .55rem;border-radius:8px}}
+  .fo-link:hover {{background:#222a3c}}
+  .fo-nav {{display:flex;gap:6px;flex-wrap:wrap;align-items:center}}
+  .fo-logo {{display:flex;align-items:center;gap:9px}}
+  .fo-logo b {{color:#aca1ff;font-weight:700}}
+  .fo-live {{width:7px;height:7px;background:#39dab0;border-radius:50%}}
+  .fo-header {{padding-top:4px;gap:12px}}
+  .fo-meta {{width:100%;padding:12px 0 4px;gap:10px;line-height:1.6}}
+  .fo-badge {{border-radius:7px;padding:3px 9px;letter-spacing:0;font-size:12px}}
+  .fo-card {{border-radius:14px;padding:14px;min-height:132px}}
+  .fo-card .fo-badge {{font-size:11px;padding:2px 6px;align-self:flex-start}}
+  .fo-card-label {{min-height:32px}}
+  [data-testid="stMainBlockContainer"] {{padding:2rem 3.2% 3rem}}
+  [data-testid="stSidebarNav"] ul {{padding-top:1.2rem}}
+  [data-testid="stSidebarNavLink"] {{padding-block:4px}}
+  [data-testid="stSidebarNav"] {{padding-top:0}}
+  @media(min-width:721px) and (max-width:1190px) {{.fo-card-label .fo-badge {{display:none}}}}
+  .fo-card-label {{text-transform:none;letter-spacing:0;font-size:14px}}
+  [data-testid="stMetric"] {{border:1px solid {BORDER};border-radius:13px;background:{PANEL};padding:12px 16px}}
+  [data-testid="stMetricLabel"] p {{color:{MUTED};font-size:13px}}
+  [data-testid="stDataFrame"], [data-testid="stPlotlyChart"] {{border-radius:13px;overflow:hidden}}
+  [data-testid="stPlotlyChart"] {{background:{PANEL};border:1px solid {BORDER}}}
+  [data-testid="stCaptionContainer"] {{color:{MUTED}}}
+  .fo-provenance {{font-size:12px;color:{MUTED};margin-top:0}}
+  .stApp {{font-family:"Segoe UI",system-ui,sans-serif}}
+  .stApp button {{border-radius:9px}}
+  @media(max-width:720px) {{
+    .fo-sub {{display:none}}
+    .fo-header {{gap:6px;margin-bottom:4px}}
+    .fo-meta {{font-size:12px;gap:6px;padding:0}}
+    .fo-nav {{gap:0;font-size:13px}}
+    a.fo-link {{padding:5px 8px}}
+    .block-container {{padding:3rem 14px 1rem}}
+    .fo-card {{min-height:108px}}
+  }}
 </style>
 """
 

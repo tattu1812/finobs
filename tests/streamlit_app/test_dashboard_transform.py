@@ -38,8 +38,9 @@ def test_display_timezones():
 def test_age_and_humanize():
     now = datetime(2026, 12, 13, 16, tzinfo=UTC)
     assert age_seconds("2026-12-13T15:00:00Z", now) == 3600
-    assert humanize_seconds(45) == "45 s" and humanize_seconds(3600) == "60.0 min"
-    assert humanize_seconds(7200) == "2.0 h" and humanize_seconds(None) == "—"
+    assert humanize_seconds(45) == "45 giây" and humanize_seconds(3600) == "60,0 phút"
+    assert humanize_seconds(7200) == "2,0 giờ" and humanize_seconds(None) == "—"
+    assert humanize_seconds(-150) == "-2,5 phút" and humanize_seconds(216000) == "2,5 ngày"
     assert newest(["2026-12-13T15:00:00Z", "bad", "2026-12-13T16:00:00Z"]) == "2026-12-13T16:00:00Z"
 
 
@@ -54,12 +55,12 @@ def test_resolve_window_presets_and_custom_cap():
     anchor = datetime(2026, 12, 14, 0, 0, tzinfo=UTC)
     default = TimeWindow(anchor - timedelta(hours=1), anchor)
     w, label = resolve_window("6h", anchor, default, None, None)
-    assert w.end == anchor and w.start == anchor - timedelta(hours=6) and label == "Last 6 hours"
+    assert w.end == anchor and w.start == anchor - timedelta(hours=6) and label == "6 giờ qua"
     w, _ = resolve_window("custom", anchor, default, datetime(2026, 12, 13, 21, 50,
                                                                   tzinfo=timezone(timedelta(hours=7))), 99)
     assert w.start == datetime(2026, 12, 13, 14, 50, tzinfo=UTC) and w.minutes == 24 * 60  # capped at 24 h
     w, label = resolve_window("mode", anchor, default, None, None)
-    assert w == default and label == "Mode default"
+    assert w == default and label == "Mặc định"
 
 
 # ------------------------------------------------------------------ frames
@@ -165,13 +166,14 @@ def test_explanation_uses_only_present_fields():
                                  m.Candidate(candidate_node="finobs:raw.coinbase.trade", rank=1, score=0.05,
                                              evidence=["baro rank=1"])])
     text = " ".join(explain(inc, [("finobs:raw.binance.trade", "finobs:bronze.trades_raw")]))
-    assert "trade_id_gap_missing_1m" in text and "raw.binance.trade" in text
-    assert "tied with raw.coinbase.trade" in text and "not probabilities" in text
-    assert "baseline" not in text  # not provided -> not mentioned
+    assert "ID giao dịch thiếu mỗi phút" in text and "raw.binance.trade" in text
+    assert "Cùng nguồn Binance" in text and "BTC-USDT" in text
+    assert "Đồng hạng với raw.coinbase.trade" in text and "Không thể diễn giải điểm này thành xác suất" in text
+    assert "mốc so sánh" not in text  # not provided -> not mentioned
     assert "bronze.trades_raw" in text
 
 
 def test_explanation_without_candidates():
     inc = m.Incident(id="x", detected_at="2026-12-13T15:00:00Z", detector="cross_source_c1", alert_evidence={},
                      candidates=[])
-    assert any("no candidate" in line for line in explain(inc))
+    assert any("Chưa có ứng viên" in line for line in explain(inc))

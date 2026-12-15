@@ -24,6 +24,33 @@ def provider(routes, **kw):
     return ApiProvider("live:test", "live", "", DirectFetcher(client), base_url="http://api.test", **kw), rec
 
 
+def test_archive_quality_uses_weighted_minutes_not_mean_of_percentages():
+    p, _ = provider({"/health": {"mode": "historical", "status": "ok"},
+                     "/history/quality": {"snapshot_id": "1", "age_limit": 30, "min_trades": 1, "days": [
+                         dict(day="2026-12-05", source="coinbase", minutes=2, active=1, fresh=0),
+                         dict(day="2026-12-05", source="binance", minutes=8, active=8, fresh=8)]}})
+    result = p.archive_quality()
+    assert result.ok and result.data.day_count == 1
+    assert result.data.share("fresh") == 0.8 and result.data.share("active") == 0.9
+
+
+def test_archive_incident_queries_and_layer_summary_share_window():
+    p, recorder = provider({"/health": {"status": "ok", "mode": "historical"}, "/incidents": [],
+                            "/incidents/INC-123": {"id": "INC-123", "detected_at": "2026-12-05T11:00:00Z",
+                                                  "detector": "rule_threshold"},
+                            "/layers/stats": page([], mode="historical", backend="duckdb")})
+    start = datetime(2026, 12, 5, 11, tzinfo=timezone.utc)
+    p.archive_window = TimeWindow(start, start + timedelta(hours=1))
+    assert p.incidents().ok and p.incident("INC-123").ok and p.layer_stats(p.archive_window).ok
+    assert p.pipeline_health().label == DataLabel.UNAVAILABLE
+    calls = {r.url.path: dict(r.url.params) for r in recorder.calls}
+    for path in ("/incidents", "/incidents/INC-123", "/layers/stats"):
+        assert calls[path]["start"] == "2026-12-05T11:00:00Z"
+        assert calls[path]["end"] == "2026-12-05T12:00:00Z"
+    assert calls["/layers/stats"]["rollup"] == "true"
+    assert "/pipeline/health" not in calls
+
+
 def metric(ts, value="1.0", status="ok"):
     return {"observed_at": ts, "metric_name": "trade_count_1m",
             "dimensions": {"source": "binance", "symbol_canonical": "BTC-USDT"}, "value": value, "status": status,
@@ -65,7 +92,7 @@ def test_stale_when_newest_record_is_old_and_window_is_now():
     old = (NOW - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
     p, _ = provider({"/health": LIVE_HEALTH, "/metrics": page([metric(old)])}, stale_after_s=900)
     result = p.metrics(TimeWindow(NOW - timedelta(hours=3), NOW + timedelta(minutes=1)))
-    assert result.label == DataLabel.STALE and "old" in result.note
+    assert result.label == DataLabel.STALE and "cách đây" in result.note
 
 
 def test_not_stale_for_a_past_window():

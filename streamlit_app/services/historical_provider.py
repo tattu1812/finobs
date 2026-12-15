@@ -27,9 +27,8 @@ RCA_TOP_K = 5  # LiveRca(top_k=5) stored at most 5 candidates per method
 
 class HistoricalProvider:
     key = "historical:e2e-2"
-    name = "Historical (verified evidence)"
-    description = ("Evidence recorded by the E2E-2 run on the isolated finobs-it stack (synthetic input, real "
-                   "pipeline) plus stored pilot reports served by the API.")
+    name = "Báo cáo kiểm thử đã xác minh"
+    description = ("Dữ liệu mô phỏng chạy qua hệ thống kiểm thử riêng, kèm báo cáo thí điểm từ API.")
 
     def __init__(self, reports_api: ApiProvider | None, evidence_dir: Path = evidence.DEFAULT_DIR):
         self.reports_api = reports_api
@@ -42,15 +41,15 @@ class HistoricalProvider:
                       backend="evidence", note=note)
 
     def _missing(self, origin: str, exc: Exception) -> Result:
-        return unavailable(origin, f"Evidence file missing: {exc}")
+        return unavailable(origin, f"Thiếu tệp kiểm chứng {exc}")
 
     def capabilities(self) -> dict[str, str | None]:
-        no_series = "E2E-2 evidence keeps metric counts by status, not metric time series."
-        reports = None if self.reports_api else "No API configured for stored reports."
+        no_series = "Đợt kiểm thử chỉ lưu số phép đo theo trạng thái."
+        reports = None if self.reports_api else "Chưa kết nối API báo cáo."
         return {"incidents": None, "rca": None, "trust": None, "slo": None, "alerts": None,
-                "metrics": no_series, "layer_stats": "Use the reconciliation tables on the Pipeline page.",
-                "ohlcv": "No OHLCV series was exported with the E2E evidence.",
-                "pipeline_health": "Container status of the run is shown on the Pipeline page.",
+                "metrics": no_series, "layer_stats": "Xem bảng đối soát ở trang Luồng dữ liệu.",
+                "ohlcv": "Đợt kiểm thử này chưa lưu nến giá.",
+                "pipeline_health": "Xem trạng thái các dịch vụ ở trang Luồng dữ liệu.",
                 "pilots": reports, "historical": reports}
 
     def default_window(self) -> TimeWindow:
@@ -89,7 +88,7 @@ class HistoricalProvider:
             if row["id"] == incident_id:
                 inc = m.Incident.model_validate(row)
                 inc = inc.model_copy(update={"candidates": [c for c in inc.candidates if c.rank <= k]})
-                note = (f"The run stored the top {RCA_TOP_K} candidates per method; k > {RCA_TOP_K} cannot add more."
+                note = (f"Mỗi phương pháp đã lưu top {RCA_TOP_K} ứng viên, tăng k sẽ không bổ sung kết quả."
                         if k > RCA_TOP_K else None)
                 return self._result(inc, ORIGIN_RCA, note)
         return Result(data=None, label=DataLabel.HISTORICAL, origin=ORIGIN_RCA,
@@ -108,7 +107,7 @@ class HistoricalProvider:
                 for r in yaml.safe_load(path.read_text(encoding="utf-8"))["slos"]]
         return Result(data=rows, label=DataLabel.HISTORICAL, origin="observability/slo/slos.yaml (configuration)",
                       mode="historical", backend="config",
-                      note="Same file the API serves at /slo; configuration only.")
+                      note="Mục tiêu lấy từ tệp cấu hình của API.")
 
     def alerts(self, window: TimeWindow, *, detector=None, source=None, symbol=None, severity=None,
                status=None) -> Result:
@@ -117,7 +116,7 @@ class HistoricalProvider:
         except evidence.EvidenceMissing as exc:
             return self._missing(ORIGIN_RCA, exc)
         if status:
-            return self._result([], ORIGIN_RCA, "Alert status was not recorded in the E2E-2 evidence.")
+            return self._result([], ORIGIN_RCA, "Đợt kiểm thử chưa lưu trạng thái cảnh báo.")
         out = []
         for a in rows:
             ts = parse_ts(a["ts"])
@@ -144,7 +143,7 @@ class HistoricalProvider:
     # ------------------------------------------------------------------ stored reports via API
     def _reports(self, method: str, origin: str, window, **filters) -> Result:
         if self.reports_api is None:
-            return unavailable(origin, "No API configured for stored reports.")
+            return unavailable(origin, "Chưa kết nối API báo cáo.")
         return getattr(self.reports_api, method)(window, **filters)
 
     def pilots(self, window: TimeWindow | None = None, **filters) -> Result:

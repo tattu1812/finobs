@@ -4,22 +4,22 @@ from __future__ import annotations
 import streamlit as st
 
 PAGES = {
-    "overview": ("views/overview.py", "Overview", ":material/dashboard:"),
-    "pipeline": ("views/pipeline.py", "Pipeline", ":material/account_tree:"),
-    "data_quality": ("views/data_quality.py", "Data Quality", ":material/fact_check:"),
-    "incidents": ("views/incidents.py", "Incident Explorer", ":material/notifications_active:"),
-    "root_cause": ("views/root_cause.py", "Root Cause Analysis", ":material/troubleshoot:"),
-    "source_trust": ("views/source_trust.py", "Source Trust", ":material/verified_user:"),
-    "market_data": ("views/market_data.py", "Market Data", ":material/candlestick_chart:"),
-    "slo": ("views/slo.py", "SLO & Reliability", ":material/speed:"),
-    "experiments": ("views/experiments.py", "Experiments & Validation", ":material/science:"),
-    "system_health": ("views/system_health.py", "System & Settings", ":material/settings:"),
+    "overview": ("views/overview.py", "Tổng quan", ":material/dashboard:"),
+    "pipeline": ("views/pipeline.py", "Luồng dữ liệu", ":material/account_tree:"),
+    "data_quality": ("views/data_quality.py", "Chất lượng dữ liệu", ":material/fact_check:"),
+    "incidents": ("views/incidents.py", "Tra cứu sự cố", ":material/notifications_active:"),
+    "root_cause": ("views/root_cause.py", "Phân tích nguyên nhân", ":material/troubleshoot:"),
+    "source_trust": ("views/source_trust.py", "Độ tin cậy của nguồn", ":material/verified_user:"),
+    "market_data": ("views/market_data.py", "Giá thị trường", ":material/candlestick_chart:"),
+    "slo": ("views/slo.py", "Mục tiêu dịch vụ", ":material/speed:"),
+    "experiments": ("views/experiments.py", "Thực nghiệm", ":material/science:"),
+    "system_health": ("views/system_health.py", "Trạng thái hệ thống", ":material/settings:"),
 }
 SECTIONS = {
-    "Monitor": ["overview", "pipeline", "data_quality"],
-    "Investigate": ["incidents", "root_cause", "source_trust", "market_data"],
-    "Reliability": ["slo", "experiments"],
-    "System": ["system_health"],
+    "Giám sát": ["overview", "pipeline", "data_quality"],
+    "Điều tra": ["incidents", "root_cause", "source_trust", "market_data"],
+    "Độ tin cậy": ["slo", "experiments"],
+    "Hệ thống": ["system_health"],
 }
 
 

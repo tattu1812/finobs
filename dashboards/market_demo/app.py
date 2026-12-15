@@ -45,7 +45,19 @@ def refresh():
 
 def check_services():
     checker = runpy.run_path(str(HERE / "services.py"))
-    st.session_state["checked_services"] = checker["check"]()
+    result = checker["check"]()
+    try:
+        feed = read("demo/live")
+        ready = feed["state"] == "running"
+        sources = (feed.get("publication") or {}).get("sources", {})
+        receiving = sum(s["status"] == "live" for s in sources.values())
+        closed = sum(s["status"] == "closed" for s in sources.values())
+        note = (f"{receiving}/4 nguồn có giao dịch mới · {closed} ngoài phiên" if ready
+                else "Phiên thu chưa hoạt động hoặc đã kết thúc")
+    except (OSError, KeyError, TypeError, ValueError):
+        ready, note = False, "Chưa kết nối được API thị trường"
+    result["items"].append(dict(name="Bộ thu trực tiếp", url=API + "/demo/live", ok=ready, note=note))
+    st.session_state["checked_services"] = result
 
 
 EVIDENCE = HERE.parents[1] / "docs/integration/real-data/evidence"
@@ -173,14 +185,16 @@ def render():
         return
     study = st.query_params.get("view")
     view = component((HERE / "market.css").read_text(encoding="utf-8") + "\n" +
-                     (HERE / "research.css").read_text(encoding="utf-8"),
+                     (HERE / "research.css").read_text(encoding="utf-8") + "\n" +
+                     (HERE / "live.css").read_text(encoding="utf-8"),
                      (HERE / "market.js").read_text(encoding="utf-8") + "\n" +
                      (HERE / "investigation.js").read_text(encoding="utf-8") + "\n" +
-                     (HERE / "research.js").read_text(encoding="utf-8"))
+                     (HERE / "research.js").read_text(encoding="utf-8") + "\n" +
+                     (HERE / "live.js").read_text(encoding="utf-8"))
     view(key=KEY, data=dict(overview=overview, candles=candles, api=API,
                             totals=summary["totals"], snapshot=summary["snapshot_id"], pilot=pilot,
                             ai=ai_catalog(), ai_result=st.session_state.get("ai_result"),
-                            open_ai=study == "ai", open_study=study if study in STUDIES else None,
+                            open_live=study == "live", open_ai=study == "ai", open_study=study if study in STUDIES else None,
                             research=research_reports(summary["snapshot_id"]),
                             health=st.session_state.get("checked_services"), revision=st.session_state.get("revision", 0)),
          on_choice_change=lambda: None, on_refresh_change=refresh, on_check_change=check_services,

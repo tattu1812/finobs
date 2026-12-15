@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
     [string]$DashboardRoot = "D:\ki1\Big Data\finobs\.claude\worktrees\finobs-streamlit-dashboard-295232",
-    [switch]$MarketsOnly
+    [switch]$MarketsOnly,
+    [switch]$Live
 )
 $ErrorActionPreference = "Stop"
 $env:PYTHONUTF8 = "1"
@@ -59,6 +60,7 @@ function Start-DemoUI([int]$ApiPort, [int]$WebPort, [switch]$Batch) {
     Write-Output "http://127.0.0.1:$WebPort/  $($overview.backend)  $($overview.items.Count) instruments"
 }
 
+if ($Live) { & "$PSScriptRoot\start-live.ps1" }
 Start-DemoUI 18091 8501
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { throw "Docker CLI is missing" }
 $dockerReady = docker info --format '{{.ServerVersion}}' 2>&1

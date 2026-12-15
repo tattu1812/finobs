@@ -81,11 +81,12 @@ def _handle(raw, writer: RawWriter) -> None:
         )
 
 
-async def run(symbols, writer: RawWriter, ops: OpsLog, stop: asyncio.Event) -> None:
+async def run(symbols, writer: RawWriter, ops: OpsLog, stop: asyncio.Event, *,
+              snapshot: bool = False) -> None:
     subscribe = json.dumps({
         "method": "subscribe",
-        # snapshot=False: không xin lịch sử khi subscribe; bản ghi nào có type=snapshot vẫn được đánh dấu
-        "params": {"channel": "trade", "symbol": list(symbols), "snapshot": False},
+        # Chỉ phiên bảng giá yêu cầu snapshot, producer Kafka vẫn mặc định không lấy lịch sử.
+        "params": {"channel": "trade", "symbol": list(symbols), "snapshot": snapshot},
     })
     backoff = 1.0
 

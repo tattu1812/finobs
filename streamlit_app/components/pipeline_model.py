@@ -15,25 +15,25 @@ from streamlit_app.components.theme import BORDER, MUTED, PANEL_2, STATUS_COLORS
 NODES: dict[str, tuple[str, str]] = {
     "binance": ("Binance WS", "source"),
     "coinbase": ("Coinbase WS", "source"),
-    "kraken_vn": ("Kraken WS · VNStock\n(also supported)", "source"),
-    "producer": ("producer\ncontract gate", "job"),
-    "kafka": ("Kafka\nraw.<source>.trade", "store"),
-    "dlq": ("raw.dlq", "store"),
-    "bronze_job": ("bronze-stream\nSpark", "job"),
+    "kraken_vn": ("Kraken WS · VNStock", "source"),
+    "producer": ("Thu thập dữ liệu\nKiểm tra cấu trúc", "job"),
+    "kafka": ("Kafka\nGiao dịch theo nguồn", "store"),
+    "dlq": ("Dữ liệu lỗi\nraw.dlq", "store"),
+    "bronze_job": ("Ghi Bronze\nSpark", "job"),
     "bronze": ("Bronze\nbronze.trades_raw", "table"),
-    "silver_job": ("silver-gold\nSpark", "job"),
+    "silver_job": ("Xử lý Silver và Gold\nSpark", "job"),
     "silver": ("Silver\nsilver.trades", "table"),
-    "gold": ("Gold\nohlcv_1m · cross_exchange_spread", "table"),
+    "gold": ("Gold\nNến 1 phút · Chênh lệch giá", "table"),
     "iceberg": ("Iceberg REST + MinIO", "store"),
     "trino": ("Trino", "service"),
-    "collector": ("metrics-collector", "job"),
-    "metric_store": ("Metric store\nPostgreSQL", "store"),
-    "detector": ("detector-runner\nrule · z-score · bounds · C1", "job"),
-    "rca": ("RCA (LiveRca)\nlineage · BARO · RCD · hybrid", "job"),
-    "api": ("FastAPI\nread-only", "service"),
+    "collector": ("Thu thập chỉ số", "job"),
+    "metric_store": ("Kho chỉ số\nPostgreSQL", "store"),
+    "detector": ("Phát hiện bất thường\nNgưỡng · Điểm Z · C1", "job"),
+    "rca": ("Phân tích nguyên nhân\nBARO · RCD · Kết hợp", "job"),
+    "api": ("FastAPI\nChỉ đọc", "service"),
     "prometheus": ("Prometheus", "service"),
     "alertmanager": ("Alertmanager", "service"),
-    "airflow": ("Airflow D+1\nreconcile", "job"),
+    "airflow": ("Airflow\nĐối soát D+1", "job"),
 }
 EDGES = [
     ("binance", "producer"), ("coinbase", "producer"), ("kraken_vn", "producer"),
@@ -60,11 +60,11 @@ UP_TARGETS = {("producer", None): "producer", ("spark-streaming", "bronze-stream
               ("airflow", None): "airflow"}
 
 STATE_STYLE = {
-    "up": (STATUS_COLORS["ok"], "UP"),
-    "reachable": (STATUS_COLORS["info"], "QUERY OK"),
-    "down": (STATUS_COLORS["error"], "DOWN"),
-    "error": (STATUS_COLORS["error"], "QUERY FAILED"),
-    "unmeasured": (MUTED, "NOT MEASURED"),
+    "up": (STATUS_COLORS["ok"], "Đang chạy"),
+    "reachable": (STATUS_COLORS["info"], "Truy vấn được"),
+    "down": (STATUS_COLORS["error"], "Mất tín hiệu"),
+    "error": (STATUS_COLORS["error"], "Lỗi truy vấn"),
+    "unmeasured": (MUTED, "Chưa đo"),
 }
 
 
@@ -90,19 +90,19 @@ def measure(gauges: list | None, *, trino_ok: bool | None, metric_store_ok: bool
         if node is None:
             continue
         if g.value is None:
-            states[node] = NodeState("unmeasured", f"{g.job}@{g.instance}: non-finite sample")
+            states[node] = NodeState("unmeasured", f"{g.job}@{g.instance} · Mẫu không có giá trị hữu hạn")
         else:
             up = g.value >= 1
             states[node] = NodeState("up" if up else "down", f"Prometheus up{{job={g.job}, instance={g.instance}}}"
                                      f" = {g.value:g}")
-    for node, ok, what in (("trino", trino_ok, "GET /layers/stats via Trino"),
-                           ("metric_store", metric_store_ok, "GET /metrics via PostgreSQL"),
-                           ("rca", incidents_ok, "GET /incidents (LiveRca in the API)"),
+    for node, ok, what in (("trino", trino_ok, "GET /layers/stats qua Trino"),
+                           ("metric_store", metric_store_ok, "GET /metrics qua PostgreSQL"),
+                           ("rca", incidents_ok, "GET /incidents qua dịch vụ phân tích"),
                            ("api", api_ok, "GET /health")):
         if ok is not None:
             states[node] = NodeState("reachable" if ok else "error", what)
     if trino_ok:
-        states["iceberg"] = NodeState("reachable", "Iceberg tables answered through Trino")
+        states["iceberg"] = NodeState("reachable", "Trino đã đọc được các bảng Iceberg")
     return states
 
 
@@ -142,12 +142,12 @@ def lineage_dot(edges: list[tuple[str, str]], candidates: dict[str, int], impact
         tags = []
         color, width = BORDER, 1.3
         if n in candidates:
-            tags.append(f"candidate #{candidates[n]}")
+            tags.append(f"Ứng viên hạng {candidates[n]}")
             color, width = ("#f2495c", 2.8) if candidates[n] == 1 else ("#ff9830", 2.0)
         if n in affected:
-            tags.append("alerting asset")
+            tags.append("Tài sản có cảnh báo")
         if n in impacted:
-            tags.append("impacted downstream")
+            tags.append("Có thể bị ảnh hưởng")
             if n not in candidates:
                 color = "#e0b400"
         label = node_label(n) + (f"\\n[{', '.join(tags)}]" if tags else "")

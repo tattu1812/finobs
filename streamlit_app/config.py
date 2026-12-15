@@ -10,7 +10,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 APP_NAME = "FinObs"
-APP_SUBTITLE = "Financial Data Observability Platform"
+APP_SUBTITLE = "Giám sát dữ liệu tài chính"
 
 MODES = ("snapshot", "live", "historical")
 TIMEZONES = ("UTC", "Asia/Ho_Chi_Minh")

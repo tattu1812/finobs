@@ -49,6 +49,28 @@ class Trust(_Model):
     trust_score: float = Field(ge=0, le=1)
 
 
+class QualityDay(_Model):
+    day: str
+    source: str
+    minutes: int = Field(gt=0)
+    fresh: int = Field(ge=0)
+    active: int = Field(ge=0)
+
+
+class ArchiveQuality(_Model):
+    snapshot_id: str
+    age_limit: float
+    min_trades: int
+    days: list[QualityDay]
+
+    @property
+    def day_count(self) -> int:
+        return len({r.day for r in self.days})
+
+    def share(self, field: str) -> float:
+        return sum(getattr(r, field) for r in self.days) / sum(r.minutes for r in self.days)
+
+
 class Slo(_Model):
     name: str
     target: float
