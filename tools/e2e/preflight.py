@@ -26,7 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ENV_IT = ROOT / ".env.it"
 ENV_IT_EXAMPLE = ROOT / ".env.it.example"
-REAL_DATA_DIRS = [p for p in os.environ.get("FINOBS_REAL_DATA_DIR", r"A:\finobs-data").split(os.pathsep) if p]
+# Mặc định là một đường dẫn Windows: không tách theo os.pathsep (trên Linux là ":", sẽ cắt "A:\...").
+REAL_DATA_DIRS = ([p for p in os.environ["FINOBS_REAL_DATA_DIR"].split(os.pathsep) if p]
+                  if os.environ.get("FINOBS_REAL_DATA_DIR") else [r"A:\finobs-data"])
 REQUIRED_IMAGES = ["finobs-spark:local", "finobs-app:local", "finobs-trino:local", "finobs-prometheus:local",
                    "finobs-alertmanager:local", "apache/kafka:3.9.1",
                    "dappros/minio:RELEASE.2025-09-07T16-13-09Z", "tabulario/iceberg-rest:1.6.0",
