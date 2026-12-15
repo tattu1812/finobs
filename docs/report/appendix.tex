@@ -1,0 +1,22 @@
+% Phụ lục: kết quả từng kịch bản FinObs-Bench.
+% Dữ liệu bảng sinh bởi paper_figures.py vào annex-vi.tex; tệp này chỉ định nghĩa cách trình bày.
+\newcommand{\atlas}[5]{%
+  \par\bigskip
+  \subsection{#2. #3}
+  #4\par\medskip
+  {\centering\includegraphics[width=.9\linewidth]{plots/#5.pdf}\par}
+  \smallskip
+  \begingroup\scriptsize\setlength{\tabcolsep}{2pt}\noindent
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllrrrrr@{}}\toprule
+  ID & Tập & Sàn & Mã & Bản ghi & Cảnh báo & Khớp & Phút giả & Trễ (s)\\\midrule}
+\def\endatlas#1{%
+  \bottomrule\end{tabular*}\par\endgroup
+  \smallskip\noindent{\small #1}\par}
+
+\appendices
+\section{Kết quả từng kịch bản FinObs-Bench}\label{app:atlas}
+Phụ lục này liệt kê toàn bộ 132 kịch bản của FinObs-Bench, chia theo 11 họ lỗi và nhóm đối chứng. Mỗi họ có một đoạn mô tả hiện tượng, một hình so sánh tổng số cảnh báo với số phút có báo giả theo từng ca, và một bảng chi tiết. Đường nét đứt trong hình tách phần hiệu chỉnh với phần đánh giá.
+
+Các cột trong bảng gồm: \emph{Bản ghi} là số bản ghi bị can thiệp, \emph{Cảnh báo} là tổng số cảnh báo trong cửa sổ, \emph{Khớp} là số cảnh báo trùng nguồn và khoảng lỗi, \emph{Phút giả} là số phút theo nguồn có cảnh báo ngoài khoảng lỗi và \emph{Trễ} là thời gian từ lúc bắt đầu lỗi đến cảnh báo khớp đầu tiên. Dấu ``---'' nghĩa là không phát hiện hoặc không áp dụng. Bộ kịch bản không có họ FT11 (tác vụ xử lý thất bại) nên mục thứ 11 là FT12. Các số liệu được sinh tự động từ tệp kết quả lưu trong kho mã \cite{repo}.
+
+\input{annex-vi}

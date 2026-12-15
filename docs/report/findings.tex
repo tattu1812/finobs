@@ -1,0 +1,92 @@
+\section{C2. Đối soát giao dịch với tệp ngày}
+\subsection{Nguồn tham chiếu và thuật toán}
+Nhóm chọn BTCUSDT giao ngay trên Binance, từ 27/11 đến hết 06/12/2026 UTC. Hai ngày biên của kho bị loại vì chỉ có một phần dữ liệu. Với mỗi ngày, nhóm lấy tệp giao dịch và tệp kiểm tra do sàn phát hành \cite{binance}. Nhóm xác minh SHA-256 của tệp nén trước khi đọc. Kiểm tra này xác nhận bản tải xuống đúng với bản công bố. Việc so khớp từng giao dịch mới cho biết bộ thu nhận được bao nhiêu dữ liệu.
+
+Phía hệ thống dùng Bronze, giữ cả 9\,782 giao dịch bị đánh dấu trễ để tránh quy lỗi của quy tắc lọc cho bộ thu. Đầu vào được nhóm theo ngày sự kiện. Mỗi phía cung cấp dãy ID đã sắp xếp. Quá trình đọc dừng nếu thiếu trường bắt buộc, ID lặp, ID giảm trong ngày hoặc thời gian vượt biên. Nhóm đổi dấu thời gian chính thức từ micro giây về mili giây. Giá và khối lượng phải khớp tới tám chữ số thập phân. Sai khác thời gian cho phép tối đa 1\,000 mili giây.
+
+Gọi $O$ là dãy giao dịch chính thức và $B$ là dãy đã thu. Khi hai ID bằng nhau, thuật toán so giá trị và tiến cả hai con trỏ. Nếu ID trong $O$ nhỏ hơn, thuật toán tăng bộ đếm thiếu và chỉ tiến phía $O$. Nếu ID trong $B$ nhỏ hơn, thuật toán ghi nhận ID thừa và tiến phía $B$. Sau khi một dãy kết thúc, các phần tử còn lại được tính cho phía tương ứng. Chi phí ghép sau sắp xếp là $O(|O|+|B|)$ với bộ nhớ phụ thuộc kích thước khối đọc.
+
+Với $M_d$ giao dịch khớp hoàn toàn và $O_d$ giao dịch công bố ngày $d$, tỷ lệ tổng hợp là
+\begin{equation}
+C=\frac{\sum_d M_d}{\sum_d O_d}.
+\end{equation}
+Công thức này gán trọng số lớn hơn cho ngày nhiều giao dịch. Trung bình cộng tỷ lệ từng ngày sẽ trả lời câu hỏi khác về một ngày điển hình.
+
+\begin{table}[!t]\centering\caption{Đối soát BTCUSDT theo ngày UTC năm 2026}\label{tab:daily}
+\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Ngày & Công bố & Khớp & Thiếu & Tỷ lệ\\\midrule
+27/11&5\,007\,203&4\,599\,941&407\,262&91,87\%\\
+28/11&2\,430\,800&2\,430\,800&0&100\%\\
+29/11&3\,860\,454&3\,860\,321&133&99,9966\%\\
+30/11&5\,222\,427&5\,222\,427&0&100\%\\
+01/12&5\,059\,112&5\,058\,833&279&99,9945\%\\
+02/12&4\,673\,960&4\,522\,548&151\,412&96,76\%\\
+03/12&14\,813\,248&5\,826\,068&8\,987\,180&39,33\%\\
+04/12&14\,141\,335&7\,118\,743&7\,022\,592&50,34\%\\
+05/12&11\,739\,772&4\,798\,512&6\,941\,260&40,87\%\\
+06/12&4\,924\,269&4\,390\,911&533\,358&89,17\%\\\midrule
+Tổng&71\,872\,580&47\,829\,104&24\,043\,476&66,55\%\\\bottomrule
+\end{tabular*}\end{table}
+\plot{loss}{Phần khớp và phần thiếu theo ngày. Ba ngày 03--05/12 chiếm 95,46\% số ID thiếu trong mười ngày.}
+\subsection{Kết quả theo ngày và giờ}
+Trong 71\,872\,580 giao dịch tham chiếu, 47\,829\,104 giao dịch khớp và 24\,043\,476 ID thiếu. Không có ID thừa hoặc ID trùng khóa nhưng sai giá trị ngoài dung sai. Chỉ hai ngày 28/11 và 30/11 khớp toàn bộ. Có 151/240 giờ bằng số giao dịch. Số lượng bằng nhau theo giờ chưa chứng minh tập ID của giờ giống nhau vì hai bên nhóm theo dấu thời gian riêng.
+
+Ba ngày nhiều giao dịch 03--05/12 có tổng cộng 22\,951\,032 ID thiếu. Đây là vị trí nên ưu tiên khi điều tra nhật ký kết nối và tải của bộ thu. Số liệu hiện có chưa xác định mất mát do giới hạn tốc độ, kết nối gián đoạn hay một công đoạn khác. Gán nguyên nhân chỉ từ tương quan giữa tải và số thiếu sẽ vượt quá bằng chứng.
+
+\subsection{Một giờ có giao dịch nhưng vẫn thiếu dữ liệu}
+Xét khoảng nửa mở $[11{:}00,12{:}00)$ UTC ngày 05/12. Phía Binance công bố 673\,840 giao dịch. Gói phát lại qua Kafka có 281\,023 giao dịch Binance theo giờ nhận. Trong gói này, 1\,311 giao dịch thuộc phút 10:59 theo giờ sự kiện. Thêm 4\,477 giao dịch khớp trong giờ nhưng tới từ 12:00 trở đi. Cân bằng hai biên cho kết quả
+\begin{equation}
+281\,023-1\,311+4\,477=284\,189.
+\end{equation}
+Con số này đúng bằng số giao dịch khớp của C2 theo giờ sự kiện. Chênh lệch so với công bố là 389\,651 ID. Tám phút trống bắt đầu ở phút 03, 07, 13, 17, 37, 41, 49 và 50. Tệp chính thức ghi nhận 107\,818 giao dịch trong tám phút này. Còn 281\,833 giao dịch bị thiếu nằm ở các phút vẫn có bản tin. Bộ giám sát chỉ đếm phút trống sẽ bỏ qua $281\,833/389\,651=72{,}33\%$ số thiếu trong giờ đó.
+
+Trên mười ngày, Bronze có giao dịch trong 13\,644/14\,400 phút, tương đương 94,75\%. So với tỷ lệ giao dịch khớp 66,55\%, độ phủ theo phút cho ấn tượng cao hơn nhiều về mức đầy đủ. Nhóm đề xuất dùng tín hiệu đứt quãng ID để cảnh báo sớm, sau đó sử dụng tệp ngày để xác định phạm vi cần phục hồi. Phép đo hồi cứu chưa xác nhận thời gian phát hiện dưới một phút hoặc khả năng chạy đúng lịch ngày kế tiếp. Không giao dịch nào được tự động bổ sung vào kho.
+
+\section{C3. Xếp hạng nguồn gây bất thường}
+\subsection{Tạo ca và kiểm soát thông tin}
+Nhóm dùng gói BTC 504\,754 bản ghi của hai nguồn trong giờ đã phân tích ở C2. Lượt kiểm tra ban đầu tạo 5\,766 dòng chỉ số cho các biến thể, phát hiện 10/12 ca. Cả hai ca bỏ sót thuộc lỗi đồng hồ. Nhóm chọn bốn họ lỗi trước khi gọi mô hình, áp dụng riêng cho Binance và Coinbase với hạt giống 37. Tám ca này dùng lại cùng một giờ giao dịch.
+
+\begin{table}[!t]\centering\caption{Can thiệp và tín hiệu mới cần có trong C3}\label{tab:inject}
+\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lp{.38\linewidth}p{.37\linewidth}@{}}\toprule
+Mã & Can thiệp & Tín hiệu khớp\\\midrule
+FT02 & Bỏ ngẫu nhiên khoảng 50\% bản tin & Có khoảng hở ID.\\
+FT03 & Lặp ngẫu nhiên khoảng 50\% bản tin & Trên năm bản trùng trong một phút.\\
+FT06 & Dịch giờ nhận sớm 3 giây & Phân vị 95 độ trễ vượt biên lịch sử.\\
+FT10 & Tăng giá 2,5\% & Lệch giá đóng cửa và đúng nguồn.\\\bottomrule
+\end{tabular}\end{table}
+
+Can thiệp diễn ra từ 11:45 đến trước 11:50 theo thời gian nhận gốc. Thuật toán dùng 15 phút nền và năm phút phân tích theo thời gian sự kiện. Phút đầu được chấm kết thúc lúc 11:46. Do hai đồng hồ khác nhau, bảy biến thể có từ một đến bốn giá trị nền khác đối chứng. Nhóm giữ các ca này và lưu số lượng thay đổi. Các phương pháp biết trước cửa sổ cần điều tra. Chúng không được cung cấp nhãn nguồn đúng.
+
+\subsection{Năm cách xếp hạng}
+Heuristic dùng đồ thị phụ thuộc tĩnh và thời điểm cảnh báo trên từng tài sản. BARO và RCD giản lược dùng chuỗi chỉ số theo phút. Hybrid kết hợp các thứ hạng. Tác tử gọi mô hình \texttt{openai/gpt-oss-120b} qua Groq. Công cụ chỉ đọc trả về thống kê theo nguồn gồm trung vị và cực đại nền, cực tiểu, trung vị, cực đại và số cảnh báo trong khoảng phân tích.
+
+Câu lệnh phiên bản \texttt{C3-aggregate-v1} yêu cầu chọn một nguồn và dẫn giá trị sau mốc chia. Trình kiểm tra so bằng chứng với dữ liệu công cụ đã trả. Tác tử không nhận giao dịch thô, ID kịch bản, loại lỗi được tiêm hoặc dự đoán của bốn thuật toán khác. Một con số trích đúng chỉ xác nhận nguồn gốc con số. Việc diễn giải nó có thể sai.
+
+\subsection{Ba mẫu số khi chấm}
+Gọi $h_i$ là điểm đúng ở hạng nhất, chia đều nếu có đồng hạng. Đặt $d_i=1$ nếu bộ phát hiện sinh tín hiệu mới đúng điều kiện và bằng 0 nếu bỏ sót. Với $n$ ca, nhóm tính
+\begin{align}
+A_1 &= n^{-1}\sum_i h_i,\\
+A_{1|D} &= \frac{\sum_i d_i h_i}{\sum_i d_i},\qquad
+A_{D,1}= n^{-1}\sum_i d_i h_i.
+\end{align}
+Chỉ số đầu chấm nguồn khi đã biết cửa sổ. Chỉ số thứ hai giới hạn trên ca đã phát hiện. Chỉ số cuối chấm cả hai khâu trên tất cả các ca. Nếu không phát hiện ca nào, chỉ số có điều kiện không xác định.
+
+\begin{table}[!t]\centering\caption{Kết quả C3 ở lượt chính}\label{tab:rank}
+\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Phương pháp & $A_1$ & $A_{1|D}$ & $A_{D,1}$\\\midrule
+Heuristic&7/8&6/6&6/8\\
+BARO giản lược&4/8&3/6&3/8\\
+RCD giản lược&5/8&4/6&4/8\\
+Hybrid&7/8&6/6&6/8\\
+GPT-OSS-120B&5/8&3/6&3/8\\\bottomrule
+\end{tabular*}\end{table}
+\plot{rank}{Xếp đúng nguồn khi biết trước cửa sổ và khi bắt buộc có cả tín hiệu phát hiện đúng. Hai lần xếp đúng FT06 của mô hình không được tính ở cột thứ hai.}
+\subsection{Kết quả và phép thử thứ tự}
+Heuristic và Hybrid xếp đúng 7/8 ca. Tác tử chọn Binance bảy lần, đúng 4/4 khi lỗi ở Binance và 1/4 khi lỗi ở Coinbase. Vì hai nguồn có số ca bằng nhau, chiến lược luôn chọn một sàn được 4/8. Với hai ứng viên, AC@3 bằng một cho cả năm phương pháp nên không giúp phân biệt chúng.
+
+Ở hai ca FT06, mô hình chọn đúng sàn nhưng bộ phát hiện không phát sinh tín hiệu mới đúng loại. Khi bắt buộc cả phát hiện lẫn xếp đúng, tác tử chỉ đạt 3/8. Hai phương pháp đứng đầu đạt 6/8. Kết quả này ủng hộ việc giữ thứ hạng dựa trên đồ thị để người vận hành tham khảo trước khi đọc diễn giải của tác tử.
+
+Tám lượt chính dùng 18\,219 token, có chín trích dẫn khớp. Thời gian trung vị từ lúc tác tử bắt đầu đến lúc kết thúc là 2,91 giây, dao động từ 2,46 đến 3,39 giây. Số đo loại trừ thời gian phát hiện, tạo chỉ số, nghỉ giữa ca và xác minh của người vận hành. Nhóm chưa có đơn giá cấu hình để báo chi phí.
+
+Nhóm đổi thứ tự thống kê trong phản hồi công cụ, giữ tên Binance trước Coinbase trong câu lệnh. Tổng số đúng vẫn là 5/8. Hai dự đoán đổi chỗ ở ca Coinbase, FT02 từ sai sang đúng và FT06 từ đúng sang sai. Điểm kết hợp tăng từ 3/8 lên 4/8. Lượt lặp dùng 19\,669 token và có trung vị 3,47 giây. Đây là tám phép đo lặp trên cùng ca. Cần đảo thứ tự cả trong câu lệnh và lặp nhiều lần để tách ảnh hưởng của vị trí với biến thiên giữa lượt gọi.

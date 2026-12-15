@@ -1,0 +1,115 @@
+\section{Đánh giá bổ sung bằng FinObs-Bench}
+\subsection{Thiết kế và tách dữ liệu}
+Để kiểm tra nhiều dạng lỗi hơn bốn dạng ở C3, nhóm sử dụng kết quả lưu của FinObs-Bench. Đợt này dựa trên khoảng 6,6 triệu giao dịch của ba sàn tiền mã hóa ngày 25/11 từ 14:15 đến hết ngày UTC. Kraken bắt đầu lúc 14:36. Một số cửa sổ đối chứng lấy từ ngày 26/11. Đây là dữ liệu khác với kho 12 ngày đã phân tích.
+
+Mỗi cửa sổ dài 30 phút. Lỗi bắt đầu sau mười phút và kéo dài từ ba đến mười lăm phút, tùy loại. Mười biến thể cho mỗi họ lỗi thay đổi sàn, mã, cường độ hoặc thời điểm. Phụ lục~\ref{app:atlas} liệt kê kết quả của từng kịch bản. Nhóm bổ sung 22 cửa sổ không tiêm lỗi. Bộ phát hiện chỉ nhận chỉ số tính từ bản ghi. Bộ chấm dùng thông tin tiêm lỗi sau khi bộ phát hiện trả kết quả.
+
+Nhóm chia theo thời gian. Các cửa sổ hiệu chỉnh kết thúc trước hoặc đúng 19:30 UTC ngày 25/11. Các cửa sổ đánh giá bắt đầu từ 19:30, cộng với sáu cửa sổ đối chứng ngày 26/11. Một đoạn có thay đổi đồng hồ máy đã được loại cùng khoảng khởi tạo liên quan. Nhóm chốt tham số trên phần hiệu chỉnh trước khi tính điểm trên 58 kịch bản đánh giá.
+
+\begin{table}[!t]\centering\caption{Kết quả trên hai phần FinObs-Bench}\label{tab:bench}
+\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Đại lượng & Hiệu chỉnh & Đánh giá\\\midrule
+Sự cố / đối chứng & 66 / 8 & 44 / 14\\
+Sự cố phát hiện &62/66&43/44\\
+Độ nhạy&93,9\%&97,7\%\\
+Độ chính xác của cảnh báo &93,2\%&91,0\%\\
+Trung vị thời gian phát hiện &60 s&60 s\\
+Phân vị 90 &180 s&120 s\\
+Đối chứng có báo giả &3/8&4/14\\
+Phút báo giả trên giờ kịch bản&0,757&0,931\\\bottomrule
+\end{tabular*}\end{table}
+\plot{delay}{Phân bố thời gian phát hiện trên 44 ca đánh giá. Ca bỏ sót được tách riêng để tránh gán thời gian bằng không.}
+\subsection{Hiệu quả phát hiện}
+Bộ phát hiện tìm thấy 43 trong 44 sự cố ở phần đánh giá. Trung vị trên các ca bắt được là 60 giây. Với nguồn ngừng phát, cả bốn ca đều được tìm thấy nhưng trung vị là 180 giây. Khi không còn bản tin đầu vào, bộ phát hiện phải chờ tuổi giao dịch vượt ngưỡng. Các phép kiểm tra cấu trúc có thể hoạt động ngay khi gặp bản ghi vi phạm.
+
+Trong 14 cửa sổ đối chứng, có bốn cửa sổ phát sinh báo giả. Riêng hai bộ theo dõi số giao dịch bằng điểm chuẩn hóa và so sánh giá C1 đều không báo trên nhóm đối chứng này. Khi cả hai số đếm bằng không, tỷ lệ giảm tương đối không xác định. Đây là lý do nhóm bổ sung so sánh cùng chỉ số giá trên dữ liệu nhiều ngày ở C1.
+
+\begin{table}[!t]\centering\caption{Khả năng phát hiện theo họ lỗi trên phần đánh giá}\label{tab:families}
+\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
+Mã&Hiện tượng&Phát hiện&Trung vị (s)\\\midrule
+FT01&Ngừng phát&4/4&180\\
+FT02&Mất một phần&4/4&60\\
+FT03&Lặp bản tin&4/4&90\\
+FT04&Phát lại lịch sử&4/4&60\\
+FT05&Đến muộn, đảo thứ tự&4/4&60\\
+FT06&Lệch đồng hồ&3/4&60\\
+FT07&Đổi lược đồ&4/4&60\\
+FT08&Sai kiểu hoặc độ chính xác&4/4&60\\
+FT09&Sai đơn vị giá&4/4&60\\
+FT10&Lệch giá liên sàn&4/4&60\\
+FT12&Giá bị khuyết&4/4&60\\\bottomrule
+\end{tabular*}\end{table}
+
+\subsection{Đánh đổi giữa nhiễu và độ nhạy}
+Một thử nghiệm thay đổi chính sách gửi thông báo giữ nguyên các bộ phát hiện. Chính sách gốc phát hiện 43/44 ca và tạo tám thông báo sai trong bảy giờ kịch bản đối chứng. Khi chặn nhóm thông báo so với biên lịch sử, số thông báo sai giảm còn bốn nhưng số phát hiện chỉ còn 37/44, tương đương 84,09\%. Chính sách đó không đạt ngưỡng độ nhạy 90\% đặt ra khi chọn phương án.
+
+Bảy giờ kịch bản là tổng thời lượng các cửa sổ, có thể chồng lấn trên đồng hồ thực. Tám thông báo sai trong bảy giờ tương ứng 27,43 thông báo trên 24 giờ kịch bản nếu ngoại suy tuyến tính. Đếm thông báo khác với đếm số phút theo nguồn có báo giả và cũng khác với số sự cố sau khi gom nhóm. Chỉ nên so các chính sách trên cùng một đơn vị và cùng mức phơi nhiễm.
+
+\subsection{Kết quả xếp hạng trên đợt thu trước}
+Với một nguyên nhân đúng, đặt $H_k(i)=1$ nếu đáp án xuất hiện trong $k$ vị trí đầu và bằng không nếu bỏ sót. Trung bình $H_k$ trên các sự cố cho AC@$k$. Điểm Avg@5 là trung bình của AC@1 đến AC@5. Trên 44 sự cố, phương pháp dựa trên đồ thị đạt AC@1 bằng 81,82\%, AC@3 bằng 97,73\% và Avg@5 bằng 93,18\%. Trên chín ca khó có nhiều ứng viên, phương pháp chỉ đứng đúng đầu ở hai ca.
+
+Khi chỉ có ba nguồn tiềm năng, hạng ba mang ít thông tin. Hơn nữa, bộ chấm cũ chọn khoảng điều tra quanh tín hiệu khớp đầu tiên. Việc chọn này cung cấp thời điểm thuận lợi cho xếp hạng. Dữ liệu lưu chứa kết quả xếp hạng cũ nhưng thiếu chuỗi chỉ số từng nút để chấm đủ năm phương pháp trên đúng 44 ca. Nhóm báo riêng phép so sánh tám ca trong C3. Gộp hai bộ điểm sẽ làm thay đổi cả tập ứng viên lẫn thông tin ban đầu.
+
+\section{Tài nguyên và khả năng mở rộng}
+\subsection{Phát lại dữ liệu ba phút}
+Nhóm phân biệt tốc độ phát bản tin với thời gian tạo đặc trưng và thời gian chạy bộ phát hiện. Thí nghiệm lưu từ đợt trước nhân bản lịch sử mã ở ba quy mô, sử dụng đích thử nghiệm không ghi Kafka. Dữ liệu dày hơn làm tăng số quan sát mà bộ thu chỉ số phải duyệt. Bảng~\ref{tab:scale} ghi lại thời gian thực và đỉnh bộ nhớ do chương trình đo cấp phát ghi nhận.
+
+\begin{table}[!t]\centering\caption{Thử nghiệm ba phút trên các mã nhân bản}\label{tab:scale}
+\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}\toprule
+Mã&Sự kiện&Sự kiện/s&Đặc trưng (s)&Dò lỗi (s)&MB\\\midrule
+10&16\,514&2\,901&3,60&0,01&3,8\\
+100&118\,276&2\,884&22,35&0,07&16,9\\
+500&591\,380&2\,855&118,39&0,34&77,5\\\bottomrule
+\end{tabular*}\end{table}
+\plot{scale}{Thời gian tạo đặc trưng và phát hiện trên cùng 180 giây dữ liệu. Trục tung dùng thang log để thể hiện hai công đoạn.}
+Tại 500 mã, tính đặc trưng chiếm 118,39 giây trên 180 giây đầu vào, tương ứng 65,8\% quỹ thời gian. Bộ phát hiện trên đặc trưng đã có chỉ mất 0,34 giây. Nếu chỉ tăng tốc bộ phát hiện, mức tiết kiệm tối đa trong hai bước này chưa tới nửa giây. Kết quả gợi ý ưu tiên tối ưu bước tính đặc trưng.
+
+Tỷ lệ thời gian này không trực tiếp đo phần trăm CPU. Đỉnh bộ nhớ 77,5 MB cũng chỉ thuộc vùng cấp phát được đo trong quá trình xử lý chỉ số. Chi phí Kafka xác nhận, Spark lập lịch và Iceberg ghi phiên bản chưa được tính. Phép thử lưu trước thay đổi mã phát lại nên cần đo lại với cùng phiên bản khi so sánh các cấu hình mới.
+
+\subsection{Ý nghĩa của phân vùng}
+Một phương án mở rộng là chia theo nguồn và mã để bảo toàn thứ tự cục bộ cho việc đếm ID trùng, sau đó ghép theo phút sự kiện trước khi tính C1. Mã có khối lượng cao như BTC có thể chiếm phần lớn thời gian của một phân vùng. Nếu ghép khi một sàn chưa kết thúc phút, giá gần nhất và giá cuối phút dễ bị so nhầm. Nếu buộc mọi phân vùng phải chờ sàn chậm nhất, hệ thống có thể mất lợi thế phản hồi sớm.
+
+Một thí nghiệm tiếp theo cần cố định cùng bản chụp dữ liệu, cùng hạt giống và quy tắc cho phép đến muộn, sau đó thay đổi số phân vùng. Các đại lượng nên đo đồng thời gồm độ trễ từ Kafka đến Bronze, số ID thiếu theo nguồn, độ lệch tải giữa các phân vùng và độ trễ đưa cảnh báo tới giao diện. Thiếu những số đo này, nhóm chỉ kết luận về hai công đoạn trong Hình~\ref{fig:scale}.
+
+\section{Vận hành nguyên mẫu}
+\begin{figure*}[!t]\centering
+\includegraphics[width=.91\linewidth]{plots/live.png}
+\caption{Bảng giá lúc 10:41 ngày 15/12/2026 theo giờ Việt Nam. Bốn nguồn có bộ đếm lệnh mới và lệnh khởi tạo riêng. Biểu đồ đang chọn BTCUSDT trên Binance.}\label{fig:live}
+\end{figure*}
+\subsection{Kiểm tra giao diện và API}
+Nguyên mẫu có hai chế độ xem. Bảng thị trường hiển thị nến, nguồn, đồng định giá và thời điểm lưu gần nhất. Trang phân tích hiển thị chất lượng, cảnh báo, sự cố, độ tin cậy và kết quả thực nghiệm. Khi người dùng chọn lịch sử, ứng dụng lấy sự cố được dựng lại từ cảnh báo trong kho. Các chỉ số tài nguyên hiện tại không được gán ngược cho một ngày lịch sử.
+
+Trong phiên ngày 15/12/2026, lúc 10:44:34 giờ Việt Nam, API báo 102\,070 giao dịch Binance, 19\,544 giao dịch Coinbase, 2\,877 giao dịch Kraken và 1\,864 giao dịch VNStock. Tổng cộng 126\,355 giao dịch mới ngoài 2\,500 bản ghi khởi tạo. Bốn giây sau, tổng tăng lên 126\,621. Hình~\ref{fig:live} ghi lại một thời điểm sớm hơn trong cùng phiên, do đó các bộ đếm nhỏ hơn.
+
+Phép thử xác nhận dữ liệu thay đổi qua API và giao diện. Việc khớp đầy đủ với sàn cần một tham chiếu độc lập như ở C2. Với cổ phiếu Việt Nam, thời gian nghỉ giữa phiên phải được phân biệt với gián đoạn kết nối. Bộ thu có lịch trong tuần và hai khung giờ giao dịch. Lịch ngày nghỉ đặc biệt vẫn cần được bổ sung khi sử dụng dài hạn.
+
+\subsection{Một quy trình điều tra có thể lặp lại}
+Người xem chọn ngày 05/12 lúc 11 giờ UTC trong bảng C2. Tại đây có thể xác định 389\,651 ID thiếu rồi kiểm tra số thiếu trong tám phút trống. Bước kế tiếp là mở chỉ số độ mới của Binance và Coinbase ở cùng khung giờ, xem nến và các sự cố. Chênh lệch giữa giờ khớp với giờ nhận cần được xử lý trước khi quy lỗi cho một tầng lưu trữ.
+
+Trang điều tra có thể đọc bằng chứng và đưa ra gợi ý. Hệ thống giới hạn tác tử ở các công cụ chỉ đọc. Đối với ca mô phỏng S002 về thay đổi lược đồ, kết luận của phiên bản 1.1 bị từ chối do không có trích dẫn hợp lệ. Phiên bản 1.2 đưa ra ba trích dẫn khớp và xếp đúng nguồn. Hai lượt này chỉ kiểm tra quy trình trên một tình huống mô phỏng. Nhóm không đưa chúng vào tám ca C3.
+
+Để tránh sửa dữ liệu theo một giải thích sai, tác tử không tự ghi bù hoặc thay đổi bảng. Khi dịch vụ mô hình giới hạn tần suất, người vận hành vẫn có thể xem các chỉ số gốc và kết quả lưu. Trước quyết định phục hồi, cần xác nhận lại tệp ngày, phạm vi ID và quy tắc loại trùng.
+
+\section{Thảo luận và giới hạn}
+\subsection{Mỗi đường kiểm tra trả lời một câu hỏi}
+Hai công cụ có thể tính ra cùng nến từ đầu vào thiếu. Phép đối chiếu Spark với DuckDB kiểm tra việc biến đổi dữ liệu. Phép so với tệp Binance kiểm tra độ phủ của nguồn. Phép kiểm tra Kafka xác nhận nội dung gói trên một chặng truyền. Khi đọc riêng từng kết quả, người đánh giá có thể nhầm một lần kiểm tra kỹ thuật thành bằng chứng về độ đầy đủ của hệ thống.
+
+Tương tự, một bảng giá cập nhật nhanh không chứng minh mọi giao dịch đều đến. C2 chỉ ra hai ngày 29/11 và 01/12 có đủ các phút nhưng vẫn lần lượt thiếu 133 và 279 ID. Khi mục đích sử dụng là tính khối lượng hoặc kiểm toán, quyết định nghiệm thu phải dựa trên đối soát bản ghi thay vì chỉ dựa vào sự có mặt của nến.
+
+\subsection{Độ tin cậy của suy luận}
+Bốn thời điểm biến động của C1 không phải bốn ngày độc lập. Nhiều tài sản phản ứng với cùng một tin tức. Hơn nữa, giai đoạn thiếu nhiều giao dịch cũng có thể làm sai lệch giá cuối phút. C1 chỉ quan sát những phút ghép được hai nến, nên các phút mất trọn một nguồn có khả năng bị loại. Một kiểm tra tiếp theo nên phân tầng theo độ phủ giao dịch của C2 trước khi so sánh số cảnh báo C1.
+
+Các cửa sổ tiêm lỗi cho biết đáp án nhưng cách tạo lỗi có thể thiên về một bộ phát hiện cụ thể. Thay đổi giá đúng cùng tỷ lệ ở hai sàn bảo toàn tỷ số giá. Một biến động thực tế có thể diễn ra lệch vài giây hoặc đi kèm thay đổi tỷ giá. Cần có nhãn thị trường được đánh giá độc lập và một quy tắc gom cảnh báo cố định trước khi báo số sự cố giả trên ngày.
+
+C3 chỉ có hai ứng viên, tám ca và một khoảng BTC. Đảo thứ tự dữ liệu làm thay đổi hai lựa chọn dù tổng điểm không đổi. Điều đó cho thấy cần lưu dự đoán từng ca, dấu kiểm tra của câu lệnh và dữ liệu công cụ. Do chưa đo thời gian xử lý của các thuật toán cục bộ trên cùng máy, nhóm không so sánh tốc độ chẩn đoán giữa chúng với thời gian gọi Groq.
+
+\subsection{Tái lập và đóng góp của nhóm}
+Kho mã \cite{repo} lưu báo cáo tổng hợp của ba phép đo, kết quả Spark và bảng kịch bản. Người đọc có thể tái tạo hình từ các tệp này mà không cần khóa mô hình. Tái tạo từ dữ liệu ban đầu cần thêm các tệp Bronze, chỉ mục đã chốt, mười tệp ngày chính thức và chuỗi chỉ số của gói BTC. Gọi lại dịch vụ mô hình có thể cho câu trả lời khác. Bảng~\ref{tab:team} ghi phân công của các thành viên theo năm vai trò của dự án: nền tảng (PL), kỹ thuật dữ liệu (DE), giám sát (OB), tác tử chẩn đoán (AI) và đánh giá (EV).
+
+\input{members}
+
+\section{Kết luận}
+Kết quả có ý nghĩa vận hành trực tiếp nhất là khoảng cách giữa độ phủ phút 94,75\% và độ phủ giao dịch 66,55\% của BTCUSDT trong mười ngày. Khi ưu tiên điều tra, ba ngày 03--05/12 là điểm bắt đầu hợp lý vì tập trung hơn 95\% số ID thiếu. Bộ so sánh liên sàn tăng khả năng phát hiện lỗi giá có kiểm soát, nhưng mức giảm cảnh báo trên giá gốc còn phụ thuộc mạnh vào ngày và cách chọn mẫu. Trong chẩn đoán, phương pháp dựa trên đồ thị đứng đầu cùng Hybrid trên tám ca đã biết cửa sổ.
+
+Với phạm vi 12 ngày hiện có, kết luận vững nhất là khả năng kiểm tra chéo từng công đoạn và truy ngược từ chênh lệch tổng hợp về giao dịch. Những việc cần đo tiếp gồm độ trễ phát hiện khoảng hở ID trên luồng đang chạy, độ bao phủ khi thực hiện đúng lịch D+1 và khả năng xác định nguồn trên các sự cố tự nhiên có nhãn độc lập.
