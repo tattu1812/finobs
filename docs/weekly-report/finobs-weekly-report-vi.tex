@@ -1,0 +1,386 @@
+% FinObs - Báo cáo tiến độ tuần, bản tiếng Việt (Nhóm 2, Đề tài 23)
+% Biên dịch bằng XeLaTeX:  xelatex finobs-weekly-report-vi.tex  (run twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{mathspec}% loads fontspec; Times for text, digits and letters in math
+% Times New Roman; falls back to TeX Gyre Termes (a Times clone) if it is not installed
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}\setmathsfont(Digits,Latin,Greek){Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}\setmathsfont(Digits,Latin,Greek){TeX Gyre Termes}}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.geometric,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17, /pgf/number format/use comma}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\color{black}
+\captionsetup{font=small,labelfont=bf,justification=centering}
+\setlist{itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small FinObs -- Báo cáo tiến độ tuần}
+\rhead{\small Nhóm 2, Đề tài 23}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Báo cáo tiến độ dự án theo tuần}\\[4pt]
+  {\large FinObs: Giám sát dữ liệu nhận biết thị trường cho luồng tài chính lai stream--batch}\\[4pt]
+  Hạ tầng và quản trị dữ liệu lớn trên nền tảng đám mây --- Nhóm 2, Đề tài 23\\[2pt]
+  Kỳ báo cáo: 01/12/2026 -- 08/12/2026 \quad$\cdot$\quad Ngày nộp: 09/12/2026
+\end{center}
+
+\vspace{2pt}
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{lll L}
+\toprule
+\textbf{Thành viên} & \textbf{Vai trò} & \textbf{Mã} & \textbf{Phạm vi chính} \\
+\midrule
+Phạm Thanh Trung (nhóm trưởng) & Kỹ sư dữ liệu & DE & Thu nhận, Bronze/Silver/Gold, đối soát D+1, tích hợp và review \\
+Nguyễn Tất Tú & Nền tảng & PL & Stack Docker Compose, máy thu Azure, replay, khả năng mở rộng \\
+Nguyễn Hải Anh & Giám sát & OB & Collector năm trụ cột, detector liên sàn C1, SLO, dashboard \\
+Nguyễn Quốc Khánh & AI & AI & Gộp sự cố, xếp hạng nguyên nhân (RCA), agent chỉ đọc \\
+Nguyễn Văn Trung & Đánh giá & EV & Bộ tiêm lỗi, FinObs-Bench, chỉ số (MTTD, AC@k) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Kho mã:} \href{https://github.com/tattu1812/finobs}{github.com/tattu1812/finobs} (nhánh \code{main} tại \code{ca70f74}, 08/12/2026).
+Tuần này nhóm khép lại Sprint 8 và 9: năm pull request (\#36--\#40) đã được merge vào \code{main} ngày 08/12;
+PR \#35 và nhánh \code{trungnguyen-s8} vẫn đang mở.
+
+% ------------------------------------------------------------------
+\section{Công việc đã hoàn thành tuần qua}
+
+Hình~\ref{fig:arch} trình bày hệ thống hiện tại. Thành phần có viền đôi được thêm mới hoặc mở rộng trong tuần;
+kiểu nét viền của mỗi ô thể hiện trạng thái nghiệm thu theo ma trận FR/NFR.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  >={Stealth[length=2.2mm]},
+  box/.style={draw=black, thick, rounded corners=2pt, align=center, minimum height=11mm, text width=34mm, fill=white, inner sep=2pt},
+  done/.style={box},
+  part/.style={box, dashed},
+  todo/.style={box, dotted, very thick},
+  new/.style={double, double distance=1.2pt},
+  tall/.style={minimum height=60mm, text width=22mm},
+  layer/.style={draw=black, rounded corners=4pt, fill=black!5, inner sep=5pt},
+  head/.style={font=\small\bfseries, anchor=south},
+  arr/.style={->, thick},
+]
+% ---------------- Ingest (x = 0)
+\node[done] (bin) at (0,0) {Binance WebSocket};
+\node[done] (cb)  at (0,-1.55) {Coinbase WebSocket};
+\node[done] (kr)  at (0,-3.1) {Kraken (adapter)};
+\node[part] (vn)  at (0,-4.65) {vnstock cổ phiếu VN\\(10 trên 30 mã)};
+\node[done] (d1)  at (0,-6.2) {File Binance D+1\\(kiểm SHA-256)};
+% ---------------- Transport & processing
+\node[done, tall] (kafka) at (4.3,-2.325) {Kafka\\[2pt]mỗi nguồn\\một topic\\[2pt]lưu giữ\\7 ngày};
+\node[done, tall] (spark) at (7.5,-2.325) {Spark\\Structured\\Streaming\\[2pt]job stream\\+ rebuild};
+% ---------------- Lakehouse
+\node[done] (bronze) at (11.2,0)    {Bronze (chỉ ghi thêm)};
+\node[done] (silver) at (11.2,-1.55) {Silver\\(chuẩn hóa, khử trùng)};
+\node[part] (gold)   at (11.2,-3.1) {Gold\\OHLCV, VWAP, spread};
+\node[done] (trino)  at (11.2,-4.65) {Trino SQL};
+% ---------------- Observe
+\node[part] (pillar)   at (15.5,0)    {Collector năm trụ cột\\+ sketch KLL/HLL};
+\node[part] (contract) at (15.5,-1.55) {Data contract\\(xong tầng raw)};
+\node[done] (c1)       at (15.5,-3.1) {Detector liên sàn C1\\+ phân loại};
+\node[part] (recon)    at (15.5,-4.65) {Đối soát D+1,\\hở trade ID};
+\node[done] (lineage)  at (15.5,-6.2) {OpenLineage\\$\rightarrow$ Marquez};
+% ---------------- Diagnose & serve
+\node[done]      (group) at (19.8,0)    {Gộp sự cố, BFS ảnh\\hưởng, ưu tiên P1--P4};
+\node[part, new] (rca)   at (19.8,-1.55) {RCA: heuristic, BARO,\\RCD, hybrid};
+\node[todo]      (agent) at (19.8,-3.1) {Agent LLM chỉ đọc\\(chạy thật: not\_run)};
+\node[part, new] (api)   at (19.8,-4.65) {API sự cố chỉ đọc\\+ Grafana};
+\node[part]      (slo)   at (19.8,-6.2) {SLO, error budget,\\lịch HOSE/HNX};
+% ---------------- Evaluate
+\node[done]      (inj)   at (1.5,-8.6)  {Bộ tiêm lỗi\\(11 loại lỗi, có đáp án)};
+\node[part, new, text width=44mm] (bench) at (13.1,-8.6) {FinObs-Bench: 132 kịch bản cũ\\+ 122 kịch bản hai nguồn};
+\node[part, new, text width=44mm] (replay) at (7.3,-8.6) {Replay lịch sử\\10 / 100 / 500 mã};
+\node[done, new, text width=44mm] (res) at (18.9,-8.6) {\code{make sprint8-results}\\bảng RQ1--RQ3};
+
+% ---------------- Layers
+\begin{scope}[on background layer]
+\node[layer, fit=(bin)(d1)] (Lin) {};
+\node[layer, fit=(kafka)(spark)] (Ltr) {};
+\node[layer, fit=(bronze)(trino)] (Llh) {};
+\node[layer, fit=(pillar)(lineage)] (Lob) {};
+\node[layer, fit=(group)(slo)] (Ldg) {};
+\node[layer, fit=(inj)(res)] (Lev) {};
+\end{scope}
+\node[head] at (Lin.north) {Thu nhận};
+\node[head] at (Ltr.north) {Truyền tải \& xử lý};
+\node[head] at (Llh.north) {Lakehouse (MinIO + Iceberg)};
+\node[head] at (Lob.north) {Giám sát (Observe)};
+\node[head] at (Ldg.north) {Chẩn đoán \& phục vụ};
+\node[head, anchor=south west] at (Lev.north west) {Đánh giá};
+
+% ---------------- Arrows
+\foreach \s in {bin,cb,kr,vn} \draw[arr] (\s.east) -- (kafka.west |- \s.east);
+\draw[arr] (kafka) -- (spark);
+\foreach \t in {bronze,silver,gold} \draw[arr] (spark.east |- \t.west) -- (\t.west);
+\draw[arr] (gold) -- (trino);
+\draw[arr] (d1.east) -- (13.35,-6.2) |- (recon.west);
+\draw[arr] (Llh.east |- pillar.west) -- (pillar.west);
+\draw[arr] (Llh.east |- contract.west) -- (contract.west);
+\draw[arr] (Llh.east |- c1.west) -- (c1.west);
+\draw[arr] (Lob.east |- group.west) -- (group.west);
+\draw[arr] (Lob.east |- rca.west) -- (rca.west);
+\draw[arr] (group) -- (rca);
+\draw[arr] (rca) -- (agent);
+\draw[arr] (agent) -- (api);
+\draw[arr, dashed] (bench.north) -- ++(0,0.55) -| node[pos=0.25, above, font=\scriptsize]{lỗi được tiêm} (Lob.south);
+\draw[arr, dashed] (replay.north) -- (replay.north |- Ltr.south) node[pos=0.5, right, font=\scriptsize]{luồng replay};
+
+% ---------------- Legend
+\begin{scope}[shift={(-0.8,-10.4)}]
+\draw[thick] (0,0) rectangle (0.9,0.4); \node[anchor=west, font=\footnotesize] at (1.0,0.2) {đã nghiệm thu};
+\draw[thick, dashed] (4.2,0) rectangle (5.1,0.4); \node[anchor=west, font=\footnotesize] at (5.2,0.2) {nghiệm thu một phần};
+\draw[very thick, dotted] (9.0,0) rectangle (9.9,0.4); \node[anchor=west, font=\footnotesize] at (10.0,0.2) {chưa đo};
+\draw[thick, double, double distance=1.2pt] (13.2,0) rectangle (14.1,0.4); \node[anchor=west, font=\footnotesize] at (14.2,0.2) {thêm mới / mở rộng ở Sprint 8--9};
+\end{scope}
+\end{tikzpicture}}
+\caption{Kiến trúc FinObs và trạng thái cuối Sprint 9. Trạng thái lấy theo \code{docs/sprint9/requirements-status.md}.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Sprint 8 --- đánh giá và phân tích nguyên nhân gốc (RCA)}
+\begin{itemize}
+  \item \textbf{Bộ xếp hạng nguyên nhân (AI).} Định nghĩa Avg@5 $=\frac{1}{5}\sum_{k=1}^{5}\mathrm{AC@}k$ (sự cố bị bỏ sót tính 0 điểm) và triển khai
+        các bộ xếp hạng theo hướng BARO, RCD và hybrid (hợp nhất theo nghịch đảo thứ hạng) bên cạnh heuristic.
+        Trên 44 sự cố của tập eval từ capture, heuristic đạt AC@1 = 0,818, AC@3 = 0,977, Avg@5 = 0,932.
+        Trên fixture BTC tổng hợp (cùng 44 recipe), heuristic, BARO và hybrid đạt 1,0; RCD đạt AC@1 = 0,955.
+  \item \textbf{Thí nghiệm tái lập được (EV).} Lệnh \code{make sprint8-results} sinh lại các bảng RQ1--RQ3, NFR-03 và khả năng mở rộng
+        từ đầu vào Sprint 6 đã đóng băng (cấu hình detector được khóa bằng SHA-256). Có target CI riêng kiểm thử các script kết quả.
+  \item \textbf{RQ2, stream so với batch.} Baseline năm trụ cột phát hiện sự kiện trễ/sai thứ tự và lệch đồng hồ (mỗi loại 4/4, trung vị 60\,s),
+        trong khi kiểm tra batch D+1 bỏ sót. Nhánh batch phát hiện mất khối lượng và lệch liên sàn nhưng chỉ sau độ trễ
+        13\,giờ \emph{mô phỏng}. Cả hai nhánh đều không phát hiện sự kiện trùng (Hình~\ref{fig:results}a).
+  \item \textbf{Benchmark Bronze hai nguồn (EV, nhánh \code{trungnguyen-s8}).} Bộ mới 122 kịch bản (100 sự cố, 22 đối chứng, 10 loại lỗi)
+        dựng từ capture Bronze tái tạo: phát hiện 90/100 sự cố; MTTD trung bình / trung vị / p95 = 130,7 / 60 / 360\,s;
+        precision / recall / F1 cấp kịch bản = 89,11\% / 90\% / 89,55\%. Kèm tám biểu đồ kết quả và các file CSV.
+  \item \textbf{Khả năng mở rộng (PL).} Replay 10/100/500 mã. Với 500 mã, bước dựng metric mất 118,4\,s cho 180\,s dữ liệu
+        (65,8\% ngân sách thời gian); detector chỉ mất 0,34\,s (Hình~\ref{fig:results}b).
+        PR \#35 bổ sung phép đo trên snapshot Bronze ngày 07/12 cùng biểu đồ thời gian chạy, bộ nhớ và sai số của KLL/HLL.
+  \item \textbf{Sửa replay (PL).} Sự kiện tổng hợp giữ nguyên danh tính nguồn (commit \code{8384797}).
+\end{itemize}
+
+\subsection{Sprint 9 --- bàn giao}
+\begin{itemize}
+  \item API sự cố chỉ đọc (FastAPI, \code{/docs}): danh sách sự cố, bằng chứng, điểm tin cậy và mục tiêu SLO, có kiểm thử.
+  \item Kịch bản demo (\code{make demo}): replay lịch sử $\rightarrow$ cảnh báo C1 $\rightarrow$ RCA hybrid $\rightarrow$ API.
+  \item Báo cáo cuối kỳ chuẩn IEEE (23 trang, gồm 12 trang phụ lục kịch bản) và bộ slide cuối kỳ 29 trang kèm ghi chú thuyết trình 30 phút.
+  \item Ma trận nghiệm thu 23 FR và 12 NFR (Bảng~\ref{tab:frnfr}) cùng nhật ký các phép đo cần thêm đầu vào.
+  \item Chất lượng: 278 ca kiểm thử cục bộ (bỏ qua 14 ca cần môi trường tích hợp), Ruff và contract fixture đều đạt; cập nhật README và CHANGELOG.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\caption{Trạng thái nghiệm thu sau Sprint 9.}
+\label{tab:frnfr}
+\begin{tabular}{lccccc}
+\toprule
+ & \textbf{Xong} & \textbf{Một phần} & \textbf{Chưa đo} & \textbf{Không đạt} & \textbf{Tổng}\\
+\midrule
+Yêu cầu chức năng (FR)      & 11 & 12 & 0 & 0 & 23\\
+Yêu cầu phi chức năng (NFR) & 2  & 7  & 2 & 1 & 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=rq2, width=0.5\textwidth, height=5.4cm,
+  ybar, bar width=7pt, ymin=0, ymax=1.15,
+  ylabel={Recall}, ytick={0,0.25,0.5,0.75,1},
+  symbolic x coords={Mất khối lượng,Trùng sự kiện,Trễ/sai thứ tự,Lệch đồng hồ,Lệch liên sàn},
+  xtick=data, x tick label style={rotate=30, anchor=east, font=\footnotesize},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\footnotesize, draw=none},
+  title={(a) RQ2: recall theo loại lỗi (mỗi loại $n=4$)}, title style={font=\small, yshift=4mm},
+  every axis plot/.append style={draw=black},
+]
+\addplot[fill=black!70] coordinates {(Mất khối lượng,1) (Trùng sự kiện,0) (Trễ/sai thứ tự,0) (Lệch đồng hồ,0) (Lệch liên sàn,1)};
+\addplot[fill=white, postaction={pattern=north east lines}] coordinates {(Mất khối lượng,1) (Trùng sự kiện,0) (Trễ/sai thứ tự,1) (Lệch đồng hồ,1) (Lệch liên sàn,1)};
+\legend{Batch D+1, Stream năm trụ cột}
+\end{axis}
+\begin{axis}[
+  at={(rq2.east)}, anchor=west, xshift=1.6cm,
+  width=0.43\textwidth, height=5.4cm,
+  xmode=log, log basis x=10, xtick={10,100,500}, xticklabels={10,100,500},
+  xlabel={Số mã}, ylabel={Giây cho 180\,s dữ liệu},
+  ymin=0, ymax=200,
+  legend style={at={(0.03,0.62)}, anchor=west, font=\footnotesize},
+  title={(b) Mở rộng: thời gian dựng metric}, title style={font=\small},
+]
+\addplot[black, thick, mark=*] coordinates {(10,3.6) (100,22.35) (500,118.39)};
+\addplot[black, dashed, thick, domain=8:600, samples=2] {180};
+\legend{thời gian dựng metric, ngân sách thời gian thực}
+\end{axis}
+\end{tikzpicture}
+\caption{Kết quả chính của Sprint 8 (RQ2 trên fixture BTC tổng hợp; mở rộng đo bằng replay DryRunSink).}
+\label{fig:results}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Công việc đang thực hiện và kế hoạch tiếp theo}
+
+\subsection{Đang thực hiện}
+\begin{itemize}
+  \item \textbf{PR \#35 --- đo mở rộng trên snapshot Bronze (PL).} Mở từ 07/12, hiện đang xung đột với \code{main}.
+        Hai commit sau bản sửa replay còn đổi cách cấp mã tổng hợp theo nguồn, nên cần kiểm lại số đo
+        trước khi gộp chung với benchmark fixture.
+  \item \textbf{Benchmark Bronze hai nguồn (EV).} Đã đẩy lên \code{trungnguyen-s8} ngày 08/12, chưa mở pull request.
+        Cần review và tách bạch rõ với bộ 132 kịch bản cũ trong báo cáo.
+  \item \textbf{Thu dữ liệu trực tiếp trên máy ảo Azure (DE/PL).} Thu Binance + Coinbase từ 26/11; mốc 14 ngày kết thúc khoảng 10/12.
+\end{itemize}
+
+\subsection{Kế hoạch tuần tới (10/12 -- 16/12)}
+\begin{enumerate}
+  \item Chốt đợt thu 14 ngày, xuất gói dữ liệu theo ngày kèm manifest và checksum từ Bronze, tính độ liên tục NFR-01
+        và đánh dấu riêng quãng Bronze đứng ngày 26/11 (DE, PL).
+  \item Chạy đối soát D+1 trên một ngày giao dịch trọn vẹn với file Binance chính thức cùng ngày (RQ2, FR-14, NFR-04) (DE).
+  \item Chạy lại BARO/RCD/hybrid trên đúng 44 sự cố capture và 9 ca khó sau khi xuất được chuỗi metric theo từng nút (AI, EV).
+  \item Giải quyết xung đột và merge PR \#35; mở PR, review và merge benchmark hai nguồn (nhóm trưởng review).
+  \item Nếu có API key, chạy agent LLM thật và ghi MTTDiag, mô hình/phiên bản, số vòng lặp và chi phí (AI).
+  \item Cập nhật báo cáo IEEE và slide với số liệu cuối, quay video demo, tập dượt buổi thuyết trình cuối kỳ;
+        đóng các issue cũ \#6, \#8, \#10 (cả nhóm).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.66cm, y=0.62cm, font=\footnotesize]
+  % days: 0 = 01/12 ... 15 = 16/12
+  \foreach \d/\lab in {0/01,2/03,4/05,6/07,8/09,10/11,12/13,14/15}
+    \node[anchor=south] at (\d+0.5,0.25) {\lab/12};
+  \draw[black!40] (0,0) -- (16,0);
+  \fill[black!8] (8,0) rectangle (9,-9.6);
+  \node[font=\scriptsize, anchor=north] at (8.5,-9.6) {hôm nay};
+  \newcommand{\task}[5]{% row, start, end, label, style
+    \node[anchor=east] at (0,-#1) {#4};
+    \draw[#5] (#2,-#1+0.32) rectangle (#3,-#1-0.32);}
+  \task{1}{3}{4}{Thi cuối kỳ (04/12)}{fill=black!30}
+  \task{2}{0}{7}{Xếp hạng RCA, Avg@5, API (S8--S9)}{fill=black!70}
+  \task{3}{5}{8}{Sửa replay, PR \#35 mở rộng}{fill=black!70}
+  \task{4}{6}{8}{Kết quả, báo cáo, slide, demo}{fill=black!70}
+  \task{5}{7}{8}{Benchmark Bronze hai nguồn}{fill=black!70}
+  \task{6}{0}{10}{Thu dữ liệu 14 ngày (từ 26/11)}{fill=black!20}
+  \task{7}{9}{12}{Xuất gói ngày, đối soát D+1, NFR-01}{fill=white, pattern=north east lines}
+  \task{8}{9}{12}{Merge PR \#35 / benchmark hai nguồn}{fill=white, pattern=north east lines}
+  \task{9}{11}{16}{RQ3 trên capture, chạy LLM, video, tập dượt}{fill=white, pattern=north east lines}
+  \foreach \r in {1,...,9} \draw[black!15] (0,-\r-0.5) -- (16,-\r-0.5);
+  \draw[black, thick] (0,-0.5) rectangle (16,-9.5);
+  % legend
+  \draw[fill=black!70] (1,-10.9) rectangle (1.6,-10.5); \node[anchor=west] at (1.7,-10.7) {đã xong};
+  \draw[fill=black!20] (5,-10.9) rectangle (5.6,-10.5); \node[anchor=west] at (5.7,-10.7) {đang chạy};
+  \draw[pattern=north east lines] (10,-10.9) rectangle (10.6,-10.5); \node[anchor=west] at (10.7,-10.7) {kế hoạch};
+\end{tikzpicture}
+\caption{Tiến độ tuần qua và kế hoạch tuần tới.}
+\label{fig:gantt}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Vướng mắc, vấn đề kỹ thuật và khó khăn của nhóm}
+
+
+
+\paragraph{Vấn đề kỹ thuật.}
+\begin{itemize}
+  \item \textbf{Báo giả (NFR-03 không đạt).} Chính sách gửi thông báo được chọn giữ recall 0,977 trên tập eval nhưng gửi 8 thông báo
+        trên các cửa sổ đối chứng. Chính sách \code{historical\_bounds} giảm một nửa (còn 4) nhưng recall tụt còn 0,841.
+        Mục tiêu $\le$1 báo giả mỗi ngày biến động chưa đạt.
+  \item \textbf{Phần lớn kết quả dựa trên dữ liệu tổng hợp hoặc ngắn.} RQ2 dùng fixture BTC tổng hợp và độ trễ D+1 mô phỏng;
+        RQ1 dùng các cửa sổ capture ngắn (25--26/11), cả hai detector đều 0 cảnh báo nên chưa tính được mức giảm tương đối.
+  \item \textbf{Quy kết khi chỉ có hai nguồn.} Chỉ với Binance và Coinbase, C1 phải gắn nhãn \code{ambiguous} cho một số sự cố;
+        11 trên 22 kịch bản đối chứng của benchmark hai nguồn vẫn có cảnh báo không khớp.
+  \item \textbf{Giới hạn mở rộng.} Với 500 mã, một collector đã dùng 65,8\% ngân sách thời gian thực; hướng xử lý là tách collector
+        theo nguồn và hợp nhất cửa sổ theo event time trước khi chạy C1.
+  \item \textbf{Trạng thái merge.} PR \#35 xung đột với \code{main}; benchmark hai nguồn chưa nằm trong pull request nào.
+\end{itemize}
+
+\paragraph{Khó khăn của nhóm.}
+\begin{itemize}
+  \item Kỳ thi ngày 04/12 chiếm thời gian của Sprint 8--9; phần lớn commit dồn vào 07--08/12 nên việc review năm pull request bị dồn vào một ngày.
+  \item Vai trò đánh giá phụ thuộc đầu ra của mọi vai trò khác; bản bàn giao liệt kê bốn đầu vào còn thiếu (AI, OB, DE, PL)
+        nên số liệu cuối bị chậm.
+  \item Một pull request trước đó (\#27) được merge khi chưa có review bắt buộc; đã ghi nhận là ngoại lệ của NFR-11.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=2mm]},
+  cause/.style={draw=black, thick, rounded corners=2pt, text width=72mm, align=left, inner sep=4pt, minimum height=9mm},
+  eff/.style={draw=black, thick, dashed, rounded corners=2pt, text width=62mm, align=left, inner sep=4pt, minimum height=9mm},
+  arr/.style={->, thick},
+]
+\node[cause] (b1) {Chưa có cặp stream / file D+1 chính thức khớp trọn một ngày};
+\node[cause, below=3mm of b1] (b2) {Snapshot Bronze là bản sao Iceberg, khác định dạng gói ngày mà benchmark đọc};
+\node[cause, below=3mm of b2] (b3) {Archive chỉ lưu thứ hạng heuristic, thiếu chuỗi metric từng nút};
+\node[cause, below=3mm of b3] (b4) {Chưa có API key / ngân sách LLM};
+\node[cause, below=3mm of b4] (b5) {Thiếu máy thử riêng có Kafka, Spark, Iceberg};
+\node[cause, below=3mm of b5] (b6) {Bronze đứng ngày 26/11 ($\approx$47\,giờ, đã bù từ Kafka)};
+\node[cause, below=3mm of b6] (b7) {Ít ngày thị trường biến động có nhãn};
+
+\node[eff, right=14mm of b1] (e1) {RQ2 trên dữ liệu thật, FR-14, NFR-04};
+\node[eff, right=14mm of b3] (e3) {RQ3 BARO/RCD/hybrid trên 44 sự cố capture};
+\node[eff, right=14mm of b4] (e4) {Agent thật, M5/M6, MTTDiag};
+\node[eff, right=14mm of b5] (e5) {Độ trễ Kafka$\rightarrow$Bronze, tính sẵn sàng, thông lượng (NFR-05)};
+\node[eff, right=14mm of b6] (e6) {NFR-01: thu liên tục 14 ngày};
+\node[eff, right=14mm of b7] (e7) {RQ1, NFR-03 (hiện không đạt)};
+
+\draw[arr] (b1.east) -- (e1.west);
+\draw[arr] (b2.east) -- (e1.south west);
+\draw[arr] (b2.east) -- (e3.north west);
+\draw[arr] (b3.east) -- (e3.west);
+\draw[arr] (b4.east) -- (e4.west);
+\draw[arr] (b5.east) -- (e5.west);
+\draw[arr] (b6.east) -- (e6.west);
+\draw[arr] (b7.east) -- (e7.west);
+\node[above=1mm of b1, font=\small\bfseries] {Vướng mắc};
+\node[above=1mm of e1, font=\small\bfseries] {Phép đo bị chặn};
+\end{tikzpicture}
+\caption{Vướng mắc và các phép đo bị chặn (theo \code{docs/sprint9/pending-validation.md}).}
+\label{fig:blockers}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Câu hỏi và đề nghị hướng dẫn}
+\begin{enumerate}
+  \item \textbf{Phạm vi bằng chứng.} Nhóm chưa có cặp stream/D+1 thật khớp ngày và chuỗi metric cho các sự cố đã lưu.
+        Trong báo cáo cuối kỳ, nhóm có thể trình bày RQ2 và RQ3 trên fixture tổng hợp (ghi rõ là dữ liệu tổng hợp) được không ạ?
+  \item \textbf{Đợt thu 14 ngày.} Ngày 26/11 không mất sự kiện nào (Kafka vẫn giữ và Bronze đã được bù), nhưng Bronze dừng ghi
+        khoảng 47 giờ. Với NFR-01, nhóm nên tính đây là thu liên tục hay báo cáo quãng này như một khoảng hở ạ?
+  \item \textbf{Agent LLM thật.} Agent mới được kiểm thử với provider giả (mô hình thật ở trạng thái \code{not\_run}).
+        Việc đánh giá với mô hình thật có bắt buộc khi chấm điểm không? Nếu có, môn học có thể hỗ trợ API credit không ạ?
+  \item \textbf{Kết quả âm.} NFR-03 chưa đạt. Nhóm có thể trình bày đây là kết quả âm có ghi chép đầy đủ, kèm bảng đánh đổi,
+        thay vì tiếp tục tinh chỉnh trong tuần cuối được không ạ?
+  \item \textbf{Hình thức demo cuối kỳ.} Thầy/cô muốn nhóm chạy trực tiếp toàn bộ stack, hay video quay sẵn kèm replay lịch sử
+        chạy trực tiếp (\code{make demo})?
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,384 @@
+% FinObs - Weekly project report (Group 2, Project 23)
+% Compile with XeLaTeX:  xelatex finobs-weekly-report.tex  (run twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{mathspec}% loads fontspec; Times for text, digits and letters in math
+% Times New Roman; falls back to TeX Gyre Termes (a Times clone) if it is not installed
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}\setmathsfont(Digits,Latin,Greek){Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}\setmathsfont(Digits,Latin,Greek){TeX Gyre Termes}}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.geometric,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\color{black}
+\captionsetup{font=small,labelfont=bf,justification=centering}
+\setlist{itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small FinObs -- Weekly Project Report}
+\rhead{\small Group 2, Project 23}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Weekly Project Report}\\[4pt]
+  {\large FinObs: Market-Aware Data Observability for Hybrid Financial Streams and Batch Records}\\[4pt]
+  Cloud-Native Big Data Infrastructure and Governance --- Group 2, Project 23\\[2pt]
+  Reporting period: 01/12/2026 -- 08/12/2026 \quad$\cdot$\quad Submitted: 09/12/2026
+\end{center}
+
+\vspace{2pt}
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{lll L}
+\toprule
+\textbf{Member} & \textbf{Role} & \textbf{Code} & \textbf{Main area} \\
+\midrule
+Phạm Thanh Trung (leader) & Data engineer & DE & Ingestion, Bronze/Silver/Gold, D+1 reconciliation, integration and review \\
+Nguyễn Tất Tú & Platform & PL & Docker Compose stack, Azure collector, replay, scalability \\
+Nguyễn Hải Anh & Observability & OB & Five-pillar collectors, C1 cross-source detector, SLOs, dashboards \\
+Nguyễn Quốc Khánh & AI & AI & Incident grouping, RCA rankers, read-only agent \\
+Nguyễn Văn Trung & Evaluation & EV & Fault injector, FinObs-Bench, metrics (MTTD, AC@k) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Repository:} \href{https://github.com/tattu1812/finobs}{github.com/tattu1812/finobs} (branch \code{main} at \code{ca70f74}, 08/12/2026).
+Sprints 8 and 9 were closed this week: five pull requests (\#36--\#40) were merged into \code{main} on 08/12;
+PR \#35 and branch \code{trungnguyen-s8} are still open.
+
+% ------------------------------------------------------------------
+\section{Work completed last week}
+
+Figure~\ref{fig:arch} shows the current system. Components with a double border were added or extended this week;
+the line style of each box gives its acceptance status in the FR/NFR matrix.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  >={Stealth[length=2.2mm]},
+  box/.style={draw=black, thick, rounded corners=2pt, align=center, minimum height=11mm, text width=34mm, fill=white, inner sep=2pt},
+  done/.style={box},
+  part/.style={box, dashed},
+  todo/.style={box, dotted, very thick},
+  new/.style={double, double distance=1.2pt},
+  tall/.style={minimum height=60mm, text width=22mm},
+  layer/.style={draw=black, rounded corners=4pt, fill=black!5, inner sep=5pt},
+  head/.style={font=\small\bfseries, anchor=south},
+  arr/.style={->, thick},
+]
+% ---------------- Ingest (x = 0)
+\node[done] (bin) at (0,0) {Binance WebSocket};
+\node[done] (cb)  at (0,-1.55) {Coinbase WebSocket};
+\node[done] (kr)  at (0,-3.1) {Kraken (adapter)};
+\node[part] (vn)  at (0,-4.65) {vnstock VN equities\\(10 of 30 symbols)};
+\node[done] (d1)  at (0,-6.2) {Binance D+1 files\\(SHA-256 checked)};
+% ---------------- Transport & processing
+\node[done, tall] (kafka) at (4.3,-2.325) {Kafka\\[2pt]one topic\\per source\\[2pt]7-day\\retention};
+\node[done, tall] (spark) at (7.5,-2.325) {Spark\\Structured\\Streaming\\[2pt]stream +\\rebuild jobs};
+% ---------------- Lakehouse
+\node[done] (bronze) at (11.2,0)    {Bronze (append-only)};
+\node[done] (silver) at (11.2,-1.55) {Silver\\(normalised, dedup)};
+\node[part] (gold)   at (11.2,-3.1) {Gold\\OHLCV, VWAP, spread};
+\node[done] (trino)  at (11.2,-4.65) {Trino SQL};
+% ---------------- Observe
+\node[part] (pillar)   at (15.5,0)    {Five-pillar collectors\\+ KLL/HLL sketches};
+\node[part] (contract) at (15.5,-1.55) {Data contracts\\(raw layer done)};
+\node[done] (c1)       at (15.5,-3.1) {C1 cross-source\\detector + labels};
+\node[part] (recon)    at (15.5,-4.65) {D+1 reconciliation,\\trade-ID gaps};
+\node[done] (lineage)  at (15.5,-6.2) {OpenLineage\\$\rightarrow$ Marquez};
+% ---------------- Diagnose & serve
+\node[done]      (group) at (19.8,0)    {Incident grouping,\\BFS impact, P1--P4};
+\node[part, new] (rca)   at (19.8,-1.55) {RCA: heuristic, BARO,\\RCD, hybrid};
+\node[todo]      (agent) at (19.8,-3.1) {Read-only LLM agent\\(live run: not\_run)};
+\node[part, new] (api)   at (19.8,-4.65) {Read-only incident\\API + Grafana};
+\node[part]      (slo)   at (19.8,-6.2) {SLOs, error budget,\\HOSE/HNX calendar};
+% ---------------- Evaluate
+\node[done]      (inj)   at (1.5,-8.6)  {Fault injector\\(11 fault types, labels)};
+\node[part, new, text width=44mm] (bench) at (13.1,-8.6) {FinObs-Bench: 132 legacy +\\122 two-source scenarios};
+\node[part, new, text width=44mm] (replay) at (7.3,-8.6) {Historical replay\\10 / 100 / 500 symbols};
+\node[done, new, text width=44mm] (res) at (18.9,-8.6) {\code{make sprint8-results}\\RQ1--RQ3 tables};
+
+% ---------------- Layers
+\begin{scope}[on background layer]
+\node[layer, fit=(bin)(d1)] (Lin) {};
+\node[layer, fit=(kafka)(spark)] (Ltr) {};
+\node[layer, fit=(bronze)(trino)] (Llh) {};
+\node[layer, fit=(pillar)(lineage)] (Lob) {};
+\node[layer, fit=(group)(slo)] (Ldg) {};
+\node[layer, fit=(inj)(res)] (Lev) {};
+\end{scope}
+\node[head] at (Lin.north) {Ingest};
+\node[head] at (Ltr.north) {Transport \& processing};
+\node[head] at (Llh.north) {Lakehouse (MinIO + Iceberg)};
+\node[head] at (Lob.north) {Observe};
+\node[head] at (Ldg.north) {Diagnose \& serve};
+\node[head, anchor=south west] at (Lev.north west) {Evaluate};
+
+% ---------------- Arrows
+\foreach \s in {bin,cb,kr,vn} \draw[arr] (\s.east) -- (kafka.west |- \s.east);
+\draw[arr] (kafka) -- (spark);
+\foreach \t in {bronze,silver,gold} \draw[arr] (spark.east |- \t.west) -- (\t.west);
+\draw[arr] (gold) -- (trino);
+\draw[arr] (d1.east) -- (13.35,-6.2) |- (recon.west);
+\draw[arr] (Llh.east |- pillar.west) -- (pillar.west);
+\draw[arr] (Llh.east |- contract.west) -- (contract.west);
+\draw[arr] (Llh.east |- c1.west) -- (c1.west);
+\draw[arr] (Lob.east |- group.west) -- (group.west);
+\draw[arr] (Lob.east |- rca.west) -- (rca.west);
+\draw[arr] (group) -- (rca);
+\draw[arr] (rca) -- (agent);
+\draw[arr] (agent) -- (api);
+\draw[arr, dashed] (bench.north) -- ++(0,0.55) -| node[pos=0.25, above, font=\scriptsize]{injected faults} (Lob.south);
+\draw[arr, dashed] (replay.north) -- (replay.north |- Ltr.south) node[pos=0.5, right, font=\scriptsize]{replayed streams};
+
+% ---------------- Legend
+\begin{scope}[shift={(-0.8,-10.4)}]
+\draw[thick] (0,0) rectangle (0.9,0.4); \node[anchor=west, font=\footnotesize] at (1.0,0.2) {accepted (done)};
+\draw[thick, dashed] (4.2,0) rectangle (5.1,0.4); \node[anchor=west, font=\footnotesize] at (5.2,0.2) {partially accepted};
+\draw[very thick, dotted] (9.0,0) rectangle (9.9,0.4); \node[anchor=west, font=\footnotesize] at (10.0,0.2) {not measured};
+\draw[thick, double, double distance=1.2pt] (13.2,0) rectangle (14.1,0.4); \node[anchor=west, font=\footnotesize] at (14.2,0.2) {added / extended in Sprints 8--9};
+\end{scope}
+\end{tikzpicture}}
+\caption{FinObs architecture and status at the end of Sprint 9. Status follows \code{docs/sprint9/requirements-status.md}.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Sprint 8 --- evaluation and root-cause analysis (RCA)}
+\begin{itemize}
+  \item \textbf{RCA rankers (AI).} Defined Avg@5 $=\frac{1}{5}\sum_{k=1}^{5}\mathrm{AC@}k$ (missed incidents score 0) and implemented
+        BARO-inspired, RCD-inspired and hybrid (reciprocal-rank fusion) rankers next to the heuristic ranker.
+        On the 44 incidents of the capture eval split the heuristic ranker reaches AC@1 = 0.818, AC@3 = 0.977, Avg@5 = 0.932.
+        On the synthetic BTC fixture (same 44 recipes) heuristic, BARO and hybrid reach 1.0 and RCD reaches AC@1 = 0.955.
+  \item \textbf{Reproducible experiments (EV).} \code{make sprint8-results} regenerates the RQ1--RQ3, NFR-03 and scalability tables
+        from the frozen Sprint 6 inputs (detector config pinned by SHA-256). A separate CI target tests the result scripts.
+  \item \textbf{RQ2, stream vs.\ batch.} The five-pillar baseline detects late/out-of-order events and clock skew (4/4 each, median 60\,s),
+        which the D+1 batch check misses. The batch check detects volume loss and cross-source mismatch but only after
+        a \emph{simulated} 13\,h delay. Neither branch detects duplicate events (Figure~\ref{fig:results}a).
+  \item \textbf{Two-source Bronze benchmark (EV, branch \code{trungnguyen-s8}).} A new set of 122 scenarios (100 incidents, 22 controls, 10 fault types)
+        built from the reconstructed Bronze capture: 90/100 incidents detected; MTTD mean / median / p95 = 130.7 / 60 / 360\,s;
+        scenario-level precision / recall / F1 = 89.11\% / 90\% / 89.55\%. Eight result charts and CSV files are included.
+  \item \textbf{Scalability (PL).} Replay of 10/100/500 symbols. At 500 symbols, metric construction takes 118.4\,s per 180\,s of data
+        (65.8\% of the time budget); detectors take 0.34\,s (Figure~\ref{fig:results}b).
+        PR \#35 adds measurements on the Bronze snapshot of 07/12 plus KLL/HLL runtime, memory and error charts.
+  \item \textbf{Replay fix (PL).} Synthetic events now keep their source identity (commit \code{8384797}).
+\end{itemize}
+
+\subsection{Sprint 9 --- delivery}
+\begin{itemize}
+  \item Read-only incident API (FastAPI, \code{/docs}): incidents, evidence, confidence scores and SLO targets, with tests.
+  \item Demo script (\code{make demo}): historical replay $\rightarrow$ C1 alert $\rightarrow$ hybrid RCA $\rightarrow$ API.
+  \item Final IEEE report (23 pages, including a 12-page scenario appendix) and a 29-slide final deck with 30-minute speaker notes.
+  \item Acceptance matrix of 23 FR and 12 NFR (Table~\ref{tab:frnfr}) and a log of measurements that need extra inputs.
+  \item Quality: 278 local tests (14 integration tests skipped), Ruff and contract fixtures pass; README and CHANGELOG updated.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\caption{Acceptance status after Sprint 9.}
+\label{tab:frnfr}
+\begin{tabular}{lccccc}
+\toprule
+ & \textbf{Done} & \textbf{Partial} & \textbf{Not measured} & \textbf{Failed} & \textbf{Total}\\
+\midrule
+Functional requirements (FR)      & 11 & 12 & 0 & 0 & 23\\
+Non-functional requirements (NFR) & 2  & 7  & 2 & 1 & 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=rq2, width=0.5\textwidth, height=5.4cm,
+  ybar, bar width=7pt, ymin=0, ymax=1.15,
+  ylabel={Recall}, ytick={0,0.25,0.5,0.75,1},
+  symbolic x coords={Volume loss,Duplicates,Late/OOO,Clock skew,Cross-source},
+  xtick=data, x tick label style={rotate=30, anchor=east, font=\footnotesize},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\footnotesize, draw=none},
+  title={(a) RQ2: detection recall by fault ($n=4$ each)}, title style={font=\small, yshift=4mm},
+  every axis plot/.append style={draw=black},
+]
+\addplot[fill=black!70] coordinates {(Volume loss,1) (Duplicates,0) (Late/OOO,0) (Clock skew,0) (Cross-source,1)};
+\addplot[fill=white, postaction={pattern=north east lines}] coordinates {(Volume loss,1) (Duplicates,0) (Late/OOO,1) (Clock skew,1) (Cross-source,1)};
+\legend{Batch D+1, Five-pillar stream}
+\end{axis}
+\begin{axis}[
+  at={(rq2.east)}, anchor=west, xshift=1.6cm,
+  width=0.43\textwidth, height=5.4cm,
+  xmode=log, log basis x=10, xtick={10,100,500}, xticklabels={10,100,500},
+  xlabel={Symbols}, ylabel={Seconds per 180\,s of data},
+  ymin=0, ymax=200,
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\footnotesize},
+  title={(b) Scalability: metric construction}, title style={font=\small},
+]
+\addplot[black, thick, mark=*] coordinates {(10,3.6) (100,22.35) (500,118.39)};
+\addplot[black, dashed, thick, domain=8:600, samples=2] {180};
+\legend{features time, real-time budget}
+\end{axis}
+\end{tikzpicture}
+\caption{Key Sprint 8 results (synthetic BTC fixture for RQ2; DryRunSink replay for scalability).}
+\label{fig:results}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Work in progress and next steps}
+
+\subsection{In progress}
+\begin{itemize}
+  \item \textbf{PR \#35 --- scalability on the Bronze snapshot (PL).} Open since 07/12; it now has merge conflicts with \code{main}.
+        Its two commits after the replay fix also change how synthetic symbols are assigned per source, so the numbers must be
+        checked before they are mixed with the fixture benchmark.
+  \item \textbf{Two-source Bronze benchmark (EV).} Pushed on 08/12 to \code{trungnguyen-s8}, no pull request yet.
+        It needs review and a clear separation from the legacy 132-scenario set in the report.
+  \item \textbf{Live capture on the Azure VM (DE/PL).} Binance + Coinbase collection started 26/11; the 14-day target ends around 10/12.
+\end{itemize}
+
+\subsection{Plan for the coming week (10/12 -- 16/12)}
+\begin{enumerate}
+  \item Close the 14-day capture, export day packs with manifest and checksums from Bronze, and compute NFR-01 continuity
+        with the 26/11 Bronze stall marked separately (DE, PL).
+  \item Run D+1 reconciliation on one full trading day with the matching official Binance file (RQ2, FR-14, NFR-04) (DE).
+  \item Re-run BARO/RCD/hybrid on the exact 44 capture incidents and 9 hard cases once the per-node metric series are exported (AI, EV).
+  \item Resolve conflicts and merge PR \#35; open, review and merge the two-source benchmark (leader review).
+  \item If an API key is available, run the live LLM agent and record MTTDiag, model/version, iterations and cost (AI).
+  \item Update the IEEE report and slides with the final numbers, record the demo video, rehearse the final presentation;
+        close stale issues \#6, \#8, \#10 (all).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.66cm, y=0.62cm, font=\footnotesize]
+  % days: 0 = 01/12 ... 15 = 16/12
+  \foreach \d/\lab in {0/01,2/03,4/05,6/07,8/09,10/11,12/13,14/15}
+    \node[anchor=south] at (\d+0.5,0.25) {\lab/12};
+  \draw[black!40] (0,0) -- (16,0);
+  \fill[black!8] (8,0) rectangle (9,-9.6);
+  \node[font=\scriptsize, anchor=north] at (8.5,-9.6) {today};
+  \newcommand{\task}[5]{% row, start, end, label, style
+    \node[anchor=east] at (0,-#1) {#4};
+    \draw[#5] (#2,-#1+0.32) rectangle (#3,-#1-0.32);}
+  \task{1}{3}{4}{Final exam (04/12)}{fill=black!30}
+  \task{2}{0}{7}{RCA rankers, Avg@5, API (S8--S9)}{fill=black!70}
+  \task{3}{5}{8}{Replay fix, PR \#35 scalability}{fill=black!70}
+  \task{4}{6}{8}{Results, report, slides, demo}{fill=black!70}
+  \task{5}{7}{8}{Two-source Bronze benchmark}{fill=black!70}
+  \task{6}{0}{10}{Live 14-day capture (since 26/11)}{fill=black!20}
+  \task{7}{9}{12}{Export day packs, D+1, NFR-01}{fill=white, pattern=north east lines}
+  \task{8}{9}{12}{Merge PR \#35 / two-source bench}{fill=white, pattern=north east lines}
+  \task{9}{11}{16}{RQ3 on capture, LLM run, video, rehearsal}{fill=white, pattern=north east lines}
+  \foreach \r in {1,...,9} \draw[black!15] (0,-\r-0.5) -- (16,-\r-0.5);
+  \draw[black, thick] (0,-0.5) rectangle (16,-9.5);
+  % legend
+  \draw[fill=black!70] (1,-10.9) rectangle (1.6,-10.5); \node[anchor=west] at (1.7,-10.7) {done};
+  \draw[fill=black!20] (5,-10.9) rectangle (5.6,-10.5); \node[anchor=west] at (5.7,-10.7) {ongoing};
+  \draw[pattern=north east lines] (10,-10.9) rectangle (10.6,-10.5); \node[anchor=west] at (10.7,-10.7) {planned};
+\end{tikzpicture}
+\caption{Timeline of last week and the plan for the coming week.}
+\label{fig:gantt}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Blockers, technical issues and team difficulties}
+
+
+
+\paragraph{Technical issues.}
+\begin{itemize}
+  \item \textbf{False alarms (NFR-03 failed).} The selected paging policy keeps recall 0.977 on the eval split but sends 8 pages on the
+        control windows. The \code{historical\_bounds} policy halves the pages (4) but drops recall to 0.841. The target of
+        $\le$1 false alarm per volatile day is not met.
+  \item \textbf{Most results are on synthetic or short data.} RQ2 uses a synthetic BTC fixture and a simulated D+1 delay;
+        RQ1 uses short capture windows (25--26/11) with 0 alerts for both detectors, so the relative reduction is undefined.
+  \item \textbf{Two-source attribution.} With only Binance and Coinbase, C1 can only label some incidents as \code{ambiguous};
+        11 of 22 control scenarios in the two-source benchmark still raise unmatched alerts.
+  \item \textbf{Scalability limit.} At 500 symbols the single collector uses 65.8\% of the real-time budget; the plan is to split
+        collectors by source and merge windows by event time before C1.
+  \item \textbf{Merge state.} PR \#35 has conflicts with \code{main}; the two-source benchmark is not yet in a pull request.
+\end{itemize}
+
+\paragraph{Team difficulties.}
+\begin{itemize}
+  \item The final exam on 04/12 cut into Sprint 8--9 time; most commits landed on 07--08/12, so review of five pull requests was compressed into one day.
+  \item The evaluation role depends on outputs from every other role; its hand-off lists four missing inputs (AI, OB, DE, PL),
+        which slows the final numbers.
+  \item One earlier pull request (\#27) was merged without the required review; this is recorded as an exception to NFR-11.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=2mm]},
+  cause/.style={draw=black, thick, rounded corners=2pt, text width=72mm, align=left, inner sep=4pt, minimum height=9mm},
+  eff/.style={draw=black, thick, dashed, rounded corners=2pt, text width=62mm, align=left, inner sep=4pt, minimum height=9mm},
+  arr/.style={->, thick},
+]
+\node[cause] (b1) {No matched stream / official D+1 file pair for a full day};
+\node[cause, below=3mm of b1] (b2) {Bronze snapshot is an Iceberg copy, not the day-pack format the benchmark reads};
+\node[cause, below=3mm of b2] (b3) {Archive keeps heuristic ranks only, no per-node metric series};
+\node[cause, below=3mm of b3] (b4) {No LLM API key / budget};
+\node[cause, below=3mm of b4] (b5) {No isolated test machine with Kafka, Spark, Iceberg};
+\node[cause, below=3mm of b5] (b6) {Bronze stall 26/11 ($\approx$47\,h, back-filled from Kafka)};
+\node[cause, below=3mm of b6] (b7) {Few labelled volatile market days};
+
+\node[eff, right=14mm of b1] (e1) {RQ2 on real data, FR-14, NFR-04};
+\node[eff, right=14mm of b3] (e3) {RQ3 BARO/RCD/hybrid on the 44 capture incidents};
+\node[eff, right=14mm of b4] (e4) {Live agent, M5/M6, MTTDiag};
+\node[eff, right=14mm of b5] (e5) {Kafka$\rightarrow$Bronze latency, availability, throughput (NFR-05)};
+\node[eff, right=14mm of b6] (e6) {NFR-01: 14 days continuous};
+\node[eff, right=14mm of b7] (e7) {RQ1, NFR-03 (currently failed)};
+
+\draw[arr] (b1.east) -- (e1.west);
+\draw[arr] (b2.east) -- (e1.south west);
+\draw[arr] (b2.east) -- (e3.north west);
+\draw[arr] (b3.east) -- (e3.west);
+\draw[arr] (b4.east) -- (e4.west);
+\draw[arr] (b5.east) -- (e5.west);
+\draw[arr] (b6.east) -- (e6.west);
+\draw[arr] (b7.east) -- (e7.west);
+\node[above=1mm of b1, font=\small\bfseries] {Blocker};
+\node[above=1mm of e1, font=\small\bfseries] {Blocked measurement};
+\end{tikzpicture}
+\caption{Blockers and the measurements they hold back (from \code{docs/sprint9/pending-validation.md}).}
+\label{fig:blockers}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Questions and requests for guidance}
+\begin{enumerate}
+  \item \textbf{Scope of evidence.} We lack a matched real stream/D+1 pair and the metric series for the archived incidents.
+        Is it acceptable to report RQ2 and RQ3 on the synthetic fixture, clearly labelled as such, in the final report?
+  \item \textbf{14-day capture.} No events were lost on 26/11 (Kafka kept them and Bronze was back-filled), but Bronze stopped
+        for about 47 hours. Should NFR-01 count this as continuous capture, or should we report the stalled interval as a gap?
+  \item \textbf{Live LLM agent.} The agent has only been tested with a fake provider (\code{not\_run} for the live model).
+        Is a live-model evaluation required for grading? If so, can the course provide API credits?
+  \item \textbf{Negative results.} NFR-03 is not met. May we present it as a documented negative result with the trade-off table,
+        instead of tuning further in the last week?
+  \item \textbf{Final demo format.} Do you prefer a live run of the full stack, or a recorded video plus a live historical replay
+        (\code{make demo})?
+\end{enumerate}
+
+\end{document}
