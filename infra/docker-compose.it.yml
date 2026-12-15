@@ -1,0 +1,234 @@
+# FinObs — môi trường INTEGRATION TEST cách ly (project Compose riêng: finobs-it).
+#
+# Dùng CHỒNG lên infra/docker-compose.yml, để test đúng cùng service/image/cấu hình với hệ thống thật:
+#   docker compose -p finobs-it --env-file .env.it -f infra/docker-compose.yml -f infra/docker-compose.it.yml up -d
+# (scripts/finobs.ps1 up-test / python tools/e2e/stack.py up làm việc này.)
+#
+# Cách ly với stack thật (project finobs):
+#   - project finobs-it -> volume finobs-it_*, mạng finobs-it_finobs-network riêng; container finobs-it-*
+#   - mọi cổng host dời sang dải 1xxxx (xem .env.it.example và bảng trong docs/integration/end-to-end-guide.md)
+#   - KHÔNG chạy producer thật (WebSocket sàn): service producer bị khóa vào profile "live-disabled"
+#   - dữ liệu vào là synthetic qua topic synth.<nguồn>.trade (service synthetic-producer, profile synthetic)
+#   - Alertmanager chỉ gửi tới alert-sink cục bộ; TELEGRAM_* và HEARTBEAT_URL bị ép rỗng
+#   - code trong container lấy từ chính worktree (mount chỉ đọc), không cần build lại image
+#   - restart: on-failure (không tự bật lại cả stack test khi Docker Desktop khởi động)
+#
+# Chỉ xóa tài nguyên test bằng: python tools/e2e/stack.py down --volumes (chỉ chạm project finobs-it).
+
+name: finobs-it
+
+x-it-restart: &it-restart
+  restart: on-failure:10
+
+services:
+  # ------------------------------------------------------------------ Kafka
+  kafka:
+    <<: *it-restart
+    container_name: finobs-it-kafka
+
+  kafka-init:
+    container_name: finobs-it-kafka-init
+    command:
+      - |
+        set -e
+        for topic in synth.binance.trade synth.coinbase.trade synth.kraken.trade synth.vnstock.trade synth.dlq; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists \
+            --topic "$$topic" --partitions 3 --replication-factor 1 \
+            --config retention.ms=604800000
+        done
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe
+
+  # ------------------------------------------------------------------ lưu trữ
+  minio:
+    <<: *it-restart
+    container_name: finobs-it-minio
+  minio-init:
+    container_name: finobs-it-minio-init
+  iceberg-init:
+    container_name: finobs-it-iceberg-init
+  iceberg-rest:
+    <<: *it-restart
+    container_name: finobs-it-iceberg-rest
+    ports: !override
+      - "${IT_ICEBERG_PORT:-18181}:8181"
+    environment:
+      # Mặc định = bản sửa BUG-15 (1). Chỉ đổi để tái hiện A/B (tools/e2e/catalog_stress.py).
+      CATALOG_CLIENTS: "${IT_CATALOG_CLIENTS:-1}"
+  trino:
+    <<: *it-restart
+    container_name: finobs-it-trino
+    ports: !override
+      - "${IT_TRINO_PORT:-18081}:8080"
+
+  # ------------------------------------------------------------------ Spark
+  spark-master:
+    <<: *it-restart
+    container_name: finobs-it-spark-master
+    ports: !override
+      - "${SPARK_UI_PORT:-18082}:8080"
+  spark-worker:
+    <<: *it-restart
+    container_name: finobs-it-spark-worker
+
+  bronze-stream:
+    <<: *it-restart
+    container_name: finobs-it-bronze-stream
+    environment:
+      KAFKA_TOPIC_PATTERN: 'synth\.[a-z]+\.trade'
+      LINEAGE_INPUT_TOPICS: synth.binance.trade,synth.coinbase.trade,synth.kraken.trade,synth.vnstock.trade
+      TRIGGER_SECONDS: ${BRONZE_TRIGGER_SECONDS:-10}
+    volumes:
+      - ../platform:/opt/finobs/platform:ro
+      - ../config:/opt/finobs/config:ro
+
+  silver-gold:
+    <<: *it-restart
+    container_name: finobs-it-silver-gold
+    environment:
+      TRIGGER_SECONDS: ${SILVER_TRIGGER_SECONDS:-10}
+      SYMBOLS_FILE: /opt/finobs/config/test/symbols.synthetic.json
+    volumes:
+      - ../platform:/opt/finobs/platform:ro
+      - ../config:/opt/finobs/config:ro
+
+  # ------------------------------------------------------------------ thu nhận: producer thật bị khóa
+  producer:
+    profiles: [live-disabled]
+    container_name: finobs-it-producer-disabled
+
+  # Producer synthetic: chạy một lần theo yêu cầu (docker compose run --rm synthetic-producer ...).
+  synthetic-producer:
+    image: finobs-app:local
+    container_name: finobs-it-synthetic-producer
+    profiles: [synthetic]
+    working_dir: /app
+    user: "65534:65534"
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+    entrypoint: ["python", "tools/e2e/synthetic.py"]
+    command: ["--help"]
+    volumes:
+      - ..:/app:ro
+      - raw_data:/data/raw
+      - ../reports/integration:/reports
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    networks:
+      - finobs-network
+
+  # ------------------------------------------------------------------ observability
+  metrics-postgres:
+    <<: *it-restart
+    container_name: finobs-it-metrics-postgres
+
+  metrics-collector:
+    <<: *it-restart
+    container_name: finobs-it-metrics-collector
+    depends_on: !override
+      metrics-postgres:
+        condition: service_healthy
+    command: >
+      python observability/collectors/run_loop.py --raw /data/raw
+      --symbols config/test/symbols.synthetic.json
+      --recompute ${IT_COLLECTOR_RECOMPUTE:-25} --keep-minutes ${IT_COLLECTOR_KEEP:-35}
+      --table-minutes ${IT_COLLECTOR_TABLE_MINUTES:-25} --lag-seconds 15
+    volumes:
+      - ..:/app:ro
+
+  detector-runner:
+    <<: *it-restart
+    container_name: finobs-it-detector-runner
+    command: python observability/detectors/runner.py --every ${IT_DETECTOR_EVERY:-30} --metrics-port 8002
+    volumes:
+      - ..:/app:ro
+
+  prometheus:
+    <<: *it-restart
+    container_name: finobs-it-prometheus
+    ports: !override
+      - "${IT_PROMETHEUS_PORT:-19090}:9090"
+
+  alertmanager:
+    <<: *it-restart
+    container_name: finobs-it-alertmanager
+    # Cấu hình riêng: mọi alert -> webhook alert-sink trong mạng test. Không bao giờ gửi Telegram.
+    entrypoint: ["/bin/alertmanager", "--config.file=/etc/alertmanager-it/alertmanager.it.yml",
+                 "--storage.path=/alertmanager"]
+    environment:
+      TELEGRAM_BOT_TOKEN: ""
+      TELEGRAM_CHAT_ID: ""
+      HEARTBEAT_URL: ""
+    volumes:
+      - ./configs/alertmanager/it:/etc/alertmanager-it:ro
+
+  # Nhận webhook của Alertmanager và ghi ra file (bằng chứng firing/resolved, routing, grouping).
+  alert-sink:
+    image: finobs-app:local
+    container_name: finobs-it-alert-sink
+    working_dir: /app
+    entrypoint: ["python", "tools/e2e/alert_sink.py", "--port", "8080", "--out", "/sink/alerts.jsonl"]
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    ports:
+      - "127.0.0.1:${IT_ALERT_SINK_PORT:-19094}:8080"
+    volumes:
+      - ..:/app:ro
+      - alert_sink_data:/sink
+    user: "0:0"
+    restart: on-failure:10
+    networks:
+      - finobs-network
+
+  # ------------------------------------------------------------------ ops (tùy chọn: --profile ops)
+  grafana:
+    restart: on-failure:10
+    container_name: finobs-it-grafana
+    ports: !override
+      - "${IT_GRAFANA_PORT:-13000}:3000"
+  marquez-api:
+    restart: on-failure:10
+    container_name: finobs-it-marquez-api
+    ports: !override
+      - "${IT_MARQUEZ_PORT:-15000}:5000"
+  marquez-postgres:
+    restart: on-failure:10
+    container_name: finobs-it-marquez-postgres
+  airflow-postgres:
+    restart: on-failure:10
+    container_name: finobs-it-airflow-postgres
+  airflow-init:
+    container_name: finobs-it-airflow-init
+  airflow-webserver:
+    restart: on-failure:10
+    container_name: finobs-it-airflow-webserver
+  airflow-scheduler:
+    restart: on-failure:10
+    container_name: finobs-it-airflow-scheduler
+    # Không cho DAG tải dữ liệu Binance thật tự chạy trong môi trường test.
+    environment:
+      AIRFLOW__SCHEDULER__USE_JOB_SCHEDULE: "false"
+  pipeline-exporter:
+    restart: on-failure:10
+    container_name: finobs-it-pipeline-exporter
+  timesync:
+    profiles: [timesync-disabled]
+    container_name: finobs-it-timesync-disabled
+  api:
+    restart: on-failure:10
+    container_name: finobs-it-api
+    environment:
+      FINOBS_API_MODE: live
+      TRINO_URL: http://trino:8080
+      PROMETHEUS_URL: http://prometheus:9090
+      FINOBS_METRIC_DSN: postgresql://finobs:${METRICS_DB_PASSWORD}@metrics-postgres:5432/finobs_metrics
+    ports: !override
+      - "127.0.0.1:${IT_API_PORT:-18090}:8000"
+    volumes:
+      - ..:/app:ro
+
+volumes:
+  alert_sink_data:

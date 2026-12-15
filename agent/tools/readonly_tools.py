@@ -3,7 +3,7 @@
   2. read_lineage   -> Toolbox.get_lineage           (Marquez)
   3. query_table    -> SELECT allowlist, LIMIT <= 100 (Trino cho bảng Iceberg, PostgreSQL cho metric store)
   4. read_incident  -> Toolbox.list_alerts + get_contract_violations (+ get_job_runs nếu có job)
-  5. read_config    -> file trong config/, chặn .env và path traversal
+  5. read_config    -> cấu hình và schema công khai trong danh sách cho phép
 
 ``agent.tools.registry.Toolbox`` là lớp BACKEND (schema JSON + nguồn dữ liệu fake/live), không đưa
 thẳng cho LLM. Ba cách dựng, cùng một code kiểm SQL/đường dẫn:
@@ -43,13 +43,27 @@ FROM_TABLE_RE = re.compile(r"\bFROM\s+([a-zA-Z_][a-zA-Z0-9_.]*)", re.IGNORECASE)
 JOIN_TABLE_RE = re.compile(r"\bJOIN\s+([a-zA-Z_][a-zA-Z0-9_.]*)", re.IGNORECASE)
 LIMIT_RE = re.compile(r"\bLIMIT\s+(\d+)", re.IGNORECASE)
 
-ALLOWED_CONFIG_PREFIXES = (
-    "config/",
+# Chỉ công bố các tệp đã duyệt, không quét thư mục có thể chứa cấu hình riêng của người dùng.
+CONTRACT_ALIASES = {
+    f"{prefix}/{name}{ext}": f"platform/contracts/{name}.schema.json"
+    for prefix in ("contracts", "config/contracts", "platform/contracts")
+    for name in ("binance_trade", "coinbase_trade", "kraken_trade", "raw_event")
+    for ext in (".json", ".schema.json")
+}
+PUBLIC_CONFIGS = frozenset({
+    *CONTRACT_ALIASES.values(),
+    "config/trading_calendar.yaml",
+    "config/test/symbols.synthetic.json",
+    "config/symbols.json",
+    "config/reconcile.yaml",
+    "config/incident_grouping.yaml",
+    "config/detectors.yaml",
+    "config/contracts/sketch_profiling.contract.yaml",
+    "config/contracts/reconciliation.contract.yaml",
+    "config/contracts/gap_detection.contract.yaml",
     "observability/slo/slos.yaml",
     "observability/metric_catalog.yaml",
-)
-
-FORBIDDEN_CONFIG_NAMES = re.compile(r"(^|/)\.env(\.|$)|secret|token|password|credential", re.IGNORECASE)
+})
 
 
 class SecurityValidationError(ValueError):
@@ -93,26 +107,19 @@ def validate_readonly_sql(sql: str, max_limit: int = 100) -> dict[str, Any]:
 
 
 def resolve_safe_config_path(rel_path: str, repo_root: Path = ROOT) -> Path:
-    """Chặn path traversal, symlink thoát root và các file bí mật (.env)."""
-    if not rel_path or "\x00" in rel_path:
-        raise SecurityValidationError("Đường dẫn cấu hình không hợp lệ")
-    norm = rel_path.replace("\\", "/").lstrip("/")
-    if FORBIDDEN_CONFIG_NAMES.search(norm):
-        raise SecurityValidationError(f"Từ chối truy cập file nhạy cảm: {rel_path}")
-    if ".." in Path(norm).parts:
-        raise SecurityValidationError("Không cho phép path traversal ('..')")
-    if not any(norm == p or norm.startswith(p) for p in ALLOWED_CONFIG_PREFIXES):
-        raise SecurityValidationError(
-            f"Đường dẫn '{rel_path}' nằm ngoài phạm vi config cho phép"
-        )
-    root_resolved = repo_root.resolve()
-    target = (root_resolved / norm).resolve()
+    """Giới hạn tệp, không cho phép symlink hay chuyển hướng qua thư mục cha."""
+    norm = rel_path.replace("\\", "/")
+    norm = CONTRACT_ALIASES.get(norm, norm)
+    if norm not in PUBLIC_CONFIGS:
+        raise SecurityValidationError("Chỉ dùng đường dẫn công khai trong danh sách read_config.")
+    target = repo_root.resolve() / norm
     try:
-        target.relative_to(root_resolved)
-    except ValueError as exc:
-        raise SecurityValidationError("Đường dẫn vượt ra ngoài thư mục repo") from exc
+        if target.resolve() != target:
+            raise SecurityValidationError("Không đọc cấu hình qua liên kết.")
+    except (OSError, RuntimeError) as exc:
+        raise SecurityValidationError("Không xác minh được đường dẫn cấu hình.") from exc
     if not target.is_file():
-        raise FileNotFoundError(f"Không tìm thấy file cấu hình: {rel_path}")
+        raise FileNotFoundError(f"Không tìm thấy file cấu hình: {norm}")
     return target
 
 
@@ -225,11 +232,11 @@ class ReadOnlyToolkit:
             },
             {
                 "name": "read_config",
-                "description": "Đọc file cấu hình/data contract trong config/ (chặn .env và path traversal).",
+                "description": "Đọc cấu hình hoặc schema giao dịch công khai. Chọn chính xác một đường dẫn.",
                 "input_schema": {
                     "type": "object",
                     "required": ["path"],
-                    "properties": {"path": {"type": "string"}},
+                    "properties": {"path": {"type": "string", "enum": sorted(PUBLIC_CONFIGS)}},
                 },
             },
         ]
@@ -288,7 +295,7 @@ class ReadOnlyToolkit:
             except FileNotFoundError as exc:
                 return {"error": {"code": "not_found", "message": str(exc)}}
             content = target.read_text(encoding="utf-8")
-            return {"path": str(args["path"]), "content": content[:4000]}
+            return {"path": target.relative_to(self.repo_root.resolve()).as_posix(), "content": content[:4000]}
 
         return {"error": {"code": "unknown_tool", "message": f"Không có tool '{name}'"}}
 

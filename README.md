@@ -56,12 +56,14 @@ flowchart LR
 
 ## Trạng thái dự án
 
+**Cập nhật ngày 15/12/2026.** [Thực nghiệm C1–C3 và kịch bản demo](docs/integration/real-data/research-results.md) có kết quả trên snapshot thật, tách riêng các ca tiêm lỗi. [Mở Streamlit](http://127.0.0.1:8502/?view=c2) sau khi [khởi động môi trường bốn nguồn](docs/integration/real-data/four-markets.md).
+
 | Mảng | Đã triển khai | Còn cần hoàn thiện hoặc kiểm chứng |
 |---|---|---|
 | Thu và xử lý dữ liệu | Kafka → Spark → Iceberg Bronze/Silver/Gold cho ba sàn crypto. VN30 qua vnstock đi đến Bronze. | Silver/Gold cho vnstock và data contract cho Silver/Gold. |
 | C1 và giám sát | So chéo giá, phân loại sự kiện thị trường, điểm tin cậy theo nguồn, cảnh báo, SLO burn rate và Grafana. | Kiểm chứng C1 từ Gold/Trino trên stack live và đánh giá NFR-03 qua nhiều ngày biến động. |
-| C2 và đối soát | Kiểm tra khoảng hở trade ID, Airflow nạp tệp Binance D+1 có SHA-256, báo cáo đối soát và backfill. | Đối soát trọn ngày thu thật, đo độ phủ và độ trễ theo M3. |
-| RCA và API | Heuristic theo lineage, biến thể lấy cảm hứng từ BARO/RCD, hybrid, ReAct agent và API chỉ đọc từ snapshot. | Chấm các ranker trên đúng 9 ca khó của capture, đo LLM thật và kết nối API với backend live. |
+| C2 và đối soát | Kiểm tra khoảng hở trade ID, Airflow nạp tệp Binance D+1 có SHA-256, báo cáo đối soát và backfill. | Đã đối soát [10 ngày BTCUSDT](docs/integration/real-data/c2.md). Cần mở rộng sang các mã khác và đo M3 trực tiếp. |
+| RCA và API | Heuristic theo lineage, biến thể lấy cảm hứng từ BARO/RCD, hybrid, ReAct agent và API chỉ đọc từ snapshot. | Đã có [8 ca với Groq](docs/integration/real-data/c3.md). Cần chấm đúng 9 ca khó của bộ cũ và đo thời gian từ sự cố tự nhiên tới chẩn đoán. |
 | Vận hành | Docker Compose theo profile, OpenLineage/Marquez, Prometheus, Alertmanager, replay và CI. Helm đã có chart một phần. | Đo Kafka → Bronze, xác minh khôi phục kho Iceberg và kiểm chứng thu liên tục 14 ngày. |
 
 ### Kết quả hiện có

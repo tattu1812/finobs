@@ -1,0 +1,36 @@
+{
+  "strict": {
+    "bronze": 503403,
+    "gold": 112,
+    "silver": 503376,
+    "trade_count": 503376,
+    "by_source": {
+      "binance": 52,
+      "coinbase": 60
+    }
+  },
+  "all": {
+    "bronze": 504754,
+    "gold": 114,
+    "silver": 504727,
+    "trade_count": 504727,
+    "by_source": {
+      "binance": 53,
+      "coinbase": 61
+    }
+  },
+  "scenarios": {
+    "PASS": 10,
+    "FAIL": 2
+  },
+  "control_binance_minutes": 60,
+  "pipeline_gauges": {
+    "finobs_detector_last_run_timestamp_seconds": 1,
+    "finobs_gold_last_minute_timestamp_seconds": 1,
+    "finobs_stream_batch_duration_ms": 2,
+    "finobs_stream_last_progress_timestamp_seconds": 2,
+    "finobs_stream_offsets_behind_latest": 3,
+    "finobs_stream_processed_rows_per_second": 2,
+    "up": 9
+  }
+}

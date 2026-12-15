@@ -1,0 +1,116 @@
+{
+  "preflight": {
+    ".env.it": "OK",
+    "python": "OK",
+    "venv": "OK",
+    "python packages": "OK",
+    "UTF-8": "OK",
+    "docker daemon": "OK",
+    "docker compose": "OK",
+    "docker VM": "OK",
+    "images bắt buộc": "OK",
+    "port 19092 (KAFKA_PORT)": "OK",
+    "port 29000 (MINIO_API_PORT)": "OK",
+    "port 29001 (MINIO_CONSOLE_PORT)": "OK",
+    "port 18082 (SPARK_UI_PORT)": "OK",
+    "port 15435 (METRICS_DB_PORT)": "OK",
+    "port 19093 (ALERTMANAGER_PORT)": "OK",
+    "port 18181 (IT_ICEBERG_PORT)": "OK",
+    "port 18081 (IT_TRINO_PORT)": "OK",
+    "port 19090 (IT_PROMETHEUS_PORT)": "OK",
+    "port 19094 (IT_ALERT_SINK_PORT)": "OK",
+    "port 18090 (IT_API_PORT)": "OK",
+    "port 13000 (IT_GRAFANA_PORT)": "OK",
+    "port 15000 (IT_MARQUEZ_PORT)": "OK",
+    "port 18080 (AIRFLOW_PORT)": "OK",
+    "disk C:\\": "OK",
+    "project test": "OK",
+    "dữ liệu thật": "OK"
+  },
+  "docker": {
+    "ncpu": 4,
+    "mem_gb": 7.8,
+    "running_projects": {
+      "finobs-it": 17
+    }
+  },
+  "ready": true,
+  "services": {
+    "kafka": {
+      "container": "Up About a minute (healthy)",
+      "ok": true
+    },
+    "minio": {
+      "container": "Up About a minute (healthy)",
+      "ok": true
+    },
+    "iceberg-rest": {
+      "container": "Up About a minute",
+      "ok": true,
+      "probe": "HTTP 200"
+    },
+    "trino": {
+      "container": "Up About a minute (healthy)",
+      "ok": true,
+      "probe": "HTTP 200"
+    },
+    "spark-master": {
+      "container": "Up About a minute",
+      "ok": true
+    },
+    "spark-worker": {
+      "container": "Up About a minute",
+      "ok": true
+    },
+    "bronze-stream": {
+      "container": "Up About a minute",
+      "ok": true,
+      "probe": "streaming query đã chạy"
+    },
+    "silver-gold": {
+      "container": "Up About a minute",
+      "ok": true,
+      "probe": "streaming query đã chạy"
+    },
+    "metrics-postgres": {
+      "container": "Up About a minute (healthy)",
+      "ok": true,
+      "probe": "3/3 bảng"
+    },
+    "metrics-collector": {
+      "container": "Up About a minute",
+      "ok": true
+    },
+    "detector-runner": {
+      "container": "Up About a minute",
+      "ok": true
+    },
+    "prometheus": {
+      "container": "Up About a minute",
+      "ok": true,
+      "probe": "HTTP 200"
+    },
+    "alertmanager": {
+      "container": "Up About a minute (healthy)",
+      "ok": true,
+      "probe": "HTTP 200"
+    },
+    "alert-sink": {
+      "container": "Up About a minute",
+      "ok": true,
+      "probe": "HTTP 200"
+    },
+    "kafka-init": {
+      "container": "Exited (0) 14 seconds ago",
+      "ok": true
+    },
+    "minio-init": {
+      "container": "Exited (0) 52 seconds ago",
+      "ok": true
+    },
+    "iceberg-init": {
+      "container": "Exited (0) 53 seconds ago",
+      "ok": true
+    }
+  }
+}

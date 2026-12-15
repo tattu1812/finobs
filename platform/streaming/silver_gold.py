@@ -189,6 +189,32 @@ def minute_floor(value: datetime) -> datetime:
 
 
 def ohlcv(silver: DataFrame) -> DataFrame:
+    # Spark rút DECIMAL(38,18) * DECIMAL(38,18) về scale 6 trước SUM.
+    # Tách tích đúng thành 3 phần cơ số 10^18 để SUM vẫn gộp từng phần
+    # trên executor, không gom mọi giao dịch của phút vào bộ nhớ.
+    from decimal import Decimal, ROUND_HALF_UP, localcontext
+
+    @F.udf("struct<units:decimal(38,0),hi:decimal(38,0),lo:decimal(38,0)>")
+    def product(price, qty):
+        if price is None or qty is None:
+            return None
+        with localcontext() as ctx:
+            ctx.prec = 80
+            units, frac = divmod(int((price * qty).scaleb(36)), 10**36)
+            hi, lo = divmod(frac, 10**18)
+            return Decimal(units), Decimal(hi), Decimal(lo)
+
+    @F.udf("struct<quote:decimal(38,6),vwap:decimal(38,18)>")
+    def amounts(units, hi, lo, volume):
+        if None in (units, hi, lo):
+            return None
+        with localcontext() as ctx:
+            ctx.prec = 100
+            ctx.rounding = ROUND_HALF_UP
+            total = units + hi.scaleb(-18) + lo.scaleb(-36)
+            return total.quantize(Decimal("1e-6")), (total / volume).quantize(Decimal("1e-18")) if volume else None
+
+    silver = silver.withColumn("_product", product("price", "qty"))
     order = F.struct("event_ts", "trade_id")
     agg = (
         silver.groupBy("source", "symbol_std", "symbol_canonical",
@@ -197,15 +223,16 @@ def ohlcv(silver: DataFrame) -> DataFrame:
             F.min_by("price", order).alias("open"), F.max("price").alias("high"),
             F.min("price").alias("low"), F.max_by("price", order).alias("close"),
             F.sum("qty").alias("volume"),
-            F.sum(F.col("price") * F.col("qty")).cast("decimal(38,6)").alias("quote_volume"),
+            F.sum("_product.units").alias("_units"), F.sum("_product.hi").alias("_hi"),
+            F.sum("_product.lo").alias("_lo"),
             F.count(F.lit(1)).alias("trade_count"),
             F.min("trade_id").alias("first_trade_id"), F.max("trade_id").alias("last_trade_id"),
         )
     )
+    agg = agg.withColumn("_amounts", amounts("_units", "_hi", "_lo", "volume"))
     return agg.select(
         "source", "symbol_std", "symbol_canonical", "minute", "open", "high", "low", "close",
-        "volume", "quote_volume",
-        (F.col("quote_volume") / F.col("volume")).cast(DEC).alias("vwap"),
+        "volume", F.col("_amounts.quote").alias("quote_volume"), F.col("_amounts.vwap").alias("vwap"),
         "trade_count", "first_trade_id", "last_trade_id",
         F.current_timestamp().alias("updated_at"),
     )
@@ -232,8 +259,14 @@ def spread(ohlcv_rows: DataFrame) -> DataFrame:
 
 
 def recompute_gold(spark: SparkSession, lo: datetime, hi: datetime) -> None:
-    """Tính lại gold cho mọi phút trong [floor(lo), floor(hi) + 1 phút) từ silver."""
+    """Tính lại gold cho mọi phút trong [floor(lo), floor(hi) + 1 phút) từ silver.
+
+    ``spark`` phải là session vừa MERGE silver (trong stream: session của micro-batch). Catalog Iceberg của
+    mỗi session cache bảng (CachingCatalog, hết hạn 30 s tính từ lần truy cập cuối): đọc silver từ session
+    khác với trigger < 30 s sẽ thấy snapshot cũ mãi và gold ngừng cập nhật (BUG-19). Làm mới bảng trước khi đọc
+    để cũng thấy commit của tác vụ khác (rebuild/reconcile)."""
     start, end = minute_floor(lo), minute_floor(hi) + timedelta(minutes=1)
+    spark.catalog.refreshTable(SILVER)
     silver = spark.table(SILVER).where(f"event_ts >= TIMESTAMP '{_ts(start)}' AND event_ts < TIMESTAMP '{_ts(end)}'")
     ohlcv(silver).createOrReplaceTempView("ohlcv_batch")
     spark.sql(f"""
@@ -302,6 +335,26 @@ def iceberg_stream(spark: SparkSession, table: str, checkpoint: str) -> DataFram
 
 
 # ---------------------------------------------------------------------- chế độ chạy
+def process_bronze_batch(batch: DataFrame, exporter) -> tuple[datetime, datetime] | None:
+    """Một micro-batch bronze: MERGE silver, rồi tính lại gold cho đúng các phút vừa đổi.
+    Gold tính ngay trong cùng batch (không đọc silver bằng stream thứ hai): MERGE vào silver
+    có thể tạo snapshot loại overwrite mà stream Iceberg bỏ qua. Mọi đọc/ghi dùng CÙNG session của batch."""
+    session = batch.sparkSession
+    rows, stats = clean(parse_bronze(batch))
+    for row in stats.collect():
+        exporter.inc(f"finobs_silver_{row['_drop']}_rows_total", row["count"], source=row["source"])
+    rows = rows.cache()
+    for row in rows.groupBy("source").count().collect():
+        exporter.inc("finobs_silver_candidate_rows_total", row["count"], source=row["source"])
+    bounds = merge_silver(session, rows)
+    rows.unpersist()
+    if bounds:
+        recompute_gold(session, *bounds)
+        exporter.set("finobs_gold_last_minute_timestamp_seconds",
+                     minute_floor(bounds[1]).replace(tzinfo=timezone.utc).timestamp())
+    return bounds
+
+
 def run_stream() -> None:
     spark = session("finobs-silver-gold")
     refresh_symbol_map(spark)
@@ -313,21 +366,7 @@ def run_stream() -> None:
                              outputs=["gold.ohlcv_1m", "gold.cross_exchange_spread"], streaming=True)
 
     def micro_batch(batch: DataFrame, batch_id: int) -> None:
-        """Một micro-batch bronze: MERGE silver, rồi tính lại gold cho đúng các phút vừa đổi.
-        Gold tính ngay trong cùng batch (không đọc silver bằng stream thứ hai): MERGE vào silver
-        có thể tạo snapshot loại overwrite mà stream Iceberg bỏ qua."""
-        rows, stats = clean(parse_bronze(batch))
-        for row in stats.collect():
-            exporter.inc(f"finobs_silver_{row['_drop']}_rows_total", row["count"], source=row["source"])
-        rows = rows.cache()
-        for row in rows.groupBy("source").count().collect():
-            exporter.inc("finobs_silver_candidate_rows_total", row["count"], source=row["source"])
-        bounds = merge_silver(spark, rows)
-        rows.unpersist()
-        if bounds:
-            recompute_gold(spark, *bounds)
-            exporter.set("finobs_gold_last_minute_timestamp_seconds",
-                         minute_floor(bounds[1]).replace(tzinfo=timezone.utc).timestamp())
+        process_bronze_batch(batch, exporter)
 
     checkpoint = f"{CHECKPOINT_ROOT}/silver_gold"
     (iceberg_stream(spark, BRONZE, checkpoint).writeStream.queryName("silver_gold")

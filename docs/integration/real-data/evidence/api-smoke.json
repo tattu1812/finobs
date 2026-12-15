@@ -1,0 +1,184 @@
+{
+  "at": "2026-12-14T00:39:16.124931+00:00",
+  "mode": "live",
+  "pilot": "pilot-20261205T1100Z-laptop-dir-20261212",
+  "status": "PASS",
+  "checks": [
+    {
+      "route": "/health",
+      "expected": 200,
+      "actual": 200,
+      "count": null,
+      "ms": 32,
+      "ok": true
+    },
+    {
+      "route": "/incidents",
+      "expected": 200,
+      "actual": 200,
+      "count": 0,
+      "ms": 31,
+      "ok": true
+    },
+    {
+      "route": "/incidents/{id} missing",
+      "expected": 404,
+      "actual": 404,
+      "count": null,
+      "ms": 31,
+      "ok": true
+    },
+    {
+      "route": "/sources/trust",
+      "expected": 200,
+      "actual": 200,
+      "count": 0,
+      "ms": 0,
+      "ok": true
+    },
+    {
+      "route": "/slo",
+      "expected": 200,
+      "actual": 200,
+      "count": 7,
+      "ms": 0,
+      "ok": true
+    },
+    {
+      "route": "/metrics",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 31,
+      "ok": true
+    },
+    {
+      "route": "/metrics page 2",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 16,
+      "ok": true
+    },
+    {
+      "route": "/alerts",
+      "expected": 200,
+      "actual": 200,
+      "count": 0,
+      "ms": 31,
+      "ok": true
+    },
+    {
+      "route": "/pipeline/health",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 16,
+      "ok": true
+    },
+    {
+      "route": "/pipeline/health page 2",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 31,
+      "ok": true
+    },
+    {
+      "route": "/layers/stats",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 625,
+      "ok": true
+    },
+    {
+      "route": "/layers/stats page 2",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 375,
+      "ok": true
+    },
+    {
+      "route": "/ohlcv",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 125,
+      "ok": true
+    },
+    {
+      "route": "/ohlcv page 2",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 94,
+      "ok": true
+    },
+    {
+      "route": "/pilots",
+      "expected": 200,
+      "actual": 200,
+      "count": 1,
+      "ms": 94,
+      "ok": true
+    },
+    {
+      "route": "/historical",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 1000,
+      "ok": true
+    },
+    {
+      "route": "/historical page 2",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 140,
+      "ok": true
+    },
+    {
+      "route": "/historical/scenarios",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 63,
+      "ok": true
+    },
+    {
+      "route": "/historical/scenarios page 2",
+      "expected": 200,
+      "actual": 200,
+      "count": 2,
+      "ms": 156,
+      "ok": true
+    },
+    {
+      "route": "/metrics invalid limit",
+      "expected": 422,
+      "actual": 422,
+      "count": null,
+      "ms": 31,
+      "ok": true
+    },
+    {
+      "route": "/ohlcv incomplete window",
+      "expected": 422,
+      "actual": 422,
+      "count": null,
+      "ms": 16,
+      "ok": true
+    },
+    {
+      "route": "/ohlcv",
+      "expected": 200,
+      "actual": 200,
+      "count": 0,
+      "ms": 125,
+      "ok": true
+    }
+  ]
+}

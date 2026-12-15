@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "window_rows": {
+    "bronze": 0,
+    "silver": 0,
+    "ohlcv": 0,
+    "spread": 0
+  },
+  "iceberg": {
+    "bronze": {
+      "snapshot_id": "702318195061797071",
+      "snapshots": 240,
+      "fields": {
+        "source": "string",
+        "symbol": "string",
+        "symbol_canonical": "string",
+        "event_id": "string",
+        "event_ts": "timestamptz",
+        "ingest_ts": "timestamptz",
+        "payload": "string",
+        "kafka_topic": "string",
+        "kafka_partition": "int",
+        "kafka_offset": "long",
+        "kafka_ts": "timestamptz",
+        "bronze_ts": "timestamptz"
+      },
+      "partition": [
+        "identity(source)",
+        "day(event_ts)"
+      ],
+      "format_version": 2,
+      "valid": true,
+      "total-records": 329929,
+      "total-files-size": 21486889,
+      "total-data-files": 719,
+      "total-delete-files": 0
+    },
+    "silver": {
+      "snapshot_id": "8205235146089833946",
+      "snapshots": 173,
+      "fields": {
+        "source": "string",
+        "symbol": "string",
+        "symbol_canonical": "string",
+        "symbol_std": "string",
+        "quote_asset": "string",
+        "trade_id": "long",
+        "price": "decimal(38,18)",
+        "qty": "decimal(38,18)",
+        "side": "string",
+        "is_snapshot": "boolean",
+        "event_id": "string",
+        "event_ts": "timestamptz",
+        "ingest_ts": "timestamptz",
+        "kafka_topic": "string",
+        "kafka_partition": "int",
+        "kafka_offset": "long",
+        "silver_ts": "timestamptz"
+      },
+      "partition": [
+        "day(event_ts)"
+      ],
+      "format_version": 2,
+      "valid": true,
+      "total-records": 325480,
+      "total-files-size": 9743696,
+      "total-data-files": 170,
+      "total-delete-files": 0
+    },
+    "ohlcv": {
+      "snapshot_id": "387430464287748765",
+      "snapshots": 173,
+      "fields": {
+        "source": "string",
+        "symbol_std": "string",
+        "symbol_canonical": "string",
+        "minute": "timestamptz",
+        "open": "decimal(38,18)",
+        "high": "decimal(38,18)",
+        "low": "decimal(38,18)",
+        "close": "decimal(38,18)",
+        "volume": "decimal(38,18)",
+        "quote_volume": "decimal(38,6)",
+        "vwap": "decimal(38,18)",
+        "trade_count": "long",
+        "first_trade_id": "long",
+        "last_trade_id": "long",
+        "updated_at": "timestamptz"
+      },
+      "partition": [
+        "day(minute)"
+      ],
+      "format_version": 2,
+      "valid": true,
+      "total-records": 1180,
+      "total-files-size": 113543,
+      "total-data-files": 8,
+      "total-delete-files": 0
+    },
+    "spread": {
+      "snapshot_id": "2498799983050288657",
+      "snapshots": 173,
+      "fields": {
+        "symbol_std": "string",
+        "minute": "timestamptz",
+        "price_binance": "decimal(38,18)",
+        "price_coinbase": "decimal(38,18)",
+        "price_kraken": "decimal(38,18)",
+        "n_sources": "int",
+        "median_price": "decimal(38,18)",
+        "spread_bps": "double",
+        "updated_at": "timestamptz"
+      },
+      "partition": [
+        "day(minute)"
+      ],
+      "format_version": 2,
+      "valid": true,
+      "total-records": 398,
+      "total-files-size": 41279,
+      "total-data-files": 8,
+      "total-delete-files": 0
+    }
+  },
+  "manifest_sha256": "6833a27cdddac99d2dbf4fb417efb159eb49911765ed143a4c7e77cba4f174ff",
+  "verify_sha256": "98658c5a10cbd6c73285d39a2636d091d5615f4a53fcfa772f32fd339b53078e",
+  "event_window": [
+    "2026-12-05T10:59:00+00:00",
+    "2026-12-05T12:00:00+00:00"
+  ],
+  "watermarks": {
+    "synth.binance.trade": {
+      "0": 108913,
+      "1": 27995,
+      "2": 35588
+    },
+    "synth.coinbase.trade": {
+      "0": 48533,
+      "1": 0,
+      "2": 57681
+    },
+    "synth.kraken.trade": {
+      "0": 42483,
+      "1": 8572,
+      "2": 0
+    },
+    "synth.vnstock.trade": {
+      "0": 88,
+      "1": 76,
+      "2": 0
+    },
+    "synth.dlq": {
+      "0": 884,
+      "1": 146,
+      "2": 347
+    }
+  },
+  "at": "2026-12-14T00:27:46.731708+00:00"
+}

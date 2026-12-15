@@ -1,0 +1,4 @@
+FT06 2026-12-13T15:16:30.000Z -> 2026-12-13T15:19:30.000Z | lịch sử 84 điểm; điểm |v|>1000 trong lịch sử: 4
+giá trị trong cửa sổ lỗi: [52, -2941, -2942, 58]
+lịch sử nguyên trạng (như detector live): biên [-5952.0, 3066.0] -> vượt biên: KHÔNG
+loại các điểm FT06 cũ |v|>1000: biên [22.0, 79.0] -> vượt biên: [-2941, -2942]

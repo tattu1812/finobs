@@ -1,0 +1,25 @@
+{
+  "dataset_profile": "laptop-dir-20261212",
+  "snapshot_id": "194418672198530857",
+  "records": 504754,
+  "by_symbol": {
+    "binance|BTCUSDT": 281023,
+    "coinbase|BTC-USD": 223731
+  },
+  "contract_invalid": 0,
+  "duplicate_event_ids": 27,
+  "event_time_range": [
+    "2026-12-05T10:59:38.644Z",
+    "2026-12-05T11:59:59.668Z"
+  ],
+  "expected": {
+    "generated": 504754,
+    "dlq": 0,
+    "bronze": 504754,
+    "silver_late_dropped": 0,
+    "silver_duplicates_dropped": 27,
+    "silver": 504727,
+    "gold_ohlcv_rows": 114,
+    "gold_spread_rows": 53
+  }
+}

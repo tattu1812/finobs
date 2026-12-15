@@ -1,0 +1,28 @@
+{
+  "_comment": "Dataset profile cho snapshot bronze đã ghim (bronze_convert.SNAPSHOT_ID). Profile gốc 'original-tgz-20261207' dùng ARCHIVE_SHA256/INDEX_SHA256 ghim trong bronze_convert.py và KHÔNG nằm ở đây. Mỗi profile mới do evaluation/bench/snapshot_index.py tạo; chỉ đăng ký sau khi provenance báo consistent=true. Đổi provenance -> SHA khác -> bị từ chối.",
+  "profiles": {
+    "laptop-tar-20261212": {
+      "provenance_sha256": "e755c0f039a2ae532bfb75e88ea454d6854baa2afd49ecbb60dcff863080db3c",
+      "index_sha256": "e7eb312086cdb8711130e5f3d40a803c96c67adad89d468e41f27334e7908fb3",
+      "archive_sha256": "e1dc391b859a375be9112883b9808be9bc32bd6523fb28961facdf432351be70",
+      "archive_format": "tar",
+      "archive_bytes": 26217318400,
+      "snapshot_id": "194418672198530857",
+      "data_files": 52634,
+      "records": 123535902,
+      "generated_at": "2026-12-13T14:13:49+00:00",
+      "note": "TAR thường A:\\finobs-data\\bronze_snapshot_final.tar (mtime 2026-12-12). Index/provenance sinh bởi snapshot_index.py, lưu ngoài Git: reports/snapshot-index/194418672198530857-laptop-tar-20261212/. Dựng lại bằng lệnh trong docs/integration/real-data-readiness.md; provenance mới có generated_at khác nên phải đăng ký lại."
+    },
+    "laptop-dir-20261212": {
+      "provenance_sha256": "88fae7956219944199e6192309ef6976d82222994dcdb2a4209dd769e5bcce78",
+      "index_sha256": "e7eb312086cdb8711130e5f3d40a803c96c67adad89d468e41f27334e7908fb3",
+      "archive_sha256": null,
+      "source_kind": "directory",
+      "snapshot_id": "194418672198530857",
+      "data_files": 52634,
+      "records": 123535902,
+      "generated_at": "2026-12-13T14:16:54+00:00",
+      "note": "Thư mục đã giải nén A:\\finobs-data\\bronze_snapshot_final (trades_raw). Chỉ stat khi dựng index; bronze_convert đọc đúng file được chọn và ghi SHA-256 từng file. Index/provenance ở reports/snapshot-index/194418672198530857-laptop-dir-20261212/ (ngoài Git)."
+    }
+  }
+}

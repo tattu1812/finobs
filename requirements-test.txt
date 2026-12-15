@@ -6,3 +6,5 @@ websockets>=13.0
 
 -r requirements-api.txt
 httpx>=0.27,<1
+# Preflight dữ liệu thật (tools/e2e/real_data_preflight.py) đọc manifest Iceberg Avro
+fastavro>=1.9,<2

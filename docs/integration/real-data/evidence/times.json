@@ -1,0 +1,59 @@
+{
+  "bronze": {
+    "n": 504754,
+    "min_kafka_ts": "2026-12-14 00:28:07.452 UTC",
+    "max_kafka_ts": "2026-12-14 00:32:35.338 UTC",
+    "min_bronze_ts": "2026-12-14 00:28:10.187 UTC",
+    "max_bronze_ts": "2026-12-14 00:32:40.017 UTC",
+    "strict_hour": [
+      {
+        "source": "binance",
+        "n": 279712
+      },
+      {
+        "source": "coinbase",
+        "n": 223691
+      }
+    ]
+  },
+  "silver": {
+    "n": 504727,
+    "min_silver_ts": "2026-12-14 00:29:05.258 UTC",
+    "max_silver_ts": "2026-12-14 00:32:51.507 UTC",
+    "strict_hour": [
+      {
+        "source": "binance",
+        "n": 279712
+      },
+      {
+        "source": "coinbase",
+        "n": 223664
+      }
+    ]
+  },
+  "ohlcv": {
+    "n": 114,
+    "min_updated_at": "2026-12-14 00:29:19.372 UTC",
+    "max_updated_at": "2026-12-14 00:32:53.151 UTC",
+    "strict_hour": [
+      {
+        "source": "coinbase",
+        "n": 60
+      },
+      {
+        "source": "binance",
+        "n": 52
+      }
+    ]
+  },
+  "spread": {
+    "n": 53,
+    "min_updated_at": "2026-12-14 00:29:27.874 UTC",
+    "max_updated_at": "2026-12-14 00:32:55.427 UTC",
+    "strict_hour": [
+      {
+        "n": 52
+      }
+    ]
+  }
+}

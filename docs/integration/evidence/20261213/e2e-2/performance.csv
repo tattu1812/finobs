@@ -1,0 +1,29 @@
+metric,value,n,note
+generator+KafkaSink send rate (events/s),2938.4,198364,"tốc độ gửi của producer synthetic (gồm kiểm contract), không phải pipeline"
+Kafka published (events),198364,198364,"{""synth.binance.trade"": 104225, ""synth.coinbase.trade"": 62877, ""synth.kraken.trade"": 31262, ""synth.vnstock.trade"": 0, ""synth.dlq"": 0}"
+Kafka->Bronze latency p50 (ms),6445,198364,bronze_ts - kafka_ts
+Kafka->Bronze latency p95 (ms),20222,198364,
+Kafka->Bronze latency p99 (ms),22253,198364,
+Bronze end-to-end throughput (events/s),2726.5,198364,"số bản ghi / (bronze_ts cuối - kafka_ts đầu), trigger 10 s"
+Bronze catch-up wait (s),20.5,198364,poll Trino
+Bronze->Silver latency p50 (ms),48606,198364,silver_ts - bronze_ts
+Bronze->Silver latency p95 (ms),61974,198364,
+Bronze->Silver latency p99 (ms),61974,198364,
+Silver->Gold latency p50 (ms),10197,120,updated_at - max(silver_ts) của phút
+Silver->Gold latency p95 (ms),10197,120,
+Silver rows (load run),198364,198364,chờ 17.5 s
+"Detector suite time (ms, offline, 1 chu kỳ)",1636.6,4320,observability.detectors.suite trên 180 phút x 16 chuỗi
+docker finobs-it-silver-gold,2.20%,,700.1MiB / 1.5GiB
+docker finobs-it-bronze-stream,0.33%,,616.2MiB / 1GiB
+docker finobs-it-trino,82.51%,,1.287GiB / 1.5GiB
+docker finobs-it-iceberg-rest,0.78%,,160.2MiB / 512MiB
+docker finobs-it-spark-worker,98.04%,,1.909GiB / 2.5GiB
+docker finobs-it-metrics-collector,14.06%,,148.6MiB / 640MiB
+docker finobs-it-detector-runner,0.01%,,47.29MiB / 256MiB
+docker finobs-it-metrics-postgres,26.71%,,36.07MiB / 256MiB
+docker finobs-it-alert-sink,0.01%,,8.379MiB / 7.758GiB
+docker finobs-it-spark-master,0.09%,,105.4MiB / 512MiB
+docker finobs-it-kafka,45.42%,,456.2MiB / 768MiB
+docker finobs-it-prometheus,0.00%,,98.74MiB / 512MiB
+docker finobs-it-alertmanager,0.66%,,39.37MiB / 128MiB
+docker finobs-it-minio,17.76%,,387MiB / 512MiB

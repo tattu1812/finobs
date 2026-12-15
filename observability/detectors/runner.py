@@ -38,6 +38,11 @@ METRICS = {
     "contract_violation_count_1m": "contract_violation_count_1m",
     "last_live_trade_age_seconds": "last_live_trade_age_seconds",
     "close_price_1m": "close_price",
+    # Sprint 9 (tích hợp): metric chuỗi trade ID do metrics-collector tính (cùng định nghĩa bench),
+    # đầu vào của các luật trade_id_* trong config/detectors.yaml.
+    "trade_id_duplicate_count_1m": "trade_id_duplicate_count_1m",
+    "trade_id_out_of_order_count_1m": "trade_id_out_of_order_count_1m",
+    "trade_id_gap_missing_1m": "trade_id_gap_missing_1m",
 }
 SYMBOL_KEYS = ("symbol_canonical", "symbol_std", "symbol_native", "symbol")
 

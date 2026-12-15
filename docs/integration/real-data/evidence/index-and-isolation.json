@@ -1,0 +1,84 @@
+{
+  "sha256": {
+    "metadata_file": "f698c96e8714069c37d62de2718bf1dd9a595a1246a53d49fada675ce309b106",
+    "manifest_list": "8a0ce85e143eeb7d3d9f70f7196887e5dd594ef01a22516f7a8f04dad9a44650",
+    "index": "e7eb312086cdb8711130e5f3d40a803c96c67adad89d468e41f27334e7908fb3",
+    "provenance": "88fae7956219944199e6192309ef6976d82222994dcdb2a4209dd769e5bcce78"
+  },
+  "sources": {
+    "binance": {
+      "files": 26210,
+      "records": 90296287,
+      "size": 2251104925
+    },
+    "coinbase": {
+      "files": 26424,
+      "records": 33239615,
+      "size": 1313327027
+    }
+  },
+  "bounds": {
+    "ingest_min": "2026-11-26T08:06:31.902000Z",
+    "event_min": "2026-11-23T21:27:32.543000Z",
+    "ingest_max": "2026-12-07T08:55:04.671000Z",
+    "event_max": "2026-12-07T08:55:04.622000Z"
+  },
+  "paths": 52634,
+  "duplicate_paths": 0,
+  "bad_entries": 0,
+  "services": [
+    "alert-sink",
+    "alertmanager",
+    "bronze-stream",
+    "detector-runner",
+    "iceberg-init",
+    "iceberg-rest",
+    "kafka",
+    "kafka-init",
+    "metrics-collector",
+    "metrics-postgres",
+    "minio",
+    "minio-init",
+    "prometheus",
+    "silver-gold",
+    "spark-master",
+    "spark-worker",
+    "trino"
+  ],
+  "bind_ro": {
+    "alert-sink": [
+      "."
+    ],
+    "alertmanager": [
+      "infra\\configs\\alertmanager\\it"
+    ],
+    "bronze-stream": [
+      "platform",
+      "config"
+    ],
+    "detector-runner": [
+      "."
+    ],
+    "metrics-collector": [
+      "."
+    ],
+    "metrics-postgres": [
+      "observability\\store"
+    ],
+    "silver-gold": [
+      "platform",
+      "config"
+    ]
+  },
+  "volumes": [
+    "finobs-it_alert_sink_data",
+    "finobs-it_alertmanager_data",
+    "finobs-it_iceberg_catalog_data",
+    "finobs-it_kafka_data",
+    "finobs-it_metrics_postgres_data",
+    "finobs-it_minio_data",
+    "finobs-it_prometheus_data",
+    "finobs-it_raw_data",
+    "finobs-it_spark_checkpoints"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "binance": {
+    "snapshot_flag": 0,
+    "duplicate_ids": 0,
+    "outside_event_hour": 1311,
+    "missing_ingest_minutes": [],
+    "missing_event_minutes": [
+      "2026-12-05T11:03",
+      "2026-12-05T11:07",
+      "2026-12-05T11:13",
+      "2026-12-05T11:17",
+      "2026-12-05T11:37",
+      "2026-12-05T11:41",
+      "2026-12-05T11:49",
+      "2026-12-05T11:50"
+    ],
+    "event_buckets": 53,
+    "counts_at_boundary": {
+      "2026-12-05T10:59": 1311
+    },
+    "legacy_rounding_mismatches": {
+      "quote_volume": 51,
+      "vwap": 53
+    },
+    "legacy_max_abs_difference": {
+      "quote_volume": "0.000382",
+      "vwap": "0.000007372092047312"
+    }
+  },
+  "coinbase": {
+    "snapshot_flag": 0,
+    "duplicate_ids": 27,
+    "outside_event_hour": 40,
+    "missing_ingest_minutes": [],
+    "missing_event_minutes": [],
+    "event_buckets": 61,
+    "counts_at_boundary": {
+      "2026-12-05T10:59": 40
+    },
+    "legacy_rounding_mismatches": {
+      "quote_volume": 60,
+      "vwap": 61
+    },
+    "legacy_max_abs_difference": {
+      "quote_volume": "0.000128",
+      "vwap": "0.000182284362989673"
+    }
+  }
+}

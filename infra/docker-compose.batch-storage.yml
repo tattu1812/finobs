@@ -1,0 +1,18 @@
+# Optional secondary disk. Use empty directories for a fresh catalog or a verified offline copy.
+services:
+  minio:
+    volumes: !override
+      - type: bind
+        source: ${FINOBS_BATCH_STORAGE:?set the batch warehouse directory}
+        target: /data
+        bind:
+          create_host_path: false
+  history:
+    volumes: !override
+      - ../platform:/opt/finobs/platform:ro
+      - type: bind
+        source: ${FINOBS_BATCH_STAGE:?set the batch input directory}
+        target: /input
+        read_only: true
+        bind:
+          create_host_path: false

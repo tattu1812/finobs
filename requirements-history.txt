@@ -1,0 +1,4 @@
+-r requirements-api.txt
+duckdb==1.5.6
+pytz>=2024.1
+jsonschema>=4.21

@@ -10,6 +10,7 @@ from pathlib import Path
 from infra.replay.replayer import (
     _expand_symbols,
     DryRunSink,
+    is_synthetic_record,
     _parse_speed,
     ReplayConfig,
     ReplayNamespaceError,
@@ -111,7 +112,7 @@ class ReplayerTest(unittest.TestCase):
 
         synthetic = [
             r for r in expanded
-            if r.get("transport", {}).get("is_synthetic")
+            if is_synthetic_record(r)
         ]
 
         self.assertGreater(synthetic_count, 0)
@@ -127,6 +128,39 @@ class ReplayerTest(unittest.TestCase):
             with self.subTest(event_id=record["event_id"]):
                 self.assertEqual(record["event_id"], expected)
 
+    def test_synthetic_clones_pass_raw_contract(self):
+        """Clone SYNTH* phải hợp lệ contract như bản gốc (trước đây transport.is_synthetic làm chúng vào DLQ)."""
+        import sys
+
+        ingest = str(Path(__file__).resolve().parents[1] / "platform" / "ingest")
+        if ingest not in sys.path:
+            sys.path.insert(0, ingest)
+        from sinks import ContractGate
+
+        gate = ContractGate()
+        records = load_raw_records(RAW_FIXTURE)
+        valid_sources = {r["source"] for r in records if not gate.errors(r)}
+        expanded, _ = _expand_symbols(records, num_symbols=40, seed=3)
+        clones = [r for r in expanded if is_synthetic_record(r)]
+        self.assertTrue(clones)
+        for clone in clones:
+            if clone["source"] not in valid_sources:
+                continue
+            with self.subTest(event_id=clone["event_id"]):
+                self.assertEqual(gate.errors(clone), [])
+                self.assertNotIn("is_synthetic", clone.get("transport", {}))
+
+    def test_payload_symbol_keys_match_contract(self):
+        import importlib.util
+
+        from infra.replay.replayer import PAYLOAD_SYMBOL_KEYS
+
+        path = Path(__file__).resolve().parents[1] / "platform" / "contracts" / "validate.py"
+        spec = importlib.util.spec_from_file_location("finobs_contract_validate", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(PAYLOAD_SYMBOL_KEYS, {src: keys[1] for src, keys in module.PAYLOAD_KEYS.items()})
+
     def test_synthetic_symbol_scaling_and_official_csv(self):
         records = load_raw_records(RAW_FIXTURE)
         sink = DryRunSink(capture=True)
@@ -134,7 +168,7 @@ class ReplayerTest(unittest.TestCase):
         self.assertGreater(res.metrics.synthetic_symbols, 0)
         distinct_syms = {r["symbol_native"] for r in sink.records}
         self.assertEqual(len(distinct_syms), 30)
-        self.assertTrue(any(r.get("transport", {}).get("is_synthetic") for r in sink.records))
+        self.assertTrue(any(is_synthetic_record(r) for r in sink.records))
 
         with tempfile.TemporaryDirectory() as tmp:
             csv_path = Path(tmp) / "BTCUSDT-trades-2026-11-27.csv"

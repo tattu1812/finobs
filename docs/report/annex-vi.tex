@@ -1,0 +1,156 @@
+\atlas{01}{FT01}{Nguồn ngừng phát}{Khi nguồn im lặng, quy tắc kiểm tra từng bản tin không còn đầu vào. Đồng hồ bên ngoài vẫn đo được tuổi của bản tin cuối. Cần phân biệt ngưỡng ba phút với thời điểm thị trường tạm nghỉ hoặc mã giao dịch thưa.}{FT01}
+S200 & Hiệu chỉnh & Binance & BTCUSDT & 19793 & 5 & 5 & 0 & 180\\
+S201 & Hiệu chỉnh & Coinbase & DOGE-USD & 51 & 7 & 7 & 0 & 180\\
+S202 & Hiệu chỉnh & Kraken & ADA/USD & 23 & 4 & 4 & 0 & 180\\
+S203 & Hiệu chỉnh & Binance & XRPUSDT & 2308 & 4 & 4 & 0 & 180\\
+S204 & Hiệu chỉnh & Coinbase & SOL-USD & 850 & 5 & 5 & 0 & 180\\
+S205 & Hiệu chỉnh & Kraken & ETH/USD & 140 & 4 & 4 & 0 & 180\\
+S206 & Đánh giá & Binance & BTCUSDT & 19078 & 4 & 4 & 0 & 180\\
+S207 & Đánh giá & Coinbase & DOGE-USD & 466 & 4 & 4 & 0 & 180\\
+S208 & Đánh giá & Kraken & ADA/USD & 19 & 7 & 4 & 3 & 180\\
+S209 & Đánh giá & Binance & XRPUSDT & 1332 & 4 & 4 & 0 & 180\\
+\endatlas{Phát hiện 4/4 ca đánh giá. Trung vị 180 giây, phân vị 95 theo hạng gần nhất 180 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{02}{FT02}{Mất một phần giao dịch}{Một nguồn vẫn có thể phát bản tin đều trong lúc làm mất một nửa khối lượng. Kiểm tra số lượng theo phút là chỉ dấu sớm. Chỉ đối chiếu với tập ID độc lập mới xác định được những bản tin nào không có trong kho.}{FT02}
+S210 & Hiệu chỉnh & Coinbase & ETH-USD & 2202 & 10 & 10 & 0 & 60\\
+S211 & Hiệu chỉnh & Kraken & BTC/USD & 1912 & 10 & 10 & 0 & 60\\
+S212 & Hiệu chỉnh & Binance & DOGEUSDT & 2885 & 10 & 10 & 0 & 60\\
+S213 & Hiệu chỉnh & Coinbase & ADA-USD & 362 & 11 & 11 & 0 & 60\\
+S214 & Hiệu chỉnh & Kraken & XRP/USD & 604 & 10 & 10 & 0 & 60\\
+S215 & Hiệu chỉnh & Binance & SOLUSDT & 8881 & 10 & 10 & 0 & 60\\
+S216 & Đánh giá & Coinbase & ETH-USD & 2060 & 10 & 10 & 0 & 60\\
+S217 & Đánh giá & Kraken & BTC/USD & 1425 & 10 & 10 & 0 & 60\\
+S218 & Đánh giá & Binance & DOGEUSDT & 2722 & 10 & 10 & 0 & 60\\
+S219 & Đánh giá & Coinbase & ADA-USD & 467 & 12 & 11 & 1 & 60\\
+\endatlas{Phát hiện 4/4 ca đánh giá. Trung vị 60 giây, phân vị 95 theo hạng gần nhất 60 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{03}{FT03}{Nhân đôi bản tin}{Một ID lặp đi lặp lại có thể làm tăng tổng khối lượng dù giá đóng cửa giữ nguyên. Cần ghi nhận lần lặp tại Bronze trước khi loại bản dư và kiểm tra tính duy nhất tại Silver. Đối soát tập ID sau khử trùng sẽ mất dấu lỗi này.}{FT03}
+S220 & Hiệu chỉnh & Kraken & SOL/USD & 169 & 1 & 1 & 0 & 60\\
+S221 & Hiệu chỉnh & Binance & ETHUSDT & 11065 & 5 & 5 & 0 & 60\\
+S222 & Hiệu chỉnh & Coinbase & BTC-USD & 10947 & 7 & 6 & 1 & 60\\
+S223 & Hiệu chỉnh & Kraken & DOGE/USD & 16 & 0 & 0 & 0 & ---\\
+S224 & Hiệu chỉnh & Binance & ADAUSDT & 715 & 5 & 5 & 0 & 60\\
+S225 & Hiệu chỉnh & Coinbase & XRP-USD & 544 & 5 & 5 & 0 & 60\\
+S226 & Đánh giá & Kraken & SOL/USD & 136 & 2 & 2 & 0 & 180\\
+S227 & Đánh giá & Binance & ETHUSDT & 2917 & 5 & 5 & 0 & 60\\
+S228 & Đánh giá & Coinbase & BTC-USD & 6265 & 5 & 5 & 0 & 60\\
+S229 & Đánh giá & Kraken & DOGE/USD & 25 & 2 & 1 & 1 & 120\\
+\endatlas{Phát hiện 4/4 ca đánh giá. Trung vị 90 giây, phân vị 95 theo hạng gần nhất 180 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{04}{FT04}{Phát lại lịch sử}{Một gói cũ có thể tuân thủ lược đồ và vẫn mang giá hợp lý. Chênh lệch giữa thời gian sự kiện và thời gian nhận, cùng với thứ tự ID, giúp phân biệt gói phát lại với giao dịch vừa phát sinh.}{FT04}
+S230 & Hiệu chỉnh & Binance & XRPUSDT & 2714 & 5 & 5 & 0 & 60\\
+S231 & Hiệu chỉnh & Coinbase & SOL-USD & 834 & 5 & 5 & 0 & 60\\
+S232 & Hiệu chỉnh & Kraken & ETH/USD & 138 & 4 & 4 & 0 & 60\\
+S233 & Hiệu chỉnh & Binance & BTCUSDT & 18486 & 5 & 5 & 0 & 60\\
+S234 & Hiệu chỉnh & Coinbase & DOGE-USD & 225 & 3 & 3 & 0 & 60\\
+S235 & Hiệu chỉnh & Kraken & ADA/USD & 77 & 3 & 3 & 0 & 120\\
+S236 & Đánh giá & Binance & XRPUSDT & 728 & 6 & 5 & 1 & 60\\
+S237 & Đánh giá & Coinbase & SOL-USD & 597 & 5 & 5 & 0 & 60\\
+S238 & Đánh giá & Kraken & ETH/USD & 198 & 6 & 5 & 1 & 60\\
+S239 & Đánh giá & Binance & BTCUSDT & 4381 & 5 & 5 & 0 & 60\\
+\endatlas{Phát hiện 4/4 ca đánh giá. Trung vị 60 giây, phân vị 95 theo hạng gần nhất 60 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{05}{FT05}{Đến muộn hoặc sai thứ tự}{Độ trễ thay đổi thứ tự quan sát trên đường truyền. Khi tái tạo nến, cần đối chiếu thời điểm sự kiện rồi xét ID để phân giải giao dịch cùng mốc thời gian. Đánh giá theo thời gian nhận trả lời câu hỏi khác.}{FT05}
+S240 & Hiệu chỉnh & Coinbase & ADA-USD & 290 & 0 & 0 & 0 & ---\\
+S241 & Hiệu chỉnh & Kraken & XRP/USD & 985 & 11 & 11 & 0 & 60\\
+S242 & Hiệu chỉnh & Binance & SOLUSDT & 11569 & 11 & 11 & 0 & 60\\
+S243 & Hiệu chỉnh & Coinbase & ETH-USD & 2674 & 2 & 2 & 0 & 60\\
+S244 & Hiệu chỉnh & Kraken & BTC/USD & 2835 & 3 & 1 & 2 & 660\\
+S245 & Hiệu chỉnh & Binance & DOGEUSDT & 2283 & 1 & 1 & 0 & 660\\
+S246 & Đánh giá & Coinbase & ADA-USD & 190 & 10 & 10 & 0 & 60\\
+S247 & Đánh giá & Kraken & XRP/USD & 539 & 11 & 11 & 0 & 60\\
+S248 & Đánh giá & Binance & SOLUSDT & 3651 & 10 & 10 & 0 & 60\\
+S249 & Đánh giá & Coinbase & ETH-USD & 2387 & 11 & 11 & 0 & 60\\
+\endatlas{Phát hiện 4/4 ca đánh giá. Trung vị 60 giây, phân vị 95 theo hạng gần nhất 60 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{06}{FT06}{Lệch đồng hồ}{Dịch đồng hồ nhận có thể làm độ trễ đo được âm hoặc đẩy một giao dịch qua ranh giới phút. Đây là họ lỗi duy nhất có ca bỏ sót trong tập đánh giá cũ. Hai biến thể ở C3 cũng không phát sinh tín hiệu phát hiện mới đúng loại.}{FT06}
+S250 & Hiệu chỉnh & Kraken & DOGE/USD & 67 & 10 & 10 & 0 & 60\\
+S251 & Hiệu chỉnh & Binance & ADAUSDT & 564 & 10 & 10 & 0 & 60\\
+S252 & Hiệu chỉnh & Coinbase & XRP-USD & 1995 & 0 & 0 & 0 & ---\\
+S253 & Hiệu chỉnh & Kraken & SOL/USD & 351 & 10 & 10 & 0 & 60\\
+S254 & Hiệu chỉnh & Binance & ETHUSDT & 26004 & 2 & 0 & 2 & ---\\
+S255 & Hiệu chỉnh & Coinbase & BTC-USD & 11032 & 10 & 10 & 0 & 60\\
+S256 & Đánh giá & Kraken & DOGE/USD & 45 & 12 & 10 & 2 & 60\\
+S257 & Đánh giá & Binance & ADAUSDT & 824 & 10 & 10 & 0 & 60\\
+S258 & Đánh giá & Coinbase & XRP-USD & 2061 & 11 & 10 & 1 & 60\\
+S259 & Đánh giá & Kraken & SOL/USD & 328 & 0 & 0 & 0 & ---\\
+\endatlas{Phát hiện 3/4 ca đánh giá. Trung vị 60 giây, phân vị 95 theo hạng gần nhất 60 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{07}{FT07}{Thay đổi lược đồ}{Việc thiếu hoặc đổi tên trường có thể làm bộ chuyển đổi mất dữ liệu trước khi tính các chỉ số thống kê. Cần kiểm tra tỷ lệ vi phạm hợp đồng tại đầu vào và lưu lý do cách ly để điều tra.}{FT07}
+S260 & Hiệu chỉnh & Binance & BTCUSDT & 27923 & 11 & 5 & 6 & 60\\
+S261 & Hiệu chỉnh & Coinbase & DOGE-USD & 80 & 6 & 6 & 0 & 60\\
+S262 & Hiệu chỉnh & Kraken & ADA/USD & 47 & 5 & 5 & 0 & 60\\
+S263 & Hiệu chỉnh & Binance & XRPUSDT & 3527 & 5 & 5 & 0 & 60\\
+S264 & Hiệu chỉnh & Coinbase & SOL-USD & 653 & 5 & 5 & 0 & 60\\
+S265 & Hiệu chỉnh & Kraken & ETH/USD & 196 & 6 & 5 & 1 & 60\\
+S266 & Đánh giá & Binance & BTCUSDT & 7651 & 5 & 5 & 0 & 60\\
+S267 & Đánh giá & Coinbase & DOGE-USD & 58 & 6 & 5 & 1 & 60\\
+S268 & Đánh giá & Kraken & ADA/USD & 110 & 7 & 5 & 2 & 60\\
+S269 & Đánh giá & Binance & XRPUSDT & 895 & 6 & 5 & 1 & 60\\
+\endatlas{Phát hiện 4/4 ca đánh giá. Trung vị 60 giây, phân vị 95 theo hạng gần nhất 60 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{08}{FT08}{Sai kiểu hoặc độ chính xác}{Ép một chuỗi giá thành số có thể che giấu lỗi kiểu hoặc làm mất phần thập phân. Cảnh báo cấu trúc cùng sai lệch giá sau chuẩn hóa cung cấp hai góc nhìn về cùng lỗi.}{FT08}
+S270 & Hiệu chỉnh & Coinbase & ETH-USD & 901 & 6 & 5 & 1 & 60\\
+S271 & Hiệu chỉnh & Kraken & BTC/USD & 864 & 5 & 5 & 0 & 60\\
+S272 & Hiệu chỉnh & Binance & DOGEUSDT & 1526 & 10 & 10 & 0 & 60\\
+S273 & Hiệu chỉnh & Coinbase & ADA-USD & 114 & 5 & 5 & 0 & 60\\
+S274 & Hiệu chỉnh & Kraken & XRP/USD & 238 & 8 & 5 & 3 & 60\\
+S275 & Hiệu chỉnh & Binance & SOLUSDT & 2900 & 5 & 5 & 0 & 60\\
+S276 & Đánh giá & Coinbase & ETH-USD & 599 & 5 & 5 & 0 & 60\\
+S277 & Đánh giá & Kraken & BTC/USD & 1193 & 5 & 5 & 0 & 60\\
+S278 & Đánh giá & Binance & DOGEUSDT & 863 & 10 & 10 & 0 & 60\\
+S279 & Đánh giá & Coinbase & ADA-USD & 129 & 5 & 5 & 0 & 60\\
+\endatlas{Phát hiện 4/4 ca đánh giá. Trung vị 60 giây, phân vị 95 theo hạng gần nhất 60 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{09}{FT09}{Sai đơn vị giá}{Khi một sàn nhân giá lên một nghìn lần, giá trị vẫn là số dương hợp lệ. So sánh mức giá với sàn thứ hai giúp nhận diện sai đơn vị. Cần kiểm tra cả quy ước đồng định giá trước khi quy trách nhiệm cho một nguồn.}{FT09}
+S280 & Hiệu chỉnh & Kraken & SOL/USD & 78 & 3 & 3 & 0 & 60\\
+S281 & Hiệu chỉnh & Binance & ETHUSDT & 7314 & 4 & 3 & 1 & 60\\
+S282 & Hiệu chỉnh & Coinbase & BTC-USD & 4216 & 3 & 3 & 0 & 60\\
+S283 & Hiệu chỉnh & Kraken & DOGE/USD & 33 & 3 & 3 & 0 & 60\\
+S284 & Hiệu chỉnh & Binance & ADAUSDT & 376 & 3 & 3 & 0 & 60\\
+S285 & Hiệu chỉnh & Coinbase & XRP-USD & 268 & 3 & 3 & 0 & 60\\
+S286 & Đánh giá & Kraken & SOL/USD & 73 & 3 & 3 & 0 & 60\\
+S287 & Đánh giá & Binance & ETHUSDT & 1929 & 3 & 3 & 0 & 60\\
+S288 & Đánh giá & Coinbase & BTC-USD & 4654 & 6 & 3 & 3 & 60\\
+S289 & Đánh giá & Kraken & DOGE/USD & 7 & 3 & 3 & 0 & 60\\
+\endatlas{Phát hiện 4/4 ca đánh giá. Trung vị 60 giây, phân vị 95 theo hạng gần nhất 60 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{10}{FT10}{Giá lệch giữa hai nguồn}{Một chuyển động riêng ở một sàn tạo chênh lệch lợi suất. Tín hiệu có ích để khoanh vùng nhưng thanh khoản, thời điểm đóng nến và chênh lệch USD so với USDT đều có thể tạo độ lệch tự nhiên.}{FT10}
+S290 & Hiệu chỉnh & Binance & XRPUSDT & 4424 & 2 & 2 & 0 & 60\\
+S291 & Hiệu chỉnh & Coinbase & SOL-USD & 2106 & 15 & 15 & 0 & 60\\
+S292 & Hiệu chỉnh & Kraken & ETH/USD & 733 & 3 & 2 & 1 & 60\\
+S293 & Hiệu chỉnh & Binance & BTCUSDT & 71361 & 16 & 15 & 1 & 60\\
+S294 & Hiệu chỉnh & Coinbase & DOGE-USD & 359 & 17 & 16 & 1 & 60\\
+S295 & Hiệu chỉnh & Kraken & ADA/USD & 169 & 14 & 14 & 0 & 60\\
+S296 & Đánh giá & Binance & XRPUSDT & 3805 & 2 & 2 & 0 & 60\\
+S297 & Đánh giá & Coinbase & SOL-USD & 1230 & 15 & 15 & 0 & 60\\
+S298 & Đánh giá & Kraken & ETH/USD & 595 & 2 & 2 & 0 & 60\\
+S299 & Đánh giá & Binance & BTCUSDT & 41613 & 15 & 15 & 0 & 60\\
+\endatlas{Phát hiện 4/4 ca đánh giá. Trung vị 60 giây, phân vị 95 theo hạng gần nhất 60 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{11}{FT12}{Giá trị giá bị khuyết}{Giá rỗng làm mất khả năng xác định giá cao nhất, thấp nhất và giá đóng cửa của phút. Điền số không sẽ tạo biến động giả. Nên lưu tỷ lệ bản ghi vi phạm cùng số bản ghi còn đủ điều kiện tổng hợp.}{FT12}
+S300 & Hiệu chỉnh & Coinbase & ADA-USD & 105 & 5 & 5 & 0 & 60\\
+S301 & Hiệu chỉnh & Kraken & XRP/USD & 191 & 5 & 5 & 0 & 60\\
+S302 & Hiệu chỉnh & Binance & SOLUSDT & 3002 & 5 & 5 & 0 & 60\\
+S303 & Hiệu chỉnh & Coinbase & ETH-USD & 1118 & 5 & 5 & 0 & 60\\
+S304 & Hiệu chỉnh & Kraken & BTC/USD & 864 & 5 & 5 & 0 & 60\\
+S305 & Hiệu chỉnh & Binance & DOGEUSDT & 1305 & 6 & 5 & 1 & 60\\
+S306 & Đánh giá & Coinbase & ADA-USD & 85 & 5 & 5 & 0 & 60\\
+S307 & Đánh giá & Kraken & XRP/USD & 208 & 7 & 5 & 2 & 60\\
+S308 & Đánh giá & Binance & SOLUSDT & 2518 & 5 & 5 & 0 & 60\\
+S309 & Đánh giá & Coinbase & ETH-USD & 715 & 5 & 5 & 0 & 60\\
+\endatlas{Phát hiện 4/4 ca đánh giá. Trung vị 60 giây, phân vị 95 theo hạng gần nhất 60 giây trên các ca phát hiện được. Mỗi họ chỉ có tối đa bốn ca đánh giá nên phân vị này chính là giá trị lớn nhất.}
+\atlas{12}{ĐC}{Cửa sổ đối chứng}{Nhóm giữ nguyên bản ghi đã thu. Cảnh báo trong nhóm này được tính là báo giả theo quy ước của thí nghiệm. Một bất thường tự nhiên chưa có nhãn vẫn có thể xuất hiện. Số phút có báo giả và số cảnh báo có đơn vị khác nhau.}{control}
+S310 & Hiệu chỉnh & Binance & ETHUSDT & 0 & 5 & 0 & 5 & ---\\
+S311 & Hiệu chỉnh & Coinbase & SOL-USD & 0 & 0 & 0 & 0 & ---\\
+S312 & Hiệu chỉnh & Kraken & XRP/USD & 0 & 0 & 0 & 0 & ---\\
+S313 & Hiệu chỉnh & Binance & ADAUSDT & 0 & 0 & 0 & 0 & ---\\
+S314 & Hiệu chỉnh & Coinbase & DOGE-USD & 0 & 1 & 0 & 1 & ---\\
+S315 & Hiệu chỉnh & Kraken & BTC/USD & 0 & 0 & 0 & 0 & ---\\
+S316 & Hiệu chỉnh & Binance & ETHUSDT & 0 & 1 & 0 & 1 & ---\\
+S317 & Hiệu chỉnh & Coinbase & SOL-USD & 0 & 0 & 0 & 0 & ---\\
+S318 & Đánh giá & Binance & ETHUSDT & 0 & 0 & 0 & 0 & ---\\
+S319 & Đánh giá & Coinbase & SOL-USD & 0 & 0 & 0 & 0 & ---\\
+S320 & Đánh giá & Kraken & XRP/USD & 0 & 0 & 0 & 0 & ---\\
+S321 & Đánh giá & Binance & ADAUSDT & 0 & 0 & 0 & 0 & ---\\
+S322 & Đánh giá & Coinbase & DOGE-USD & 0 & 3 & 0 & 3 & ---\\
+S323 & Đánh giá & Kraken & BTC/USD & 0 & 0 & 0 & 0 & ---\\
+S324 & Đánh giá & Binance & ETHUSDT & 0 & 0 & 0 & 0 & ---\\
+S325 & Đánh giá & Coinbase & SOL-USD & 0 & 0 & 0 & 0 & ---\\
+S326 & Đánh giá & Binance & BTCUSDT & 0 & 0 & 0 & 0 & ---\\
+S327 & Đánh giá & Coinbase & ETH-USD & 0 & 0 & 0 & 0 & ---\\
+S328 & Đánh giá & Kraken & SOL/USD & 0 & 2 & 0 & 2 & ---\\
+S329 & Đánh giá & Binance & XRPUSDT & 0 & 2 & 0 & 2 & ---\\
+S330 & Đánh giá & Coinbase & ADA-USD & 0 & 1 & 0 & 1 & ---\\
+S331 & Đánh giá & Kraken & DOGE/USD & 0 & 0 & 0 & 0 & ---\\
+\endatlas{4/14 cửa sổ đánh giá có báo giả. Thời gian phát hiện không áp dụng cho cửa sổ đối chứng.}

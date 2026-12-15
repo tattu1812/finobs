@@ -1,0 +1,1026 @@
+{
+  "scope": "real_capture_injected",
+  "n_scenarios": 8,
+  "model": "openai/gpt-oss-120b",
+  "snapshot_id": "194418672198530857",
+  "input_sha256": "73bb2b9761c08793a1aaf9643ec72c9763b4c066db2593c473bc369be9981b6a",
+  "prompt_sha256": "ae33bf0316e2e87ff548698f3078b5d5dc85f136a4bf74f1d7922bae13d4f059",
+  "start": "2026-12-05T11:00:00.000Z",
+  "end": "2026-12-05T12:00:00.000Z",
+  "injection_window": [
+    "2026-12-05T11:45:00.000Z",
+    "2026-12-05T11:50:00.000Z"
+  ],
+  "rows": [
+    {
+      "method": "heuristic",
+      "n": 8,
+      "correct": 7.0,
+      "ac1": 0.875,
+      "detection_gated_ac1": 0.75,
+      "detected_n": 6,
+      "conditional_ac1": 1.0,
+      "ac3": 1.0,
+      "status": "completed",
+      "accepted": 8,
+      "median_s": null,
+      "tokens": 0,
+      "verified_citations": 0
+    },
+    {
+      "method": "baro",
+      "n": 8,
+      "correct": 4.0,
+      "ac1": 0.5,
+      "detection_gated_ac1": 0.375,
+      "detected_n": 6,
+      "conditional_ac1": 0.5,
+      "ac3": 1.0,
+      "status": "completed",
+      "accepted": 8,
+      "median_s": null,
+      "tokens": 0,
+      "verified_citations": 0
+    },
+    {
+      "method": "rcd",
+      "n": 8,
+      "correct": 5.0,
+      "ac1": 0.625,
+      "detection_gated_ac1": 0.5,
+      "detected_n": 6,
+      "conditional_ac1": 0.6666666666666666,
+      "ac3": 1.0,
+      "status": "completed",
+      "accepted": 8,
+      "median_s": null,
+      "tokens": 0,
+      "verified_citations": 0
+    },
+    {
+      "method": "hybrid",
+      "n": 8,
+      "correct": 7.0,
+      "ac1": 0.875,
+      "detection_gated_ac1": 0.75,
+      "detected_n": 6,
+      "conditional_ac1": 1.0,
+      "ac3": 1.0,
+      "status": "completed",
+      "accepted": 8,
+      "median_s": null,
+      "tokens": 0,
+      "verified_citations": 0
+    },
+    {
+      "method": "agent",
+      "n": 8,
+      "correct": 5.0,
+      "ac1": 0.625,
+      "detection_gated_ac1": 0.375,
+      "detected_n": 6,
+      "conditional_ac1": 0.5,
+      "ac3": null,
+      "status": "completed",
+      "accepted": 8,
+      "median_s": 2.90945,
+      "tokens": 18219,
+      "verified_citations": 9
+    }
+  ],
+  "cases": [
+    {
+      "id": "FT02_volume_loss.binance",
+      "pre_window_changes": 2,
+      "source": "binance",
+      "fault_type": "FT02_volume_loss",
+      "truth": "finobs:raw.binance.trade",
+      "changed_records": 9910,
+      "detector_hit": true,
+      "rows": [
+        {
+          "method": "heuristic",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "baro",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "rcd",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "hybrid",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "agent",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": null,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": "openai/gpt-oss-120b",
+          "prompt_version": "C3-aggregate-v1",
+          "verified_citations": 1,
+          "elapsed_seconds": 2.5953,
+          "tokens": 2170,
+          "cost_usd": null,
+          "rejected_citations": 0,
+          "failed_tools": 0
+        }
+      ]
+    },
+    {
+      "id": "FT02_volume_loss.coinbase",
+      "pre_window_changes": 4,
+      "source": "coinbase",
+      "fault_type": "FT02_volume_loss",
+      "truth": "finobs:raw.coinbase.trade",
+      "changed_records": 10846,
+      "detector_hit": true,
+      "rows": [
+        {
+          "method": "heuristic",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "baro",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "rcd",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "hybrid",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "agent",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": null,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": "openai/gpt-oss-120b",
+          "prompt_version": "C3-aggregate-v1",
+          "verified_citations": 2,
+          "elapsed_seconds": 2.4626,
+          "tokens": 2241,
+          "cost_usd": null,
+          "rejected_citations": 0,
+          "failed_tools": 0
+        }
+      ]
+    },
+    {
+      "id": "FT03_duplicate_events.binance",
+      "pre_window_changes": 1,
+      "source": "binance",
+      "fault_type": "FT03_duplicate_events",
+      "truth": "finobs:raw.binance.trade",
+      "changed_records": 9910,
+      "detector_hit": true,
+      "rows": [
+        {
+          "method": "heuristic",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "baro",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "rcd",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "hybrid",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "agent",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": null,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": "openai/gpt-oss-120b",
+          "prompt_version": "C3-aggregate-v1",
+          "verified_citations": 1,
+          "elapsed_seconds": 3.0054,
+          "tokens": 2416,
+          "cost_usd": null,
+          "rejected_citations": 0,
+          "failed_tools": 0
+        }
+      ]
+    },
+    {
+      "id": "FT03_duplicate_events.coinbase",
+      "pre_window_changes": 1,
+      "source": "coinbase",
+      "fault_type": "FT03_duplicate_events",
+      "truth": "finobs:raw.coinbase.trade",
+      "changed_records": 10846,
+      "detector_hit": true,
+      "rows": [
+        {
+          "method": "heuristic",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "baro",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "rcd",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "hybrid",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "agent",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": null,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": "openai/gpt-oss-120b",
+          "prompt_version": "C3-aggregate-v1",
+          "verified_citations": 1,
+          "elapsed_seconds": 3.2235,
+          "tokens": 2402,
+          "cost_usd": null,
+          "rejected_citations": 0,
+          "failed_tools": 0
+        }
+      ]
+    },
+    {
+      "id": "FT06_clock_skew.binance",
+      "pre_window_changes": 1,
+      "source": "binance",
+      "fault_type": "FT06_clock_skew",
+      "truth": "finobs:raw.binance.trade",
+      "changed_records": 19839,
+      "detector_hit": false,
+      "rows": [
+        {
+          "method": "heuristic",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "baro",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "rcd",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "hybrid",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "agent",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": null,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": "openai/gpt-oss-120b",
+          "prompt_version": "C3-aggregate-v1",
+          "verified_citations": 1,
+          "elapsed_seconds": 3.3861,
+          "tokens": 2270,
+          "cost_usd": null,
+          "rejected_citations": 0,
+          "failed_tools": 0
+        }
+      ]
+    },
+    {
+      "id": "FT06_clock_skew.coinbase",
+      "pre_window_changes": 0,
+      "source": "coinbase",
+      "fault_type": "FT06_clock_skew",
+      "truth": "finobs:raw.coinbase.trade",
+      "changed_records": 21660,
+      "detector_hit": false,
+      "rows": [
+        {
+          "method": "heuristic",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "baro",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "rcd",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "hybrid",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "agent",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": null,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": "openai/gpt-oss-120b",
+          "prompt_version": "C3-aggregate-v1",
+          "verified_citations": 1,
+          "elapsed_seconds": 2.8149,
+          "tokens": 2304,
+          "cost_usd": null,
+          "rejected_citations": 0,
+          "failed_tools": 0
+        }
+      ]
+    },
+    {
+      "id": "FT10_cross_source_mismatch.binance",
+      "pre_window_changes": 1,
+      "source": "binance",
+      "fault_type": "FT10_cross_source_mismatch",
+      "truth": "finobs:raw.binance.trade",
+      "changed_records": 19839,
+      "detector_hit": true,
+      "rows": [
+        {
+          "method": "heuristic",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "baro",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "rcd",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "hybrid",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "agent",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": null,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": "openai/gpt-oss-120b",
+          "prompt_version": "C3-aggregate-v1",
+          "verified_citations": 1,
+          "elapsed_seconds": 3.004,
+          "tokens": 2177,
+          "cost_usd": null,
+          "rejected_citations": 0,
+          "failed_tools": 0
+        }
+      ]
+    },
+    {
+      "id": "FT10_cross_source_mismatch.coinbase",
+      "pre_window_changes": 1,
+      "source": "coinbase",
+      "fault_type": "FT10_cross_source_mismatch",
+      "truth": "finobs:raw.coinbase.trade",
+      "changed_records": 21660,
+      "detector_hit": true,
+      "rows": [
+        {
+          "method": "heuristic",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "baro",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "rcd",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "hybrid",
+          "n": 1,
+          "correct": 1,
+          "ac1": 1.0,
+          "ac3": 1.0,
+          "top1": [
+            "finobs:raw.coinbase.trade"
+          ],
+          "status": "completed",
+          "model": null,
+          "prompt_version": null,
+          "verified_citations": null,
+          "elapsed_seconds": null,
+          "tokens": null
+        },
+        {
+          "method": "agent",
+          "n": 1,
+          "correct": 0,
+          "ac1": 0.0,
+          "ac3": null,
+          "top1": [
+            "finobs:raw.binance.trade"
+          ],
+          "status": "completed",
+          "model": "openai/gpt-oss-120b",
+          "prompt_version": "C3-aggregate-v1",
+          "verified_citations": 1,
+          "elapsed_seconds": 2.7083,
+          "tokens": 2239,
+          "cost_usd": null,
+          "rejected_citations": 0,
+          "failed_tools": 0
+        }
+      ]
+    }
+  ],
+  "note": "8 ca tiêm lỗi trên cùng 1 giờ BTC thật của 2 sàn, biết trước khoảng thời gian. Chấm nguồn gây lỗi, chia điểm nếu đồng hạng. AC@3 không phân biệt được hai nguồn. Groq chỉ dự đoán một nguồn. Kết quả không đo độ chính xác trên sự cố tự nhiên.",
+  "order_check": {
+    "status": "completed",
+    "source_order": [
+      "coinbase",
+      "binance"
+    ],
+    "n": 8,
+    "trials": [
+      {
+        "id": "FT02_volume_loss.binance",
+        "method": "agent",
+        "n": 1,
+        "correct": 1,
+        "ac1": 1.0,
+        "ac3": null,
+        "top1": [
+          "finobs:raw.binance.trade"
+        ],
+        "status": "completed",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "C3-aggregate-v1",
+        "verified_citations": 1,
+        "elapsed_seconds": 3.4137,
+        "tokens": 2530,
+        "cost_usd": null,
+        "rejected_citations": 0,
+        "failed_tools": 0
+      },
+      {
+        "id": "FT02_volume_loss.coinbase",
+        "method": "agent",
+        "n": 1,
+        "correct": 1,
+        "ac1": 1.0,
+        "ac3": null,
+        "top1": [
+          "finobs:raw.coinbase.trade"
+        ],
+        "status": "completed",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "C3-aggregate-v1",
+        "verified_citations": 2,
+        "elapsed_seconds": 3.5287,
+        "tokens": 2422,
+        "cost_usd": null,
+        "rejected_citations": 0,
+        "failed_tools": 0
+      },
+      {
+        "id": "FT03_duplicate_events.binance",
+        "method": "agent",
+        "n": 1,
+        "correct": 1,
+        "ac1": 1.0,
+        "ac3": null,
+        "top1": [
+          "finobs:raw.binance.trade"
+        ],
+        "status": "completed",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "C3-aggregate-v1",
+        "verified_citations": 1,
+        "elapsed_seconds": 5.9129,
+        "tokens": 2826,
+        "cost_usd": null,
+        "rejected_citations": 0,
+        "failed_tools": 0
+      },
+      {
+        "id": "FT03_duplicate_events.coinbase",
+        "method": "agent",
+        "n": 1,
+        "correct": 0,
+        "ac1": 0.0,
+        "ac3": null,
+        "top1": [
+          "finobs:raw.binance.trade"
+        ],
+        "status": "completed",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "C3-aggregate-v1",
+        "verified_citations": 1,
+        "elapsed_seconds": 2.384,
+        "tokens": 2155,
+        "cost_usd": null,
+        "rejected_citations": 0,
+        "failed_tools": 0
+      },
+      {
+        "id": "FT06_clock_skew.binance",
+        "method": "agent",
+        "n": 1,
+        "correct": 1,
+        "ac1": 1.0,
+        "ac3": null,
+        "top1": [
+          "finobs:raw.binance.trade"
+        ],
+        "status": "completed",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "C3-aggregate-v1",
+        "verified_citations": 1,
+        "elapsed_seconds": 5.2321,
+        "tokens": 2553,
+        "cost_usd": null,
+        "rejected_citations": 0,
+        "failed_tools": 0
+      },
+      {
+        "id": "FT06_clock_skew.coinbase",
+        "method": "agent",
+        "n": 1,
+        "correct": 0,
+        "ac1": 0.0,
+        "ac3": null,
+        "top1": [
+          "finobs:raw.binance.trade"
+        ],
+        "status": "completed",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "C3-aggregate-v1",
+        "verified_citations": 1,
+        "elapsed_seconds": 2.9388,
+        "tokens": 2453,
+        "cost_usd": null,
+        "rejected_citations": 0,
+        "failed_tools": 0
+      },
+      {
+        "id": "FT10_cross_source_mismatch.binance",
+        "method": "agent",
+        "n": 1,
+        "correct": 1,
+        "ac1": 1.0,
+        "ac3": null,
+        "top1": [
+          "finobs:raw.binance.trade"
+        ],
+        "status": "completed",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "C3-aggregate-v1",
+        "verified_citations": 1,
+        "elapsed_seconds": 2.7806,
+        "tokens": 2250,
+        "cost_usd": null,
+        "rejected_citations": 0,
+        "failed_tools": 0
+      },
+      {
+        "id": "FT10_cross_source_mismatch.coinbase",
+        "method": "agent",
+        "n": 1,
+        "correct": 0,
+        "ac1": 0.0,
+        "ac3": null,
+        "top1": [
+          "finobs:raw.binance.trade"
+        ],
+        "status": "completed",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "C3-aggregate-v1",
+        "verified_citations": 1,
+        "elapsed_seconds": 3.8062,
+        "tokens": 2480,
+        "cost_usd": null,
+        "rejected_citations": 0,
+        "failed_tools": 0
+      }
+    ],
+    "paired": 8,
+    "changed": 2,
+    "unchanged": 6,
+    "binance_picks": 7,
+    "coinbase_picks": 1,
+    "correct": 5.0,
+    "ac1": 0.625,
+    "tokens": 19669,
+    "median_s": 3.4712,
+    "verified_citations": 9
+  }
+}

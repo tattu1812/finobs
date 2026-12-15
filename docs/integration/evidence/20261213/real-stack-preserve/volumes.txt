@@ -1,0 +1,12 @@
+finobs_airflow_postgres_data
+finobs_airflow_reports
+finobs_alertmanager_data
+finobs_grafana_data
+finobs_iceberg_catalog_data
+finobs_kafka_data
+finobs_marquez_postgres_data
+finobs_metrics_postgres_data
+finobs_minio_data
+finobs_prometheus_data
+finobs_raw_data
+finobs_spark_checkpoints

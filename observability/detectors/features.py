@@ -151,6 +151,7 @@ def records_to_observations(
     end: datetime | None = None,
     checker: ContractChecker | None = None,
     check_from: datetime | None = None,
+    bucket_clock: str = "ingest_time",
 ) -> list[dict[str, Any]]:
     """Chuyển bản ghi thành observation theo phút cho mọi (nguồn, mã).
 
@@ -158,7 +159,12 @@ def records_to_observations(
 
     start/end: phạm vi phút cần sinh (kể cả phút không có bản ghi nào -> trade_count_1m = 0).
     Bỏ trống thì lấy theo dữ liệu. check_from: chỉ kiểm contract từ phút này (kiểm jsonschema
-    tốn ~50 µs/bản ghi; lịch sử khởi động không cần)."""
+    tốn ~50 µs/bản ghi; lịch sử khởi động không cần).
+
+    Riêng bench hồi cứu có thể chọn event_time để chia phút và đo tuổi giao dịch
+    theo đồng hồ sàn. Thứ tự đến, độ trễ và cờ đảo ID vẫn dùng ingest_time gốc."""
+    if bucket_clock not in {"ingest_time", "event_time"}:
+        raise ValueError("bucket_clock must be ingest_time or event_time")
     series: dict[tuple[str, str], list[tuple[datetime, dict]]] = defaultdict(list)
     for rec in records:
         try:
@@ -169,9 +175,11 @@ def records_to_observations(
     if not series:
         return []
 
-    all_times = [t for items in series.values() for t, _ in items]
-    first = _floor_minute(start or min(all_times))
-    last = _floor_minute(end or max(all_times))
+    def clock(item: tuple[datetime, dict]) -> datetime:
+        return item[0] if bucket_clock == "ingest_time" else parse_ts(item[1]["event_time"])
+
+    first = _floor_minute(start or min(clock(item) for items in series.values() for item in items))
+    last = _floor_minute(end or max(clock(item) for items in series.values() for item in items))
     observations: list[dict[str, Any]] = []
 
     for (source, symbol), items in series.items():
@@ -181,8 +189,8 @@ def records_to_observations(
         asset = f"finobs:raw.{source}.trade"
         dup_idx, late_idx, gap_at = _trade_id_flags(items)
         buckets: dict[datetime, list[int]] = defaultdict(list)
-        for i, (arrived, _rec) in enumerate(items):
-            buckets[_floor_minute(arrived)].append(i)
+        for i, item in enumerate(items):
+            buckets[_floor_minute(clock(item))].append(i)
 
         last_arrival: datetime | None = None
         earliest = min(buckets) if buckets else first
@@ -192,7 +200,7 @@ def records_to_observations(
             idxs = buckets.get(minute, [])
             dup = late = gap = nulls = invalid = 0
             delays: list[float] = []
-            close: tuple[datetime, float] | None = None
+            close: tuple[datetime, int, float] | None = None
             do_check = checker is not None and (check_minute is None or minute >= check_minute)
             for i in idxs:
                 rec = items[i][1]
@@ -211,10 +219,14 @@ def records_to_observations(
                     delays.append((items[i][0] - et).total_seconds() * 1000)
                 except (KeyError, ValueError, TypeError):
                     et = None
-                if price is not None and et is not None and (close is None or et >= close[0]):
-                    close = (et, price)
+                if price is not None and et is not None:
+                    # Hồi cứu theo event_time khớp Gold, kể cả lô Coinbase có ID giảm dần.
+                    # Mặc định giữ cách cũ là chọn bản đến sau cùng khi thời gian trùng.
+                    tie = (record_trade_id(rec) or 0) if bucket_clock == "event_time" else i
+                    if close is None or (et, tie) >= close[:2]:
+                        close = (et, tie, price)
             if idxs:
-                last_arrival = max(items[i][0] for i in idxs)
+                last_arrival = max(clock(items[i]) for i in idxs)
 
             bucket_end = minute + BUCKET
             if minute >= first:
@@ -230,7 +242,7 @@ def records_to_observations(
                     "last_live_trade_age_seconds": (
                         (bucket_end - last_arrival).total_seconds() if last_arrival else None
                     ),
-                    "close_price": close[1] if close else None,
+                    "close_price": close[2] if close else None,
                 }
                 if do_check:
                     values["contract_violation_count_1m"] = float(invalid)

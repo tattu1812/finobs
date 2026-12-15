@@ -1,0 +1,35 @@
+{
+  "test": "tests.test_metric_store.MetricStoreIntegrationTest.test_live_trade_count",
+  "exit_code": 1,
+  "current": {
+    "source": "binance",
+    "metric": "trade_count_1m",
+    "start": "2026-12-14T00:18:06.000Z",
+    "end": "2026-12-14T00:48:06.000Z",
+    "schema_valid": true,
+    "query_error": false,
+    "series": 4,
+    "summary_count": 0,
+    "api_status_counts": {
+      "source_unavailable": 116
+    },
+    "api_nonnull": 0,
+    "complete_page": true
+  },
+  "earlier_test_data": {
+    "source": "binance",
+    "metric": "trade_count_1m",
+    "start": "2026-12-13T15:03:01.000Z",
+    "end": "2026-12-13T15:33:01.000Z",
+    "schema_valid": true,
+    "query_error": false,
+    "series": 4,
+    "summary_count": 116,
+    "api_status_counts": {
+      "ok": 116,
+      "source_unavailable": 4
+    },
+    "api_nonnull": 116,
+    "complete_page": true
+  }
+}

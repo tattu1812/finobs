@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "at": "2026-12-13T16:37:42.945981+00:00",
+  "meta": {
+    "sequence": 31434,
+    "columns": [
+      "source",
+      "symbol",
+      "symbol_canonical",
+      "event_id",
+      "event_ts",
+      "ingest_ts",
+      "payload",
+      "kafka_topic",
+      "kafka_partition",
+      "kafka_offset",
+      "kafka_ts",
+      "bronze_ts"
+    ],
+    "schema_matches_bronze": true,
+    "partition_spec": [
+      {
+        "spec-id": 0,
+        "fields": [
+          {
+            "name": "source",
+            "transform": "identity",
+            "source-id": 1,
+            "field-id": 1000
+          },
+          {
+            "name": "event_ts_day",
+            "transform": "day",
+            "source-id": 5,
+            "field-id": 1001
+          }
+        ]
+      }
+    ],
+    "snapshots": 31434,
+    "current_snapshot": {
+      "snapshot-id": 4083171805643766355,
+      "sequence-number": 31434,
+      "timestamp-ms": 1797090388124
+    }
+  },
+  "checks": {
+    "manifest_lists_present": "26191/31434",
+    "latest_snapshot_with_manifest_list": {
+      "snapshot_id": 194418672198530857,
+      "sequence": 26191
+    },
+    "current_snapshot": "WARN: snapshot mới nhất 4083171805643766355 (seq 31434) không có manifest list trên đĩa -> không đăng ký được bảng ở trạng thái mới nhất; chỉ dùng snapshot ghim"
+  },
+  "pinned": {
+    "snapshot_id": 194418672198530857,
+    "metadata_version": 26191,
+    "in_metadata": true,
+    "manifest_list_present": true
+  },
+  "snapshot": {
+    "snapshot_id": 194418672198530857,
+    "sequence_number": 26191,
+    "timestamp": "2026-12-07T08:56:17.272000+00:00",
+    "manifests": 26191,
+    "missing_manifests": 0,
+    "referenced_data_files": 52634,
+    "referenced_bytes": 3564431952,
+    "records": 123535902,
+    "records_by_source": {
+      "coinbase": 33239615,
+      "binance": 90296287
+    },
+    "summary_total_records": 123535902,
+    "summary_total_data_files": 52634,
+    "missing_data_files": 0,
+    "size_mismatch": 0,
+    "orphan_files_on_disk": 10795,
+    "is_current": false
+  },
+  "plan": {
+    "profile": "laptop-dir-20261212",
+    "window": [
+      "2026-12-05T11:00:00+00:00",
+      "2026-12-05T12:00:00+00:00"
+    ],
+    "files_selected": 92,
+    "records_all_symbols_by_source": {
+      "binance": 489676,
+      "coinbase": 280867
+    },
+    "bytes_by_source": {
+      "binance": 11605708,
+      "coinbase": 9367626
+    },
+    "symbols": {
+      "binance": [
+        "BTCUSDT"
+      ],
+      "coinbase": [
+        "BTC-USD"
+      ]
+    }
+  }
+}

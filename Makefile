@@ -301,3 +301,73 @@ sprint8-results: $(PY_DEP)
 test: test-s8-results
 test-s8-results: $(PY_DEP)
 	$(PY) -m unittest tests.test_sprint8_results -v
+
+
+# ---------------------------------------------------------------- Integration test cách ly (project finobs-it)
+# Chỉ chạm stack test: -p finobs-it, .env.it, infra/docker-compose.it.yml. Không producer sàn thật, không Telegram.
+# Trên Windows dùng .\scripts\finobs.ps1 <lệnh> (cùng tên lệnh).
+.PHONY: preflight up-test health seed-test test-unit test-integration test-e2e test-faults test-recovery \
+	test-performance test-all ops-check catalog-stress stop-test demo-it logs-test down-test \
+	test-integration-tooling
+IT_PY ?= $(PY)
+
+preflight: $(PY_DEP)
+	$(IT_PY) tools/e2e/preflight.py $(if $(wildcard .env.it),,--fix)
+
+up-test: preflight
+	$(IT_PY) tools/e2e/stack.py up $(if $(OPS),--ops)
+	$(IT_PY) tools/e2e/stack.py health --wait 900
+
+health: $(PY_DEP)
+	$(IT_PY) tools/e2e/stack.py health $(if $(WAIT),--wait $(WAIT))
+
+seed-test: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite smoke
+
+test-integration-tooling: $(PY_DEP)
+	$(IT_PY) -m unittest tests.test_integration_tooling tests.test_pilot_historical tests.test_real_audit -v
+
+# Dữ liệu lịch sử, bảng giá trực tiếp, C1–C3 trên dữ liệu thật và demo AI (cần requirements-history.txt + numpy)
+test-final: $(PY_DEP)
+	$(PY) -m unittest tests.test_agent_benchmark tests.test_batch_history tests.test_bulk_history \
+		tests.test_capture_export tests.test_demo_ai tests.test_live_market_api tests.test_live_producer \
+		tests.test_market_ai_ui tests.test_market_demo tests.test_real_c1 tests.test_real_c2 tests.test_real_c3 -v
+
+test-unit: $(PY_DEP)
+	$(IT_PY) -m ruff check .
+	$(MAKE) test validate-contracts validate-slo test-integration-tooling
+
+test-integration: test-spark test-airflow
+
+test-e2e: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite e2e --seed $(or $(SEED),7)
+
+test-faults: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite faults --seed $(or $(SEED),7)
+
+test-recovery: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite recovery
+
+test-performance: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite performance
+
+test-all: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite all --seed $(or $(SEED),7)
+
+ops-check: $(PY_DEP)
+	$(IT_PY) tools/e2e/ops_check.py --out reports/integration/ops/ops-check.json
+
+catalog-stress: $(PY_DEP)
+	$(IT_PY) tools/e2e/catalog_stress.py --threads 6 --commits 25 --out reports/integration/catalog/stress.json
+
+stop-test: $(PY_DEP)
+	$(IT_PY) tools/e2e/stack.py stop
+
+demo-it: $(PY_DEP)
+	$(IT_PY) tools/e2e/run_e2e.py --suite smoke --seed $(or $(SEED),7)
+
+logs-test: $(PY_DEP)
+	$(IT_PY) tools/e2e/stack.py logs $(SERVICE)
+
+down-test: $(PY_DEP)
+	$(IT_PY) tools/e2e/stack.py down $(if $(VOLUMES),--volumes)

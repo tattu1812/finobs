@@ -1,0 +1,74 @@
+{
+  "before": {
+    "synth.binance.trade": {
+      "0": 108913,
+      "1": 27995,
+      "2": 35588
+    },
+    "synth.coinbase.trade": {
+      "0": 48533,
+      "1": 0,
+      "2": 57681
+    },
+    "synth.kraken.trade": {
+      "0": 42483,
+      "1": 8572,
+      "2": 0
+    },
+    "synth.vnstock.trade": {
+      "0": 88,
+      "1": 76,
+      "2": 0
+    },
+    "synth.dlq": {
+      "0": 884,
+      "1": 146,
+      "2": 347
+    }
+  },
+  "after": {
+    "synth.binance.trade": {
+      "0": 389936,
+      "1": 27995,
+      "2": 35588
+    },
+    "synth.coinbase.trade": {
+      "0": 48533,
+      "1": 0,
+      "2": 281412
+    },
+    "synth.kraken.trade": {
+      "0": 42483,
+      "1": 8572,
+      "2": 0
+    },
+    "synth.vnstock.trade": {
+      "0": 88,
+      "1": 76,
+      "2": 0
+    },
+    "synth.dlq": {
+      "0": 884,
+      "1": 146,
+      "2": 347
+    }
+  },
+  "returncode": 0,
+  "replayed_at": "2026-12-14T00:32:35+00:00",
+  "namespace": "synth",
+  "kafka": {
+    "sent": 504754,
+    "valid": 504754,
+    "invalid_to_dlq": 0,
+    "delivered": 504754,
+    "delivery_failed": 0,
+    "by_topic": {
+      "synth.binance.trade": 281023,
+      "synth.coinbase.trade": 223731
+    }
+  },
+  "metrics": {
+    "elapsed_seconds": 267.9689999999998,
+    "throughput_eps": 1883.628330142667
+  }
+}

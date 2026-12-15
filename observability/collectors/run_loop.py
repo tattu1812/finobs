@@ -72,6 +72,9 @@ class IncrementalReader:
         self.last_live: dict[tuple[str, str], datetime] = {}
         # Mẫu vi phạm chờ ghi vào contract_violation_samples (tối đa SAMPLES_PER_MINUTE mỗi nguồn/phút)
         self.samples: list[dict] = []
+        # (nguồn, mã sàn) -> [(lúc nhận, bản ghi rút gọn)] theo THỨ TỰ ĐẾN, giữ keep_minutes: đầu vào
+        # của trade_id_duplicate/out_of_order/gap (cùng định nghĩa với bench, features._trade_id_flags)
+        self.arrivals: dict[tuple[str, str], list[tuple[datetime, dict]]] = {}
         self._tools = trade_count.contract_tools()
 
     def files(self, now: datetime) -> list[Path]:
@@ -99,6 +102,12 @@ class IncrementalReader:
 
         cutoff = now - self.keep
         self.first = {k: v for k, v in self.first.items() if v[0] >= cutoff}
+        for key in list(self.arrivals):
+            kept = [item for item in self.arrivals[key] if item[0] >= cutoff]
+            if kept:
+                self.arrivals[key] = kept
+            else:
+                del self.arrivals[key]
         for counter in (self.checked, self.violations):
             for key in [k for k in counter if k[1] < cutoff]:
                 del counter[key]
@@ -144,6 +153,11 @@ class IncrementalReader:
             key = (slim["source"], slim["symbol_canonical"])
             if key not in self.last_live or received > self.last_live[key]:
                 self.last_live[key] = received
+            payload = record.get("payload") or {}
+            self.arrivals.setdefault((slim["source"], str(record.get("symbol_native"))), []).append((received, {
+                "event_id": record["event_id"], "sequence": record.get("sequence"),
+                "symbol_canonical": slim["symbol_canonical"],
+                "payload": {k: payload[k] for k in ("t", "trade_id", "id") if k in payload}}))
         previous = self.first.get(record["event_id"])
         if previous is None or received < previous[0]:
             self.first[record["event_id"]] = (received, slim)
@@ -207,8 +221,54 @@ def contract_rows(checked: Counter, violations: Counter, window_end: datetime) -
     return rows
 
 
+SEQUENCE_METRICS = ("trade_id_duplicate_count_1m", "trade_id_out_of_order_count_1m", "trade_id_gap_missing_1m")
+
+
+def sequence_rows(arrivals: dict, latest_end: datetime, recompute: int) -> list[dict]:
+    """trade_id_duplicate_count_1m, trade_id_out_of_order_count_1m, trade_id_gap_missing_1m theo
+    (nguồn, mã, phút ĐẾN) cho ``recompute`` phút gần nhất.
+
+    Dùng ĐÚNG hàm của bench (``observability/detectors/features._trade_id_flags``), nên luật trong
+    config/detectors.yaml chạy trên hệ thống live cùng định nghĩa với lúc tune. Chỉ tính trên bản ghi
+    hợp lệ contract (bản ghi vi phạm đi DLQ, không vào pipeline). Khoảng hở ở ranh giới cửa sổ giữ
+    (keep_minutes) không được tính vì chỉ xét ID trong cửa sổ."""
+    from observability.detectors.features import _trade_id_flags
+
+    first_minute = latest_end - timedelta(minutes=recompute)
+    rows = []
+    for (source, _native), items in arrivals.items():
+        if not items:
+            continue
+        dup_idx, late_idx, gap_at = _trade_id_flags(items)
+        counts: dict[datetime, list[float]] = {}
+        for i, (arrived, _rec) in enumerate(items):
+            minute = arrived.replace(second=0, microsecond=0)
+            if not (first_minute <= minute < latest_end):
+                continue
+            bucket = counts.setdefault(minute, [0.0, 0.0, 0.0])
+            if i in dup_idx:
+                bucket[0] += 1
+                continue
+            bucket[1] += i in late_idx
+            bucket[2] += gap_at.get(i, 0)
+        symbol = items[-1][1]["symbol_canonical"]
+        for k in range(recompute):  # phút không có bản ghi nào -> 0 (feed im thì trade_count bắt)
+            end = latest_end - timedelta(minutes=k)
+            start = end - timedelta(minutes=1)
+            values = counts.get(start, [0.0, 0.0, 0.0])
+            for metric, value in zip(SEQUENCE_METRICS, values):
+                rows.append({
+                    "metric_name": metric, "dimensions": {"source": source, "symbol_canonical": symbol},
+                    "observed_at": trade_count.iso_utc(end), "window_start": trade_count.iso_utc(start),
+                    "window_end": trade_count.iso_utc(end), "value": value, "status": "ok",
+                    "sample_count": None,
+                })
+    return rows
+
+
 def compute(first: dict, latest_end: datetime, recompute: int, expected: set[tuple[str, str]],
-            checked: Counter | None = None, violations: Counter | None = None) -> list[dict]:
+            checked: Counter | None = None, violations: Counter | None = None,
+            arrivals: dict | None = None) -> list[dict]:
     rows = []
     for k in range(recompute):
         end = latest_end - timedelta(minutes=k)
@@ -217,6 +277,8 @@ def compute(first: dict, latest_end: datetime, recompute: int, expected: set[tup
         rows += freshness.last_live_trade_age(first, end, expected)
         if checked is not None:
             rows += contract_rows(checked, violations or Counter(), end)
+    if arrivals:
+        rows += sequence_rows(arrivals, latest_end, recompute)
     return rows
 
 
@@ -227,6 +289,9 @@ def main() -> None:
     parser.add_argument("--lag-seconds", type=int, default=20, help="chờ sau mốc phút để producer kịp flush")
     parser.add_argument("--recompute", type=int, default=3)
     parser.add_argument("--keep-minutes", type=int, default=15)
+    parser.add_argument("--table-minutes", type=int, default=1,
+                        help="số phút metric cấp bảng (gold/silver qua Trino) tính lại mỗi vòng; 1 = như cũ. "
+                             "Lớn hơn giúp lấp phút bị lỡ khi collector khởi động lại hoặc dữ liệu đến dồn")
     parser.add_argument("--once", action="store_true", help="chạy một vòng rồi thoát")
     parser.add_argument("--dry-run", action="store_true", help="in ra thay vì ghi DB")
     args = parser.parse_args()
@@ -255,10 +320,11 @@ def main() -> None:
         now = datetime.now(timezone.utc)
         latest_end = (now - timedelta(seconds=args.lag_seconds)).replace(second=0, microsecond=0)
         reader.poll(now)
-        rows = compute(reader.first, latest_end, args.recompute, expected, reader.checked, reader.violations)
+        rows = compute(reader.first, latest_end, args.recompute, expected, reader.checked, reader.violations,
+                       reader.arrivals)
         if trino is not None:
             try:
-                rows += table_metrics.collect(trino, now)
+                rows += table_metrics.collect(trino, now, minutes=args.table_minutes)
             except Exception as exc:  # noqa: BLE001 — Trino chưa sẵn sàng thì vòng sau thử lại
                 print(f"[collector] metric bảng lỗi: {exc!r}", flush=True)
         rows += trading_freshness_rows(reader.last_live, latest_end)

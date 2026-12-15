@@ -1,0 +1,64 @@
+All checks passed!
+<repo>\.venv-it\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+...............................................s...................[collector] <USERPROFILE>\AppData\Local\Temp\tmptlsrv5fg\binance\2026-12-13\15.jsonl.gz: dừng đọc ở đoạn hỏng (Error -3 while decompressing data: invalid literal/lengths set)
+............[lineage] không gửi được START producer: down
+[lineage] không gửi được COMPLETE producer: down
+S1000_binance_stale_btc                  heuristic top3=['finobs:raw.binance.trade'] truth=finobs:raw.binance.trade
+................................................................................................................................sss................................................................................................................
+----------------------------------------------------------------------
+Ran 322 tests in 39.425s
+System.Management.Automation.RemoteException
+OK (skipped=4)
+Validate tests/fixtures/raw
+
+nguồn     schema              bản ghi    hợp lệ     lỗi
+binance   binance_trade            30        30       0
+coinbase  coinbase_trade           32        32       0
+kraken    kraken_trade             21        21       0
+TỔNG                               83        83       0
+
+KẾT QUẢ: ĐẠT
+Validate tests/fixtures/invalid
+
+nguồn     schema              bản ghi    hợp lệ     lỗi
+binance   binance_trade            10         0      10
+coinbase  coinbase_trade           11         0      11
+kraken    kraken_trade              4         0       4
+okx       raw_event                 1         0       1  (chỉ kiểm vỏ)
+TỔNG                               26         0      26
+
+Danh sách lỗi (30 loại):
+  [binance] x2  event_id khác <source>:<symbol_native>:<sequence>
+  [binance] x1  transport/batch_size: 1 was expected
+  [binance] x1  payload/p: '79707.83' does not match '^(0|[1-9][0-9]*)\\.[0-9]{8}$'
+  [coinbase] x1  symbol_canonical: 'btc-usd' does not match '^[A-Z0-9]+-[A-Z0-9]+$'
+  [binance] x1  symbol_canonical: 'BTCUSDT' does not match '^[A-Z0-9]+-[A-Z0-9]+$'
+  [coinbase] x1  transport/batch_size: 101 is greater than the maximum of 100
+  [coinbase] x1  transport: 'is_snapshot' is a required property
+  [coinbase] x1  payload/price: '1e-05' does not match '^(0|[1-9][0-9]*)(\\.[0-9]+)?$'
+  [coinbase] x1  payload/size: 0.5 is not of type 'string'
+  [coinbase] x1  payload/trade_id: 1111061049 is not of type 'string'
+  [coinbase] x1  event_time: '2026-10-27T02:48:01.504123Z' does not match '^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}
+  [binance] x1  event_time: '2026-10-27T02:48:00.632' does not match '^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$'
+  [binance] x1  event_time: '2026-10-27T02:48:00.632+07:00' does not match '^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{
+  [coinbase] x1  ingest_time: '2026-10-27T02:48:01Z' does not match '^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$'
+  [kraken] x1  transport/msg_seq: 1 is not of type 'null'
+  [kraken] x1  payload/price: 58900.4 is not of type 'string'
+  [kraken] x1  symbol_native: 'BTC-USD' does not match '^[A-Z0-9]+/[A-Z0-9]+$'
+  [kraken] x1  event_id khác <source>:<symbol_native>:<sequence>
+  [kraken] x1  payload.symbol khác symbol_native
+  [kraken] x1  payload/trade_id: '117871865' is not of type 'integer'
+  [coinbase] x1  payload: 'side' is a required property
+  [binance] x1  (gốc): 'symbol_native' is a required property
+  [binance] x1  payload.s khác symbol_native
+  [coinbase] x1  payload.trade_id khác sequence
+  [binance] x1  payload/p: 0.07751 is not of type 'string'
+  [coinbase] x1  schema_version: '2.0.0' does not match '^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$'
+  [binance] x1  (gốc): Additional properties are not allowed ('price' was unexpected)
+  [binance] x1  payload: Additional properties are not allowed ('b' was unexpected)
+  [okx] x1  source: 'okx' is not one of ['binance', 'coinbase', 'kraken', 'vnstock']
+  [okx] x1  event_id khác <source>:<symbol_native>:<sequence>
+
+KỲ VỌNG: mọi bản ghi đều bị bắt lỗi -> ĐẠT
+SLO YAML OK

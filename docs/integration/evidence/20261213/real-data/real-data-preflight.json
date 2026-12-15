@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-12-13T09:11:49.698149+00:00",
+  "mode": "read-only",
+  "table_dir": "A:\\finobs-data\\bronze_snapshot_final\\trades_raw",
+  "tar": "A:\\finobs-data\\bronze_snapshot_final.tar",
+  "checks": {
+    "manifest_lists_present": "26191/31434",
+    "latest_snapshot_with_manifest_list": {
+      "snapshot_id": 194418672198530857,
+      "sequence": 26191
+    },
+    "current_snapshot": "WARN: snapshot mới nhất 4083171805643766355 (seq 31434) không có manifest list trên đĩa -> không đăng ký được bảng ở trạng thái mới nhất; chỉ dùng snapshot ghim"
+  },
+  "metadata": {
+    "file": "31434-ac6ff1d9-7d3d-4fe2-a571-8cd8da3f7dce.metadata.json",
+    "sequence": 31434,
+    "format_version": 2,
+    "table_uuid": "6ba71a4d-d1a1-4051-a6b2-828159f5ad86",
+    "location": "s3://finobs-warehouse/bronze/trades_raw",
+    "columns": [
+      "source",
+      "symbol",
+      "symbol_canonical",
+      "event_id",
+      "event_ts",
+      "ingest_ts",
+      "payload",
+      "kafka_topic",
+      "kafka_partition",
+      "kafka_offset",
+      "kafka_ts",
+      "bronze_ts"
+    ],
+    "schema_matches_bronze": true,
+    "partition_spec": [
+      {
+        "spec-id": 0,
+        "fields": [
+          {
+            "name": "source",
+            "transform": "identity",
+            "source-id": 1,
+            "field-id": 1000
+          },
+          {
+            "name": "event_ts_day",
+            "transform": "day",
+            "source-id": 5,
+            "field-id": 1001
+          }
+        ]
+      }
+    ],
+    "snapshots": 31434,
+    "current_snapshot": {
+      "snapshot-id": 4083171805643766355,
+      "sequence-number": 31434,
+      "timestamp-ms": 1797090388124
+    },
+    "current_summary": {
+      "operation": "append",
+      "spark.app.id": "app-20261129044432-0002",
+      "spark.sql.streaming.epochId": "31433",
+      "spark.sql.streaming.queryId": "1b72e64d-b71d-44dc-ae74-a0674adb4699",
+      "added-data-files": "2",
+      "added-records": "4184",
+      "added-files-size": "136398",
+      "changed-partition-count": "2",
+      "total-records": "177806381",
+      "total-files-size": "5088460930",
+      "total-data-files": "63304",
+      "total-delete-files": "0",
+      "total-position-deletes": "0",
+      "total-equality-deletes": "0",
+      "engine-version": "3.5.3",
+      "app-id": "app-20261129044432-0002",
+      "engine-name": "spark",
+      "iceberg-version": "Apache Iceberg 1.6.1 (commit 8e9d59d299be42b0bca9461457cd1e95dbaad086)"
+    }
+  },
+  "metadata_dir": {
+    "manifest": 27210,
+    "other": 5,
+    "metadata.json": 138,
+    "manifest_list": 26191
+  },
+  "pinned": {
+    "snapshot_id": 194418672198530857,
+    "metadata_version": 26191,
+    "in_metadata": true,
+    "manifest_list_present": true
+  },
+  "data_dir": {
+    "files": 63429,
+    "bytes": 5099451505,
+    "files_by_source": {
+      "coinbase": 31909,
+      "binance": 31520
+    }
+  },
+  "restorable_snapshot": {
+    "snapshot_id": 194418672198530857,
+    "sequence_number": 26191,
+    "timestamp": "2026-12-07T08:56:17.272000+00:00",
+    "manifests": 26191,
+    "missing_manifests": 0,
+    "missing_manifest_sample": [],
+    "referenced_data_files": 52634,
+    "referenced_bytes": 3564431952,
+    "records": 123535902,
+    "records_by_source": {
+      "coinbase": 33239615,
+      "binance": 90296287
+    },
+    "summary_total_records": 123535902,
+    "summary_total_data_files": 52634,
+    "missing_data_files": 0,
+    "missing_data_sample": [],
+    "size_mismatch": 0,
+    "size_mismatch_sample": [],
+    "orphan_files_on_disk": 10795,
+    "orphan_sample": [
+      "data/source=binance/event_ts_day=2026-12-07/00057-5008070-1b72e64d-b71d-44dc-ae74-a0674adb4699-26191-00001.parquet",
+      "data/source=binance/event_ts_day=2026-12-07/00057-5008275-1b72e64d-b71d-44dc-ae74-a0674adb4699-26192-00001.parquet",
+      "data/source=binance/event_ts_day=2026-12-07/00057-5008480-1b72e64d-b71d-44dc-ae74-a0674adb4699-26193-00001.parquet",
+      "data/source=binance/event_ts_day=2026-12-07/00057-5008685-1b72e64d-b71d-44dc-ae74-a0674adb4699-26194-00001.parquet",
+      "data/source=binance/event_ts_day=2026-12-07/00057-5008891-1b72e64d-b71d-44dc-ae74-a0674adb4699-26195-00001.parquet",
+      "data/source=binance/event_ts_day=2026-12-07/00057-5009096-1b72e64d-b71d-44dc-ae74-a0674adb4699-26196-00001.parquet",
+      "data/source=binance/event_ts_day=2026-12-07/00057-5009301-1b72e64d-b71d-44dc-ae74-a0674adb4699-26197-00001.parquet",
+      "data/source=binance/event_ts_day=2026-12-07/00057-5009506-1b72e64d-b71d-44dc-ae74-a0674adb4699-26198-00001.parquet",
+      "data/source=binance/event_ts_day=2026-12-07/00057-5009711-1b72e64d-b71d-44dc-ae74-a0674adb4699-26199-00001.parquet",
+      "data/source=binance/event_ts_day=2026-12-07/00057-5009916-1b72e64d-b71d-44dc-ae74-a0674adb4699-26200-00001.parquet"
+    ],
+    "is_current": false
+  },
+  "tar_file": {
+    "bytes": 26217318400,
+    "mtime": "2026-12-12T17:58:57.394991+00:00"
+  },
+  "tar_scan": {
+    "format": "tar",
+    "files": 116973,
+    "member_bytes": 26065793524,
+    "archive_bytes_read": 26217318400,
+    "metadata_files_in_tar": 53544,
+    "data_files_in_tar": 63429,
+    "metadata_in_tar_missing_on_disk": 0,
+    "metadata_on_disk_not_in_tar": 0,
+    "sha256": "e1dc391b859a375be9112883b9808be9bc32bd6523fb28961facdf432351be70",
+    "seconds": 91.9,
+    "pinned_snapshot_files_missing_in_tar": 0,
+    "pinned_missing_sample": [],
+    "pinned_archive_sha256": "918ef36a46eab182fd7f9b98912ccddacef36cad594e43c79506950da221c3a8",
+    "sha256_matches_pinned": false,
+    "note": "SHA-256 khác ARCHIVE_SHA256 ghim trong bronze_convert.py. bronze_convert đọc archive gzip (mode r|gz); file này là tar. Cần archive gốc hoặc xác nhận của người tạo snapshot; KHÔNG sửa hằng số ghim để cho khớp."
+  },
+  "status": "PASS"
+}

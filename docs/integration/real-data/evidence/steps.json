@@ -1,0 +1,211 @@
+{
+  "preparation": [
+    {
+      "step": "setup",
+      "code": 0
+    },
+    {
+      "step": "preflight",
+      "code": 0
+    },
+    {
+      "step": "snapshot-preflight",
+      "code": 0
+    },
+    {
+      "step": "up-test",
+      "code": 0
+    },
+    {
+      "step": "health",
+      "code": 0
+    },
+    {
+      "step": "pilot-plan",
+      "code": 0
+    },
+    {
+      "step": "preflight-resume",
+      "code": 0
+    },
+    {
+      "step": "up-core-resume",
+      "code": 0
+    }
+  ],
+  "timed": [
+    {
+      "step": "ready",
+      "started": "2026-12-14T00:17:44.7624501Z",
+      "seconds": 3.582,
+      "code": 0
+    },
+    {
+      "step": "convert",
+      "started": "2026-12-14T00:17:48.6418409Z",
+      "seconds": 330.694,
+      "code": 0
+    },
+    {
+      "step": "input",
+      "started": "2026-12-14T00:23:19.2201114Z",
+      "seconds": 13.513,
+      "code": 0
+    },
+    {
+      "step": "verify",
+      "started": "2026-12-14T00:23:19.3755982Z",
+      "seconds": 258.764,
+      "code": 0
+    },
+    {
+      "step": "pre-replay-health",
+      "started": "2026-12-14T00:27:40.7862825Z",
+      "seconds": 4.766,
+      "code": 0
+    },
+    {
+      "step": "baseline",
+      "started": "2026-12-14T00:27:45.6391755Z",
+      "seconds": 1.125,
+      "code": 0
+    },
+    {
+      "step": "replay",
+      "started": "2026-12-14T00:27:47.0666152Z",
+      "seconds": 288.863,
+      "code": 0
+    },
+    {
+      "step": "reconcile",
+      "started": "2026-12-14T00:32:36.0002137Z",
+      "seconds": 34.974,
+      "code": 0
+    },
+    {
+      "step": "audit",
+      "started": "2026-12-14T00:33:11.0003946Z",
+      "seconds": 86.455,
+      "code": 0
+    },
+    {
+      "step": "api-demo",
+      "started": "2026-12-14T00:34:19.8938808Z",
+      "seconds": 2.729,
+      "code": 0
+    },
+    {
+      "step": "storage",
+      "started": "2026-12-14T00:34:40.7182996Z",
+      "seconds": 31.304,
+      "code": 0
+    },
+    {
+      "step": "retry",
+      "started": "2026-12-14T00:35:38.1776358Z",
+      "seconds": 56.33,
+      "code": 0
+    }
+  ],
+  "tests": [
+    {
+      "step": "decimal-regression-before-fix",
+      "code": 1,
+      "seconds": 9.231,
+      "expected": "0.003001",
+      "actual": "0.003000"
+    },
+    {
+      "step": "spark-integration-after-fix",
+      "code": 0,
+      "seconds": 24.995,
+      "passed": 8
+    },
+    {
+      "step": "airflow-reconciliation-integration",
+      "code": 0,
+      "seconds": 7.781,
+      "passed": 44
+    },
+    {
+      "step": "ruff",
+      "code": 0
+    },
+    {
+      "step": "compileall",
+      "code": 0
+    },
+    {
+      "step": "unit-final",
+      "code": 0,
+      "seconds": 66.976,
+      "tests": 351,
+      "skipped": 4,
+      "passed": 347
+    },
+    {
+      "step": "contracts-and-slo",
+      "code": 0,
+      "valid": 83,
+      "invalid_rejected": 26,
+      "slo": "OK"
+    },
+    {
+      "step": "historical",
+      "code": 1,
+      "seconds": 329.928,
+      "passed": 10,
+      "failed": 2,
+      "missed": [
+        "FT06.binance",
+        "FT06.coinbase"
+      ]
+    },
+    {
+      "step": "http-before",
+      "code": 0,
+      "checks": 18
+    },
+    {
+      "step": "http-after",
+      "code": 0,
+      "checks": 22
+    },
+    {
+      "step": "post-restart-first-comparison",
+      "code": 1,
+      "cause": "integer partition keys compared to strings in JSON"
+    },
+    {
+      "step": "post-restart-normalized-keys",
+      "code": 0
+    },
+    {
+      "step": "post-restart-storage",
+      "code": 0,
+      "seconds": 30.968
+    },
+    {
+      "step": "alertmanager-windows-skips-in-linux",
+      "code": 0,
+      "passed": 3,
+      "seconds": 0.053
+    },
+    {
+      "step": "metric-store-live-separate",
+      "code": 1,
+      "assertion": "one or more non-null Binance samples in the last 30 minutes",
+      "actual": 0
+    },
+    {
+      "step": "metric-store-read-only-diagnostic",
+      "code": 0
+    },
+    {
+      "step": "contract-links-and-openapi",
+      "code": 0,
+      "links": 4,
+      "paths": 13
+    }
+  ]
+}

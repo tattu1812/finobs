@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 from evaluation.bench import generate_scenarios as gen
-from evaluation.bench.bronze_convert import ARCHIVE_SHA256, SNAPSHOT_ID, file_hash
+from evaluation.bench.bronze_convert import ARCHIVE_SHA256, LEGACY_PROFILE, PROFILE_REGISTRY, SNAPSHOT_ID, file_hash
 from evaluation.bench.profiles import get_profile
 
 
@@ -24,13 +24,25 @@ def stamp(value):
     return dt.astimezone(timezone.utc)
 
 
+def provenance_ok(manifest: dict, registry: Path | None = None) -> bool:
+    """Gói từ archive gốc (checksum ghim) hoặc từ dataset profile ĐÃ ĐĂNG KÝ (snapshot_profiles.json)."""
+    profile = manifest.get("dataset_profile") or LEGACY_PROFILE
+    if profile == LEGACY_PROFILE:
+        return manifest.get("archive_sha256") == ARCHIVE_SHA256
+    entries = json.loads((registry or PROFILE_REGISTRY).read_text(encoding="utf-8")).get("profiles", {})
+    entry = entries.get(profile)
+    if entry is None or manifest.get("provenance_sha256") != entry.get("provenance_sha256"):
+        return False
+    return entry.get("archive_sha256") in (None, manifest.get("archive_sha256"))
+
+
 def validate_pack(pack: Path, starts: list[str], assets: list[str], min_per_minute: int):
     if min_per_minute < 1 or not starts or not assets:
         raise ValueError("non-empty windows/assets and positive provisional coverage policy required")
     manifest_path = pack / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if (manifest.get("classification") != "bronze_reconstructed_capture"
-            or manifest.get("archive_sha256") != ARCHIVE_SHA256 or manifest.get("snapshot_id") != SNAPSHOT_ID):
+            or manifest.get("snapshot_id") != SNAPSHOT_ID or not provenance_ok(manifest)):
         raise ValueError("capture provenance does not match the verified Bronze snapshot")
     sources = get_profile("bronze_two_sources").sources
     native = gen.native_symbols()

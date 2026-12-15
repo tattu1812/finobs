@@ -1,0 +1,209 @@
+{
+  "binance": {
+    "gap_over_60s": [
+      {
+        "from_minute": "11:00",
+        "to_minute": "11:01",
+        "event_gap_ms": 79785,
+        "ids_between": 22111,
+        "ingest_gap_ms": 1631,
+        "before_delay_ms": 78197,
+        "after_delay_ms": 43
+      },
+      {
+        "from_minute": "11:02",
+        "to_minute": "11:04",
+        "event_gap_ms": 125487,
+        "ids_between": 25155,
+        "ingest_gap_ms": 1820,
+        "before_delay_ms": 123729,
+        "after_delay_ms": 62
+      },
+      {
+        "from_minute": "11:04",
+        "to_minute": "11:05",
+        "event_gap_ms": 81184,
+        "ids_between": 14984,
+        "ingest_gap_ms": 1509,
+        "before_delay_ms": 79731,
+        "after_delay_ms": 56
+      },
+      {
+        "from_minute": "11:06",
+        "to_minute": "11:08",
+        "event_gap_ms": 131972,
+        "ids_between": 26342,
+        "ingest_gap_ms": 1710,
+        "before_delay_ms": 130308,
+        "after_delay_ms": 46
+      },
+      {
+        "from_minute": "11:10",
+        "to_minute": "11:11",
+        "event_gap_ms": 98323,
+        "ids_between": 14511,
+        "ingest_gap_ms": 1713,
+        "before_delay_ms": 96653,
+        "after_delay_ms": 43
+      },
+      {
+        "from_minute": "11:12",
+        "to_minute": "11:14",
+        "event_gap_ms": 90729,
+        "ids_between": 16059,
+        "ingest_gap_ms": 2060,
+        "before_delay_ms": 88714,
+        "after_delay_ms": 45
+      },
+      {
+        "from_minute": "11:14",
+        "to_minute": "11:15",
+        "event_gap_ms": 96793,
+        "ids_between": 19213,
+        "ingest_gap_ms": 2743,
+        "before_delay_ms": 94316,
+        "after_delay_ms": 266
+      },
+      {
+        "from_minute": "11:16",
+        "to_minute": "11:18",
+        "event_gap_ms": 95038,
+        "ids_between": 12346,
+        "ingest_gap_ms": 1919,
+        "before_delay_ms": 93165,
+        "after_delay_ms": 46
+      },
+      {
+        "from_minute": "11:20",
+        "to_minute": "11:21",
+        "event_gap_ms": 86459,
+        "ids_between": 21615,
+        "ingest_gap_ms": 1578,
+        "before_delay_ms": 84930,
+        "after_delay_ms": 49
+      },
+      {
+        "from_minute": "11:23",
+        "to_minute": "11:24",
+        "event_gap_ms": 111922,
+        "ids_between": 15468,
+        "ingest_gap_ms": 1518,
+        "before_delay_ms": 110446,
+        "after_delay_ms": 42
+      },
+      {
+        "from_minute": "11:29",
+        "to_minute": "11:30",
+        "event_gap_ms": 90910,
+        "ids_between": 12940,
+        "ingest_gap_ms": 1574,
+        "before_delay_ms": 89404,
+        "after_delay_ms": 68
+      },
+      {
+        "from_minute": "11:33",
+        "to_minute": "11:34",
+        "event_gap_ms": 94003,
+        "ids_between": 11967,
+        "ingest_gap_ms": 1751,
+        "before_delay_ms": 92305,
+        "after_delay_ms": 53
+      },
+      {
+        "from_minute": "11:36",
+        "to_minute": "11:38",
+        "event_gap_ms": 90961,
+        "ids_between": 15011,
+        "ingest_gap_ms": 1569,
+        "before_delay_ms": 89438,
+        "after_delay_ms": 46
+      },
+      {
+        "from_minute": "11:40",
+        "to_minute": "11:42",
+        "event_gap_ms": 112694,
+        "ids_between": 14185,
+        "ingest_gap_ms": 1652,
+        "before_delay_ms": 111084,
+        "after_delay_ms": 42
+      },
+      {
+        "from_minute": "11:43",
+        "to_minute": "11:44",
+        "event_gap_ms": 105623,
+        "ids_between": 20128,
+        "ingest_gap_ms": 2239,
+        "before_delay_ms": 103425,
+        "after_delay_ms": 41
+      },
+      {
+        "from_minute": "11:46",
+        "to_minute": "11:47",
+        "event_gap_ms": 87330,
+        "ids_between": 12309,
+        "ingest_gap_ms": 1708,
+        "before_delay_ms": 85670,
+        "after_delay_ms": 48
+      },
+      {
+        "from_minute": "11:48",
+        "to_minute": "11:51",
+        "event_gap_ms": 213217,
+        "ids_between": 72184,
+        "ingest_gap_ms": 2112,
+        "before_delay_ms": 211372,
+        "after_delay_ms": 267
+      },
+      {
+        "from_minute": "11:52",
+        "to_minute": "11:53",
+        "event_gap_ms": 87803,
+        "ids_between": 15213,
+        "ingest_gap_ms": 1720,
+        "before_delay_ms": 86139,
+        "after_delay_ms": 56
+      },
+      {
+        "from_minute": "11:54",
+        "to_minute": "11:55",
+        "event_gap_ms": 85605,
+        "ids_between": 12978,
+        "ingest_gap_ms": 1499,
+        "before_delay_ms": 84148,
+        "after_delay_ms": 42
+      },
+      {
+        "from_minute": "11:57",
+        "to_minute": "11:58",
+        "event_gap_ms": 95659,
+        "ids_between": 13861,
+        "ingest_gap_ms": 1711,
+        "before_delay_ms": 94018,
+        "after_delay_ms": 70
+      }
+    ],
+    "delay_ms": [
+      41,
+      45871,
+      93700,
+      211372
+    ],
+    "gap_count_in_event_order": 20,
+    "positive_skipped_ids_in_event_order": 388580,
+    "unique_missing_ids_in_span": 388580,
+    "wrong_trade_timestamp": 0
+  },
+  "coinbase": {
+    "gap_over_60s": [],
+    "delay_ms": [
+      141,
+      258,
+      8119,
+      15787
+    ],
+    "gap_count_in_event_order": 0,
+    "positive_skipped_ids_in_event_order": 0,
+    "unique_missing_ids_in_span": 0,
+    "wrong_trade_timestamp": null
+  }
+}

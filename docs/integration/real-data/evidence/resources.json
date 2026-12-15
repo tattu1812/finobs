@@ -1,0 +1,153 @@
+{
+  "definition": "docker stats, percent per logical CPU, samples approximately every 13 s, MiB. Host CPU is on a 0..100 scale.",
+  "pilot": {
+    "samples": 72,
+    "first": "2026-12-14T00:17:46.4575982Z",
+    "last": "2026-12-14T00:33:06.2594265Z",
+    "peak_mib": 6406.9,
+    "median_mib": 4483.2,
+    "peak_docker_cpu_pct": 562.96,
+    "peak_host_cpu_pct": 51,
+    "min_free_host_mib": 332.6,
+    "min_free_C_bytes": 17959403520,
+    "vhd_start": 46499102720,
+    "vhd_end": 46599766016,
+    "services": {
+      "finobs-it-silver-gold": {
+        "MiB": 885.5,
+        "cpu_pct": 147.77
+      },
+      "finobs-it-metrics-collector": {
+        "MiB": 50.98,
+        "cpu_pct": 13.01
+      },
+      "finobs-it-detector-runner": {
+        "MiB": 31.74,
+        "cpu_pct": 1.45
+      },
+      "finobs-it-bronze-stream": {
+        "MiB": 594.6,
+        "cpu_pct": 117.7
+      },
+      "finobs-it-metrics-postgres": {
+        "MiB": 67.64,
+        "cpu_pct": 36.62
+      },
+      "finobs-it-alert-sink": {
+        "MiB": 14.87,
+        "cpu_pct": 0.04
+      },
+      "finobs-it-alertmanager": {
+        "MiB": 44.98,
+        "cpu_pct": 55.48
+      },
+      "finobs-it-iceberg-rest": {
+        "MiB": 195.2,
+        "cpu_pct": 21.71
+      },
+      "finobs-it-trino": {
+        "MiB": 1313.79,
+        "cpu_pct": 239.68
+      },
+      "finobs-it-spark-worker": {
+        "MiB": 2164.74,
+        "cpu_pct": 208.01
+      },
+      "finobs-it-spark-master": {
+        "MiB": 209.3,
+        "cpu_pct": 22.62
+      },
+      "finobs-it-kafka": {
+        "MiB": 616.0,
+        "cpu_pct": 333.39
+      },
+      "finobs-it-prometheus": {
+        "MiB": 84.5,
+        "cpu_pct": 42.94
+      },
+      "finobs-it-minio": {
+        "MiB": 368.1,
+        "cpu_pct": 89.04
+      },
+      "finobs-it-api": {
+        "MiB": 67.14,
+        "cpu_pct": 48.41
+      }
+    }
+  },
+  "replay": {
+    "samples": 25,
+    "first": "2026-12-14T00:27:49.6408708Z",
+    "last": "2026-12-14T00:33:06.2594265Z",
+    "peak_mib": 6406.9,
+    "median_mib": 6295.8,
+    "peak_docker_cpu_pct": 562.96,
+    "peak_host_cpu_pct": 51,
+    "min_free_host_mib": 332.6,
+    "min_free_C_bytes": 17959403520,
+    "vhd_start": 46499102720,
+    "vhd_end": 46599766016,
+    "services": {
+      "finobs-it-api": {
+        "MiB": 67.14,
+        "cpu_pct": 13.54
+      },
+      "finobs-it-silver-gold": {
+        "MiB": 885.5,
+        "cpu_pct": 147.77
+      },
+      "finobs-it-metrics-collector": {
+        "MiB": 50.98,
+        "cpu_pct": 6.42
+      },
+      "finobs-it-detector-runner": {
+        "MiB": 31.72,
+        "cpu_pct": 1.28
+      },
+      "finobs-it-bronze-stream": {
+        "MiB": 594.6,
+        "cpu_pct": 117.7
+      },
+      "finobs-it-metrics-postgres": {
+        "MiB": 67.64,
+        "cpu_pct": 36.62
+      },
+      "finobs-it-alert-sink": {
+        "MiB": 14.87,
+        "cpu_pct": 0.02
+      },
+      "finobs-it-alertmanager": {
+        "MiB": 44.98,
+        "cpu_pct": 55.48
+      },
+      "finobs-it-iceberg-rest": {
+        "MiB": 195.2,
+        "cpu_pct": 12.73
+      },
+      "finobs-it-trino": {
+        "MiB": 1313.79,
+        "cpu_pct": 239.68
+      },
+      "finobs-it-spark-worker": {
+        "MiB": 2164.74,
+        "cpu_pct": 208.01
+      },
+      "finobs-it-spark-master": {
+        "MiB": 208.9,
+        "cpu_pct": 22.62
+      },
+      "finobs-it-kafka": {
+        "MiB": 616.0,
+        "cpu_pct": 333.39
+      },
+      "finobs-it-prometheus": {
+        "MiB": 84.5,
+        "cpu_pct": 42.94
+      },
+      "finobs-it-minio": {
+        "MiB": 368.1,
+        "cpu_pct": 89.04
+      }
+    }
+  }
+}

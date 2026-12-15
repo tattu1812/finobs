@@ -1,0 +1,51 @@
+{
+  "rows": [
+    {
+      "layer": "Kafka (hợp lệ, không DLQ)",
+      "expected": 504754,
+      "actual": 504754,
+      "result": "PASS"
+    },
+    {
+      "layer": "DLQ",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS"
+    },
+    {
+      "layer": "Bronze (offset của lần phát)",
+      "expected": 504754,
+      "actual": 504754,
+      "result": "PASS"
+    },
+    {
+      "layer": "Silver",
+      "expected": 504727,
+      "actual": 504727,
+      "result": "PASS"
+    },
+    {
+      "layer": "Gold OHLCV",
+      "expected": 114,
+      "actual": 114,
+      "result": "PASS"
+    },
+    {
+      "layer": "Gold trade_count",
+      "expected": 504727,
+      "actual": 504727,
+      "result": "PASS"
+    },
+    {
+      "layer": "Gold spread",
+      "expected": 53,
+      "actual": 53,
+      "result": "PASS"
+    }
+  ],
+  "bronze_reached": true,
+  "silver_reached": true,
+  "gold_reached": true,
+  "spread_reached": true,
+  "status": "PASS"
+}

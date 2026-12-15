@@ -10,7 +10,8 @@ from datetime import datetime, timezone
 from unittest import mock
 
 from agent.llm.provider import LLMResponse, OpenAICompatibleProvider, ScriptedFakeLLM
-from agent.react_agent import ReActAgent, _extract_json_block
+from agent.react_agent import AgentConfig, ReActAgent, _extract_json_block
+from agent.run_agent import main
 from agent.tools.fake_world import FakeWorld
 from agent.tools.live_backends import AlertStore, alert_to_tool_format
 from agent.tools.readonly_tools import ReadOnlyToolkit
@@ -47,6 +48,17 @@ class ProtocolTest(unittest.TestCase):
         self.assertEqual(res["llm_calls"][0]["prompt_tokens"], 8)
         self.assertIsNone(res["cost_usd"])  # ScriptedFakeLLM không có giá
 
+    def test_cannot_cite_error_from_failed_tool(self):
+        llm = RecordingLLM([
+            LLMResponse(content="", tool_calls=[{"name": "read_config", "args": {"path": ".env"}}]),
+            LLMResponse(content=json.dumps({"hypotheses": [{"evidence": [
+                {"call_id": "call_001", "tool": "read_config", "excerpt": "forbidden_path"},
+            ]}]})),
+        ])
+        result = ReActAgent(llm=llm).diagnose({})
+        self.assertEqual(result["status"], "rejected_unverified")
+        self.assertEqual(result["trace"][0]["actions"][0]["result"]["error"]["code"], "forbidden_path")
+
     def test_extract_json_from_prose(self):
         self.assertEqual(_extract_json_block('Đây là kết quả: {"hypotheses": [1]} hết.'), {"hypotheses": [1]})
         self.assertEqual(_extract_json_block('```json\n{"a": 2}\n```'), {"a": 2})
@@ -82,7 +94,9 @@ class ProviderTest(unittest.TestCase):
         prov = self._provider()
         with mock.patch("urllib.request.urlopen", return_value=FakeHTTP(self.RESPONSE)) as op:
             resp = prov.complete([{"role": "user", "content": "x"}], ReadOnlyToolkit().definitions())
-        sent = json.loads(op.call_args[0][0].data)
+        request = op.call_args[0][0]
+        self.assertEqual(request.get_header("User-agent"), "FinObs-RCA/1.0")
+        sent = json.loads(request.data)
         self.assertEqual(sent["tools"][0]["type"], "function")
         self.assertEqual([c["id"] for c in resp.tool_calls], ["call_x", "call_y"])
         self.assertEqual(resp.tool_calls[1]["args"], {"_unparseable_arguments": "{bad json"})
@@ -95,7 +109,53 @@ class ProviderTest(unittest.TestCase):
         with mock.patch("urllib.request.urlopen", side_effect=[err, FakeHTTP(self.RESPONSE)]), \
                 mock.patch("time.sleep") as sleep:
             prov.complete([], [])
-        sleep.assert_called_once_with(1)
+        sleep.assert_called_once_with(15)
+
+    def test_retries_after_header_within_budget(self):
+        for key, value, seconds in (("Retry-After", "7", 7), ("retry-after", "1.21", 2),
+                                    ("Retry-After", "bogus", 15)):
+            with self.subTest(value=value):
+                err = urllib.error.HTTPError("http://llm.test", 429, "rate", {key: value}, io.BytesIO())
+                with mock.patch("urllib.request.urlopen", side_effect=[err, FakeHTTP(self.RESPONSE)]), \
+                        mock.patch("time.sleep") as sleep:
+                    self._provider().complete([], [])
+                sleep.assert_called_once_with(seconds)
+
+    def test_agent_rate_limited_no_retry_or_secret_leak(self):
+        err = urllib.error.HTTPError("http://llm.test/private", 429, "private",
+                                     {"retry-after": "61"}, io.BytesIO(b"private"))
+        with mock.patch("urllib.request.urlopen", side_effect=err) as op, mock.patch("time.sleep") as sleep:
+            result = ReActAgent(llm=self._provider(), config=AgentConfig(timeout_s=10)).diagnose({})
+        sleep.assert_not_called()
+        op.assert_called_once()
+        self.assertLessEqual(op.call_args.kwargs["timeout"], 10)
+        self.assertEqual(result["status"], "rate_limited")
+        self.assertEqual(result["retry_after_s"], 61)
+        self.assertIn("429", result["error"])
+        self.assertNotIn("private", json.dumps(result))
+
+    def test_cli_reports_rate_limit_without_traceback(self):
+        err = urllib.error.HTTPError("http://llm.test", 429, "rate", {"Retry-After": "90"}, io.BytesIO())
+        with mock.patch.dict("os.environ", {"FINOBS_LLM_API_KEY": "test-key"}), \
+                mock.patch("urllib.request.urlopen", side_effect=err), \
+                mock.patch("sys.stdout", new_callable=io.StringIO) as out, \
+                mock.patch("sys.stderr", new_callable=io.StringIO) as warning:
+            code = main(["--timeout", "5", "--use-live-llm"])
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(out.getvalue())["status"], "rate_limited")
+        self.assertIn("90", warning.getvalue())
+        self.assertNotIn("test-key", warning.getvalue())
+
+    def test_agent_timeout_preserves_completed_calls(self):
+        err = TimeoutError("private")
+        prov = self._provider()
+        prov.max_retries = 0
+        with mock.patch("urllib.request.urlopen", side_effect=[FakeHTTP(self.RESPONSE), err]):
+            result = ReActAgent(llm=prov).diagnose({})
+        self.assertEqual(result["status"], "timeout")
+        self.assertEqual(result["total_tokens"], 1500)
+        self.assertEqual(len(result["trace"]), 1)
+        self.assertNotIn("private", json.dumps(result))
 
     def test_does_not_retry_on_401(self):
         prov = self._provider()
@@ -106,6 +166,27 @@ class ProviderTest(unittest.TestCase):
 
 
 class ToolkitTest(unittest.TestCase):
+    def test_read_config_discovers_public_files_and_resolves_real_schema(self):
+        tk = ReadOnlyToolkit()
+        tool = next(item for item in tk.definitions() if item["name"] == "read_config")
+        paths = tool["input_schema"]["properties"]["path"]["enum"]
+        for name in paths:
+            with self.subTest(path=name):
+                self.assertEqual(tk.call("read_config", {"path": name})["path"], name)
+        result = tk.call("read_config", {"path": "contracts/binance_trade.json"})
+        self.assertEqual(result["path"], "platform/contracts/binance_trade.schema.json")
+        schema = json.loads(result["content"])["properties"]["payload"]
+        self.assertIn("p", schema["required"])
+        self.assertEqual(schema["properties"]["t"]["type"], "integer")
+
+    def test_read_config_rejects_nonpublic_paths_and_traversal(self):
+        tk = ReadOnlyToolkit()
+        for name in ("contracts/../.env", "config/unknown.yaml", "observability/metric_catalog.yaml.bak",
+                     "/platform/contracts/binance_trade.schema.json", "platform/contracts/validate.py",
+                     "config/contracts/vnstock_trade.json"):
+            with self.subTest(path=name):
+                self.assertEqual(tk.call("read_config", {"path": name})["error"]["code"], "forbidden_path")
+
     def test_sql_executor_gets_validated_sql_with_limit(self):
         calls = []
         tk = ReadOnlyToolkit(table_rows={}, sql_executor=lambda sql, table: calls.append((sql, table)) or [{"n": 1}])

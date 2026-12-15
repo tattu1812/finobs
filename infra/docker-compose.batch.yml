@@ -1,0 +1,65 @@
+# Standalone test project. No shared network, storage or published object-store ports.
+name: finobs-it-batch
+services:
+  minio:
+    extends: {file: docker-compose.yml, service: minio}
+    container_name: finobs-it-batch-minio
+    ports: !reset []
+    restart: "no"
+  minio-init:
+    extends: {file: docker-compose.yml, service: minio-init}
+    container_name: finobs-it-batch-minio-init
+  iceberg-init:
+    extends: {file: docker-compose.yml, service: iceberg-init}
+    container_name: finobs-it-batch-iceberg-init
+  iceberg-rest:
+    extends: {file: docker-compose.yml, service: iceberg-rest}
+    container_name: finobs-it-batch-iceberg-rest
+    ports: !reset []
+    restart: "no"
+    environment:
+      CATALOG_CLIENTS: "1"
+  trino:
+    extends: {file: docker-compose.yml, service: trino}
+    container_name: finobs-it-batch-trino
+    ports: !override ["127.0.0.1:18083:8080"]
+    restart: "no"
+  history:
+    image: finobs-spark:local
+    container_name: finobs-it-batch-history
+    profiles: [batch]
+    depends_on: [iceberg-rest]
+    mem_limit: 4g
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?}
+      AWS_REGION: us-east-1
+      PYTHONUNBUFFERED: "1"
+      FINOBS_BATCH: "194418672198530857"
+    volumes:
+      - ../platform:/opt/finobs/platform:ro
+      - ../data/batch-194418672198530857:/input:ro
+    networks: [finobs-network]
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command:
+      - --master
+      - local[3]
+      - --driver-memory
+      - 2400m
+      - --conf
+      - spark.sql.shuffle.partitions=48
+      - --conf
+      - spark.sql.adaptive.coalescePartitions.enabled=false
+      - --conf
+      - spark.sql.files.maxPartitionBytes=16777216
+      - --conf
+      - spark.sql.ansi.enabled=true
+      - --conf
+      - spark.ui.enabled=false
+      - /opt/finobs/platform/streaming/history_batch.py
+volumes:
+  minio_data:
+  iceberg_catalog_data:
+networks:
+  finobs-network:
+    driver: bridge

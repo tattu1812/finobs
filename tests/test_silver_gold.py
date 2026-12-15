@@ -109,6 +109,17 @@ class SilverGoldTest(unittest.TestCase):
         self.assertEqual((bar["trade_count"], bar["volume"]), (3, Decimal(5)))
         self.assertEqual(bar["vwap"], Decimal(520) / Decimal(5))
 
+    def test_ohlcv_round_only_after_sum_and_divide_before_rounding(self):
+        minute = datetime(2026, 12, 5, 11, 0)
+        rows = [("coinbase", "BTC/USD", "BTC-USD", minute, tid, Decimal(price), Decimal("0.00000001"))
+                for tid, price in [(3, "100040.01"), (1, "100040.02"), (2, "100041.00")]]
+        df = self.spark.createDataFrame(rows, f"source string, symbol_std string, symbol_canonical string, "
+                                              f"event_ts timestamp, trade_id bigint, price {sg.DEC}, qty {sg.DEC}")
+        bar = sg.ohlcv(df).first()
+        self.assertEqual((bar.open, bar.close), (Decimal("100040.02"), Decimal("100040.01")))
+        self.assertEqual(bar.quote_volume, Decimal("0.003001"))
+        self.assertEqual(bar.vwap, Decimal("100040.343333333333333333"))
+
     def test_spread_three_and_two_sources(self):
         minute = datetime(2026, 11, 25, 10, 0)
         rows = [("binance", "BTC/USD", minute, Decimal("100.0")), ("coinbase", "BTC/USD", minute, Decimal("100.5")),
@@ -125,3 +136,69 @@ class SilverGoldTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(HAS_SPARK, "cần pyspark + Iceberg runtime (image finobs-spark)")
+class GoldFreshAcrossSessionsTest(unittest.TestCase):
+    """BUG-19: stream chạy foreachBatch trên session clone; gold từng đọc silver bằng session NGOÀI, có cache
+    Iceberg riêng -> với trigger < 30 s gold thấy snapshot silver cũ mãi và ngừng cập nhật."""
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+
+        cls.tmp = tempfile.mkdtemp(prefix="finobs-gold-fresh-")
+        cls.spark = (SparkSession.builder.master("local[1]").appName("test-silver-gold")
+                     .config("spark.sql.session.timeZone", "UTC")
+                     .config("spark.sql.defaultCatalog", "spark_catalog")
+                     .config("spark.sql.shuffle.partitions", "2").getOrCreate())
+        cls.spark.conf.set("spark.sql.catalog.itest", "org.apache.iceberg.spark.SparkCatalog")
+        cls.spark.conf.set("spark.sql.catalog.itest.type", "hadoop")
+        cls.spark.conf.set("spark.sql.catalog.itest.warehouse", f"file://{cls.tmp}")
+
+    @classmethod
+    def tearDownClass(cls):
+        import shutil
+
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def bronze(self, session, envelopes):
+        rows = [(e["source"], e["symbol_native"], e["symbol_canonical"], e["event_id"], ts(e["event_time"]),
+                 ts(e["ingest_time"]), json.dumps(e), f"raw.{e['source']}.trade", 0, i)
+                for i, e in enumerate(envelopes)]
+        return session.createDataFrame(rows, "source string, symbol string, symbol_canonical string, "
+                                             "event_id string, event_ts timestamp, ingest_ts timestamp, "
+                                             "payload string, kafka_topic string, kafka_partition int, "
+                                             "kafka_offset bigint")
+
+    def test_gold_follows_every_batch_when_outer_session_cached_silver(self):
+        from unittest import mock
+
+        names = {"SILVER": "itest.silver.trades", "OHLCV": "itest.gold.ohlcv_1m",
+                 "SPREAD": "itest.gold.cross_exchange_spread"}
+        with mock.patch.multiple(sg, **names):
+            for ns in ("itest.silver", "itest.gold"):
+                self.spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {ns}")
+            for table, ddl in sg.DDL.items():
+                if table != sg.SYMBOL_MAP:
+                    self.spark.sql(ddl.replace("iceberg.", "itest."))
+            envs = fixture("binance")
+            minutes = sorted({e["event_time"][:16] for e in envs})
+            self.assertGreaterEqual(len(minutes), 2, "fixture cần >= 2 phút")
+            first = [e for e in envs if e["event_time"][:16] == minutes[0]]
+            later = [e for e in envs if e["event_time"][:16] > minutes[0]]
+            exporter = mock.Mock()
+            stream_session = self.spark.newSession()  # như session clone của foreachBatch
+            stream_session.conf.set("spark.sql.catalog.itest", "org.apache.iceberg.spark.SparkCatalog")
+            stream_session.conf.set("spark.sql.catalog.itest.type", "hadoop")
+            stream_session.conf.set("spark.sql.catalog.itest.warehouse", f"file://{self.tmp}")
+            sg.process_bronze_batch(self.bronze(stream_session, first), exporter)
+            # Cơ chế lỗi: session ngoài đã nạp bảng (lúc DDL) và giữ snapshot cũ dù session stream đã ghi
+            self.assertLess(self.spark.table(names["SILVER"]).count(), len(first))
+            sg.process_bronze_batch(self.bronze(stream_session, later), exporter)
+            got = {r["minute"].strftime("%Y-%m-%dT%H:%M")
+                   for r in stream_session.table(names["OHLCV"]).select("minute").collect()}
+            self.assertEqual(got, set(minutes))
+            silver_total = stream_session.table(names["SILVER"]).count()
+            gold_trades = stream_session.table(names["OHLCV"]).groupBy().sum("trade_count").first()[0]
+            self.assertEqual(gold_trades, silver_total)

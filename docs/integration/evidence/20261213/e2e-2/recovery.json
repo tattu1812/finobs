@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "profile": "smoke",
+    "seed": 101,
+    "t0": "2026-12-13T15:29:05.000Z",
+    "start": "2026-12-13T15:25:05.000Z",
+    "end": "2026-12-13T15:32:05.000Z",
+    "eps": 2.0,
+    "assets": [
+      "BTC",
+      "ETH"
+    ],
+    "symbols": {
+      "binance": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "coinbase": [
+        "BTC-USD",
+        "ETH-USD"
+      ],
+      "kraken": [
+        "BTC/USD",
+        "ETH/USD"
+      ],
+      "vnstock": [
+        "FPT",
+        "HPG"
+      ]
+    },
+    "description": "Kiểm tra nhanh đường dữ liệu + 1 lỗi schema (luật contract_violation_count_1m)."
+  },
+  "generated": 2867,
+  "generated_by_source": {
+    "binance": 1480,
+    "kraken": 469,
+    "coinbase": 918
+  },
+  "sha256": "79a8fe72280000467ae6d31b4e5bab6a204a585521c06ce5a27775e9d0ccaf7c",
+  "ground_truth": [
+    {
+      "fault_type": "FT07_schema_drift",
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "affected_asset": "finobs:raw.binance.trade",
+      "start_ts": "2026-12-13T15:27:05.000Z",
+      "end_ts": "2026-12-13T15:28:05.000Z",
+      "seed": 101,
+      "affected_records": 94,
+      "eligible_records": 94,
+      "actual_affected_records": 94,
+      "scenario_id": "smoke-01-FT07",
+      "symbol_canonical": "ETH-USDT",
+      "intensity": 1.0,
+      "expected_detectors": [
+        "rule_threshold"
+      ],
+      "kind": "data_incident",
+      "phase": "history_burst"
+    }
+  ],
+  "send": {
+    "sent": 2867,
+    "elapsed_s": 178.944,
+    "send_rate_eps": 16.0,
+    "first_paced_record": "2026-12-13T15:29:06.540Z",
+    "max_lag_s": 0.0
+  },
+  "kafka": {
+    "sent": 2867,
+    "valid": 2773,
+    "invalid_to_dlq": 94,
+    "delivered": 2867,
+    "delivery_failed": 0,
+    "by_topic": {
+      "synth.binance.trade": 1386,
+      "synth.coinbase.trade": 918,
+      "synth.dlq": 94,
+      "synth.kraken.trade": 469
+    }
+  },
+  "raw_files_written": 2867
+}
