@@ -327,6 +327,12 @@ seed-test: $(PY_DEP)
 test-integration-tooling: $(PY_DEP)
 	$(IT_PY) -m unittest tests.test_integration_tooling tests.test_pilot_historical tests.test_real_audit -v
 
+# Dữ liệu lịch sử, bảng giá trực tiếp, C1–C3 trên dữ liệu thật và demo AI (cần requirements-history.txt + numpy)
+test-final: $(PY_DEP)
+	$(PY) -m unittest tests.test_agent_benchmark tests.test_batch_history tests.test_bulk_history \
+		tests.test_capture_export tests.test_demo_ai tests.test_live_market_api tests.test_live_producer \
+		tests.test_market_ai_ui tests.test_market_demo tests.test_real_c1 tests.test_real_c2 tests.test_real_c3 -v
+
 test-unit: $(PY_DEP)
 	$(IT_PY) -m ruff check .
 	$(MAKE) test validate-contracts validate-slo test-integration-tooling

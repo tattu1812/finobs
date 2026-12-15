@@ -94,6 +94,12 @@ jobs:
       - name: Test integration tooling (synthetic, Kafka sink, live RCA/API, preflight)
         run: make test-integration-tooling PY=python
 
+      - name: Install history and experiment dependencies
+        run: pip install -r requirements-history.txt numpy
+
+      - name: Test final integration (lịch sử, bảng giá trực tiếp, C1–C3 dữ liệu thật, demo AI)
+        run: make test-final PY=python
+
       - name: Prepare environment
         run: cp .env.example .env
 
